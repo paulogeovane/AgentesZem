@@ -19,7 +19,7 @@ import { getAgent } from "./agents";
 import { audienceError, canTalkTo, speakerFor } from "./audience";
 import { recordAudit } from "./audit";
 import { runAuthorityById, runPerson } from "./authority";
-import { requireChannelAccess } from "./channels";
+import { addChannelMember, requireChannelAccess } from "./channels";
 import { ForbiddenError, NotFoundError, ValidationError } from "./errors";
 import {
   publishChannelEvent,
@@ -51,6 +51,7 @@ import { runReadOutsideById } from "./outside";
 import { membersWhoMaySql } from "./permissions";
 import { queueTaskCheck, queueTaskEnd, tellTaskEnd } from "./right-hand-follow";
 import { fireRoutineEvent } from "./routines";
+import { ACTIVE_RUN_STATUSES } from "./run-inbox";
 import { agentSearchChannels, enqueueIndex, registerDocumentBuilder } from "./search";
 import { AUDIENCE_MAX, type Audience, admitTaskAgents, fileConversationReaderSql, taskSeenSql } from "./task-access";
 import {
@@ -851,6 +852,9 @@ function eventDetail(event: string | null, data: Record<string, unknown>) {
             ...(s(data.threadId) ? { threadId: s(data.threadId) as string } : {}),
           })
         : {};
+    case "completion_reported":
+    case "completion_report_skipped":
+      return out(event);
     case "work_update":
       return s(data.text) ? out(event, { text: s(data.text) as string }) : {};
     case "work_stopped":
@@ -1344,6 +1348,13 @@ export async function updateIssue(
   if (agentsOf(joined).length > 0 && row.conversationChannelId) {
     await admitTaskAgents(db, orgId, row.conversationChannelId, { ids: agentsOf(joined) });
   }
+  // A person put it in progress: its agent starts on it. Done for the first time: the delivery report in its project's
+  // channel. Neither failing undoes the change.
+  if (row.status !== current.status) {
+    if (actor.type === "person" && row.status === "in_progress" && current.status !== "in_progress")
+      await startOnMove(deps, actor.userId, orgId, row).catch(() => {});
+    if (row.status === "done") await reportCompletion(deps, orgId, row.id, author).catch(() => {});
+  }
   const view = await one(db, (await reload(db, row)) ?? row);
   await announce(deps, orgId, view, "issue.updated");
   // The inbox: a new assignee, a status change for whoever follows it.
@@ -1821,6 +1832,171 @@ export async function askAgentToImplement(
   return view;
 }
 
+/**
+ * A person moved a task into a stage "in progress" from another (on the board or by its status): its first agent
+ * starts on it in the task's conversation, as with "Ask Ada to implement", unless it works on it already (a live run
+ * linked to the task) or the person may not talk to it. Moves the system makes (status following runs and PRs) and
+ * agents' never call this.
+ */
+async function startOnMove(deps: IssueDeps, userId: string, orgId: string, issue: IssueRow) {
+  if (!deps.pubsub) return;
+  const agentId = (await assigneesOfIssue(deps.db, issue.id)).find((a) => a.type === "agent")?.id;
+  if (!agentId) return;
+  const agent = await getAgent(deps.db, orgId, agentId);
+  if (!agent || agent.archivedAt) return;
+  if (!canTalkTo(agent, userId, await speakerFor(deps.db, orgId, userId))) return;
+  const [working] = await deps.db
+    .select({ id: agentRuns.id })
+    .from(agentRuns)
+    .where(
+      and(
+        eq(agentRuns.orgId, orgId),
+        eq(agentRuns.issueId, issue.id),
+        eq(agentRuns.agentId, agentId),
+        inArray(agentRuns.status, [...ACTIVE_RUN_STATUSES]),
+      ),
+    )
+    .limit(1);
+  if (working) return;
+  await askAgentToImplement(deps, userId, orgId, issue.id, agentId);
+}
+
+/** The root of a task's completion report (`reportCompletion`): which task, and which agent writes it. */
+export interface IssueCompletionMeta {
+  issueId: string;
+  number: number;
+  title: string;
+  agentId: string;
+}
+
+/**
+ * A task done for the first time, in a project with a work channel (ADR 0171, addendum 2026-11-24): its first agent
+ * opens a topic there and writes the delivery report in it (what was done, files and PRs, how to test, what's left).
+ * The root, written as the agent, carries the task (`meta.issueCompletion`), so the run's context gets the task and
+ * its conversation (`issueCompletionBrief`); the run answers in that thread. Once per task (`completion_reported`):
+ * a task reopened and done again gets none. Nothing without a channel, without an agent, or for a task some of the
+ * channel's readers may not see. An agent not in the channel joins it as `addChannelMember` places it, by whoever
+ * marked it done or its owner; when nobody may, the task's history says the report was skipped. `by`: who marked it.
+ */
+export async function reportCompletion(deps: IssueDeps, orgId: string, issueId: string, by?: WorkActor) {
+  const { db, pubsub } = deps;
+  if (!pubsub) return;
+  const [issue] = await db
+    .select()
+    .from(issues)
+    .where(and(eq(issues.id, issueId), eq(issues.orgId, orgId)));
+  if (!issue?.projectId || issue.status !== "done") return;
+  const [project] = await db
+    .select({ workChannelId: issueProjects.workChannelId })
+    .from(issueProjects)
+    .where(and(eq(issueProjects.id, issue.projectId), eq(issueProjects.orgId, orgId)));
+  const channelId = project?.workChannelId;
+  if (!channelId) return;
+  if (await completionTold(db, issue.id)) return;
+  const [channel] = await db
+    .select({ kind: channels.kind, archivedAt: channels.archivedAt })
+    .from(channels)
+    .where(and(eq(channels.id, channelId), eq(channels.orgId, orgId)));
+  // The whole channel reads the report: only a task all of them see.
+  if (!channel || channel.archivedAt || channel.kind !== "channel") return;
+  if (issue.restricted || (issue.channelId !== null && issue.channelId !== channelId)) return;
+  const agentId = (await assigneesOfIssue(db, issue.id)).find((a) => a.type === "agent")?.id;
+  const agent = agentId ? await getAgent(db, orgId, agentId) : null;
+  if (!agent || agent.archivedAt) return;
+  if (!(await agentPlaced(deps, orgId, channelId, agent, by))) {
+    await db.transaction(async (tx) => {
+      if (await completionTold(tx, issue.id, true)) return;
+      await addActivity(tx, issue, {
+        kind: "event",
+        author: { type: "agent", id: agent.id },
+        text: "couldn't post the completion report: the agent isn't in the project's channel",
+        event: "completion_report_skipped",
+        data: { agentId: agent.id, channelId, auto: true },
+      });
+    });
+    return;
+  }
+  const card: IssueCompletionMeta = { issueId: issue.id, number: issue.number, title: issue.title, agentId: agent.id };
+  const done = await db.transaction(async (tx) => {
+    // One at a time per task: a second "done" at once finds the first one's event.
+    await tx.execute(sql`select 1 from ${issues} where id = ${issue.id}::uuid for update`);
+    if (await completionTold(tx, issue.id)) return null;
+    const root = await insertMessage(tx, {
+      orgId,
+      channelId,
+      author: { type: "agent", agentId: agent.id, runId: null, hop: 0, stretchId: null },
+      body: `Task #${issue.number} is done.`,
+      meta: { issueCompletion: card, bodyCode: "issue_completed", bodyParams: { number: issue.number } },
+    });
+    const { run } = await enqueueRunJob(tx, root, agent.id);
+    // The report goes under the root, in the topic, not in the channel's timeline.
+    if (run) await tx.update(agentRuns).set({ replyInThread: true }).where(eq(agentRuns.id, run.id));
+    await addActivity(tx, issue, {
+      kind: "event",
+      author: { type: "agent", id: agent.id },
+      text: "posted the completion report in the project's channel",
+      event: "completion_reported",
+      data: { agentId: agent.id, channelId, messageId: root.id, threadId: root.id, auto: true },
+    });
+    return { root, runId: run?.id ?? null };
+  });
+  if (!done) return;
+  await publishMessageCreated(pubsub, messageView(done.root));
+  if (done.runId)
+    await publishChannelEvent(pubsub, {
+      type: "agent.thinking",
+      channelId,
+      threadId: done.root.id,
+      agentId: agent.id,
+      runId: done.runId,
+    });
+}
+
+/** Whether the task's completion report was posted already (or, with `skipped`, given up on). */
+async function completionTold(db: Executor, issueId: string, skipped = false) {
+  const events = skipped ? ["completion_reported", "completion_report_skipped"] : ["completion_reported"];
+  const [row] = await db
+    .select({ id: issueActivity.id })
+    .from(issueActivity)
+    .where(and(eq(issueActivity.issueId, issueId), inArray(issueActivity.event, events)))
+    .limit(1);
+  return Boolean(row);
+}
+
+/**
+ * The agent is in the channel, or joins it now (answering there only when called) as a person may place it: whoever
+ * marked the task done, else the agent's owner (`addChannelMember` checks they own or manage it and are in the
+ * channel). False when nobody may.
+ */
+async function agentPlaced(
+  deps: IssueDeps,
+  orgId: string,
+  channelId: string,
+  agent: { id: string; ownerUserId: string | null },
+  by?: WorkActor,
+) {
+  const [member] = await deps.db
+    .select({ id: channelMembers.id })
+    .from(channelMembers)
+    .where(and(eq(channelMembers.channelId, channelId), eq(channelMembers.agentId, agent.id)));
+  if (member) return true;
+  const people = [...new Set([by?.type === "person" ? by.id : null, agent.ownerUserId].filter((p) => p !== null))];
+  for (const userId of people) {
+    const placed = await addChannelMember(
+      deps.db,
+      userId,
+      orgId,
+      channelId,
+      { agentId: agent.id, autoReply: false },
+      { pubsub: deps.pubsub },
+    )
+      .then(() => true)
+      .catch(() => false);
+    if (placed) return true;
+  }
+  return false;
+}
+
 /** How long a hand-off of a task waits before it counts as hung while its agent hasn't started (the work extends it). */
 const TASK_HAND_OFF_TTL_MS = 15 * 60_000;
 
@@ -2113,6 +2289,8 @@ export async function setWorkIssueState(
     return updated;
   });
   if (!row) return;
+  if (row.status === "done" && current.status !== "done")
+    await reportCompletion(deps, work.orgId, row.id, author).catch(() => {});
   await announce(deps, work.orgId, await one(deps.db, row), "issue.updated");
 }
 

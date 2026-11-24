@@ -8329,7 +8329,10 @@
       "delete": "Project verwijderen",
       "deleteTitle": "Project {{name}} verwijderen?",
       "deleteBody": "De taken blijven bestaan, zonder project.",
-      "empty": "Nog geen taken in dit project."
+      "empty": "Nog geen taken in dit project.",
+      "channel": "Kanaal",
+      "channelHint": "Als een taak van dit project voor het eerst klaar is, opent de agent ervan een onderwerp in dit kanaal met een rapport van wat is opgeleverd. Zonder kanaal komt er geen rapport.",
+      "noChannel": "Geen kanaal"
     },
     "columns": {
       "add": "Kolom toevoegen",
@@ -8637,7 +8640,9 @@
       "files_removed": "heeft {{names}} uit de bijlagen gehaald",
       "criterion_checked": "heeft het criterium \"{{text}}\" aangevinkt",
       "criterion_unchecked": "heeft het criterium \"{{text}}\" uitgevinkt",
-      "agent_asked": "heeft {{name}} gevraagd het te doen"
+      "agent_asked": "heeft {{name}} gevraagd het te doen",
+      "completion_reported": "plaatste het opleverrapport in het kanaal van het project",
+      "completion_report_skipped": "kon het opleverrapport niet plaatsen: de agent zit niet in het kanaal van het project"
     }
   },
   "routines": {
@@ -19049,6 +19054,7 @@
       "file_saved": "Bestand opgeslagen.",
       "issue_work_start": "Wil je taak #{{number}} doen?",
       "issue_taken": "Taak #{{number}} opgepakt.",
+      "issue_completed": "Taak #{{number}} is klaar.",
       "surfaceUnlinked": "{{surface}} is ontkoppeld omdat de identiteit is veranderd. Koppel het opnieuw in Instellingen als jij het was.",
       "surfaceVoiceDropped": "Ik kon dat spraakbericht niet verstaan. Kun je het opnieuw sturen of typen?",
       "done": "Klaar.",

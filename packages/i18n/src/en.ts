@@ -8792,6 +8792,11 @@ export const en = {
       deleteTitle: "Delete the project {{name}}?",
       deleteBody: "Its tasks stay, with no project.",
       empty: "No tasks in this project yet.",
+      /** The field in "New project"/"Edit project": where its tasks' completion reports go. */
+      channel: "Channel",
+      channelHint:
+        "When a task of this project is done for the first time, its agent opens a topic in this channel with a report of what was delivered. With none, there is no report.",
+      noChannel: "No channel",
     },
     columns: {
       add: "Add column",
@@ -9085,6 +9090,9 @@ export const en = {
       criterion_checked: 'checked the criterion "{{text}}"',
       criterion_unchecked: 'unchecked the criterion "{{text}}"',
       agent_asked: "asked {{name}} to do it",
+      /** The agent opened the task's delivery report in its project's channel. */
+      completion_reported: "posted the completion report in the project's channel",
+      completion_report_skipped: "couldn't post the completion report: the agent isn't in the project's channel",
     },
   },
   routines: {
@@ -19609,6 +19617,8 @@ export const en = {
       file_saved: "File saved.",
       issue_work_start: "Please do task #{{number}}.",
       issue_taken: "Took task #{{number}}.",
+      /** The root of a task's completion report in its project's channel; the agent's report follows in the thread. */
+      issue_completed: "Task #{{number}} is done.",
       /** An outside chat surface (ADR 0187) unlinked the account on its own; the surface no longer reaches them. */
       surfaceUnlinked:
         "{{surface}} was unlinked because its identity changed. Link it again in Settings if it was you.",

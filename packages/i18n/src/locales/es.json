@@ -8533,7 +8533,10 @@
       "delete": "Eliminar proyecto",
       "deleteTitle": "¿Eliminar el proyecto {{name}}?",
       "deleteBody": "Sus tareas se quedan, sin proyecto.",
-      "empty": "Todavía no hay tareas en este proyecto."
+      "empty": "Todavía no hay tareas en este proyecto.",
+      "channel": "Canal",
+      "channelHint": "Cuando una tarea de este proyecto se termina por primera vez, su agente abre un tema en este canal con un informe de lo entregado. Sin canal, no hay informe.",
+      "noChannel": "Sin canal"
     },
     "columns": {
       "add": "Agregar columna",
@@ -8853,7 +8856,9 @@
       "files_removed": "quitó {{names}} de los adjuntos",
       "criterion_checked": "marcó el criterio \"{{text}}\"",
       "criterion_unchecked": "desmarcó el criterio \"{{text}}\"",
-      "agent_asked": "le pidió a {{name}} que lo hiciera"
+      "agent_asked": "le pidió a {{name}} que lo hiciera",
+      "completion_reported": "publicó el informe de entrega en el canal del proyecto",
+      "completion_report_skipped": "no publicó el informe de entrega: el agente no está en el canal del proyecto"
     }
   },
   "routines": {
@@ -19489,6 +19494,7 @@
       "file_saved": "Archivo guardado.",
       "issue_work_start": "Por favor, haz la tarea #{{number}}.",
       "issue_taken": "Tomé la tarea #{{number}}.",
+      "issue_completed": "La tarea #{{number}} está terminada.",
       "surfaceUnlinked": "{{surface}} se desvinculó porque su identidad cambió. Vincúlalo de nuevo en Configuración si fuiste tú.",
       "surfaceVoiceDropped": "No pude entender esa nota de voz. ¿Puedes enviarla de nuevo o escribirlo?",
       "done": "Listo.",

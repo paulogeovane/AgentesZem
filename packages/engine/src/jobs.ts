@@ -660,7 +660,9 @@ export function createJobHandlers(deps: JobDeps): JobHandlers {
       // An issue's work card, its start (the run is already started) and the "took issue #N" line route to nobody.
       // A task conversation's root (ADR 0145) stands for the task, a file conversation's (ADR 0199) for the file:
       // nobody is routed either.
+      // A task's completion report root (its run is already started, ADR 0171) routes to nobody either.
       if (message.meta.issueWork || message.meta.issueWorkStart || message.meta.issueTaken) return;
+      if (message.meta.issueCompletion) return;
       if (message.meta.taskConversation || message.meta.fileConversation) return;
       // A fast reply while the task works (talker.ts): its task reads it; it starts nobody, not even by mention.
       // Nor does the line an agent says before slow work (`say_now`, ADR 0207): its reply comes after it.

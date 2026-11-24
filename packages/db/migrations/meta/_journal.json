@@ -2325,6 +2325,13 @@
       "when": 1795511607122,
       "tag": "0336_client_vitals",
       "breakpoints": true
+    },
+    {
+      "idx": 334,
+      "version": "7",
+      "when": 1795536359466,
+      "tag": "0337_project_work_channel",
+      "breakpoints": true
     }
   ]
 }

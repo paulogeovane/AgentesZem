@@ -127,7 +127,7 @@ test("board columns API: list, add, rename, move a task, delete with a destinati
 test("projects API: create, list with counts, filter the tasks, rename, archive, delete; another workspace never reaches them", async () => {
   const owner = browser(t);
   await signUp(owner, "owner@example.com");
-  const { orgId } = await seedOrg(owner);
+  const { orgId, channelId } = await seedOrg(owner);
   const api = (path: string, init?: Parameters<typeof owner>[1]) =>
     owner(`/api/app/organizations/${orgId}${path}`, init);
   type Project = { id: string; name: string; color: string; archived: boolean; open: number };
@@ -165,6 +165,21 @@ test("projects API: create, list with counts, filter the tasks, rename, archive,
   expect(await out.json()).toMatchObject({ project: null });
   const unknown = "00000000-0000-7000-8000-000000000000";
   expect((await api(`/issues/${loose.id}`, { method: "PATCH", json: { projectId: unknown } })).status).toBe(400);
+
+  // Its work channel: a channel I'm in; anything else is refused; null clears it.
+  const channel = await api(`/issue-projects/${clinic.id}`, { method: "PATCH", json: { workChannelId: channelId } });
+  expect(channel.status).toBe(200);
+  const listed = (await (await api("/issue-projects")).json()) as { projects: { workChannelId: string | null }[] };
+  expect(listed.projects[0]?.workChannelId).toBe(channelId);
+  const elsewhere = await api(`/issue-projects/${clinic.id}`, {
+    method: "PATCH",
+    json: { workChannelId: "00000000-0000-7000-8000-000000000001" },
+  });
+  expect(elsewhere.status).toBe(400);
+  expect(await elsewhere.json()).toMatchObject({ error: { code: "issue_project.work_channel" } });
+  await api(`/issue-projects/${clinic.id}`, { method: "PATCH", json: { workChannelId: null } });
+  const cleared = (await (await api("/issue-projects")).json()) as { projects: { workChannelId: string | null }[] };
+  expect(cleared.projects[0]?.workChannelId).toBeNull();
 
   const renamed = await api(`/issue-projects/${clinic.id}`, {
     method: "PATCH",

@@ -8583,7 +8583,10 @@
       "delete": "Supprimer le projet",
       "deleteTitle": "Supprimer le projet {{name}} ?",
       "deleteBody": "Ses tâches restent, sans projet.",
-      "empty": "Aucune tâche dans ce projet pour l'instant."
+      "empty": "Aucune tâche dans ce projet pour l'instant.",
+      "channel": "Canal",
+      "channelHint": "Quand une tâche de ce projet est terminée pour la première fois, son agent ouvre un sujet dans ce canal avec un rapport de ce qui a été livré. Sans canal, pas de rapport.",
+      "noChannel": "Aucun canal"
     },
     "columns": {
       "add": "Ajouter une colonne",
@@ -8903,7 +8906,9 @@
       "files_removed": "a retiré {{names}} des pièces jointes",
       "criterion_checked": "a coché le critère « {{text}} »",
       "criterion_unchecked": "a décoché le critère « {{text}} »",
-      "agent_asked": "a demandé à {{name}} de la faire"
+      "agent_asked": "a demandé à {{name}} de la faire",
+      "completion_reported": "a publié le rapport de livraison dans le canal du projet",
+      "completion_report_skipped": "n’a pas publié le rapport de livraison : l’agent n’est pas dans le canal du projet"
     }
   },
   "routines": {
@@ -19576,6 +19581,7 @@
       "file_saved": "Fichier enregistré.",
       "issue_work_start": "Merci de faire la tâche #{{number}}.",
       "issue_taken": "A pris la tâche #{{number}}.",
+      "issue_completed": "La tâche #{{number}} est terminée.",
       "surfaceUnlinked": "{{surface}} a été délié parce que son identité a changé. Lie-le à nouveau dans les Paramètres si c'était toi.",
       "surfaceVoiceDropped": "Je n'ai pas compris ce message vocal. Tu peux le renvoyer ou l'écrire ?",
       "done": "C'est fait.",

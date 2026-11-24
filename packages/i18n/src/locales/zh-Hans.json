@@ -8013,7 +8013,10 @@
       "delete": "删除项目",
       "deleteTitle": "删除项目「{{name}}」？",
       "deleteBody": "其中的任务会保留，不再属于任何项目。",
-      "empty": "这个项目里还没有任务。"
+      "empty": "这个项目里还没有任务。",
+      "channel": "频道",
+      "channelHint": "此项目的任务首次完成时，负责的智能体会在此频道开一个话题，报告交付了什么。没有频道则不报告。",
+      "noChannel": "无频道"
     },
     "columns": {
       "add": "添加列",
@@ -8309,7 +8312,9 @@
       "files_removed": "从附件中移除了 {{names}}",
       "criterion_checked": "勾选了标准“{{text}}”",
       "criterion_unchecked": "取消勾选了标准“{{text}}”",
-      "agent_asked": "请 {{name}} 来完成"
+      "agent_asked": "请 {{name}} 来完成",
+      "completion_reported": "在项目频道发布了完成报告",
+      "completion_report_skipped": "未能发布完成报告：智能体不在项目频道中"
     }
   },
   "routines": {
@@ -18417,6 +18422,7 @@
       "file_saved": "文件已保存。",
       "issue_work_start": "请完成任务 #{{number}}。",
       "issue_taken": "接手了任务 #{{number}}。",
+      "issue_completed": "任务 #{{number}} 已完成。",
       "surfaceUnlinked": "{{surface}} 因身份变更已解除关联。如果是你，请在设置中重新关联。",
       "surfaceVoiceDropped": "我没听清那条语音消息。可以再发一次，或者打字告诉我吗？",
       "done": "完成。",

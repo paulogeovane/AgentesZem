@@ -1,0 +1,2 @@
+ALTER TABLE "issue_projects" ADD COLUMN "work_channel_id" uuid;--> statement-breakpoint
+ALTER TABLE "issue_projects" ADD CONSTRAINT "issue_projects_work_channel_id_channels_id_fk" FOREIGN KEY ("work_channel_id") REFERENCES "public"."channels"("id") ON DELETE set null ON UPDATE no action;

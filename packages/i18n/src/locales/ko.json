@@ -7973,7 +7973,10 @@
       "delete": "프로젝트 삭제",
       "deleteTitle": "{{name}} 프로젝트를 삭제할까요?",
       "deleteBody": "작업은 프로젝트 없이 그대로 남아요.",
-      "empty": "이 프로젝트에는 아직 작업이 없어요."
+      "empty": "이 프로젝트에는 아직 작업이 없어요.",
+      "channel": "채널",
+      "channelHint": "이 프로젝트의 작업이 처음 완료되면, 담당 에이전트가 이 채널에 전달한 내용을 보고하는 토픽을 엽니다. 채널이 없으면 보고하지 않습니다.",
+      "noChannel": "채널 없음"
     },
     "columns": {
       "add": "열 추가",
@@ -8260,7 +8263,9 @@
       "files_removed": "{{names}}을(를) 첨부 파일에서 뺐어요",
       "criterion_checked": "조건 \"{{text}}\"을(를) 체크했어요",
       "criterion_unchecked": "조건 \"{{text}}\"의 체크를 해제했어요",
-      "agent_asked": "{{name}}에게 맡겼어요"
+      "agent_asked": "{{name}}에게 맡겼어요",
+      "completion_reported": "프로젝트 채널에 완료 보고를 올렸습니다",
+      "completion_report_skipped": "완료 보고를 올리지 못했습니다: 에이전트가 프로젝트 채널에 없습니다"
     }
   },
   "routines": {
@@ -18334,6 +18339,7 @@
       "file_saved": "파일을 저장했어요.",
       "issue_work_start": "작업 #{{number}}을(를) 진행해 주세요.",
       "issue_taken": "작업 #{{number}}을(를) 맡았어요.",
+      "issue_completed": "작업 #{{number}}이(가) 완료되었습니다.",
       "surfaceUnlinked": "{{surface}}은(는) 신원이 바뀌어 연결이 해제되었습니다. 본인이라면 설정에서 다시 연결하세요.",
       "surfaceVoiceDropped": "그 음성 메시지를 알아듣지 못했어요. 다시 보내거나 글로 써 주실래요?",
       "done": "완료했어요.",

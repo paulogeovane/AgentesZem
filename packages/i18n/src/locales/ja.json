@@ -7976,7 +7976,10 @@
       "delete": "プロジェクトを削除",
       "deleteTitle": "プロジェクト「{{name}}」を削除しますか？",
       "deleteBody": "タスクはプロジェクトなしで残ります。",
-      "empty": "このプロジェクトにはまだタスクがありません。"
+      "empty": "このプロジェクトにはまだタスクがありません。",
+      "channel": "チャンネル",
+      "channelHint": "このプロジェクトのタスクが初めて完了すると、その担当エージェントがこのチャンネルにトピックを立て、納品内容を報告します。チャンネルがなければ報告はありません。",
+      "noChannel": "チャンネルなし"
     },
     "columns": {
       "add": "列を追加",
@@ -8263,7 +8266,9 @@
       "files_removed": "{{names}}を添付ファイルから外しました",
       "criterion_checked": "条件「{{text}}」にチェックを入れました",
       "criterion_unchecked": "条件「{{text}}」のチェックを外しました",
-      "agent_asked": "{{name}}に作業を頼みました"
+      "agent_asked": "{{name}}に作業を頼みました",
+      "completion_reported": "プロジェクトのチャンネルに完了報告を投稿しました",
+      "completion_report_skipped": "完了報告を投稿できませんでした：エージェントがプロジェクトのチャンネルにいません"
     }
   },
   "routines": {
@@ -18342,6 +18347,7 @@
       "file_saved": "ファイルを保存しました。",
       "issue_work_start": "タスク#{{number}}をお願いします。",
       "issue_taken": "タスク#{{number}}を引き受けました。",
+      "issue_completed": "タスク #{{number}} が完了しました。",
       "surfaceUnlinked": "{{surface}} は ID が変わったため連携が解除されました。ご自身なら設定からもう一度連携してください。",
       "surfaceVoiceDropped": "その音声メッセージを聞き取れませんでした。もう一度送るか、文字で書いてもらえますか？",
       "done": "完了しました。",

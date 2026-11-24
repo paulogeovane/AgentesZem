@@ -1,5 +1,6 @@
 import type { PubSub } from "@agenteschat/adapters";
 import { and, asc, type Database, eq, inArray, schema, sql } from "@agenteschat/db";
+import { requireChannelAccess } from "./channels";
 import { ForbiddenError, isUniqueViolation, NotFoundError, ValidationError } from "./errors";
 import { publishOrgEvent } from "./events";
 import { can, requireActiveMembership } from "./organizations";
@@ -24,6 +25,8 @@ export interface IssueProjectRef {
 /** A project in the projects menu. `open`: the open tasks in it that the reader sees. */
 export interface IssueProjectView extends IssueProjectRef {
   open: number;
+  /** Its delivery board: where a done task's completion report goes (`reportCompletion` in `issues.ts`), or none. */
+  workChannelId: string | null;
 }
 
 type ProjectRow = typeof issueProjects.$inferSelect;
@@ -100,7 +103,7 @@ export async function listIssueProjects(
   ]);
   const open = new Map(counts.map((c) => [c.projectId, c.open]));
   return {
-    projects: rows.map((p) => ({ ...projectRef(p), open: open.get(p.id) ?? 0 })),
+    projects: rows.map((p) => ({ ...projectRef(p), open: open.get(p.id) ?? 0, workChannelId: p.workChannelId })),
     unfiled: open.get(null) ?? 0,
   };
 }
@@ -109,7 +112,23 @@ async function announce(deps: ProjectDeps, orgId: string) {
   await publishOrgEvent(deps.pubsub, { type: "org.broadcast", orgId, event: { type: "issue.projects" } });
 }
 
-async function insertProject(db: Database, orgId: string, input: { name: string; color?: string }) {
+/**
+ * A project's work channel as a person sets it: a channel of the workspace (never a DM, a task's or a file's
+ * conversation) that they read and may post in. Null clears it.
+ */
+async function checkWorkChannel(db: Database, userId: string, orgId: string, channelId: string | null | undefined) {
+  if (channelId === undefined || channelId === null) return channelId;
+  const refused = () => new ValidationError("That channel can't be a project's channel", "issue_project.work_channel");
+  const access = await requireChannelAccess(db, userId, orgId, channelId).catch(() => null);
+  if (access?.channel.kind !== "channel" || !can(access.membership, "post")) throw refused();
+  return access.channel.id;
+}
+
+async function insertProject(
+  db: Database,
+  orgId: string,
+  input: { name: string; color?: string; workChannelId?: string | null },
+) {
   const name = cleanName(input.name);
   const color = checkColor(input.color) ?? "graphite";
   const existing = await db
@@ -123,7 +142,11 @@ async function insertProject(db: Database, orgId: string, input: { name: string;
     });
   }
   // Two at once with one name: the unique index refuses the second.
-  const [row] = await db.insert(issueProjects).values({ orgId, name, color }).onConflictDoNothing().returning();
+  const [row] = await db
+    .insert(issueProjects)
+    .values({ orgId, name, color, workChannelId: input.workChannelId ?? null })
+    .onConflictDoNothing()
+    .returning();
   if (!row) throw nameTaken(name);
   return row;
 }
@@ -138,21 +161,22 @@ export async function createIssueProject(
   deps: ProjectDeps,
   userId: string,
   orgId: string,
-  input: { name: string; color?: string },
+  input: { name: string; color?: string; workChannelId?: string | null },
 ): Promise<IssueProjectView> {
   await requirePoster(deps.db, userId, orgId);
-  const row = await insertProject(deps.db, orgId, input);
+  const workChannelId = await checkWorkChannel(deps.db, userId, orgId, input.workChannelId);
+  const row = await insertProject(deps.db, orgId, { ...input, workChannelId });
   await announce(deps, orgId);
-  return { ...projectRef(row), open: 0 };
+  return { ...projectRef(row), open: 0, workChannelId: row.workChannelId };
 }
 
-/** Renames, recolours, archives or brings back a project. */
+/** Renames, recolours, archives or brings back a project, or sets its work channel. */
 export async function updateIssueProject(
   deps: ProjectDeps,
   userId: string,
   orgId: string,
   projectId: string,
-  patch: { name?: string; color?: string; archived?: boolean },
+  patch: { name?: string; color?: string; archived?: boolean; workChannelId?: string | null },
 ): Promise<IssueProjectRef> {
   await requirePoster(deps.db, userId, orgId);
   const [current] = await deps.db
@@ -171,6 +195,8 @@ export async function updateIssueProject(
   }
   const color = checkColor(patch.color);
   if (color !== undefined) set.color = color;
+  if (patch.workChannelId !== undefined && patch.workChannelId !== current.workChannelId)
+    set.workChannelId = await checkWorkChannel(deps.db, userId, orgId, patch.workChannelId);
   if (patch.archived !== undefined) set.archivedAt = patch.archived ? (current.archivedAt ?? new Date()) : null;
   if (Object.keys(set).length === 0) return projectRef(current);
   const [row] = await deps.db

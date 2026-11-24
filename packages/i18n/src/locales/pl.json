@@ -8869,7 +8869,10 @@
       "delete": "Usuń projekt",
       "deleteTitle": "Usunąć projekt {{name}}?",
       "deleteBody": "Jego zadania zostają, bez projektu.",
-      "empty": "W tym projekcie nie ma jeszcze zadań."
+      "empty": "W tym projekcie nie ma jeszcze zadań.",
+      "channel": "Kanał",
+      "channelHint": "Gdy zadanie z tego projektu zostanie ukończone po raz pierwszy, jego agent otworzy na tym kanale temat z raportem z tego, co dostarczono. Bez kanału nie ma raportu.",
+      "noChannel": "Brak kanału"
     },
     "columns": {
       "add": "Dodaj kolumnę",
@@ -9194,7 +9197,9 @@
       "files_removed": "usunął(ęła) {{names}} z załączników",
       "criterion_checked": "zaznaczył(a) kryterium „{{text}}”",
       "criterion_unchecked": "odznaczył(a) kryterium „{{text}}”",
-      "agent_asked": "poprosił(a) o wykonanie: {{name}}"
+      "agent_asked": "poprosił(a) o wykonanie: {{name}}",
+      "completion_reported": "opublikował raport z realizacji na kanale projektu",
+      "completion_report_skipped": "nie opublikował raportu z realizacji: agenta nie ma na kanale projektu"
     }
   },
   "routines": {
@@ -20173,6 +20178,7 @@
       "file_saved": "Zapisano plik.",
       "issue_work_start": "Zrób proszę zadanie #{{number}}.",
       "issue_taken": "Biorę zadanie #{{number}}.",
+      "issue_completed": "Zadanie #{{number}} jest ukończone.",
       "surfaceUnlinked": "{{surface}} odłączono, bo zmieniła się tożsamość. Połącz ponownie w Ustawieniach, jeśli to Ty.",
       "surfaceVoiceDropped": "Nie udało mi się zrozumieć tej wiadomości głosowej. Wyślesz ją jeszcze raz albo napiszesz?",
       "done": "Gotowe.",

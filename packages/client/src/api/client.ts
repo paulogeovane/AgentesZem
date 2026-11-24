@@ -1589,12 +1589,15 @@ export interface ApiClient {
     /** Deletes a column; its tasks go to `moveTo`. A stage keeps at least one column. */
     deleteColumn(orgId: string, columnId: string, moveTo: string): Promise<IssueColumn[]>;
     projects(orgId: string): Promise<IssueProjects>;
-    createProject(orgId: string, input: { name: string; color?: string }): Promise<IssueProject>;
-    /** Rename, recolour, archive or bring back. */
+    createProject(
+      orgId: string,
+      input: { name: string; color?: string; workChannelId?: string | null },
+    ): Promise<IssueProject>;
+    /** Rename, recolour, archive or bring back, or set its work channel (`null` clears it). */
     updateProject(
       orgId: string,
       projectId: string,
-      patch: { name?: string; color?: string; archived?: boolean },
+      patch: { name?: string; color?: string; archived?: boolean; workChannelId?: string | null },
     ): Promise<IssueProjectRef>;
     /** Its tasks stay, with no project. */
     deleteProject(orgId: string, projectId: string): Promise<void>;

@@ -71,6 +71,11 @@ export const issueProjects = pgTable(
     name: text().notNull(),
     /** One of the roles' colors (`ROLE_COLORS`). */
     color: text().notNull().default("graphite"),
+    /**
+     * Its delivery board (ADR 0171, addendum 2026-11-24): a task done for the first time gets its agent's completion
+     * report in a new topic here (`reportCompletion` in the engine's `issues.ts`); none, no report.
+     */
+    workChannelId: uuid().references(() => channels.id, { onDelete: "set null" }),
     archivedAt: timestamp({ withTimezone: true }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },

@@ -49,7 +49,7 @@ import { widgetRunContext } from "./dashboards/refresh-context";
 import { deviceRoster, osName, switchesOff } from "./device-resolve";
 import { isAgentOnlyDm } from "./dms";
 import { cutText, stringsOf } from "./format";
-import { issueWorkBrief, issueWorkOf } from "./issue-work";
+import { issueCompletionBrief, issueCompletionOf, issueWorkBrief, issueWorkOf } from "./issue-work";
 import { openTasksBrief } from "./issues";
 import { fileConversationBrief, liveRefLine } from "./live/conversation";
 import type { MachineCaller } from "./machine-hub";
@@ -1128,11 +1128,17 @@ export async function buildRunContext(
   const taskHere = root ? taskConversationOf(root.meta) : null;
   const workIssueId = issueWork && issueWork.agentId === agent.id ? issueWork.issueId : null;
   const taskAsked = taskHere ? await assignedTo(db, run.orgId, taskHere.issueId, agent.id) : false;
-  const issueBrief = workIssueId
-    ? await issueWorkBrief(db, run.orgId, workIssueId, { inConversation: false, personal }).catch(() => null)
-    : taskHere
-      ? await issueWorkBrief(db, run.orgId, taskHere.issueId, { asked: taskAsked, personal }).catch(() => null)
-      : null;
+  // A done task's completion report in its project's channel (ADR 0171): the task and its conversation.
+  const completion = root && channel.kind === "channel" ? issueCompletionOf(root.meta) : null;
+  const issueBrief = completion
+    ? completion.agentId === agent.id
+      ? await issueCompletionBrief(db, run.orgId, completion.issueId).catch(() => null)
+      : null
+    : workIssueId
+      ? await issueWorkBrief(db, run.orgId, workIssueId, { inConversation: false, personal }).catch(() => null)
+      : taskHere
+        ? await issueWorkBrief(db, run.orgId, taskHere.issueId, { asked: taskAsked, personal }).catch(() => null)
+        : null;
   // A live file's conversation (ADR 0199): the file in focus, read from the artifact now.
   const fileBrief =
     root && channel.kind === "file"

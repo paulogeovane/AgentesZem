@@ -20110,6 +20110,15 @@
   "issues.projects.empty": {
     "value": "No tasks in this project yet."
   },
+  "issues.projects.channel": {
+    "value": "Channel"
+  },
+  "issues.projects.channelHint": {
+    "value": "When a task of this project is done for the first time, its agent opens a topic in this channel with a report of what was delivered. With none, there is no report."
+  },
+  "issues.projects.noChannel": {
+    "value": "No channel"
+  },
   "issues.columns.add": {
     "value": "Add column"
   },
@@ -20882,6 +20891,12 @@
   },
   "issues.event.agent_asked": {
     "value": "asked {{name}} to do it"
+  },
+  "issues.event.completion_reported": {
+    "value": "posted the completion report in the project's channel"
+  },
+  "issues.event.completion_report_skipped": {
+    "value": "couldn't post the completion report: the agent isn't in the project's channel"
   },
   "routines.filters": {
     "value": "Filter routines"
@@ -46844,6 +46859,9 @@
   },
   "chat.body.issue_taken": {
     "value": "Took task #{{number}}."
+  },
+  "chat.body.issue_completed": {
+    "value": "Task #{{number}} is done."
   },
   "chat.body.surfaceUnlinked": {
     "value": "{{surface}} was unlinked because its identity changed. Link it again in Settings if it was you."

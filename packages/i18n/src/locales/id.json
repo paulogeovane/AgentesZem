@@ -8009,7 +8009,10 @@
       "delete": "Hapus proyek",
       "deleteTitle": "Hapus proyek {{name}}?",
       "deleteBody": "Tugasnya tetap ada, tanpa proyek.",
-      "empty": "Belum ada tugas di proyek ini."
+      "empty": "Belum ada tugas di proyek ini.",
+      "channel": "Kanal",
+      "channelHint": "Saat tugas proyek ini selesai untuk pertama kalinya, agennya membuka topik di kanal ini berisi laporan apa yang diserahkan. Tanpa kanal, tidak ada laporan.",
+      "noChannel": "Tanpa kanal"
     },
     "columns": {
       "add": "Tambah kolom",
@@ -8305,7 +8308,9 @@
       "files_removed": "menghapus {{names}} dari lampiran",
       "criterion_checked": "mencentang kriteria \"{{text}}\"",
       "criterion_unchecked": "menghapus centang kriteria \"{{text}}\"",
-      "agent_asked": "meminta {{name}} mengerjakannya"
+      "agent_asked": "meminta {{name}} mengerjakannya",
+      "completion_reported": "memposting laporan penyelesaian di kanal proyek",
+      "completion_report_skipped": "tidak dapat memposting laporan penyelesaian: agen tidak ada di kanal proyek"
     }
   },
   "routines": {
@@ -18401,6 +18406,7 @@
       "file_saved": "File tersimpan.",
       "issue_work_start": "Tolong kerjakan tugas #{{number}}.",
       "issue_taken": "Mengambil tugas #{{number}}.",
+      "issue_completed": "Tugas #{{number}} selesai.",
       "surfaceUnlinked": "Tautan {{surface}} diputus karena identitasnya berubah. Tautkan lagi di Pengaturan kalau itu kamu.",
       "surfaceVoiceDropped": "Aku tidak bisa menangkap pesan suara itu. Bisa kirim lagi atau ketik saja?",
       "done": "Selesai.",

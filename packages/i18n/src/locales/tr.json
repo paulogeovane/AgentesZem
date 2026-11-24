@@ -8244,7 +8244,10 @@
       "delete": "Projeyi sil",
       "deleteTitle": "{{name}} projesi silinsin mi?",
       "deleteBody": "Görevleri projesiz olarak kalır.",
-      "empty": "Bu projede henüz görev yok."
+      "empty": "Bu projede henüz görev yok.",
+      "channel": "Kanal",
+      "channelHint": "Bu projenin bir görevi ilk kez tamamlandığında, ajanı bu kanalda teslim edilenlerin raporuyla bir konu açar. Kanal yoksa rapor olmaz.",
+      "noChannel": "Kanal yok"
     },
     "columns": {
       "add": "Sütun ekle",
@@ -8543,7 +8546,9 @@
       "files_removed": "{{names}} eklerden çıkardı",
       "criterion_checked": "\"{{text}}\" kriterini işaretledi",
       "criterion_unchecked": "\"{{text}}\" kriterinin işaretini kaldırdı",
-      "agent_asked": "{{name}} ajanından yapmasını istedi"
+      "agent_asked": "{{name}} ajanından yapmasını istedi",
+      "completion_reported": "tamamlanma raporunu projenin kanalında paylaştı",
+      "completion_report_skipped": "tamamlanma raporunu paylaşamadı: ajan projenin kanalında değil"
     }
   },
   "routines": {
@@ -18898,6 +18903,7 @@
       "file_saved": "Dosya kaydedildi.",
       "issue_work_start": "Lütfen #{{number}} görevini yap.",
       "issue_taken": "#{{number}} görevini aldım.",
+      "issue_completed": "#{{number}} numaralı görev tamamlandı.",
       "surfaceUnlinked": "{{surface}} kimliği değiştiği için ayrıldı. Sensen Ayarlar'dan yeniden bağla.",
       "surfaceVoiceDropped": "O sesli mesajı anlayamadım. Tekrar gönderebilir ya da yazabilir misin?",
       "done": "Bitti.",

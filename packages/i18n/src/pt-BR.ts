@@ -8740,6 +8740,11 @@ export const ptBR = {
       deleteTitle: "Excluir o projeto {{name}}?",
       deleteBody: "As tarefas dele continuam, sem projeto.",
       empty: "Nenhuma tarefa neste projeto ainda.",
+      /** The field in "New project"/"Edit project": where its tasks' completion reports go. */
+      channel: "Canal",
+      channelHint:
+        "Quando uma tarefa deste projeto é concluída pela primeira vez, o agente dela abre um tópico neste canal com o relatório do que foi entregue. Sem canal, não há relatório.",
+      noChannel: "Sem canal",
     },
     columns: {
       add: "Adicionar coluna",
@@ -9039,6 +9044,9 @@ export const ptBR = {
       criterion_checked: 'marcou o critério "{{text}}"',
       criterion_unchecked: 'desmarcou o critério "{{text}}"',
       agent_asked: "pediu a {{name}} para fazer",
+      /** The agent opened the task's delivery report in its project's channel. */
+      completion_reported: "publicou o relatório de entrega no canal do projeto",
+      completion_report_skipped: "não publicou o relatório de entrega: o agente não está no canal do projeto",
     },
   },
   routines: {
@@ -19451,6 +19459,8 @@ export const ptBR = {
       file_saved: "Arquivo salvo.",
       issue_work_start: "Pode fazer a tarefa #{{number}}.",
       issue_taken: "Peguei a tarefa #{{number}}.",
+      /** The root of a task's completion report in its project's channel; the agent's report follows in the thread. */
+      issue_completed: "A tarefa #{{number}} foi concluída.",
       surfaceUnlinked:
         "{{surface}} foi desvinculado porque a identidade mudou. Vincule de novo em Configurações se foi você.",
       surfaceVoiceDropped: "Não consegui entender esse áudio. Pode mandar de novo ou escrever?",

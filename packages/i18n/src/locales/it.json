@@ -8600,7 +8600,10 @@
       "delete": "Elimina progetto",
       "deleteTitle": "Eliminare il progetto {{name}}?",
       "deleteBody": "Le sue attività restano, senza progetto.",
-      "empty": "Ancora nessuna attività in questo progetto."
+      "empty": "Ancora nessuna attività in questo progetto.",
+      "channel": "Canale",
+      "channelHint": "Quando un’attività di questo progetto viene completata per la prima volta, il suo agente apre un argomento in questo canale con un resoconto di quanto consegnato. Senza canale, nessun resoconto.",
+      "noChannel": "Nessun canale"
     },
     "columns": {
       "add": "Aggiungi colonna",
@@ -8920,7 +8923,9 @@
       "files_removed": "ha tolto {{names}} dagli allegati",
       "criterion_checked": "ha spuntato il criterio \"{{text}}\"",
       "criterion_unchecked": "ha tolto la spunta al criterio \"{{text}}\"",
-      "agent_asked": "ha chiesto a {{name}} di farla"
+      "agent_asked": "ha chiesto a {{name}} di farla",
+      "completion_reported": "ha pubblicato il resoconto di consegna nel canale del progetto",
+      "completion_report_skipped": "non ha pubblicato il resoconto di consegna: l’agente non è nel canale del progetto"
     }
   },
   "routines": {
@@ -19592,6 +19597,7 @@
       "file_saved": "File salvato.",
       "issue_work_start": "Per favore, fai l'attività #{{number}}.",
       "issue_taken": "Ho preso l'attività #{{number}}.",
+      "issue_completed": "L’attività #{{number}} è completata.",
       "surfaceUnlinked": "{{surface}} è stato scollegato perché la sua identità è cambiata. Collegalo di nuovo nelle Impostazioni se sei stato tu.",
       "surfaceVoiceDropped": "Non sono riuscito a capire quel vocale. Puoi rimandarlo o scriverlo?",
       "done": "Fatto.",

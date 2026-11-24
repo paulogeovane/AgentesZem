@@ -62,8 +62,16 @@ const ProjectRef = z
     archived: z.boolean().openapi({ description: "Offered to no new task. Its tasks keep it." }),
   })
   .openapi("IssueProjectRef");
+const WorkChannelId = z.uuid().nullable().openapi({
+  description:
+    "A channel of the workspace you read and may post in (never a DM or a task's or a file's conversation; `null` clears it). Refused: `issue_project.work_channel`.",
+});
 const Project = ProjectRef.extend({
   open: z.number().int().openapi({ description: "Open tasks in it that you see." }),
+  workChannelId: z.uuid().nullable().openapi({
+    description:
+      "Its delivery board: a task done for the first time gets its agent's completion report in a new topic here. None: no report.",
+  }),
 }).openapi("IssueProject");
 const ProjectId = z
   .uuid()
@@ -497,7 +505,13 @@ export function issueRoutes(deps: AppDeps) {
       description: "`issue_project.name_taken`: another project has that name, whatever its capitals.",
       request: {
         params: OrgParams,
-        body: body(z.object({ name: z.string().min(1).max(PROJECT_NAME_MAX), color: ProjectColor.optional() })),
+        body: body(
+          z.object({
+            name: z.string().min(1).max(PROJECT_NAME_MAX),
+            color: ProjectColor.optional(),
+            workChannelId: WorkChannelId.optional(),
+          }),
+        ),
       },
       responses: { 201: json(Project, "Created"), ...errors },
     }),
@@ -513,7 +527,7 @@ export function issueRoutes(deps: AppDeps) {
       path: "/organizations/{orgId}/issue-projects/{projectId}",
       tags,
       security,
-      summary: "Rename, recolour, archive or bring back a project",
+      summary: "Rename, recolour, archive or bring back a project, or set its work channel",
       request: {
         params: ProjectParams,
         body: body(
@@ -521,6 +535,7 @@ export function issueRoutes(deps: AppDeps) {
             name: z.string().min(1).max(PROJECT_NAME_MAX).optional(),
             color: ProjectColor.optional(),
             archived: z.boolean().optional(),
+            workChannelId: WorkChannelId.optional(),
           }),
         ),
       },

@@ -5831,8 +5831,15 @@ export const useIssueProjects = (orgId: string) => {
 };
 
 type IssueProjectChange =
-  | { type: "create"; name: string; color: string }
-  | { type: "update"; projectId: string; name?: string; color?: string; archived?: boolean }
+  | { type: "create"; name: string; color: string; workChannelId?: string | null }
+  | {
+      type: "update";
+      projectId: string;
+      name?: string;
+      color?: string;
+      archived?: boolean;
+      workChannelId?: string | null;
+    }
   | { type: "delete"; projectId: string };
 
 export function useIssueProjectAction(orgId: string) {
@@ -5842,7 +5849,11 @@ export function useIssueProjectAction(orgId: string) {
     mutationFn: (action: IssueProjectChange): Promise<IssueProjectRef | undefined> => {
       switch (action.type) {
         case "create":
-          return api.issues.createProject(orgId, { name: action.name, color: action.color });
+          return api.issues.createProject(orgId, {
+            name: action.name,
+            color: action.color,
+            ...(action.workChannelId !== undefined ? { workChannelId: action.workChannelId } : {}),
+          });
         case "update": {
           const { type: _type, projectId, ...patch } = action;
           return api.issues.updateProject(orgId, projectId, patch);
@@ -5861,6 +5872,7 @@ export function useIssueProjectAction(orgId: string) {
               ...(action.name !== undefined ? { name: action.name } : {}),
               ...(action.color !== undefined ? { color: action.color } : {}),
               ...(action.archived !== undefined ? { archived: action.archived } : {}),
+              ...(action.workChannelId !== undefined ? { workChannelId: action.workChannelId } : {}),
             }
           : null;
       return [

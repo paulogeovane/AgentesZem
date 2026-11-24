@@ -1,5 +1,5 @@
 import type { IssueProject, IssueProjectRef, IssueProjects } from "@agenteschat/client";
-import { useIssueProjectAction, useIssueProjects } from "@agenteschat/client";
+import { useChannels, useIssueProjectAction, useIssueProjects } from "@agenteschat/client";
 import {
   NO_PROJECT,
   PROJECT_COLORS,
@@ -19,6 +19,7 @@ import {
   type FilterOption,
   Input,
   Locked,
+  Select,
 } from "@agenteschat/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -30,8 +31,12 @@ import "@/components/roles/roles.css";
 const freeColor = (projects: IssueProjectRef[]) =>
   PROJECT_COLORS.find((c) => !projects.some((p) => p.color === c)) ?? PROJECT_COLORS[0] ?? "graphite";
 
+/** The work channel select's "none": its tasks are worked on in the asker's DM with the agent. */
+const NO_CHANNEL = "none";
+
 /**
- * "Novo projeto" and "Editar projeto": a name and one of the roles' colors. Mounted while open. `onDone` gets the
+ * "Novo projeto" and "Editar projeto": a name, one of the roles' colors and its work channel ("Canal": where an agent
+ * works on its tasks, one of the channels I'm in, or none). Mounted while open. `onDone` gets the
  * project as saved, so whoever opened it from a task's field can put the task in it.
  */
 export function ProjectDialog({
@@ -39,8 +44,8 @@ export function ProjectDialog({
   onClose,
   onDone,
 }: {
-  /** The project to edit. None: a new one. */
-  project?: IssueProjectRef;
+  /** The project to edit (with its work channel when the projects list gave it). None: a new one. */
+  project?: IssueProjectRef & Pick<IssueProject, "workChannelId">;
   onClose: () => void;
   onDone?: (project: IssueProjectRef) => void;
 }) {
@@ -51,12 +56,30 @@ export function ProjectDialog({
   const [name, setName] = useState(project?.name ?? "");
   const [picked, setPicked] = useState<string | null>(project?.color ?? null);
   const color = picked ?? freeColor(projects);
+  const channels = useChannels(org.id).data ?? [];
+  const [workChannelId, setWorkChannelId] = useState<string | null>(project?.workChannelId ?? null);
+  // The channels I'm in, and the one it has now even when I left it (shown by name so it isn't cleared by mistake).
+  const channelOptions = [
+    { value: NO_CHANNEL, label: t("issues.projects.noChannel") },
+    ...channels
+      .filter((c) => c.isMember || c.id === project?.workChannelId)
+      .map((c) => ({ value: c.id, label: `#${c.name}` })),
+  ];
   const save = () => {
     const value = name.trim();
     if (!value || action.isPending) return;
-    if (project && value === project.name && color === project.color) return onClose();
+    const channelChanged = workChannelId !== (project?.workChannelId ?? null);
+    if (project && value === project.name && color === project.color && !channelChanged) return onClose();
     action.mutate(
-      project ? { type: "update", projectId: project.id, name: value, color } : { type: "create", name: value, color },
+      project
+        ? {
+            type: "update",
+            projectId: project.id,
+            name: value,
+            color,
+            ...(channelChanged ? { workChannelId } : {}),
+          }
+        : { type: "create", name: value, color, ...(workChannelId ? { workChannelId } : {}) },
       {
         onSuccess: (saved) => {
           if (saved) onDone?.(saved);
@@ -106,6 +129,17 @@ export function ProjectDialog({
                 />
               ))}
             </div>
+            <Field
+              label={t("issues.projects.channel")}
+              hint={{ name: t("issues.projects.channel"), text: t("issues.projects.channelHint") }}
+              id="issue-project-channel"
+            >
+              <Select
+                value={workChannelId ?? NO_CHANNEL}
+                onValueChange={(v) => setWorkChannelId(v === NO_CHANNEL ? null : v)}
+                options={channelOptions}
+              />
+            </Field>
           </DialogBody>
         </Locked>
         <DialogFooter>

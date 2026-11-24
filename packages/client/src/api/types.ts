@@ -4410,6 +4410,8 @@ export interface IssueProjectRef {
 /** A project in the projects menu, with the open tasks in it that I see. */
 export interface IssueProject extends IssueProjectRef {
   open: number;
+  /** Its delivery board: a task done for the first time gets its agent's completion report in a new topic there; none, no report. */
+  workChannelId?: string | null;
 }
 
 /** The projects by name (archived last) and how many of my open tasks have none. */

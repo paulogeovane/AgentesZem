@@ -5,7 +5,7 @@ setupDom();
 
 import { ISSUES_VIEW_DEFAULT } from "@agenteschat/client/lib/issues-view";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
-import { createFakeApi, ORG_ID, seedState } from "./fake-api";
+import { createFakeApi, ENG_ID, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
 
 afterEach(() => cleanup());
@@ -295,6 +295,39 @@ describe("Tarefas: projects", () => {
     expect(title()).toBe("Tarefas");
     expect(cards()).toHaveLength(7);
     expect(facts(cardOf(131)).slice(0, 2)).toEqual(["#131", "produto"]);
+  });
+
+  test("Editar projeto: Canal picks the work channel among my channels, and Sem canal clears it", async () => {
+    const { api, clinic } = await withProjects();
+    await go(api, `?project=${clinic.id}`);
+    const edit = async () => {
+      await key(screen().getByRole("button", { name: "Mais opções" }), "Enter");
+      await click(within(screen().getByRole("menu")).getByRole("menuitem", { name: "Editar projeto" }));
+      await settle(3);
+      return screen().getByRole("dialog", { name: "Editar projeto" });
+    };
+    let dialog = await edit();
+    const field = () => within(dialog).getByRole("combobox", { name: /Canal/ });
+    expect(field().textContent).toBe("Sem canal");
+    await key(field(), "Enter");
+    expect(
+      within(screen().getByRole("listbox"))
+        .getAllByRole("option")
+        .map((o) => o.textContent),
+    ).toEqual(["Sem canal", "#eng", "#general"]);
+    await click(within(screen().getByRole("listbox")).getByRole("option", { name: "#eng" }));
+    await click(within(dialog).getByRole("button", { name: "Salvar" }));
+    await settle(8);
+    const saved = async () => (await api.issues.projects(ORG_ID)).projects.find((p) => p.id === clinic.id);
+    expect((await saved())?.workChannelId).toBe(ENG_ID);
+
+    dialog = await edit();
+    expect(field().textContent).toBe("#eng");
+    await key(field(), "Enter");
+    await click(within(screen().getByRole("listbox")).getByRole("option", { name: "Sem canal" }));
+    await click(within(dialog).getByRole("button", { name: "Salvar" }));
+    await settle(8);
+    expect((await saved())?.workChannelId).toBeNull();
   });
 
   test("who can't create tasks sees the projects and their boards, and nothing to make or change one", async () => {

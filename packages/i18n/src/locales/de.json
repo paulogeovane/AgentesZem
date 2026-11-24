@@ -8291,7 +8291,10 @@
       "delete": "Projekt löschen",
       "deleteTitle": "Projekt {{name}} löschen?",
       "deleteBody": "Die Aufgaben bleiben erhalten, ohne Projekt.",
-      "empty": "Noch keine Aufgaben in diesem Projekt."
+      "empty": "Noch keine Aufgaben in diesem Projekt.",
+      "channel": "Kanal",
+      "channelHint": "Wenn eine Aufgabe dieses Projekts zum ersten Mal erledigt ist, eröffnet ihr Agent in diesem Kanal ein Thema mit einem Bericht über das Gelieferte. Ohne Kanal gibt es keinen Bericht.",
+      "noChannel": "Kein Kanal"
     },
     "columns": {
       "add": "Spalte hinzufügen",
@@ -8590,7 +8593,9 @@
       "files_removed": "hat {{names}} aus den Anhängen entfernt",
       "criterion_checked": "hat das Kriterium „{{text}}“ abgehakt",
       "criterion_unchecked": "hat das Kriterium „{{text}}“ wieder geöffnet",
-      "agent_asked": "hat {{name}} gebeten, sie zu erledigen"
+      "agent_asked": "hat {{name}} gebeten, sie zu erledigen",
+      "completion_reported": "hat den Abschlussbericht im Kanal des Projekts gepostet",
+      "completion_report_skipped": "konnte den Abschlussbericht nicht posten: der Agent ist nicht im Kanal des Projekts"
     }
   },
   "routines": {
@@ -18975,6 +18980,7 @@
       "file_saved": "Datei gespeichert.",
       "issue_work_start": "Bitte erledige Aufgabe #{{number}}.",
       "issue_taken": "Aufgabe #{{number}} übernommen.",
+      "issue_completed": "Aufgabe #{{number}} ist erledigt.",
       "surfaceUnlinked": "{{surface}} wurde getrennt, weil sich die Identität geändert hat. Verknüpfe es in den Einstellungen neu, wenn du das warst.",
       "surfaceVoiceDropped": "Ich konnte die Sprachnachricht nicht verstehen. Kannst du sie noch mal schicken oder es schreiben?",
       "done": "Fertig.",
