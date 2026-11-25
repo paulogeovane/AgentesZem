@@ -2848,6 +2848,21 @@
   "me.version": {
     "value": "agentes.chat · version {{version}}"
   },
+  "me.updateCheck": {
+    "value": "Check for update"
+  },
+  "me.updateChecking": {
+    "value": "Checking…"
+  },
+  "me.updateLatest": {
+    "value": "The app is up to date"
+  },
+  "me.updateRestarting": {
+    "value": "Update downloaded, restarting…"
+  },
+  "me.updateFailed": {
+    "value": "Couldn't check right now"
+  },
   "me.edit": {
     "value": "Edit"
   },

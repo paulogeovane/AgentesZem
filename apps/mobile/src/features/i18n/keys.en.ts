@@ -1249,6 +1249,11 @@ export const featureKeysEn = {
     liveActivityHint:
       "When an agent works on something you asked for, it shows at the top of the screen, in any app, and on the Lock Screen. With the app closed, it needs iOS 17.2 or later.",
     version: "agentes.chat · version {{version}}",
+    updateCheck: "Check for update",
+    updateChecking: "Checking…",
+    updateLatest: "The app is up to date",
+    updateRestarting: "Update downloaded, restarting…",
+    updateFailed: "Couldn't check right now",
     /** The bar's word on Você: it opens Conta. */
     edit: "Edit",
     status: "Status",

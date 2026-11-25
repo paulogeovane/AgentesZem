@@ -48,6 +48,7 @@ import { AccountPage } from "./AccountPage";
 import { AppIconPage, AppIconPicture, useAppIconName } from "./AppIconPage";
 import { ApprovalsPage } from "./ApprovalsPage";
 import { useAppIcon } from "./app-icon";
+import { useAppUpdate } from "./app-update";
 import { ChatLookPage } from "./ChatLookPage";
 import { offersReferrals, openIssuesWithMe, workspacesBeyond } from "./logic";
 import {
@@ -248,6 +249,7 @@ function MePage() {
   const build =
     Platform.OS === "ios" ? Constants.expoConfig?.ios?.buildNumber : Constants.expoConfig?.android?.versionCode;
   const version = [Constants.expoConfig?.version, build ? `(${build})` : null].filter(Boolean).join(" ");
+  const update = useAppUpdate();
   // Mine: its owner, or holding the role that answers for it (ADR 0085, addendum of 2026-11-21).
   const myAgents = dir.agents.filter((a) => owns(a));
   const handle = mine?.handle ? `@${mine.handle}` : null;
@@ -586,6 +588,16 @@ function MePage() {
                 chevron
                 disabled={referrals.isPending}
                 onPress={() => referrals.mutate()}
+              />
+            ) : null}
+            {update.enabled ? (
+              <GroupedRow
+                key="update"
+                icon="down"
+                label={t("mobile.me.updateCheck")}
+                value={update.checking ? t("mobile.me.updateChecking") : undefined}
+                disabled={update.checking}
+                onPress={update.check}
               />
             ) : null}
             {about ? (

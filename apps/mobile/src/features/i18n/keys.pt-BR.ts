@@ -1209,6 +1209,12 @@ export const featureKeysPtBR = {
     liveActivityHint:
       "Quando um agente trabalha no que você pediu, ele aparece em cima da tela, em qualquer app, e na tela bloqueada. Com o app fechado, precisa do iOS 17.2 ou mais novo.",
     version: "agentes.chat · versão {{version}}",
+    /** Verificar atualização: the app's code from the installation's own server now, not at the next start. */
+    updateCheck: "Verificar atualização",
+    updateChecking: "Verificando…",
+    updateLatest: "O app já está na versão mais nova",
+    updateRestarting: "Atualização baixada, reiniciando…",
+    updateFailed: "Não deu para verificar agora",
     edit: "Editar",
     status: "Status",
     workspace: "Workspace",
