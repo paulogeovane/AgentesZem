@@ -62,7 +62,8 @@ export function Popover() {
   const store = useStore();
   const snap = useSnapshot();
   const toast = useToast();
-  const update = useUpdateCheck(true);
+  // No check on its own (self-hosted: nothing goes to agentes.chat); Preferences › About checks when asked.
+  const update = useUpdateCheck(false);
   const [pauseMenu, setPauseMenu] = useState(false);
   /** Which workspace's choices are open in the pause menu: "all" or a home's id. */
   const [pauseFor, setPauseFor] = useState<string | null>(null);

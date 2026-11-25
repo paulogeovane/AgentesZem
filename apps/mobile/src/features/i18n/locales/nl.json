@@ -191,9 +191,9 @@
     "recent": "Recent",
     "view": {
       "title": "Gesprekken tonen",
-      "sectors": "Afdelingen",
-      "dms": "Directe berichten",
-      "channels": "Kanalen"
+      "project": "Kanalen en team",
+      "channels": "Kanalen",
+      "team": "Team"
     },
     "seeAll": "Alle gesprekken bekijken",
     "splitEmpty": "Je gesprekken openen hier.",

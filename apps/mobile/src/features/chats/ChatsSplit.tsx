@@ -7,6 +7,7 @@ import { handPlace, placeKey, readingPlace } from "../chat/reading-place";
 import { stillHref } from "../links/landing";
 import { chatHref } from "../links/logic";
 import { useRememberPlace } from "../me/useStart";
+import { useFollowProject } from "../projects/useProject";
 import { useOrgId } from "../shared/hooks";
 import { FocusLive } from "../shared/parts";
 import { SplitPanes, useSelectedTab, useSplitHandoff } from "../shared/SplitPanes";
@@ -77,6 +78,8 @@ export function ChatSplit({
  */
 function ConversationPane({ chat }: { chat: ChatTarget }) {
   useRememberPlace(chatHref(chat.channelId, chat.threadId));
+  // A channel of another project makes that one shown, as the pushed conversation does.
+  useFollowProject(chat.channelId);
   return (
     <FocusLive>
       <ChatScreen channelId={chat.channelId} threadId={chat.threadId} />

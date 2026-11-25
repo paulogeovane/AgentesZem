@@ -1,4 +1,4 @@
-import { keys, useAgentGroups, useChannels, useMuteChannel } from "@agenteschat/client";
+import { keys, useChannels, useMuteChannel } from "@agenteschat/client";
 import { canTalk, listsAgent } from "@agenteschat/client/lib/audience";
 import { waitingComputerByAgent } from "@agenteschat/client/lib/machine-outages";
 import { isRightHand, rightHandOf } from "@agenteschat/client/lib/right-hand";
@@ -18,7 +18,6 @@ import {
   LargeTitleScreen,
   LIST_AVATAR,
   ListRow,
-  RoleMark,
   SkeletonList,
   SkeletonOver,
   useFirstLoad,
@@ -58,15 +57,16 @@ import { HomeWidgets } from "./HomeWidgets";
 import {
   agentStarters,
   type ConversationRow,
-  type HomeSectorSection,
+  dmInTeam,
   type HomeView,
   homeViewOf,
   type ListKind,
+  type ProjectTeamIds,
   pinnedRows,
+  projectSections,
   RECENT_MAX,
   recentRows,
   rightHandPin,
-  sectorSections,
   withoutQuietGeneral,
 } from "./logic";
 import { type PinnedItem, PinnedStrip } from "./PinnedStrip";
@@ -81,7 +81,7 @@ import { useWaitingItems } from "./useWaitingItems";
 /** Faces of the home that move, the pinned ones at work first, then the first rows (a long list stays light). */
 const LIVE_ROWS = 6;
 /**
- * A section of Setores up to this long glides its rows to their new places as they reorder; a longer one (a workspace
+ * A section of Canais e equipe up to this long glides its rows to their new places as they reorder; a longer one (a workspace
  * with hundreds of channels) jumps, or each new message would start a native transition on every row.
  */
 const MOVING_ROWS = 30;
@@ -94,8 +94,9 @@ const PEEK = Platform.OS === "ios";
 const ACCESSORY = alongInAccessory(Platform.OS, Platform.Version);
 
 /**
- * How Conversas lists a team's conversations (`HomeView`), remembered on this phone: Recentes, or Setores, grouped
- * as the web's sidebar groups the agents. A personal workspace has no sectors: always Recentes.
+ * How Conversas lists a team's conversations (`HomeView`), remembered on this phone: Recentes, or Canais e equipe, the
+ * shown project's channels and then its team, as the web's sidebar. A personal workspace has no projects: always
+ * Recentes.
  */
 function useHomeView(personal: boolean): [HomeView, (next: HomeView) => void] {
   const [view, setView] = useState<HomeView>(() => homeViewOf(readValueSync(STORED.homeView)));
@@ -176,14 +177,14 @@ function Home() {
   useOpenStart(focused);
   const tabHeader = useTabHeader();
   const dir = useDirectory();
-  // A team's Conversas lists its conversations by latest activity or by sector: the choice is a glass button beside
+  // A team's Conversas lists its conversations by latest activity or as channels and team: the choice is a glass button beside
   // "+" that opens the system's menu (Android: the app's picker). Its icon stays the same whichever view is on (one
   // that changed with the choice read as a different button each time); the menu's check says which.
   const personal = isPersonal(org);
   const [view, setView] = useHomeView(personal);
   const viewTitle = t("mobile.chats.view.title");
   const recentLabel = t("mobile.chats.recent");
-  const sectorsLabel = t("mobile.chats.view.sectors");
+  const projectLabel = t("mobile.chats.view.project");
   const header = useMemo(() => {
     if (personal) return tabHeader;
     const viewAction: HeaderAction = {
@@ -197,10 +198,10 @@ function Home() {
           value: view,
           options: [
             { key: "recent", label: recentLabel },
-            { key: "sectors", label: sectorsLabel },
+            { key: "project", label: projectLabel },
           ],
         }).then((key) => {
-          if (key === "recent" || key === "sectors") setView(key);
+          if (key === "recent" || key === "project") setView(key);
         });
       },
       menu: [
@@ -212,16 +213,16 @@ function Home() {
           onPress: () => setView("recent"),
         },
         {
-          label: sectorsLabel,
+          label: projectLabel,
           icon: "members",
           sf: "person.2",
-          checked: view === "sectors",
-          onPress: () => setView("sectors"),
+          checked: view === "project",
+          onPress: () => setView("project"),
         },
       ],
     };
     return { ...tabHeader, actions: [viewAction, ...tabHeader.actions] };
-  }, [personal, tabHeader, view, viewTitle, recentLabel, sectorsLabel, setView]);
+  }, [personal, tabHeader, view, viewTitle, recentLabel, projectLabel, setView]);
   // Each row kept while nothing in it changes, and what it says worked out here once for all of them: a row redraws
   // only when its own changed.
   const list = useConversationRows({ scoped: true });
@@ -231,14 +232,19 @@ function Home() {
   const active = useActiveWork();
   const waiting = useWaitingItems();
   const { collapsed, toggle } = useCollapsedSections();
-  // Setores' sections collapse on their own (keyed by sector), remembered apart from the home's.
-  const sectorsFold = useCollapsedSections<string>(STORED.homeSectorsCollapsed, null);
-  const groups = useAgentGroups(orgId).data;
+  // Canais e equipe's sections collapse on their own, remembered apart from the home's.
+  const sectionsFold = useCollapsedSections<string>(STORED.homeSectorsCollapsed, null);
   // The widgets' section is memoized: its toggle stays one function.
   const toggleWidgets = useCallback(() => toggle("widgets"), [toggle]);
   // The project shown (ADR 0171, the phone): its channels, every DM and the right hand; its team's agents to start.
   const shown = useShownProject();
   const shownTeam = useShownTeam();
+  // Who the project's lists show (its channels' agents and people); null with no project shown: everyone. While the
+  // team loads, nobody is left out.
+  const team = useMemo<ProjectTeamIds | null>(
+    () => (shownTeam && !shownTeam.loading ? { agents: shownTeam.agents, people: shownTeam.people } : null),
+    [shownTeam],
+  );
   // An administrator reads every channel (ADR 0151): the ones they aren't in wait at the end of the home (the project's
   // own, with one shown).
   const others = (useChannels(orgId).data ?? []).filter(
@@ -273,7 +279,9 @@ function Home() {
     .map((w) => w.agentId)
     .filter((id) => {
       const a = dir.agentById.get(id);
-      return a !== undefined && listsAgent(org, a) && !offline.has(id);
+      return (
+        a !== undefined && listsAgent(org, a) && !offline.has(id) && (!team || isRightHand(a) || team.agents.has(id))
+      );
     });
   const finished = useFinished(active, list.rows);
   const pull = usePullRefresh(() => Promise.allSettled([list.refetch(), waiting.refetch(), outages.refetch()]));
@@ -303,16 +311,18 @@ function Home() {
   const withStarters = useMemo(() => [...list.rows, ...starters], [list.rows, starters]);
   const agentStates = useAgentRowStates(withStarters, work, waiting.items, offline);
   const pins = usePins();
+  // The project's conversations (ADR 0171): its channels (the list is already scoped to them) and the direct messages
+  // with its team; one with an agent or person of another project is in Settings › Agentes and Busca.
+  const shownRows = useMemo(
+    () => withoutQuietGeneral(pinned.rows, hideGeneral).filter((r) => dmInTeam(r, team)),
+    [pinned.rows, hideGeneral, team],
+  );
   // Recentes: every conversation by its latest activity, the pinned ones in their place (the strip holds the pins).
-  const recent = recentRows(withoutQuietGeneral(pinned.rows, hideGeneral));
-  // Setores: the same conversations by the agents' sectors, each sector's agents never talked to as well (the web's
-  // sidebar lists every agent of a sector).
-  const sectors = useMemo(
-    () =>
-      view === "sectors"
-        ? sectorSections([...withoutQuietGeneral(pinned.rows, hideGeneral), ...starters], groups ?? [])
-        : [],
-    [view, pinned.rows, hideGeneral, starters, groups],
+  const recent = recentRows(shownRows);
+  // Canais e equipe: the project's channels, then its team, its agents never talked to as well (as the web's sidebar).
+  const sections = useMemo(
+    () => (view === "project" ? projectSections([...shownRows, ...starters], team) : []),
+    [view, shownRows, starters, team],
   );
   // In the split with nothing open yet, the most recent conversation opens beside the list (the right hand's after
   // every row of Recentes: it is never one of them).
@@ -349,23 +359,14 @@ function Home() {
     ) : null;
 
   const holdLabel = t("sidebarPins.pin");
-  // A section of Setores: the sector's name, or the agents in none, the direct messages, the channels.
-  const sectionTitle = (section: HomeSectorSection) =>
-    section.group
-      ? section.group.name
-      : section.kind === "agents"
-        ? t(
-            sectors.some((s) => s.kind === "sector")
-              ? "mobile.agents.noGroupSection"
-              : modeKey(org, "mobile.agents.teamSection"),
-          )
-        : section.kind === "dms"
-          ? t("mobile.chats.view.dms")
-          : t("mobile.chats.view.channels");
+  // A section of Canais e equipe: Canais, then Equipe.
+  const sectionTitle = (key: "channels" | "team") =>
+    key === "channels" ? t("mobile.chats.view.channels") : t("mobile.chats.view.team");
   // The faces that move: the pinned ones at work first (the strip leads the list), then the first rows; none of a
   // closed section.
   let live = 0;
-  const strip = pinnedRows(pinned.rows, starters, pins.pins).map((r): PinnedItem => {
+  // The strip holds the pins of the project shown: its channels and its team (an agent of another project waits there).
+  const strip = pinnedRows(shownRows, starters, pins.pins).map((r): PinnedItem => {
     const facts = factsOf(r, agentStates.get(r.key));
     const moves = !collapsed.includes("pinned") && facts.face === "run" && live < LIVE_ROWS;
     if (moves) live++;
@@ -449,21 +450,14 @@ function Home() {
                   holdLabel={t("sidebarPins.unpin")}
                 />
               </LandRow>
-              {view === "sectors"
-                ? sectors.map((section) => (
+              {view === "project"
+                ? sections.map((section) => (
                     <CollapsibleSection
                       key={section.key}
-                      title={sectionTitle(section)}
+                      title={sectionTitle(section.key)}
                       count={section.rows.length}
-                      {...(section.group
-                        ? {
-                            mark: (
-                              <RoleMark color={section.group.color ?? "graphite"} icon={section.group.icon} size={20} />
-                            ),
-                          }
-                        : {})}
-                      collapsed={sectorsFold.collapsed.includes(section.key)}
-                      onToggle={() => sectorsFold.toggle(section.key)}
+                      collapsed={sectionsFold.collapsed.includes(section.key)}
+                      onToggle={() => sectionsFold.toggle(section.key)}
                     >
                       {section.rows.map((r, i) => (
                         <LandRow
@@ -476,7 +470,7 @@ function Home() {
                             row={r}
                             facts={factsOf(r, agentStates.get(r.key))}
                             divider={i > 0}
-                            live={!sectorsFold.collapsed.includes(section.key) && live++ < LIVE_ROWS}
+                            live={!sectionsFold.collapsed.includes(section.key) && live++ < LIVE_ROWS}
                             pinLabel={menus.pinLabelOf(r)}
                             onHold={menus.openRowMenu}
                             holdLabel={holdLabel}
@@ -488,7 +482,7 @@ function Home() {
                     </CollapsibleSection>
                   ))
                 : null}
-              {view === "sectors" ? null : (
+              {view === "project" ? null : (
                 <CollapsibleSection
                   title={t("mobile.chats.recent")}
                   count={recent.length}

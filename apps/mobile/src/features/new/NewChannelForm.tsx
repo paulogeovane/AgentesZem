@@ -7,6 +7,7 @@ import { StyleSheet, TextInput, View } from "react-native";
 import { useOrg } from "@/providers/org";
 import { Button, fieldText, GROUPED_ROW, GroupedFooter, GroupedList, Icon, Locked, SheetScreen } from "@/ui";
 import { chatHref } from "../links/logic";
+import { useShownProject } from "../projects/useProject";
 import { useColors, useErrorToast, useOrgId } from "../shared/hooks";
 import { closeSheetsAndOpen, SheetHeader } from "./parts";
 
@@ -24,6 +25,8 @@ export function NewChannelForm() {
   const qc = useQueryClient();
   const failed = useErrorToast();
   const c = useColors();
+  // Made in the shown project (ADR 0171): into its sidebar category, as the web's sidebar makes it.
+  const categoryId = useShownProject().current?.categoryId ?? null;
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const clean = name.trim().replace(/^#/, "");
@@ -31,9 +34,10 @@ export function NewChannelForm() {
     if (!clean || busy) return;
     setBusy(true);
     api.chat
-      .createChannel(orgId, { name: clean })
+      .createChannel(orgId, categoryId ? { name: clean, categoryId } : { name: clean })
       .then((ch) => {
         void qc.invalidateQueries({ queryKey: keys.channels(orgId) });
+        if (categoryId) void qc.invalidateQueries({ queryKey: keys.channelCategories(orgId) });
         closeSheetsAndOpen(chatHref(ch.id));
       })
       .catch(failed)

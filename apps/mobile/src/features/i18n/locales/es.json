@@ -197,9 +197,9 @@
     "recent": "Recientes",
     "view": {
       "title": "Ver las conversaciones",
-      "sectors": "Sectores",
-      "dms": "Mensajes directos",
-      "channels": "Canales"
+      "project": "Canales y equipo",
+      "channels": "Canales",
+      "team": "Equipo"
     },
     "seeAll": "Ver todos los chats",
     "splitEmpty": "Tus chats se abren aquí.",

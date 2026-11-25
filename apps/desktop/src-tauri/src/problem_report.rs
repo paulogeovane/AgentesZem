@@ -7,16 +7,15 @@ use std::time::Duration;
 
 /// The problem report contract's limit.
 pub const MAX_BYTES: usize = 256 * 1024;
-const DEFAULT_URL: &str = "https://telemetry.agentes.chat/v1/problem-report";
 const TIMEOUT: Duration = Duration::from_secs(15);
 
-/// Where reports go: the app process's `PROBLEM_REPORT_URL` when set (`off` turns sending off), else agentes.chat's.
+/// Where reports go: the app process's `PROBLEM_REPORT_URL` when set to an address; else nowhere (self-hosted:
+/// nothing goes to agentes.chat), and the button only copies the report.
 fn target() -> Option<String> {
     match std::env::var("PROBLEM_REPORT_URL") {
-        Ok(url) if url.trim() == "off" => None,
-        Ok(url) if url.trim().is_empty() => Some(DEFAULT_URL.into()),
+        Ok(url) if url.trim() == "off" || url.trim().is_empty() => None,
         Ok(url) => Some(url),
-        Err(_) => Some(DEFAULT_URL.into()),
+        Err(_) => None,
     }
 }
 

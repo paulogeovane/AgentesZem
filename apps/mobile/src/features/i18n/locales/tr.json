@@ -191,9 +191,9 @@
     "recent": "Son sohbetler",
     "view": {
       "title": "Sohbetleri göster",
-      "sectors": "Bölümler",
-      "dms": "Doğrudan mesajlar",
-      "channels": "Kanallar"
+      "project": "Kanallar ve ekip",
+      "channels": "Kanallar",
+      "team": "Ekip"
     },
     "seeAll": "Tüm sohbetleri gör",
     "splitEmpty": "Sohbetlerin burada açılır.",

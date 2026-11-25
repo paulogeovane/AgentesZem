@@ -205,9 +205,9 @@ export const featureKeysPtBR = {
     recent: "Recentes",
     view: {
       title: "Ver as conversas",
-      sectors: "Setores",
-      dms: "Mensagens diretas",
+      project: "Canais e equipe",
       channels: "Canais",
+      team: "Equipe",
     },
     /** Under Recentes' first rows: the whole list. */
     seeAll: "Ver todas as conversas",

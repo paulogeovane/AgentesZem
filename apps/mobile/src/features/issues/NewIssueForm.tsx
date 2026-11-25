@@ -56,6 +56,7 @@ export function NewIssueForm() {
   const { column: columnId, project: fromProject } = useLocalSearchParams<{ column?: string; project?: string }>();
   const projects = pickableProjects(useIssueProjects(orgId).data?.projects ?? []);
   const [projectId, setProjectId] = useState<string | null>(fromProject ?? null);
+
   const project = projects.find((p) => p.id === projectId) ?? null;
   // Its "Canal" (ADR 0171, addendum 2026-11-25): left as it is, the project's main channel (the server's default).
   const [workChannelId, setWorkChannelId] = useState<string | null | undefined>(undefined);

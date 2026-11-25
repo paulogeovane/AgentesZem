@@ -185,9 +185,9 @@
     "recent": "Terbaru",
     "view": {
       "title": "Tampilkan percakapan",
-      "sectors": "Sektor",
-      "dms": "Pesan langsung",
-      "channels": "Kanal"
+      "project": "Kanal dan tim",
+      "channels": "Kanal",
+      "team": "Tim"
     },
     "seeAll": "Lihat semua obrolan",
     "splitEmpty": "Obrolanmu terbuka di sini.",

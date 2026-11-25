@@ -64,11 +64,11 @@ export const STORED = {
   arrivalClosed: "arrival-closed",
   /** Conversas' sections the person collapsed (JSON list). */
   homeCollapsed: "home-collapsed",
-  /** How Conversas lists a team's conversations: "recent" (by latest activity) or "sectors" (by the agents' sectors). */
+  /** How Conversas lists a team's conversations: "recent" (by latest activity) or "project" (Canais e equipe). */
   homeView: "home-view",
   /** The project shown per person per workspace (ADR 0171, the phone): `{ "<user>.<org>": "<project>" }`. */
   projects: "projects",
-  /** Conversas' sector sections the person collapsed, in Setores (JSON list of section keys). */
+  /** Canais e equipe's sections the person collapsed (JSON list of section keys). */
   homeSectorsCollapsed: "home-sectors-collapsed",
   /** The Threads tab's sections the person collapsed (JSON list). */
   threadsCollapsed: "threads-collapsed",

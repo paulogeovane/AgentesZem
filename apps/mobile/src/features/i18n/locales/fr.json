@@ -197,9 +197,9 @@
     "recent": "Récents",
     "view": {
       "title": "Afficher les conversations",
-      "sectors": "Secteurs",
-      "dms": "Messages directs",
-      "channels": "Canaux"
+      "project": "Canaux et équipe",
+      "channels": "Canaux",
+      "team": "Équipe"
     },
     "seeAll": "Voir toutes les discussions",
     "splitEmpty": "Vos discussions s'ouvrent ici.",

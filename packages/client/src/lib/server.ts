@@ -11,6 +11,9 @@ import type { Instance } from "../api/types";
 
 export const CLOUD_SERVER = "https://app.agentes.chat";
 
+/** This installation's own server: where the apps' defaults point instead of agentes.chat. */
+export const SELF_HOSTED_SERVER = "https://chat.pg.dev.br";
+
 /**
  * A help page on the public docs site, in the reader's language, at a section. Every edition and app links there,
  * with only the page, the language and the section: no server, organization or person. Every language has every

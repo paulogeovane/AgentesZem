@@ -2,6 +2,7 @@ import { type LiveKind, useCreateLiveFile } from "@agenteschat/client";
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { router } from "@/ui/navigation";
+import { useShownProject } from "../../projects/useProject";
 import { useErrorToast, useOrgId } from "../../shared/hooks";
 import { liveRoute } from "../routes";
 
@@ -15,15 +16,26 @@ export function useCreateLive() {
   const orgId = useOrgId();
   const { mutateAsync } = useCreateLiveFile(orgId);
   const failed = useErrorToast();
+  const shown = useShownProject().current?.id;
   const [busy, setBusy] = useState<LiveKind | null>(null);
   const making = useRef(false);
   const make = useCallback(
-    async (kind: LiveKind, where: { channelId?: string | null; threadId?: string | null } = {}) => {
+    async (
+      kind: LiveKind,
+      where: { channelId?: string | null; threadId?: string | null; projectId?: string | null } = {},
+    ) => {
       if (making.current) return;
       making.current = true;
       setBusy(kind);
       try {
-        const file = await mutateAsync({ kind, title: t(`live.kinds.untitled.${kind}`), ...where });
+        // Outside a conversation with no project named (Novo): the project the app shows (ADR 0171).
+        const projectId = where.projectId !== undefined || where.channelId ? where.projectId : (shown ?? null);
+        const file = await mutateAsync({
+          kind,
+          title: t(`live.kinds.untitled.${kind}`),
+          ...where,
+          ...(projectId !== undefined ? { projectId } : {}),
+        });
         router.push(liveRoute(kind, file.id));
       } catch (error) {
         failed(error);
@@ -32,7 +44,7 @@ export function useCreateLive() {
         setBusy(null);
       }
     },
-    [mutateAsync, t, failed],
+    [mutateAsync, t, failed, shown],
   );
   return { make, busy };
 }

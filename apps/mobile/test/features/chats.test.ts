@@ -8,6 +8,7 @@ import i18next from "i18next";
 import {
   appBadgeCount,
   buildConversations,
+  dmInTeam,
   hiddenAgentIds,
   homeViewOf,
   isListedThread,
@@ -18,12 +19,12 @@ import {
   missionWaitingItems,
   openQuestions,
   parseCollapsed,
+  projectSections,
   recentRows,
   rowBadge,
   rowName,
   rowPlace,
   rowsOfKind,
-  sectorSections,
   THREAD_SECTIONS,
   threadRowLines,
   threadRows,
@@ -698,8 +699,8 @@ describe("the app icon's number", () => {
   });
 });
 
-describe("Conversas by sector (a team's Setores)", () => {
-  test("each sector's agents, then the agents in none, the direct messages and the channels; empty ones left out", () => {
+describe("Conversas as Canais e equipe (the shown project's)", () => {
+  test("the project's channels, then the direct messages with its team; empty ones left out", () => {
     const dm = (id: string, type: "agent" | "person", at: string) =>
       ({
         kind: "dm",
@@ -713,9 +714,9 @@ describe("Conversas by sector (a team's Setores)", () => {
       }) as const;
     const channel = {
       kind: "channel",
-      key: "ch:geral",
-      channelId: "geral",
-      name: "geral",
+      key: "ch:infra",
+      channelId: "infra",
+      name: "infra",
       topic: "",
       categoryId: null,
       last: null,
@@ -723,28 +724,20 @@ describe("Conversas by sector (a team's Setores)", () => {
       unread: 0,
       mentions: 0,
     } as const;
-    const rows = [
-      dm("atlas", "agent", "3"),
-      dm("bruno", "person", "2"),
-      dm("theo", "agent", "1"),
-      dm("otto", "agent", "0"),
-      channel,
-    ];
-    const groups = [
-      { id: "g1", name: "Design", agentIds: ["atlas"], color: "violet", icon: "pen" },
-      { id: "g2", name: "Marketing", agentIds: ["theo"] },
-      { id: "g3", name: "Vendas", agentIds: ["nina"] },
-    ];
-    const sections = sectorSections(rows, groups);
-    expect(sections.map((s) => [s.key, s.rows.map((r) => r.key)])).toEqual([
-      ["sector:g1", ["dm:atlas"]],
-      ["sector:g2", ["dm:theo"]],
-      ["agents", ["dm:otto"]],
-      ["dms", ["dm:bruno"]],
-      ["channels", ["ch:geral"]],
+    const rows = [dm("atlas", "agent", "3"), dm("bruno", "person", "2"), dm("theo", "agent", "1"), channel];
+    const team = { agents: new Set(["atlas"]), people: new Set(["bruno"]) };
+    expect(projectSections(rows, team).map((s) => [s.key, s.rows.map((r) => r.key)])).toEqual([
+      ["channels", ["ch:infra"]],
+      ["team", ["dm:atlas", "dm:bruno"]],
     ]);
-    expect(sections[0]?.group).toEqual({ id: "g1", name: "Design", color: "violet", icon: "pen" });
-    expect(homeViewOf("sectors")).toBe("sectors");
+    // No project shown: everyone.
+    expect(projectSections(rows, null).map((s) => s.rows.length)).toEqual([1, 3]);
+    expect(projectSections([channel], team).map((s) => s.key)).toEqual(["channels"]);
+    expect(dmInTeam(dm("theo", "agent", "1"), team)).toBe(false);
+    expect(dmInTeam(channel, team)).toBe(true);
+    expect(homeViewOf("project")).toBe("project");
+    // The view this one replaced opens as it.
+    expect(homeViewOf("sectors")).toBe("project");
     expect(homeViewOf(null)).toBe("recent");
     expect(homeViewOf("anything")).toBe("recent");
   });

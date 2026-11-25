@@ -461,14 +461,14 @@
   "chats.view.title": {
     "value": "Show chats"
   },
-  "chats.view.sectors": {
-    "value": "Sectors"
-  },
-  "chats.view.dms": {
-    "value": "Direct messages"
+  "chats.view.project": {
+    "value": "Channels and team"
   },
   "chats.view.channels": {
     "value": "Channels"
+  },
+  "chats.view.team": {
+    "value": "Team"
   },
   "chats.seeAll": {
     "value": "See all chats"

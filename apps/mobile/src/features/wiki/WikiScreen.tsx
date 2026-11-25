@@ -11,6 +11,7 @@ import {
   type WikiVersion,
 } from "@agenteschat/client";
 import { capitalize, relativeTime } from "@agenteschat/client/lib/format";
+import { NO_PROJECT } from "@agenteschat/client/lib/issue-projects";
 import { can } from "@agenteschat/client/lib/permissions";
 import { itemsOfProject, projectOfNew } from "@agenteschat/client/lib/projects";
 import { titleOfSlug, toggleTask, wikiImportOf } from "@agenteschat/client/lib/wiki";
@@ -310,7 +311,8 @@ export function WikiScreen({ folder = "" }: { folder?: string }) {
                       onPress: () =>
                         newWikiPage({
                           ...(folder ? { folder } : {}),
-                          ...(projectOfNew(project) ? { project: projectOfNew(project) ?? "" } : {}),
+                          // Under every page, none (as the web); else the filter's.
+                          project: projectOfNew(project) ?? NO_PROJECT,
                         }),
                     },
                   ]
@@ -361,7 +363,7 @@ export function WikiScreen({ folder = "" }: { folder?: string }) {
           size="panel"
           acts={writes}
           label={t("wiki.newPage")}
-          onPress={() => newWikiPage(folder ? { folder } : {})}
+          onPress={() => newWikiPage({ ...(folder ? { folder } : {}), project: projectOfNew(project) ?? NO_PROJECT })}
         />
       ) : null}
       {selecting ? (

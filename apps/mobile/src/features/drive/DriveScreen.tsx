@@ -162,7 +162,8 @@ function DriveBody({ highlightId = null, folderId = null }: { highlightId?: stri
       icon: LIVE_ICON[kind],
       sf: LIVE_SF[kind],
       label: t(`live.kinds.${kind}`),
-      onPress: () => void maker.make(kind),
+      // In the filter's project: none under every item or Sem projeto (as the web's).
+      onPress: () => void maker.make(kind, { projectId: filed ?? null }),
     })),
     {
       icon: "drive",

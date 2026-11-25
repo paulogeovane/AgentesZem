@@ -35,6 +35,7 @@ import {
 import { router } from "@/ui/navigation";
 import { busyAgents } from "../agents/logic";
 import { useCreateLive } from "../live-files/shared/useCreateLive";
+import { useShownProject } from "../projects/useProject";
 import { AgentFace, Face } from "../shared/Face";
 import { useDirectory, useMeId } from "../shared/hooks";
 import { agentLook } from "../shared/logic";
@@ -251,6 +252,7 @@ function CreateList({ items }: { items: CreateItem[] }) {
   const { t } = useTranslation();
   const { org } = useOrg();
   const maker = useCreateLive();
+  const shown = useShownProject().current;
   // The short names reuse labels already translated in every language (a form field's or a screen's name elsewhere).
   const spec: Record<Exclude<CreateItem, "invite">, { label: string; sub: string; onPress: () => void }> = {
     agent: { label: t("missions.new.agent"), sub: t("mobile.new.agentHint"), onPress: () => router.push("/new-agent") },
@@ -259,7 +261,15 @@ function CreateList({ items }: { items: CreateItem[] }) {
       sub: t(modeKey(org, "mobile.chats.newChannelHint")),
       onPress: () => router.push("/new-channel"),
     },
-    task: { label: t("mobile.agent.task"), sub: t("mobile.new.taskHint"), onPress: () => router.push("/issues/new") },
+    task: {
+      label: t("mobile.agent.task"),
+      sub: t("mobile.new.taskHint"),
+      // In the project the app shows (ADR 0171), when tasks may go in it.
+      onPress: () =>
+        router.push(
+          shown && !shown.archived ? { pathname: "/issues/new", params: { project: shown.id } } : "/issues/new",
+        ),
+    },
     routine: {
       label: t("routines.panel.eyebrow"),
       sub: t("mobile.new.routineHint"),

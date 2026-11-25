@@ -4556,6 +4556,7 @@
       "aiHub.choice.api"
     ],
     "de": [
+      "chats.view.team",
       "live.doc.styles.code",
       "devices.status.offline",
       "devices.os.android",
@@ -4638,6 +4639,7 @@
       "aiHub.choice.api"
     ],
     "it": [
+      "chats.view.team",
       "devices.status.offline",
       "devices.os.android",
       "devices.os.ios",
@@ -4696,6 +4698,7 @@
       "aiHub.choice.api"
     ],
     "nl": [
+      "chats.view.team",
       "devices.status.offline",
       "devices.cpus",
       "devices.connect.computers",

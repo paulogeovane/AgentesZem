@@ -261,7 +261,9 @@ function AgentsList() {
   );
   const total = agents.length;
   // The team's first load: its rows arrive over the stand-ins (a refetch plays nothing).
-  const load = useFirstLoad(dir.loading);
+  // The project's team loading counts as loading: the list would show only the right hand meanwhile.
+  const teamLoading = shownTeam?.loading ?? false;
+  const load = useFirstLoad(dir.loading || teamLoading);
   // Archived agents have no profile: who manages each one brings it back, or deletes it for good (ADR 0082), from here;
   // the server's `canManage` on it (ADR 0085 addendum of 2026-11-17), so someone's private agent stays out of reach.
   const archived = (useFormerAgents(orgId).data ?? []).filter((a) => a.canManage === true && !a.deleted);
@@ -313,7 +315,7 @@ function AgentsList() {
           <SkeletonList rows={4} />
         </SkeletonOver>
       ) : null}
-      {dir.loading ? null : directory.isError && !directory.data ? (
+      {dir.loading || teamLoading ? null : directory.isError && !directory.data ? (
         <LoadFailed onRetry={() => void directory.refetch()} />
       ) : dir.agents.length === 0 ? (
         <FirstUse

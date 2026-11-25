@@ -203,9 +203,9 @@
     "recent": "Ostatnie",
     "view": {
       "title": "Pokaż rozmowy",
-      "sectors": "Działy",
-      "dms": "Wiadomości bezpośrednie",
-      "channels": "Kanały"
+      "project": "Kanały i zespół",
+      "channels": "Kanały",
+      "team": "Zespół"
     },
     "seeAll": "Zobacz wszystkie czaty",
     "splitEmpty": "Tutaj otwierają się Twoje czaty.",

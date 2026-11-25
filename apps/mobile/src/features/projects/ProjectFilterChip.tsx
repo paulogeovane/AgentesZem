@@ -1,5 +1,5 @@
 import { NO_PROJECT } from "@agenteschat/client/lib/issue-projects";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { SCREEN_X } from "@/ui";
@@ -17,8 +17,22 @@ const ALL = "*";
  * workspace, every item and no chip.
  */
 export function useProjectFilter() {
-  const { current } = useShownProject();
-  return useState<string>(() => current?.id ?? "");
+  const { current, loaded } = useShownProject();
+  const [value, setValue] = useState<string>(() => current?.id ?? "");
+  // Opened before the projects loaded (a link, a push at a cold start): the shown project once they are, unless the
+  // person chose already.
+  const touched = useRef(value !== "");
+  useEffect(() => {
+    if (!touched.current && loaded && current) {
+      touched.current = true;
+      setValue(current.id);
+    }
+  }, [loaded, current]);
+  const choose = (next: string) => {
+    touched.current = true;
+    setValue(next);
+  };
+  return [value, choose] as const;
 }
 
 /**

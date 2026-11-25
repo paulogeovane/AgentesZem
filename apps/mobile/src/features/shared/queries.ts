@@ -204,7 +204,8 @@ export function useUnreadThreads() {
 
 /** Tarefas in Você: bold for a reply you haven't read in a task's conversation, its badge for a mention of you there. */
 export function useTasksUnreadMarks() {
-  return useTasksUnread(useOrgId());
+  // The shown project's tasks only, as the web's sidebar counts them (ADR 0171).
+  return useTasksUnread(useOrgId(), useShownProject().current?.id);
 }
 
 const NO_APPROVALS: Approval[] = [];

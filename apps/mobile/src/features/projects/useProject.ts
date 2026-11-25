@@ -86,7 +86,7 @@ export function useShownProject() {
 
 export type ShownProject = ReturnType<typeof useShownProject>;
 
-/** The shown project's team (who is in its channels), and the agents of it; null with no project shown. */
+/** The shown project's team (who is in its channels), its agents and people; null with no project shown. */
 export function useShownTeam() {
   const orgId = useOrgId();
   const { current } = useShownProject();
@@ -98,7 +98,13 @@ export function useShownTeam() {
       teams.data?.find((t) => t.projectId === current.id),
       channels,
     );
-    return { project: current, team, agents: new Set(team.agents.keys()), loading: teams.isLoading };
+    return {
+      project: current,
+      team,
+      agents: new Set(team.agents.keys()),
+      people: new Set(team.people.keys()),
+      loading: teams.isLoading,
+    };
   }, [current, teams.data, teams.isLoading, channels]);
 }
 

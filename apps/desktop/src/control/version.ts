@@ -1,4 +1,4 @@
-import { CLOUD_SERVER } from "@agenteschat/client/lib/server";
+import { SELF_HOSTED_SERVER } from "@agenteschat/client/lib/server";
 
 /**
  * The "new version" check (ADR 0036 §9): `GET https://app.agentes.chat/api/desktop/latest?target=…&arch=…`
@@ -6,8 +6,8 @@ import { CLOUD_SERVER } from "@agenteschat/client/lib/server";
  * updater, `update_install`); the download link and the manual steps are the fallback.
  */
 
-/** Where the app's own updates come from, whichever server it opens. */
-export const SITE_URL = CLOUD_SERVER;
+/** Where the app's own updates come from, whichever server it opens: this installation's server, not agentes.chat. */
+export const SITE_URL = SELF_HOSTED_SERVER;
 export const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
 
 /** The release's target for Rust's OS name (`std::env::consts::OS`), as the updater names it too. */

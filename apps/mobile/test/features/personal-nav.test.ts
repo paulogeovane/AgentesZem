@@ -34,7 +34,8 @@ describe("the tabs of a personal workspace", () => {
 describe("Conversas in a personal workspace", () => {
   test("a quiet #general stays out of Recentes and its See all while the person is alone", () => {
     const chats = read("src/features/chats/ChatsScreen.tsx");
-    expect(chats).toContain("recentRows(withoutQuietGeneral(pinned.rows, hideGeneral))");
+    expect(chats).toContain("withoutQuietGeneral(pinned.rows, hideGeneral).filter((r) => dmInTeam(r, team))");
+    expect(chats).toContain("const recent = recentRows(shownRows);");
     expect(chats).toContain("isPersonal(org) && ![...memberById.keys()].some((id) => id !== meId)");
     const list = read("src/features/chats/ConversationListScreen.tsx");
     expect(list).toContain("withoutQuietGeneral(rightHandPin(list.rows, rightHandOf(dir.agents)).rows, hideGeneral)");

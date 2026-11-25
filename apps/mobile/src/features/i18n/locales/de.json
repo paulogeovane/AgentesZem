@@ -191,9 +191,9 @@
     "recent": "Zuletzt",
     "view": {
       "title": "Unterhaltungen anzeigen",
-      "sectors": "Bereiche",
-      "dms": "Direktnachrichten",
-      "channels": "Kanäle"
+      "project": "Kanäle und Team",
+      "channels": "Kanäle",
+      "team": "Team"
     },
     "seeAll": "Alle Chats ansehen",
     "splitEmpty": "Deine Chats öffnen sich hier.",
