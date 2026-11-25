@@ -80,6 +80,8 @@ jobs:
     env:
       APP_VARIANT: ${{ inputs.variant }}
       APP_PLATFORM: android
+      # The self-hosted server this build opens on (repository variable EXPO_PUBLIC_API_URL), else the Cloud.
+      EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL || 'https://app.agentes.chat' }}
     steps:
       # Fails in seconds, before anything is installed, when the key isn't there.
       - name: Upload key is set
