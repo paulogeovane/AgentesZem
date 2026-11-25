@@ -1,6 +1,6 @@
-import { WhereSheet } from "@/features/auth/WhereSheet";
+import { Redirect } from "expo-router";
 
-/** "Onde fica o seu workspace?", from the sign-in's Trocar, as a native form sheet. */
+/** The old "Onde fica o seu workspace?" (the Cloud or one's own server): only one's own server now, its address. */
 export default function Where() {
-  return <WhereSheet />;
+  return <Redirect href="/server" />;
 }

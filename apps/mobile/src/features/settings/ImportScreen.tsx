@@ -1,6 +1,5 @@
 import { useApi } from "@agenteschat/client";
 import { can, makesAgents } from "@agenteschat/client/lib/permissions";
-import { helpUrl } from "@agenteschat/client/lib/server";
 import { Directory, File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
 import { useState } from "react";
@@ -11,7 +10,7 @@ import { useOrg } from "@/providers/org";
 import { GroupedFooter, GroupedHeader, GroupedList, GroupedRow, useToast } from "@/ui";
 import { router } from "@/ui/navigation";
 import { IMPORT_AGENTS_HREF } from "../agents/import";
-import { Note, openPage } from "../ai/parts";
+import { Note } from "../ai/parts";
 import { successHaptic } from "../shared/parts";
 import { exportFileName } from "./logic";
 import { SettingsPage } from "./parts";
@@ -76,12 +75,6 @@ export function ImportScreen() {
                   label={busy ? t("mobile.settings.import.preparing") : t("settings.import.download")}
                   disabled={busy}
                   onPress={() => void download()}
-                />
-                <GroupedRow
-                  icon="help"
-                  label={t("settings.import.whatsIn")}
-                  chevron
-                  onPress={() => openPage(helpUrl("import", i18n.language, "export"))}
                 />
               </GroupedList>
               <GroupedFooter>{t("settings.import.neverLine")}</GroupedFooter>

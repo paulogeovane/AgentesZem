@@ -3,14 +3,12 @@ import { useComputerSetup, useMachines } from "@agenteschat/client";
 import { computerName, setupPending, setupView } from "@agenteschat/client/lib/computer";
 import { settingsFrozen } from "@agenteschat/client/lib/deletion";
 import { can } from "@agenteschat/client/lib/permissions";
-import { helpUrl } from "@agenteschat/client/lib/server";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, View } from "react-native";
 import { useOrg } from "@/providers/org";
 import { EmptyState, GroupedHeader, GroupedList, GroupedRow, Locked } from "@/ui";
 import { router } from "@/ui/navigation";
-import { openPage } from "../ai/parts";
 import { SetupWait } from "../computer/SetupWait";
 import { RowBones } from "../roles/parts";
 import { AgentComputers, HostComputerOff } from "../settings/ComputersScreen";
@@ -106,15 +104,6 @@ export function DevicesScreen() {
         <HostComputerOff />
         <AgentComputers />
       </Locked>
-      <Gap />
-      <GroupedList>
-        <GroupedRow
-          icon="help"
-          label={t("computers.how")}
-          chevron
-          onPress={() => openPage(helpUrl("computers", i18n.language))}
-        />
-      </GroupedList>
     </SettingsPage>
   );
 }

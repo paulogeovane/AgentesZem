@@ -13,7 +13,6 @@ import { type NoComputer, setupView } from "@agenteschat/client/lib/computer";
 import { errorText } from "@agenteschat/client/lib/errors";
 import { computerState, machineTitle } from "@agenteschat/client/lib/machines";
 import { can } from "@agenteschat/client/lib/permissions";
-import { helpUrl } from "@agenteschat/client/lib/server";
 import { modeKey } from "@agenteschat/client/lib/workspace-mode";
 import type { TFunction } from "i18next";
 import { Trans, useTranslation } from "react-i18next";
@@ -22,7 +21,6 @@ import { ComputerPortrait } from "@/computer/ComputerPortrait";
 import { useOrg } from "@/providers/org";
 import { EmptyState, GroupedFooter, GroupedHeader, GroupedList, GroupedRow, SkeletonList, Text, useToast } from "@/ui";
 import { router } from "@/ui/navigation";
-import { openPage } from "../ai/parts";
 import { computerIcon } from "../outages/logic";
 import { AgentFace } from "../shared/Face";
 import { LoadFailed } from "../shared/FirstUse";
@@ -101,14 +99,7 @@ export function HostComputerOff() {
           <Trans
             i18nKey="computers.hostMissing"
             components={{
-              guide: (
-                <Text
-                  variant="footnote"
-                  accessibilityRole="link"
-                  style={styles.link}
-                  onPress={() => openPage(helpUrl("install-on-a-server", i18n.language, "computers"))}
-                />
-              ),
+              guide: <Text variant="footnote" />,
             }}
           />
         </GroupedFooter>
@@ -260,6 +251,6 @@ export function AgentComputerScreen({ agentId }: { agentId: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+const _styles = StyleSheet.create({
   link: { textDecorationLine: "underline" },
 });

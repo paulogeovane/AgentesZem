@@ -49,7 +49,6 @@ import {
 } from "@agenteschat/client/lib/machines";
 import { can } from "@agenteschat/client/lib/permissions";
 import { SHARED_SEAT, screenId } from "@agenteschat/client/lib/seat";
-import { helpUrl } from "@agenteschat/client/lib/server";
 import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
 import { countryFlagSvg } from "@agenteschat/ui/brand/flags";
 import { useQueries, useQuery } from "@tanstack/react-query";
@@ -74,7 +73,6 @@ import {
   useToast,
 } from "@/ui";
 import { router } from "@/ui/navigation";
-import { openPage } from "../ai/parts";
 import { openComputer } from "../computer/AgentComputerRow";
 import { ComputerSection } from "../devices/ComputerSection";
 import { findDevice } from "../devices/logic";
@@ -385,19 +383,7 @@ function MachinePage({ machineId }: { machineId: string }) {
         </GroupedFooter>
       ) : null}
 
-      {managed ? (
-        <>
-          <Gap />
-          <GroupedList>
-            <GroupedRow
-              icon="help"
-              label={t("computers.about")}
-              chevron
-              onPress={() => openPage(helpUrl("workspace-computer", i18n.language))}
-            />
-          </GroupedList>
-        </>
-      ) : (
+      {managed ? null : (
         <>
           <FoldersSection machine={m} />
           <ToolsSection machine={m} onReduce={askReduce} />

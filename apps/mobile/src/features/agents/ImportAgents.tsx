@@ -18,7 +18,6 @@ import {
 } from "@agenteschat/client/lib/import/flow";
 import { EXPORT_PROMPT } from "@agenteschat/client/lib/import/index";
 import { can } from "@agenteschat/client/lib/permissions";
-import { helpUrl } from "@agenteschat/client/lib/server";
 import * as Clipboard from "expo-clipboard";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
@@ -347,14 +346,6 @@ function McpSteps({ card, imp, url, prompt }: { card: ImportCard; imp: AgentImpo
             {stripCodeTags(t(`apps.dialog.${n.text}`))}
           </Note>
         ))}
-        {card === "openbotrun" || card === "other" ? (
-          <Button
-            variant="secondary"
-            size="sm"
-            label={t("onboarding.import.aiApp.howTo")}
-            onPress={() => openPage(helpUrl("apps-de-ia", i18n.language, "connect"))}
-          />
-        ) : null}
         <Arrivals imp={imp} />
       </View>
     </Card>

@@ -15,7 +15,6 @@ import { sentAtLine } from "@agenteschat/client/lib/format";
 import { mayConnectAi, plansNotYoursOf } from "@agenteschat/client/lib/no-ai";
 import { can } from "@agenteschat/client/lib/permissions";
 import { deciderOf, everyoneLineOf } from "@agenteschat/client/lib/routing";
-import { helpUrl } from "@agenteschat/client/lib/server";
 import { memo, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";
@@ -35,7 +34,7 @@ import {
 } from "@/ui";
 import { openAgentAi, openAgentModel } from "../ai/AgentAiScreen";
 import { openConnectAi } from "../ai/NoAiCard";
-import { Note, OpenPage, usePlanHold } from "../ai/parts";
+import { Note, usePlanHold } from "../ai/parts";
 import { ReportProblemButton } from "../report/ReportProblemButton";
 import { AgentFace, Face } from "../shared/Face";
 import { useColors, useOrgId } from "../shared/hooks";
@@ -467,12 +466,7 @@ function ReceiptsSheet({
           </GroupedList>
         </View>
       ) : null}
-      {mentionNeeded ? (
-        <>
-          <Note icon="info">{t("receipts.mentionNeededHint")}</Note>
-          <OpenPage href={helpUrl("who-answers", i18n.language)} label={t("routing.how")} />
-        </>
-      ) : null}
+      {mentionNeeded ? <Note icon="info">{t("receipts.mentionNeededHint")}</Note> : null}
       <Note icon="clock">{sentAtLine(t, i18n.language, m.createdAt)}</Note>
       {action ? (
         <Button

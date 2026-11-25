@@ -27,7 +27,6 @@ import {
   rightHandOf,
 } from "@agenteschat/client/lib/right-hand";
 import { type LodiPrefsPatch, type LodiSwitch, teamWeekOn } from "@agenteschat/client/lib/right-hand-prefs";
-import { helpUrl } from "@agenteschat/client/lib/server";
 import { dayText, hourText } from "@agenteschat/client/lib/team-week";
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -49,7 +48,7 @@ import { openAgentEdit } from "../agents/AgentEditScreen";
 import { BudgetField } from "../agents/BudgetSection";
 import { AiChoiceFields } from "../ai/AiChoice";
 import { openConnectAi } from "../ai/NoAiCard";
-import { openPage, PlanHoldNote, usePlanHold } from "../ai/parts";
+import { PlanHoldNote, usePlanHold } from "../ai/parts";
 import { openComputer } from "../computer/AgentComputerRow";
 import { useAgentComputer } from "../computer/useAgentComputer";
 import { useFailed } from "../routines/hooks";
@@ -151,14 +150,7 @@ function Computer({ agentId }: { agentId: string }) {
           <Trans
             i18nKey={none}
             components={{
-              guide: (
-                <Text
-                  variant="footnote"
-                  accessibilityRole="link"
-                  style={styles.link}
-                  onPress={() => openPage(helpUrl("install-on-a-server", i18n.language, "computers"))}
-                />
-              ),
+              guide: <Text variant="footnote" />,
             }}
           />
         ) : (
@@ -576,6 +568,6 @@ function OwnRows({ name }: { name: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+const _styles = StyleSheet.create({
   link: { textDecorationLine: "underline" },
 });

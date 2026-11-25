@@ -36,7 +36,7 @@ export function AuthFootLine() {
   return (
     <View style={styles.foot}>
       <Pressable
-        onPress={() => router.push("/where")}
+        onPress={() => router.push("/server")}
         accessibilityRole="button"
         accessibilityLabel={`${where}. ${t("mobile.auth.server.footSwitch")}`}
         // An 18-point line: 12 of slop above and below reaches the 44-point target.
