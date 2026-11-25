@@ -90,6 +90,8 @@ export const APP_LINK_PATTERNS = [
   "/org/*/settings/computers/*",
   "/org/*/settings/devices/*",
 ];
+/** The native side's revision (`runtimeVersion` below): raise it with every build whose native code changed. */
+const NATIVE = 1;
 /** The app icons (ADR 0179), one folder each: packages/ui/scripts/app-icons.mjs writes them. */
 const ICONS = "./assets/app-icons";
 // An EAS project on expo.dev only when one is named (builds here run on GitHub Actions, not agentes.chat's EAS).
@@ -302,5 +304,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     variant,
     ...(projectId ? { eas: { projectId } } : {}),
   },
-  runtimeVersion: { policy: "appVersion" },
+  // Updates over the air from this installation's own server (apps/server/src/routes/app-updates.ts): the app's code
+  // and pictures change without a new install; only a build with other native code needs one. `runtimeVersion` names
+  // the native side an update is made for: raise NATIVE when a build changes it (a native package added or upgraded,
+  // a config plugin, app.config.ts's native settings), so phones with the old build never get code they can't run.
+  runtimeVersion: `${version}-native.${NATIVE}`,
+  updates: {
+    url: `${apiUrl}/api/app-updates/manifest`,
+    enabled: true,
+    // Looks at each start, never holds the start for it: a new version opens at the next start.
+    checkAutomatically: "ON_LOAD",
+    fallbackToCacheTimeout: 0,
+  },
 });

@@ -85,6 +85,7 @@ import { vaultRoutes } from "./routes/app/vault";
 import { speechKeyRoutes, voiceRoutes } from "./routes/app/voice";
 import { waitingRoutes } from "./routes/app/waiting";
 import { wikiRoutes } from "./routes/app/wiki";
+import { registerAppUpdates } from "./routes/app-updates";
 import {
   createDesktopReleases,
   createNativeReleases,
@@ -138,6 +139,7 @@ export interface AppOptions {
  * - `/api/git/*`          git proxy for agents' computers (their own credential, ADR 0024)
  * - `/api/machines/*`     connected computers' runner: device-code connection, uploads, install.sh, a connect link's info (ADR 0025, 0036)
  * - `/api/desktop/*`      public: the desktop app's latest build and its download (ADR 0036)
+ * - `/api/app-updates/*`  public: the phone app's updates over the air (Expo Updates protocol)
  * - `/api/native/*`       public: the packages that run agentes.chat without Docker, for the installer (ADR 0060)
  * - `/api/hooks/*`        public: a webhook routine's own address (its chosen methods, ADR 0106)
  * - `/api/waitlist`       public: join the waiting list and confirm the email (the landing page, only with LANDING_URL)
@@ -194,6 +196,11 @@ export function createApp(options: AppOptions) {
     });
     const deps: AppDeps = { log, ...options.services };
     registerInstance(api, deps, version);
+    // The phone app's updates over the air, from this installation (`deploy/publish-app.sh` publishes them).
+    registerAppUpdates(api, {
+      dir: process.env.APP_UPDATES_DIR || "/data/app-updates",
+      publicUrl: config.PUBLIC_URL,
+    });
     registerFeedbackFiles(api, deps);
     registerFeedbackInbox(api, deps);
     api.use("/app/organizations/:orgId/agents/:agentId/:part", agentDetailsGate(deps));
