@@ -10,13 +10,26 @@ export const TIP_GAP = 6;
 /**
  * Where a tip goes in the window (`Tip`): `TIP_GAP` over its element, under it when the window has no room over it, its
  * start, middle or end on the element's, moved along only as far as it takes to stay `EDGE_ROOM` inside the window.
+ * `side: "right"`: `TIP_GAP` right of it, its middle on the element's (a rail's tiles, whose neighbours sit over and
+ * under them), left of it when the window has no room on the right, and moved up or down only to stay inside it.
  */
 export function placeTip(
   anchor: { left: number; top: number; right: number; bottom: number },
   tip: { width: number; height: number },
   align: "start" | "center" | "end",
   windowWidth: number,
+  side: "top" | "right" = "top",
+  windowHeight = Number.POSITIVE_INFINITY,
 ) {
+  if (side === "right") {
+    const right = anchor.right + TIP_GAP;
+    const left = right + tip.width <= windowWidth - EDGE_ROOM ? right : anchor.left - TIP_GAP - tip.width;
+    const y = (anchor.top + anchor.bottom - tip.height) / 2;
+    return {
+      left: Math.max(EDGE_ROOM, left),
+      top: Math.max(EDGE_ROOM, Math.min(y, windowHeight - EDGE_ROOM - tip.height)),
+    };
+  }
   const x =
     align === "start"
       ? anchor.left

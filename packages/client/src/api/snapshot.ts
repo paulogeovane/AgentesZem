@@ -108,10 +108,19 @@ const chatPart = (key: readonly unknown[]) =>
     ? { chat: `${key[1]}/${key[3]}`, part: key[4] as string }
     : chatThreads(key);
 const isOrgList = (key: readonly unknown[]) => key.length === 3 && key[0] === "org" && ORG_LISTS.has(key[2] as string);
-/** `["org", orgId, "missions", "list", <query>]`: only the sidebar's count of the missions waiting for me. */
+/**
+ * `["org", orgId, "missions", "list", <query>]`: only the sidebar's count of the missions waiting for me, the
+ * workspace's or its project's (ADR 0171, addendum 2026-11-29).
+ */
 const WAITING_COUNT = JSON.stringify(MISSIONS_WAITING_COUNT);
+const isWaitingCountQuery = (query: unknown) => {
+  if (query === WAITING_COUNT) return true;
+  if (typeof query !== "string" || !query.startsWith(WAITING_COUNT.slice(0, -1))) return false;
+  const { projectId, ...rest } = JSON.parse(query) as { projectId?: unknown };
+  return typeof projectId === "string" && JSON.stringify(rest) === WAITING_COUNT;
+};
 const isWaitingCount = (key: readonly unknown[]) =>
-  key.length === 5 && key[0] === "org" && key[2] === "missions" && key[3] === "list" && key[4] === WAITING_COUNT;
+  key.length === 5 && key[0] === "org" && key[2] === "missions" && key[3] === "list" && isWaitingCountQuery(key[4]);
 /**
  * `["org", orgId, "threads", "list", <filters>]`: the threads and missions of the conversation list. Without them a
  * launch drew the list from its channels and DMs alone, and the threads came in from the server a moment later,

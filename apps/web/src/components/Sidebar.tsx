@@ -6,6 +6,7 @@ import type {
   Availability,
   Channel,
   ChannelCategory,
+  IssueProject,
   Member,
   SidebarSection as SectionKey,
   SidebarItem,
@@ -34,6 +35,7 @@ import {
   usePlaceChannelCategory,
   usePrefetchMessages,
   usePrefetchRecent,
+  useProjectTeams,
   useSidebarItems,
   useSkills,
   useTasksUnread,
@@ -105,6 +107,7 @@ import {
   Skeleton,
   SkeletonGroup,
   selectionSkyUrl,
+  Tip,
 } from "@agenteschat/ui";
 import { useMutation } from "@tanstack/react-query";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
@@ -175,11 +178,13 @@ import { NewChannelDialog } from "./NewChannelDialog";
 import { useOrg } from "./org-context";
 import { StatusLine } from "./Presence";
 import { MyFace, OrgMark } from "./ProfilePhoto";
+import { ProjectHeader, ProjectRail, useProjectColumn } from "./ProjectRail";
 import { openPalette } from "./palette";
 import { sectionName, useSectionOrder } from "./SidebarOrder";
 import { SIDEBAR_TOOLS, SidebarSetupDialog, ToolList } from "./SidebarSetup";
 import { AgentGlow, AgentTrail, colorOf, MenuHorizon, SidebarHorizon, WorkspaceSky } from "./Sky";
 import { SetStatusDialog, useSaveStatus } from "./StatusDialog";
+import { useSidebarProject } from "./sidebar-project";
 import { closeTabletSidebar, NEW_CHANNEL_EVENT, TABLET_QUERY, useSidebarCollapsed } from "./sidebar-state";
 
 // The account's dialogs come when one first opens: every workspace page holds the sidebar, and these bring the profile
@@ -189,7 +194,11 @@ const EmailDialog = lazyDialog(() => import("./AccountSettings").then((m) => m.E
 const AddPasswordDialog = lazyDialog(() => import("./AddPassword").then((m) => m.AddPasswordDialog));
 const ChangeAvatarDialog = lazyDialog(() => import("./AvatarBuilder").then((m) => m.ChangeAvatarDialog));
 const DeleteAccountDialog = lazyDialog(() => import("./DeleteAccount").then((m) => m.DeleteAccountDialog));
+const ProjectDialog = lazyDialog(() => import("@/pages/IssueProjects").then((m) => m.ProjectDialog));
 const OpenOnPhoneDialog = lazyDialog(() => import("./OpenOnPhone").then((m) => m.OpenOnPhoneDialog));
+
+/** The places that open the sidebar's project's own (`?project=`, ADR 0171, addendum 2026-11-28). */
+const PROJECT_TOOLS = new Set<SidebarItem | "home">(["home", "threads", "issues", "wiki", "drive", "team"]);
 
 /** An agent's sky for its busy chip (`.sidebar__busy`): both themes, the CSS picks one. */
 const selectionSky = (color: AgentColor) =>
@@ -249,10 +258,24 @@ export function Sidebar() {
   const alone = !dir.members.some((m) => m.userId !== me.user.id);
   const channels = useChannels(orgId);
   const overview = useOverview(orgId);
+  // The sidebar's project (ADR 0171, addendum 2026-11-27): its channels, its team's agents, its board and wiki. None in
+  // a personal workspace or one with no project yet: then every channel shows, as before.
+  const scope = useSidebarProject();
+  const project = scope.current;
+  const projectTeam = useProjectTeams(orgId, project !== null);
+  const teamAgents = useMemo(() => {
+    if (!project || !projectTeam.data) return null;
+    const team = projectTeam.data.find((x) => x.projectId === project.id);
+    return new Set((team?.channels ?? []).flatMap((c) => c.agents));
+  }, [project, projectTeam.data]);
   // A new channel: `true` with no category, or the category whose + opened it.
   const [creatingChannel, setCreatingChannel] = useState<boolean | string>(false);
   // A new category: empty, or with the channel whose menu asked for it.
   const [newCategory, setNewCategory] = useState<{ withChannel?: string } | null>(null);
+  // "Novo projeto" (ADR 0171, addendum 2026-11-26), from Canais' + and the project column; or a project, from its menu
+  // there (Editar projeto).
+  const [projectDialog, setProjectDialog] = useState<"new" | IssueProject | null>(null);
+  const setNewProject = (open: boolean) => setProjectDialog(open ? "new" : null);
   // Archived channels this person may bring back: "Canais arquivados" in Canais' + while there are some.
   const archivedChannels = useArchivedChannels(orgId).data ?? [];
   const [showArchived, setShowArchived] = useState(false);
@@ -269,13 +292,19 @@ export function Sidebar() {
   const unreadNotifications = notificationCount?.unread ?? 0;
   // The inbox's count: everything that waits on me, proposals I may decide among it (ADR 0218).
   const waitingOnMe = useInboxWaiting(orgId);
+  // The tools' counts follow the sidebar's project as their pages do (ADR 0171, addendum 2026-11-29): Threads' and
+  // Tarefas' only from its channels and its tasks. The inbox and Propostas stay whole: what waits on me blocks someone
+  // wherever it comes from, as Início's "Esperando você".
   // Threads: how many open missions wait for me (the server counts: a decision, a review, a suggestion…).
-  const missionList = useMissionList(orgId, MISSIONS_WAITING_COUNT);
+  const missionList = useMissionList(
+    orgId,
+    project ? { ...MISSIONS_WAITING_COUNT, projectId: project.id } : MISSIONS_WAITING_COUNT,
+  );
   const missionsWaiting = missionList.data?.counts.waitingYou ?? 0;
   // Tarefas: bold for a reply I haven't read in a task's conversation, red for a mention of me there, as a channel.
-  const { unread: unreadTasks, mentions: taskMentions } = useTasksUnread(orgId);
+  const { unread: unreadTasks, mentions: taskMentions } = useTasksUnread(orgId, project?.id);
   // …and whether a thread I follow has a reply I haven't read: the entry lights like an unread channel.
-  const unreadThreads = useUnreadThreads(orgId).data ?? 0;
+  const unreadThreads = useUnreadThreads(orgId, project?.id).data ?? 0;
   // The tools on top, each where I put it (the rest in More); one there "when there's something" while its count is.
   const sidebarItems = useSidebarItems(orgId).data;
   // An unread reply counts as "something" for a Threads set to show "when there's something": it comes into the list
@@ -311,11 +340,17 @@ export function Sidebar() {
     ) : null;
   // The name is on the row: only the rail, which hides it, says it on hover.
   const railTip = (id: SidebarItem | "home") => (rail ? t(`shell.${id}`) : undefined);
+  // With a project chosen, Início, Threads, Tarefas, Wiki, Drive and Equipe open its own (ADR 0171, addendum
+  // 2026-11-28); each page's picker reaches the whole workspace.
+  const toolSearch = (id: SidebarItem | "home") =>
+    project && PROJECT_TOOLS.has(id) ? { search: { project: project.id } } : {};
   const toolRow = (id: SidebarItem) => (
     <Link
       key={id}
       to={SIDEBAR_TOOLS[id].to}
       params={{ orgId }}
+      {...toolSearch(id)}
+      activeOptions={{ includeSearch: false }}
       className="sidebar__item"
       title={id === "threads" && unreadThreads > 0 ? t("shell.unreadThreads", { count: unreadThreads }) : railTip(id)}
       data-unread={
@@ -396,6 +431,8 @@ export function Sidebar() {
   const tablet = useMediaQuery(TABLET_QUERY);
   const [collapsed, toggleCollapsed] = useSidebarCollapsed();
   const rail = !compact && collapsed;
+  // The project column: compact in a phone's drawer and beside the icon rail, else as the person left it.
+  const projectColumn = useProjectColumn(compact || rail);
   const float = tablet && !collapsed;
 
   // AGENTES (ADR 0083 and its addendum): the agents that talk to me (who manages agents may list the rest), the ones in
@@ -403,7 +440,8 @@ export function Sidebar() {
   // so "the rest" are the agents whose DM opens for me (`opensDm`): the ones I manage, never someone's private agent
   // the key doesn't reach (ADR 0085 addendum of 2026-11-17), which Team still lists.
   const manages = can(org, "manage_agents");
-  const team = dir.agents.filter((a) => !isRightHand(a));
+  // With a project chosen, its team's: the agents of its channels (the right hand stays, outside every team).
+  const team = dir.agents.filter((a) => !isRightHand(a) && (!project || teamAgents?.has(a.id)));
   const shownAgents = team.filter((a) => canTalk(a) || (manages && view.showAllAgents && opensDm(a)));
   const groups = useAgentGroups(orgId).data ?? [];
   const byGroup = agentSections(shownAgents, groups, (a) => a.id);
@@ -557,11 +595,30 @@ export function Sidebar() {
     run,
   });
   const newChannelItem = can(org, "create_channels")
-    ? [item("new-channel", t(modeKey(org, "shell.sidebarMenu.newChannel")), "channel", () => setCreatingChannel(true))]
+    ? [
+        item("new-channel", t(modeKey(org, "shell.sidebarMenu.newChannel")), "channel", () =>
+          // In the sidebar's project, a new channel goes in its category.
+          setCreatingChannel(project?.categoryId ?? true),
+        ),
+      ]
     : [];
   const newCategoryItem = can(org, "manage_channels")
     ? [item("new-category", t("channelCategories.newCategory"), "layers", () => setNewCategory({}))]
     : [];
+  // Projects (ADR 0171, addendum 2026-11-26): whoever may create tasks makes one; everyone reaches the list.
+  const projectItems = personal
+    ? []
+    : [
+        ...(can(org, "post")
+          ? [item("new-project", t("issues.projects.new"), "issues", () => setNewProject(true))]
+          : []),
+        item(
+          "projects",
+          t("projects.all"),
+          "list",
+          () => void navigate({ to: "/org/$orgId/projects", params: { orgId } }),
+        ),
+      ];
   const archivedItem =
     archivedChannels.length > 0
       ? [item("archived-channels", t("channel.archivedTitle"), "archive", () => setShowArchived(true))]
@@ -576,9 +633,14 @@ export function Sidebar() {
   // may create one: the section then holds a "New group conversation" row, the way to the first.
   const quietGeneral = (c: Channel) =>
     c.name === "general" && !looksUnread(c) && !c.mentionCount && !pathname.endsWith(`/c/${c.id}`);
-  const listedChannels = (channels.data ?? []).filter(
+  const allListed = (channels.data ?? []).filter(
     (c) => !dmChannels.has(c.id) && !(personal && alone && quietGeneral(c)),
   );
+  // With a project chosen, only its channels; the ones of no project are reached from ⌘K, links and the projects' pages,
+  // and who manages channels sees how many there are, to give them one.
+  const listedChannels = project ? allListed.filter((c) => scope.projectOf(c)?.id === project.id) : allListed;
+  const unfiled =
+    project && can(org, "manage_channels") ? allListed.filter((c) => !c.seenAsAdmin && !scope.projectOf(c)).length : 0;
   const channelsShown = !personal || listedChannels.length > 0 || newChannelItem.length > 0;
   // A tool's link keeps the browser's menu, from the mouse and the keyboard alike.
   const spaceEvent = (e: { target: EventTarget }) => !(e.target instanceof Element && e.target.closest("a[href]"));
@@ -606,7 +668,9 @@ export function Sidebar() {
           onOpen={() => rightHandDm && markOpen(rightHandDm.channelId)}
         />
       )}
-      {dir.loading && team.length === 0 && <SidebarSkeleton count={2} avatar label={t("common.loadingList")} />}
+      {(dir.loading || (project && !teamAgents)) && team.length === 0 && (
+        <SidebarSkeleton count={2} avatar label={t("common.loadingList")} />
+      )}
       {loose.top.map(agentRow)}
       {loose.top.length > 0 && (loose.rest.length > 0 || agentGroups.length > 0) && (
         <hr className="sidebar__pins-end" />
@@ -626,7 +690,14 @@ export function Sidebar() {
     ) : (
       // The tools each person keeps in sight; the rest open beside the sidebar from More.
       <div className="sidebar__group sidebar__tools">
-        <Link to="/org/$orgId/home" params={{ orgId }} className="sidebar__item" title={railTip("home")}>
+        <Link
+          to="/org/$orgId/home"
+          params={{ orgId }}
+          {...toolSearch("home")}
+          activeOptions={{ includeSearch: false }}
+          className="sidebar__item"
+          title={railTip("home")}
+        >
           <Icon name="home" />
           <span className="sidebar__item-label">{t("shell.home")}</span>
         </Link>
@@ -640,10 +711,12 @@ export function Sidebar() {
         loading={channels.isLoading}
         sections={sections}
         onNewChannel={(categoryId) => setCreatingChannel(categoryId ?? true)}
+        project={project ? { categoryId: project.categoryId ?? null } : null}
+        unfiled={unfiled}
         onNewCategory={(withChannel) => setNewCategory(withChannel ? { withChannel } : {})}
         onPrefetch={prefetch}
         headProps={sectionMenu("channels")}
-        addEntries={[...newChannelItem, ...newCategoryItem, ...archivedItem]}
+        addEntries={[...newChannelItem, ...newCategoryItem, ...projectItems, ...archivedItem]}
         pinned={pins.channels}
       />
     ),
@@ -889,10 +962,31 @@ export function Sidebar() {
       ref={sideRef}
       // Its faces' sizes follow the mode (the agents' and New agent's, ADR 0164).
       data-personal={personal || undefined}
+      // The project column at the left edge (ADR 0171, addendum 2026-11-30): only while there is a project to pick,
+      // wide (names) or compact (squares).
+      data-projects={project ? (projectColumn.compact ? "compact" : "wide") : undefined}
       {...drawer?.navProps}
     >
+      {project && (
+        <ProjectRail
+          scope={scope}
+          compact={projectColumn.compact}
+          onToggle={projectColumn.toggle}
+          onNewProject={() => setNewProject(true)}
+          onEditProject={setProjectDialog}
+          // The workspace on top of its projects (ADR 0171, addendum 2026-12-01), its sky with it.
+          workspace={
+            <>
+              <WorkspaceSky part="side" />
+              <div className="sidebar__org">
+                <WorkspaceMenu summary={summary} compact={projectColumn.compact} />
+              </div>
+            </>
+          }
+        />
+      )}
       <div className="sidebar__top">
-        <WorkspaceSky part="side" rail={rail} />
+        {!project && <WorkspaceSky part="side" rail={rail} />}
         {personal ? (
           // A personal workspace (ADR 0159): the person on top (their account, settings and workspaces in one menu),
           // Agora, the bell and the collapse beside them. The desktop app's title bar has its own Agora and collapse
@@ -904,11 +998,17 @@ export function Sidebar() {
           </div>
         ) : (
           <>
-            <div className="sidebar__org">
-              <WorkspaceMenu summary={summary} />
-            </div>
-
+            {project ? (
+              // The project the sidebar shows, under the column's workspace: its name and its menu, not a picker.
+              <ProjectHeader project={project} rail={rail} onEditProject={setProjectDialog} />
+            ) : (
+              <div className="sidebar__org">
+                <WorkspaceMenu summary={summary} />
+              </div>
+            )}
             <div className="sidebar__jump-row">
+              {/* The toggle beside the field (ADR 0171, addendum 2026-12-02), as the desktop app's title bar has it. */}
+              <Button {...collapseProps} className="sidebar__collapse" />
               <button type="button" className="sidebar__jump" onClick={openPalette} title={t("palette.jump")}>
                 <Icon name="search" />
                 <span className="sidebar__item-label">{t("palette.jump")}</span>
@@ -916,7 +1016,6 @@ export function Sidebar() {
                 <Kbd>K</Kbd>
               </button>
               <AgoraButton below={compact} className="sidebar__agora" />
-              <Button {...collapseProps} className="sidebar__collapse" />
             </div>
           </>
         )}
@@ -948,6 +1047,19 @@ export function Sidebar() {
         onOpenChange={(open) => setCreatingChannel(open)}
         category={typeof creatingChannel === "string" ? creatingChannel : null}
       />
+      {projectDialog === "new" && (
+        <Suspense fallback={null}>
+          <ProjectDialog
+            onClose={() => setProjectDialog(null)}
+            onDone={(p) => void navigate({ to: "/org/$orgId/projects/$projectId", params: { orgId, projectId: p.id } })}
+          />
+        </Suspense>
+      )}
+      {projectDialog !== null && projectDialog !== "new" && (
+        <Suspense fallback={null}>
+          <ProjectDialog project={projectDialog} onClose={() => setProjectDialog(null)} />
+        </Suspense>
+      )}
       <NewCategoryDialog
         open={newCategory !== null}
         onOpenChange={(open) => !open && setNewCategory(null)}
@@ -1178,6 +1290,8 @@ function SidebarChannels({
   headProps,
   addEntries,
   pinned,
+  project,
+  unfiled = 0,
 }: {
   channels: Channel[];
   loading: boolean;
@@ -1193,6 +1307,13 @@ function SidebarChannels({
   addEntries: MenuEntry[];
   /** The channels pinned on top of "Canais" ("Fixar no topo"), in order. */
   pinned: readonly string[];
+  /**
+   * The sidebar's project (ADR 0171, addendum 2026-11-27): `channels` are its own, listed in "Canais" with no category
+   * sections; they drag within its category (none: they don't), and a dropped one stays in it.
+   */
+  project?: { categoryId: string | null } | null;
+  /** How many channels belong to no project: a quiet row to the projects' page, for who manages channels. */
+  unfiled?: number;
 }) {
   const { t } = useTranslation();
   const { org, me } = useOrg();
@@ -1210,7 +1331,9 @@ function SidebarChannels({
   const channels = all.filter((c) => !c.seenAsAdmin || path.endsWith(`/c/${c.id}`));
   const others = all.filter((c) => !channels.includes(c));
   const mayCreate = can(org, "create_channels");
+  // In a project with no category its channels (its main one) have no place to be dragged within.
   const mayChange = (c: Channel) => managesChannel(c, me.user.id, org);
+  const mayDrag = (c: Channel) => mayChange(c) && (!project || project.categoryId !== null);
   const [renaming, setRenaming] = useState<ChannelCategory | null>(null);
   const [moving, setMoving] = useState<Channel | null>(null);
   const drag = useRef<Dragging | null>(null);
@@ -1221,13 +1344,16 @@ function SidebarChannels({
   const known = new Set(list.map((c) => c.id));
   // A channel whose category isn't loaded yet (or is gone) shows with the ones with none. So nothing drags until
   // the categories load: a drop would take the channel out of its category.
-  const categoryOf = (c: Channel) => (c.categoryId && known.has(c.categoryId) ? c.categoryId : null);
+  const categoryOf = (c: Channel) =>
+    project ? project.categoryId : c.categoryId && known.has(c.categoryId) ? c.categoryId : null;
   const pinnedChannels = pinned.flatMap((id) => channels.filter((c) => c.id === id && c.isMember));
   const unpinned = channels.filter((c) => !pinnedChannels.includes(c));
-  const loose = unpinned.filter((c) => categoryOf(c) === null);
+  // A project's channels are all "Canais"' own: its category is the place they drag within.
+  const loose = project ? unpinned : unpinned.filter((c) => categoryOf(c) === null);
   const inCategory = (id: string) => unpinned.filter((c) => categoryOf(c) === id);
   // A category shows while it holds a channel I can see; who manages channels keeps the empty ones to drop channels in.
-  const shown = manages ? list : list.filter((c) => inCategory(c.id).length > 0);
+  // None in a project's sidebar.
+  const shown = project ? [] : manages ? list : list.filter((c) => inCategory(c.id).length > 0);
   const categoryIds = shown.map((c) => `${CATEGORY_KEY}${c.id}` as SectionId);
 
   // ── Dragging: a channel onto a channel (before/after) or a header (into); a header onto a header ──
@@ -1254,6 +1380,8 @@ function SidebarChannels({
   const overChannel = (e: DragEvent, c: Channel) => {
     const d = drag.current;
     if (d?.kind !== "channel") return;
+    // In a project, its main channel may sit outside its category: nothing lands beside it.
+    if (project && c.categoryId !== project.categoryId) return;
     if (d.id !== c.id) return over(e, `channel:${c.id}`, half(e));
     // Over its own row it lands nowhere: not at the end of the section around it.
     e.stopPropagation();
@@ -1265,7 +1393,8 @@ function SidebarChannels({
     if (d?.kind !== "channel") return;
     const dragged = channels.find((c) => c.id === d.id);
     const home = dragged && categoryOf(dragged);
-    if (home === undefined || key !== (home === null ? "loose" : `${CATEGORY_KEY}${home}`)) return over(e, key, "into");
+    if (home === undefined || key !== (home === null || project ? "loose" : `${CATEGORY_KEY}${home}`))
+      return over(e, key, "into");
     e.stopPropagation();
     if (mark) setMark(null);
   };
@@ -1291,7 +1420,8 @@ function SidebarChannels({
       if (before !== d.id) placeCategory.mutate({ categoryId: d.id, beforeCategoryId: before }, { onError: failed });
       return;
     }
-    if (m.key === "loose") return place.mutate({ channelId: d.id, categoryId: null }, { onError: failed });
+    if (m.key === "loose")
+      return place.mutate({ channelId: d.id, categoryId: project?.categoryId ?? null }, { onError: failed });
     if (m.key.startsWith(CATEGORY_KEY)) {
       const categoryId = m.key.slice(CATEGORY_KEY.length);
       if (!sections.isOpen(`${CATEGORY_KEY}${categoryId}` as SectionId))
@@ -1301,7 +1431,7 @@ function SidebarChannels({
     const target = channels.find((c) => `channel:${c.id}` === m.key);
     if (!target) return;
     const categoryId = categoryOf(target);
-    const siblings = categoryId ? inCategory(categoryId) : loose;
+    const siblings = categoryId && !project ? inCategory(categoryId) : loose;
     const i = siblings.findIndex((c) => c.id === target.id);
     const before = m.where === "before" ? target.id : (siblings[i + 1]?.id ?? null);
     const from = siblings.findIndex((c) => c.id === d.id);
@@ -1433,7 +1563,7 @@ function SidebarChannels({
           ? {}
           : {
               "data-drop": dropMark(`channel:${c.id}`),
-              draggable: categories.data !== undefined && mayChange(c),
+              draggable: categories.data !== undefined && mayDrag(c),
               onDragStart: (e: DragEvent) => startDrag(e, { kind: "channel", id: c.id }),
               onDragEnd: endDrag,
               onDragOver: (e: DragEvent) => overChannel(e, c),
@@ -1542,6 +1672,17 @@ function SidebarChannels({
               </MenuItem>
             ))}
           </Menu>
+        )}
+        {unfiled > 0 && (
+          <Link
+            to="/org/$orgId/projects"
+            params={{ orgId }}
+            className="sidebar__item sidebar__unfiled"
+            title={t("projects.switcher.unfiledHint")}
+          >
+            <Icon name="channel" className="sidebar__channel-icon" />
+            <span className="sidebar__item-label">{t("projects.switcher.unfiled", { count: unfiled })}</span>
+          </Link>
         )}
       </SidebarSection>
       {shown.map((category) => {
@@ -2480,41 +2621,61 @@ function PlanNearLimitItem() {
  * agents' access, skills and settings as far as the role allows, then the
  * other workspaces to switch to.
  */
-function WorkspaceMenu({ summary }: { summary: string | null }) {
+function WorkspaceMenu({ summary, compact = false }: { summary: string | null; compact?: boolean }) {
   const { t } = useTranslation();
   const { org } = useOrg();
   const dir = useDirectory(org.id);
   const place = useServerPlace();
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
+  const label = t("shell.workspaceMenuOf", { name: org.name });
+  // On top of the compact project column (ADR 0171, addendum 2026-12-01): its logo alone, its name in a tip on its right.
+  const button = compact ? (
+    <button
+      ref={trigger}
+      type="button"
+      className="sidebar__org-button sidebar__org-button--mark"
+      aria-haspopup="dialog"
+      aria-label={label}
+      onClick={() => setOpen(true)}
+    >
+      <OrgMark logo={org.logo} className="sidebar__org-mark" />
+    </button>
+  ) : null;
   return (
     <>
-      <button
-        ref={trigger}
-        type="button"
-        className="sidebar__org-button"
-        aria-haspopup="dialog"
-        aria-label={t("shell.workspaceMenuOf", { name: org.name })}
-        onClick={() => setOpen(true)}
-      >
-        <OrgMark logo={org.logo} className="sidebar__org-mark" />
-        <span className="sidebar__org-text">
-          <span className="sidebar__org-name">{org.name}</span>
-          {(place || summary) && (
-            <span className="sidebar__org-line">
-              {/* Where it lives, before its counts: the Cloud, this computer or one's own server. */}
-              {place && (
-                <span className="sidebar__org-where">
-                  <Icon name={SERVER_PLACE_ICON[place]} size={14} />
-                  {t(`hosting.badge.${place}`)}
-                </span>
-              )}
-              {summary && <span className="sidebar__org-meta">{summary}</span>}
-            </span>
-          )}
-        </span>
-        <Icon name="chevronDown" size={16} />
-      </button>
+      {button ? (
+        <Tip button side="right" look="ac-msg__tip project-rail__tip" tip={org.name}>
+          {button}
+        </Tip>
+      ) : (
+        <button
+          ref={trigger}
+          type="button"
+          className="sidebar__org-button"
+          aria-haspopup="dialog"
+          aria-label={label}
+          onClick={() => setOpen(true)}
+        >
+          <OrgMark logo={org.logo} className="sidebar__org-mark" />
+          <span className="sidebar__org-text">
+            <span className="sidebar__org-name">{org.name}</span>
+            {(place || summary) && (
+              <span className="sidebar__org-line">
+                {/* Where it lives, before its counts: the Cloud, this computer or one's own server. */}
+                {place && (
+                  <span className="sidebar__org-where">
+                    <Icon name={SERVER_PLACE_ICON[place]} size={14} />
+                    {t(`hosting.badge.${place}`)}
+                  </span>
+                )}
+                {summary && <span className="sidebar__org-meta">{summary}</span>}
+              </span>
+            )}
+          </span>
+          <Icon name="chevronDown" size={16} />
+        </button>
+      )}
       <MenuOverlay
         open={open}
         onOpenChange={setOpen}

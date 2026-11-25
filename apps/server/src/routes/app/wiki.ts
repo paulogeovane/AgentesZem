@@ -26,6 +26,7 @@ import {
   setWikiPageAudience,
   setWikiPageLock,
   setWikiPagePinned,
+  setWikiPageProject,
   setWikiPagesAgents,
   suggestWikiPages,
   topWikiReads,
@@ -101,6 +102,7 @@ const Summary = z
     }),
     agentEditorIds: AgentIds.nullable().openapi({ description: "Limited to these agents; null = every agent." }),
     audienceFolder: z.string().nullable().openapi({ description: "The folder whose audience it follows." }),
+    projectId: z.uuid().nullable().openapi({ description: "The task project whose wiki it is in; null = none." }),
     excerpt: z.string().openapi({ description: "The start of the text, plain." }),
     sourceType: z.string().nullable().openapi({ description: '"obsidian" for an imported page.' }),
     sourceName: z.string().nullable().openapi({ description: "An imported page: the vault's name." }),
@@ -186,6 +188,17 @@ const Title = z.string().trim().min(1).max(200);
 const Folder = z.string().max(200);
 const Tags = z.array(z.string().max(40)).max(20);
 const PageParams = OrgParams.extend({ slug: z.string().min(1).max(200) });
+/** `?project=`: a project's pages (its id), or `none` for the pages of no project; left out, every page. */
+const ProjectFilter = z
+  .union([z.uuid(), z.literal("none")])
+  .optional()
+  .openapi({ description: 'A project\'s pages (its id), or "none" for the pages of no project.' });
+const projectOf = (project: string | undefined) => (project === "none" ? null : project);
+const ProjectId = z
+  .uuid()
+  .nullable()
+  .optional()
+  .openapi({ description: "The task project whose wiki it goes in (null = none)." });
 const conflict = errorResponse("`version_conflict`: someone saved first; `slug_taken`: the name is in use");
 
 /**
@@ -217,6 +230,7 @@ export function wikiRoutes(deps: AppDeps) {
           folder: z.string().max(200).optional(),
           tag: z.string().max(40).optional(),
           q: z.string().max(200).optional(),
+          project: ProjectFilter,
           deleted: z
             .stringbool()
             .optional()
@@ -229,7 +243,12 @@ export function wikiRoutes(deps: AppDeps) {
     }),
     async (c) => {
       const { orgId } = c.req.valid("param");
-      return c.json({ pages: await listWikiPages(db, person(c.get("user").id), orgId, c.req.valid("query")) }, 200);
+      const { project, ...filters } = c.req.valid("query");
+      const pages = await listWikiPages(db, person(c.get("user").id), orgId, {
+        ...filters,
+        ...(project !== undefined ? { project: projectOf(project) } : {}),
+      });
+      return c.json({ pages }, 200);
     },
   );
 
@@ -240,7 +259,7 @@ export function wikiRoutes(deps: AppDeps) {
       tags,
       security,
       summary: "Folders and tags with counts, all pages and the latest ones (the sidebar)",
-      request: { params: OrgParams },
+      request: { params: OrgParams, query: z.object({ project: ProjectFilter }) },
       responses: {
         200: json(
           z.object({
@@ -253,7 +272,11 @@ export function wikiRoutes(deps: AppDeps) {
         ...errors,
       },
     }),
-    async (c) => c.json(await wikiTree(db, person(c.get("user").id), c.req.valid("param").orgId), 200),
+    async (c) => {
+      const { project } = c.req.valid("query");
+      const filters = project !== undefined ? { project: projectOf(project) } : {};
+      return c.json(await wikiTree(db, person(c.get("user").id), c.req.valid("param").orgId, filters), 200);
+    },
   );
 
   app.openapi(
@@ -371,6 +394,7 @@ export function wikiRoutes(deps: AppDeps) {
             audience: AudienceChoice.optional().openapi({
               description: "Who sees it, inside its folder's audience. Left out: its folder's, or everyone.",
             }),
+            projectId: ProjectId,
           }),
         ),
       },
@@ -392,7 +416,15 @@ export function wikiRoutes(deps: AppDeps) {
       request: {
         params: OrgParams,
         body: body(
-          z.object({ source: Source, title: Title.optional(), folder: Folder.optional(), tags: Tags.optional() }),
+          z.object({
+            source: Source,
+            title: Title.optional(),
+            folder: Folder.optional(),
+            tags: Tags.optional(),
+            projectId: ProjectId.openapi({
+              description: "The task project whose wiki it goes in (null = none). Left out: the message's channel's.",
+            }),
+          }),
         ),
       },
       responses: { 201: json(Page, "Created"), ...errors },
@@ -604,6 +636,23 @@ export function wikiRoutes(deps: AppDeps) {
     async (c) => {
       const { orgId, slug } = c.req.valid("param");
       return c.json(await setWikiPageAgentContext(wiki(), c.get("user").id, orgId, slug, c.req.valid("json").on), 200);
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: "post",
+      path: "/organizations/{orgId}/wiki/pages/{slug}/project",
+      tags,
+      security,
+      summary: "File a page under a task project's wiki, or under none (who edits the page may)",
+      request: { params: PageParams, body: body(z.object({ projectId: z.uuid().nullable() })) },
+      responses: { 200: json(Page), ...errors },
+    }),
+    async (c) => {
+      const { orgId, slug } = c.req.valid("param");
+      const { projectId } = c.req.valid("json");
+      return c.json(await setWikiPageProject(wiki(), person(c.get("user").id), orgId, slug, projectId), 200);
     },
   );
 

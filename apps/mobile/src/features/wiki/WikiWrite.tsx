@@ -71,7 +71,9 @@ type Sel = { start: number; end: number };
  * asks first. `slug` edits a page; `title` and `folder` write a new one (created on Salvar). The keyboard comes up
  * only when the person taps the text, a new page too: a screen never opens with it up.
  */
-export function WikiWriteScreen(props: { slug: string } | { title: string; folder: string; who?: string }) {
+export function WikiWriteScreen(
+  props: { slug: string } | { title: string; folder: string; who?: string | undefined; project?: string | undefined },
+) {
   const orgId = useOrgId();
   const slug = "slug" in props ? props.slug : null;
   const page = useWikiPage(orgId, slug);
@@ -84,6 +86,7 @@ export function WikiWriteScreen(props: { slug: string } | { title: string; folde
       title={"title" in props ? props.title : (page.data?.title ?? "")}
       folder={"folder" in props ? props.folder : (page.data?.folder ?? "")}
       audience={"who" in props && props.who ? { mode: "people", userIds: props.who.split(",") } : EVERYONE}
+      projectId={"project" in props ? (props.project ?? null) : null}
     />
   );
 }
@@ -105,11 +108,14 @@ function Writer({
   title,
   folder,
   audience,
+  projectId,
 }: {
   page: WikiPage | null;
   title: string;
   folder: string;
   audience: AudienceChoice;
+  /** A new page's project (null: none). */
+  projectId: string | null;
 }) {
   const { t } = useTranslation();
   const c = useColors();
@@ -237,7 +243,13 @@ function Writer({
       if (!page) {
         const created = await action.mutateAsync({
           type: "create",
-          input: { title: title.trim(), folder: cleanFolder(folder), body, audience },
+          input: {
+            title: title.trim(),
+            folder: cleanFolder(folder),
+            body,
+            audience,
+            ...(projectId ? { projectId } : {}),
+          },
         });
         done(created, true);
       } else {
@@ -468,9 +480,12 @@ function Writer({
 export function WikiNewSheet({
   title: initialTitle = "",
   folder: initialFolder = "",
+  project,
 }: {
   title?: string;
   folder?: string;
+  /** The project whose wiki it was opened from (ADR 0171, addendum 2026-11-27): the new page goes in it. */
+  project?: string | undefined;
 }) {
   const { t } = useTranslation();
   const c = useColors();
@@ -493,7 +508,10 @@ export function WikiNewSheet({
     if (existing) openWikiPage(existing.slug);
     else {
       const who = sees.choice.mode === "people" ? { who: sees.choice.userIds.join(",") } : {};
-      router.push({ pathname: "/wiki-write", params: { title: name, folder: cleanFolder(folder), ...who } });
+      router.push({
+        pathname: "/wiki-write",
+        params: { title: name, folder: cleanFolder(folder), ...who, ...(project ? { project } : {}) },
+      });
     }
   };
   const input = [styles.input, words, { color: c.ink }];

@@ -33,6 +33,8 @@ export async function createLiveFile(
     channelId?: string | null;
     threadId?: string | null;
     shared_drive?: boolean;
+    /** Its project in the Drive (null: none); left out, its conversation's (`projectOfPlace`). */
+    projectId?: string | null;
     init?: (doc: Y.Doc) => void;
     note?: string;
     /** The language its first sheet is named in (`Sheet 1`, `Planilha 1`); else the person's own (or the run's). */
@@ -59,6 +61,7 @@ export async function createLiveFile(
       title: input.title,
       channelId: toDrive ? null : (input.channelId ?? null),
       threadId: toDrive ? null : (input.threadId ?? null),
+      projectId: input.projectId,
       doc,
       note: input.note ?? null,
       pictures: input.pictures,

@@ -37,6 +37,7 @@
     "./sky/chart": "./src/sky/chart.ts",
     "./sky/accent": "./src/sky/accent.ts",
     "./sky/avatar": "./src/sky/avatar.ts",
+    "./sky/project-icon": "./src/sky/project-icon.ts",
     "./sky/wallpaper": "./src/sky/wallpaper.ts",
     "./sky/workspace": "./src/sky/workspace.ts",
     "./sky/team": "./src/sky/team.ts",

@@ -31,9 +31,11 @@ import { ActorAvatar } from "@/components/AgentAvatar";
 import { useAuthorName } from "@/components/artifacts/viewer-context";
 import { MenuEntries } from "@/components/DesktopMenus";
 import { useOrg } from "@/components/org-context";
+import { useProjectFilter } from "@/components/ProjectFilter";
 import type { MenuEntry } from "@/lib/context-menu";
 import { entityMenu } from "@/lib/entity-menu";
 import { useToast } from "@/lib/toast";
+import { DriveProjectDialog, type DriveProjectTarget } from "./DriveProject";
 
 /** The top level, in the move dialog's list (an OptionList value can't be null). */
 const TOP = "top";
@@ -246,7 +248,7 @@ interface Deleting {
 }
 
 type Naming =
-  | { kind: "new"; parentId: string | null }
+  | { kind: "new"; parentId: string | null; projectId?: string | null }
   | { kind: "folder"; folder: DriveFolder }
   | { kind: "file"; file: Artifact };
 
@@ -267,6 +269,9 @@ export function useFolderActions() {
   const [moving, setMoving] = useState<{ drag: DriveDrag; from: string | null | undefined } | null>(null);
   const [deleting, setDeleting] = useState<Deleting | null>(null);
   const [removing, setRemoving] = useState(false);
+  const [filing, setFiling] = useState<DriveProjectTarget | null>(null);
+  // The workspace's task projects (none in a personal one): "Projeto…" only where there are some.
+  const hasProjects = useProjectFilter(undefined).projects.length > 0;
   const failed = (e: unknown) => toast.show(errorText(t, e), "error");
   const nameOf = (id: string | null) => (id ? (all.find((f) => f.id === id)?.name ?? "") : t("drive.title"));
 
@@ -365,7 +370,11 @@ export function useFolderActions() {
           return;
         }
         try {
-          await arrange.createFolder.mutateAsync({ name, parentId: naming.parentId });
+          await arrange.createFolder.mutateAsync({
+            name,
+            parentId: naming.parentId,
+            ...(naming.projectId !== undefined ? { projectId: naming.projectId } : {}),
+          });
           setNaming(null);
         } catch {
           // The app's own handler said why; the dialog stays with what was typed.
@@ -377,6 +386,7 @@ export function useFolderActions() {
   const dialogs = (
     <>
       {nameDialog}
+      <DriveProjectDialog target={filing} onClose={() => setFiling(null)} />
       <MoveDialog
         drag={moving?.drag ?? null}
         from={moving?.from}
@@ -417,7 +427,12 @@ export function useFolderActions() {
     loaded: folders.isSuccess,
     dialogs,
     move,
-    newFolder: (parentId: string | null) => setNaming({ kind: "new", parentId }),
+    /** `projectId`: a new top-level folder's project (the one the Drive shows); left out, none. */
+    newFolder: (parentId: string | null, projectId?: string | null) =>
+      setNaming({ kind: "new", parentId, ...(parentId ? {} : { projectId }) }),
+    /** "Projeto…" where the workspace has projects: top-level items only (inside a folder, they follow it). */
+    hasProjects,
+    askProject: (target: DriveProjectTarget) => setFiling(target),
     renameFolder: (folder: DriveFolder) => setNaming({ kind: "folder", folder }),
     renameFile: (file: Artifact) => setNaming({ kind: "file", file }),
     askMove: (drag: DriveDrag, from: string | null | undefined) => setMoving({ drag, from }),
@@ -456,6 +471,17 @@ function folderEntries(
             icon: "move",
             run: () => actions.askMove({ files: [], folders: [folder.id] }, folder.parentId),
           },
+          ...(actions.hasProjects && !folder.parentId
+            ? ([
+                {
+                  kind: "item",
+                  id: "project",
+                  label: t("drive.project.menu"),
+                  icon: "layers",
+                  run: () => actions.askProject({ files: [], folders: [folder.id], current: folder.projectId ?? null }),
+                },
+              ] satisfies MenuEntry[])
+            : []),
           { kind: "separator" },
           {
             kind: "item",

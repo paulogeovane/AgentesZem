@@ -44,14 +44,14 @@ import { useTextLimit } from "@/hooks/useTextLimit";
 import { columnIdOf, columnsOf, PRIORITIES, splitCriteria, useColumnTitle } from "@/lib/issues";
 import { useToast } from "@/lib/toast";
 import { AssigneesField } from "./IssueAssignees";
-import { ProjectDialog } from "./IssueProjects";
+import { NO_TASK_CHANNEL, ProjectDialog, useTaskChannelOptions } from "./IssueProjects";
 
 /** Description + criteria back into the quick box's text ("-" lines are criteria there). */
 const joinCriteria = (description: string, criteria: string[]) =>
   [description.trim(), criteria.map((c) => `- ${c}`).join("\n")].filter(Boolean).join("\n\n");
 
 /**
- * "Nova tarefa". Quick by default: one box (title, text, files) with the project, who, priority, due date and column as
+ * "Nova tarefa". Quick by default: one box (title, text, files) with the project, channel, who, priority, due date and column as
  * small buttons; "Abrir o formulário completo" grows it into the task's own layout (the same buttons under the title,
  * description, criteria as a list, the attachments grid), keeping what was typed. A print pastes (⌘V) anywhere in
  * it, files drop anywhere on it; they go to the Drive at once and are linked to the task when it's created.
@@ -78,7 +78,13 @@ export function NewIssueDialog({
   const todoColumns = columnsOf(columns, "todo");
   const [column, setColumn] = useState<string | null>(null);
   const [openedWith, setOpenedWith] = useState<string | null | undefined>(undefined);
-  const [project, setProject] = useState<string | null>(null);
+  const [project, setProjectId] = useState<string | null>(null);
+  // Its channel as picked; undefined: its project's main channel, following the project.
+  const [channel, setChannel] = useState<string | null | undefined>(undefined);
+  const setProject = (id: string | null) => {
+    setProjectId(id);
+    setChannel(undefined);
+  };
   const [newProject, setNewProject] = useState(false);
   if (open && openedWith !== columnId) {
     setOpenedWith(columnId);
@@ -89,6 +95,10 @@ export function NewIssueDialog({
   const chosenColumn = todoColumns.find((c) => c.id === column) ?? todoColumns[0];
   const projects = pickableProjects(useIssueProjects(org.id).data?.projects ?? []);
   const chosenProject = projects.find((p) => p.id === project) ?? null;
+  const channelOptions = useTaskChannelOptions(chosenProject?.id, chosenProject?.workChannelId);
+  const chosenChannel =
+    channelOptions.find((o) => o.value === (channel === undefined ? chosenProject?.workChannelId : channel)) ?? null;
+  const chosenChannelId = chosenChannel && chosenChannel.value !== NO_TASK_CHANNEL ? chosenChannel.value : null;
   const actors = useActors();
   const action = useIssueAction(org.id);
   const start = useStartAgentOnTask(org.id);
@@ -191,6 +201,7 @@ export function NewIssueDialog({
           priority,
           dueDate: due,
           ...(chosenProject ? { projectId: chosenProject.id } : {}),
+          ...(chosenChannelId || channel !== undefined ? { workChannelId: chosenChannelId } : {}),
           audience,
           ...(files.attached.length ? { attachmentIds: files.attached.map((f) => f.id) } : {}),
         },
@@ -273,6 +284,33 @@ export function NewIssueDialog({
         <MenuItem icon="plus" onSelect={() => setNewProject(true)}>
           {t("issues.projects.new")}
         </MenuItem>
+      </Menu>
+      <Menu
+        label={t("issues.taskChannel.label")}
+        trigger={
+          <Button
+            size="sm"
+            icon="channel"
+            aria-label={
+              chosenChannelId
+                ? `${t("issues.taskChannel.label")}: ${chosenChannel?.label}`
+                : t("issues.taskChannel.label")
+            }
+          >
+            {chosenChannelId ? chosenChannel?.label : t("issues.taskChannel.label")}
+          </Button>
+        }
+      >
+        {channelOptions.map((o) => (
+          <MenuCheckboxItem
+            key={o.value}
+            closes
+            checked={o.value === (chosenChannelId ?? NO_TASK_CHANNEL)}
+            onCheckedChange={() => setChannel(o.value === NO_TASK_CHANNEL ? null : o.value)}
+          >
+            {o.label}
+          </MenuCheckboxItem>
+        ))}
       </Menu>
       <AssigneesField value={assignees} onChange={setAssignees} />
       <Menu

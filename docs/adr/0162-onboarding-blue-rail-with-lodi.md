@@ -259,3 +259,14 @@ and the wide window's stage.
 - **The phone's step bar keeps its height.** Its row is `max-content`: an `auto` row let a tall step squeeze the bar,
   whose overflow is hidden, under its own items.
 
+## Amended 2026-11-26: the template team starts the workspace's first project
+
+Projects are the workspace's unit (ADR 0171, addendum 2026-11-26). When the team step makes a business template's team
+(`useTeamTemplate`) in a workspace with no project yet, it also makes its first project: named like the workspace (the
+template's name if the workspace has none), with its sidebar category when the person manages channels (the workspace's
+maker does), #general as its main channel and moved into it with the channels the template just made. Its team is
+whoever is in those channels: the template's agents and the person, and everyone in #general. The team still says hi in
+#general. A project that can't be made (a name taken, no right to arrange the sidebar) leaves the team as it is: the
+onboarding never fails for it. A personal template makes none (its agents live in their DMs, ADR 0159), and no plan
+step or billing logic changes. The right hand's card gains no "Crie um projeto" row: the first project is already
+there, and the card's rows are confirmed on the server for the phone too.

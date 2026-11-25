@@ -96,6 +96,11 @@
 .team-table__menu {
   width: 1%;
 }
+/* Configurações › Agentes: each row's DM and settings, side by side at its end. */
+.team-table__acts {
+  width: 1%;
+  white-space: nowrap;
+}
 /* Its rows are MediaRows (the kit's `.ac-mediarow`): Restaurar and Apagar go under the name by the card's width. */
 .team-archived {
   gap: 0;

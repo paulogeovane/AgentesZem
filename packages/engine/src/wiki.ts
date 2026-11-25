@@ -24,6 +24,7 @@ import { requireChannelAccess } from "./channels";
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from "./errors";
 import { publishOrgEvent } from "./events";
 import { cutText } from "./format";
+import { projectOfChannel } from "./issue-projects";
 import { getMessage } from "./messages";
 import { can, type Membership, requireActiveMembership } from "./organizations";
 import { maySql } from "./permissions";
@@ -61,6 +62,7 @@ const {
   channels,
   channelMembers,
   issues,
+  issueProjects,
 } = schema;
 
 type PageRow = typeof wikiPages.$inferSelect;
@@ -129,6 +131,8 @@ export interface WikiPageSummary {
   agentEditorIds: string[] | null;
   /** The folder whose audience it follows; null = its own, or open. */
   audienceFolder: string | null;
+  /** The task project it belongs to (ADR 0171, addendum 2026-11-27); null = none. */
+  projectId: string | null;
   /** The start of the text, plain (no markdown), for cards. */
   excerpt: string;
   /** Where it came from: `obsidian` for an imported page, `message` for "Save to wiki". */
@@ -614,6 +618,7 @@ async function summaries(db: Executor, rows: PageRow[]): Promise<WikiPageSummary
     editors: r.editorsLimited ? { roleIds: r.editorRoleIds, userIds: r.editorUserIds } : null,
     agentEditorIds: r.agentEditorsLimited ? r.agentEditorIds : null,
     audienceFolder: r.audienceFolder,
+    projectId: r.projectId,
     excerpt: plainExcerpt(r.body, r.title),
     sourceType: r.source?.type ?? null,
     sourceName: r.source?.type === "message" ? null : (r.source?.id ?? null),
@@ -1031,6 +1036,31 @@ export interface WikiPageInput {
   source?: { type: string; id: string; channelId?: string } | null;
   /** Who sees it (ADR 0151), inside its folder's audience; left out, its folder's or everyone. */
   audience?: Audience;
+  /**
+   * Its project (ADR 0171, addendum 2026-11-27); null = none. Left out: an agent's page takes the project of the
+   * conversation it writes from (`projectOfChannel`), a person's none.
+   */
+  projectId?: string | null;
+}
+
+/** A project of the org a page may be filed under: an archived one takes no new page. */
+async function wikiProject(db: Executor, orgId: string, projectId: string) {
+  const [project] = UUID.test(projectId)
+    ? await db
+        .select({ id: issueProjects.id, archivedAt: issueProjects.archivedAt })
+        .from(issueProjects)
+        .where(and(eq(issueProjects.id, projectId), eq(issueProjects.orgId, orgId)))
+    : [];
+  if (!project) throw new ValidationError("That project does not exist", "wiki.project_not_found");
+  if (project.archivedAt) throw new ValidationError("That project is archived", "wiki.project_archived");
+  return project.id;
+}
+
+/** The project a new page goes to: the one asked for, else the agent's conversation's. */
+async function projectForNewPage(db: Database, actor: WikiActor, orgId: string, wanted: string | null | undefined) {
+  if (wanted !== undefined) return wanted === null ? null : wikiProject(db, orgId, wanted);
+  if (actor.type !== "agent" || !actor.channelId) return null;
+  return (await projectOfChannel(db, orgId, actor.channelId))?.id ?? null;
 }
 
 /** The columns for an audience chosen at creation: whoever writes or asks stays in it. */
@@ -1063,6 +1093,7 @@ export async function createWikiPage(
   const leafTitle =
     input.folder === undefined ? cleanTitle(title.split("/").pop() ?? title) : cleanTitle(keepSlashes(title));
   const author = authorCols(actor);
+  const projectId = await projectForNewPage(db, actor, orgId, input.projectId);
   const row = await db.transaction(async (tx) => {
     const wanted = wikiSlug(leafTitle);
     if (!wanted) throw new ValidationError("The title needs letters or numbers", "wiki.title_empty_slug");
@@ -1091,6 +1122,7 @@ export async function createWikiPage(
         tags: cleanTags(input.tags) ?? [],
         ...(await placement(tx, orgId, folder, await chosenCols(tx, actor, orgId, input.audience))),
         source: input.source ?? null,
+        projectId,
         createdByType: author.type,
         createdById: author.id,
         updatedByType: author.type,
@@ -2020,6 +2052,40 @@ export async function setWikiPagePinned(deps: WikiDeps, userId: string, orgId: s
   return view;
 }
 
+/**
+ * Files a page under a project, or under none (ADR 0171, addendum 2026-11-27). Who edits the page may; it is no new
+ * version (who sees and edits it is unchanged).
+ */
+export async function setWikiPageProject(
+  deps: WikiDeps,
+  actor: WikiActor,
+  orgId: string,
+  ref: string,
+  projectId: string | null,
+) {
+  const { db } = deps;
+  const page = await findPage(db, actor, orgId, ref);
+  await requireWriter(db, actor, orgId, page);
+  const next = projectId === null ? null : await wikiProject(db, orgId, projectId);
+  if (next === page.projectId) return detail(db, actor, page);
+  const [row] = await db
+    .update(wikiPages)
+    .set({ projectId: next })
+    .where(and(eq(wikiPages.id, page.id), isNull(wikiPages.deletedAt)))
+    .returning();
+  if (!row) throw new NotFoundError("Page not found", "wiki.page_not_found");
+  await recordAudit(db, {
+    orgId,
+    actor: auditActor(actor),
+    action: "wiki.page_project",
+    target: { type: "wiki_page", id: page.id },
+    details: { slug: page.slug, from: page.projectId, to: next },
+  });
+  const view = await detail(db, actor, row);
+  await announce(deps, orgId, view, "updated");
+  return view;
+}
+
 /** People who may choose who sees a page or a folder. */
 async function requireAudienceChooser(db: Database, userId: string, orgId: string) {
   const membership = await requireActiveMembership(db, userId, orgId);
@@ -2386,6 +2452,8 @@ export async function listWikiPages(
     q?: string;
     deleted?: boolean;
     updatedSince?: Date;
+    /** A project's pages (its id), or the pages of none (null); left out, every page. */
+    project?: string | null;
     offset?: number;
     limit?: number;
   } = {},
@@ -2406,6 +2474,7 @@ export async function listWikiPages(
         filters.tag ? sql`${filters.tag.trim().replace(/^#/, "").toLowerCase()} = any(${wikiPages.tags})` : undefined,
         q ? sql`${wikiPages.title} ilike ${`%${q.replace(/[%_\\]/g, "\\$&")}%`}` : undefined,
         filters.updatedSince ? gte(wikiPages.updatedAt, filters.updatedSince) : undefined,
+        projectFilter(filters.project),
         visibleTo(actor),
       ),
     )
@@ -2415,9 +2484,24 @@ export async function listWikiPages(
   return summaries(db, rows);
 }
 
-/** Folders and tags with counts, plus the latest pages (the sidebar). */
-export async function wikiTree(db: Database, actor: WikiActor, orgId: string) {
-  const pages = await listWikiPages(db, actor, orgId);
+/** `project` as a condition: undefined, every page; null, the ones of no project; an id, that project's. */
+const projectFilter = (project: string | null | undefined) =>
+  project === undefined
+    ? undefined
+    : project === null
+      ? isNull(wikiPages.projectId)
+      : UUID.test(project)
+        ? eq(wikiPages.projectId, project)
+        : sql`false`;
+
+/** Folders and tags with counts, plus the latest pages (the sidebar); `project` as `listWikiPages` takes it. */
+export async function wikiTree(
+  db: Database,
+  actor: WikiActor,
+  orgId: string,
+  filters: { project?: string | null } = {},
+) {
+  const pages = await listWikiPages(db, actor, orgId, filters);
   const folders = new Map<string, number>();
   const tags = new Map<string, number>();
   for (const p of pages) {
@@ -2670,9 +2754,21 @@ export async function wikiGraph(db: Database, actor: WikiActor, orgId: string) {
 }
 
 /** Wiki search: hybrid search when available, else title and body words. */
-export async function searchWiki(deps: WikiDeps, actor: WikiActor, orgId: string, text: string, limit = 8) {
+export async function searchWiki(
+  deps: WikiDeps,
+  actor: WikiActor,
+  orgId: string,
+  text: string,
+  limit = 8,
+  filters: { project?: string | null } = {},
+) {
   await requireReader(deps.db, actor, orgId);
-  return searchPages(deps, actor, orgId, text, limit);
+  if (filters.project === undefined) return searchPages(deps, actor, orgId, text, limit);
+  // The index knows no projects: ask it for more and keep the project's.
+  const rows = await searchPages(deps, actor, orgId, text, Math.min(limit * 5, 100));
+  return rows
+    .filter((r) => (filters.project === null ? r.projectId === null : r.projectId === filters.project))
+    .slice(0, limit);
 }
 
 /**
@@ -2796,9 +2892,14 @@ export async function createPageFromSource(
   deps: WikiDeps,
   userId: string,
   orgId: string,
-  input: { source: WikiSaveSource; title?: string; folder?: string; tags?: string[] },
+  input: { source: WikiSaveSource; title?: string; folder?: string; tags?: string[]; projectId?: string | null },
 ) {
   const block = await sourceBlock(deps, userId, orgId, input.source);
+  // Left out, the page goes to the project of the channel the message is in (ADR 0171, addendum 2026-11-27).
+  const projectId =
+    input.projectId !== undefined
+      ? input.projectId
+      : ((await projectOfChannel(deps.db, orgId, input.source.channelId))?.id ?? null);
   return createWikiPage(
     deps,
     { type: "person", userId },
@@ -2809,6 +2910,7 @@ export async function createPageFromSource(
       folder: input.folder,
       tags: input.tags,
       source: block.source,
+      projectId,
       note: "created from a message",
     },
     { allowDuplicate: true },
@@ -2928,15 +3030,32 @@ export async function wikiPageHeld(db: Database, actor: WikiActor, orgId: string
 }
 
 /** `searchWiki` for a run: what it may read, and whether the best match is kept from this conversation only. */
-export async function searchWikiForRun(deps: WikiDeps, actor: WikiActor, orgId: string, text: string, limit = 8) {
-  const hits = await searchWiki(deps, withoutConversation(actor), orgId, text, limit);
+export async function searchWikiForRun(
+  deps: WikiDeps,
+  actor: WikiActor,
+  orgId: string,
+  text: string,
+  limit = 8,
+  filters: { project?: string | null } = {},
+) {
+  const hits = await searchWiki(deps, withoutConversation(actor), orgId, text, limit, filters);
   const seen = await visibleIds(
     deps.db,
     actor,
     hits.map((p) => p.id),
   );
   const best = hits[0];
-  return { pages: hits.filter((p) => seen.has(p.id)), held: Boolean(best && !seen.has(best.id)) };
+  const pages = hits.filter((p) => seen.has(p.id));
+  // Searching everything from a project's conversation: that project's pages first, the rest still after them
+  // (ADR 0171, addendum 2026-11-27). Only the order changes.
+  const here =
+    filters.project === undefined && actor.type === "agent" && actor.channelId && pages.some((p) => p.projectId)
+      ? await projectOfChannel(deps.db, orgId, actor.channelId)
+      : null;
+  const ordered = here
+    ? [...pages.filter((p) => p.projectId === here.id), ...pages.filter((p) => p.projectId !== here.id)]
+    : pages;
+  return { pages: ordered, held: Boolean(best && !seen.has(best.id)) };
 }
 
 /** What a search over everything hands an agent: wiki hits only for pages this run may read. */

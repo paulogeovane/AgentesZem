@@ -12,6 +12,7 @@ import {
 } from "@agenteschat/client";
 import { capitalize, relativeTime } from "@agenteschat/client/lib/format";
 import { can } from "@agenteschat/client/lib/permissions";
+import { itemsOfProject, projectOfNew } from "@agenteschat/client/lib/projects";
 import { titleOfSlug, toggleTask, wikiImportOf } from "@agenteschat/client/lib/wiki";
 import { type DiffLine, diffLines } from "@agenteschat/ui/diff";
 import { useQueryClient } from "@tanstack/react-query";
@@ -60,6 +61,7 @@ import { Note } from "../ai/parts";
 import { Constellation, StarCard } from "../constellation/Constellation";
 import { aroundStar, linkCount, linksOutOf, mostLinked, pagesMap, strongest } from "../constellation/logic";
 import { chatHref } from "../links/logic";
+import { ProjectFilterChip, useProjectFilter } from "../projects/ProjectFilterChip";
 import { useFailed } from "../routines/hooks";
 import { chooseAction, NEXT_FIELD, SettingsPage } from "../settings/parts";
 import { Face } from "../shared/Face";
@@ -83,10 +85,10 @@ import { WikiDoc } from "./WikiDoc";
 /** Opens a page of the wiki (its slug in the path, encoded: a slug may carry its folder). */
 export const openWikiPage = (slug: string) => router.push(`/wiki/${encodeURIComponent(slug)}`);
 /** "Nova página" (a short sheet), with a title already (a link to a page that doesn't exist yet) or a folder. */
-export const newWikiPage = (params: { title?: string; folder?: string } = {}) =>
+export const newWikiPage = (params: { title?: string; folder?: string; project?: string } = {}) =>
   router.push({ pathname: "/wiki-new", params });
 /** Writing a page: an existing one by slug, or a new one with its title and folder. */
-export const writeWikiPage = (params: { slug: string } | { title: string; folder: string }) =>
+export const writeWikiPage = (params: { slug: string } | { title: string; folder: string; project?: string }) =>
   router.push({ pathname: "/wiki-write", params });
 
 /** The whole graph of the wiki, as the web's "Grafo". */
@@ -137,7 +139,11 @@ export function WikiScreen({ folder = "" }: { folder?: string }) {
   };
   const [q, setQ] = useState("");
   const search = useDeferredValue(q.trim());
-  const pages = useMemo(() => tree.data ?? [], [tree.data]);
+  // The project's wiki (ADR 0171, addendum 2026-11-27): the pages filed under the project the app shows, else every
+  // page; its chip reaches every page, the ones of no project and the other projects'.
+  const [project, setProject] = useProjectFilter();
+  const allPages = useMemo(() => tree.data ?? [], [tree.data]);
+  const pages = useMemo(() => itemsOfProject(allPages, project), [allPages, project]);
   const home = useMemo(() => wikiHome(pages, folder), [pages, folder]);
   const found = useMemo(
     () => searchWiki(folder ? pages.filter((p) => inFolder(p, folder)) : pages, search),
@@ -301,7 +307,11 @@ export function WikiScreen({ folder = "" }: { folder?: string }) {
                       icon: "plus" as const,
                       sf: "plus" as const,
                       label: t("wiki.newPage"),
-                      onPress: () => newWikiPage(folder ? { folder } : {}),
+                      onPress: () =>
+                        newWikiPage({
+                          ...(folder ? { folder } : {}),
+                          ...(projectOfNew(project) ? { project: projectOfNew(project) ?? "" } : {}),
+                        }),
                     },
                   ]
                 : []),
@@ -332,7 +342,20 @@ export function WikiScreen({ folder = "" }: { folder?: string }) {
       {/* Loading: the rows' own shape; failed: what happened and the way to ask again. */}
       {tree.isLoading ? <SkeletonList rows={5} /> : null}
       {tree.isError && !tree.data ? <LoadFailed onRetry={() => void tree.refetch()} /> : null}
-      {tree.isSuccess && pages.length === 0 ? (
+      <ProjectFilterChip
+        value={project}
+        onChange={setProject}
+        allLabel={t("wiki.project.all")}
+        noneLabel={t("wiki.project.none")}
+      />
+      {tree.isSuccess && allPages.length > 0 && pages.length === 0 && !search ? (
+        <EmptyState
+          size="inline"
+          title={t("mobile.projects.wikiEmpty")}
+          action={<Button variant="secondary" size="sm" label={t("wiki.project.all")} onPress={() => setProject("")} />}
+        />
+      ) : null}
+      {tree.isSuccess && allPages.length === 0 ? (
         <FirstUse
           place="wiki"
           size="panel"

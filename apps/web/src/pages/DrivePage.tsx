@@ -57,6 +57,7 @@ import { NewFileMenu } from "@/components/live/NewFile";
 import { cachedKind, openLivePage } from "@/components/live/open";
 import { COMPACT_QUERY } from "@/components/NavDrawer";
 import { useOrg } from "@/components/org-context";
+import { NO_PROJECT, ProjectFilterPicker, type ProjectFilterValue, useProjectFilter } from "@/components/ProjectFilter";
 import { SelectionBar } from "@/components/SelectionBar";
 import { useFileDrop } from "@/hooks/useFileDrop";
 import { useRightHandLook } from "@/hooks/useRightHandLook";
@@ -77,17 +78,24 @@ const layerOpen = () => Boolean(document.querySelector('[role="menu"], [role="li
  * Drive: everything the viewer can see, as a
  * grid of real previews (or a list), with quick filters, grouping, a details
  * panel, multi-select with a floating bar, drop to upload and the trash. Folders: the one shown (`folder`, null =
- * the top level) lists its folders and files; a search or a filter looks through the whole Drive.
+ * the top level) lists its folders and files; a search or a filter looks through the whole Drive. `project` (ADR 0171,
+ * addendum 2026-11-28) shows a task project's Drive: its top-level folders and files, and only its files in a search;
+ * a folder shows what is in it, which follows the folder.
  */
 export function DrivePage({
   open,
   folder = null,
   onFolder = () => undefined,
+  project,
+  onProject = () => undefined,
 }: {
   /** `at`: a picture's, a video's or a PDF's comment to open the viewer at (ADR 0208). */
   open?: { id: string; version?: number; at?: string };
   folder?: string | null;
   onFolder?: (id: string | null) => void;
+  /** A project's id, `none` for the items of no project, absent for the whole Drive. */
+  project?: ProjectFilterValue;
+  onProject?: (next: ProjectFilterValue) => void;
 }) {
   const { t } = useTranslation();
   const { org } = useOrg();
@@ -131,6 +139,12 @@ export function DrivePage({
   const [uploadsHidden, setUploadsHidden] = useState(false);
 
   const search = useDeferredValue(q.trim());
+  // The project shown, and where new things go: in it at the top level (none for "Sem projeto"); left out for the
+  // whole Drive, so the server decides as before.
+  const shownProject = useProjectFilter(project).project;
+  const projectOfNew = project === undefined ? undefined : project === NO_PROJECT ? null : project;
+  const ofProject = (id: string | null | undefined) =>
+    project === undefined || (project === NO_PROJECT ? !id : id === project);
   const filtered = Boolean(search) || kinds.length > 0 || channelIds.length > 0 || authors.length > 0 || who !== "all";
   const arrange = useFolderActions();
   // Every filter and the order go to the server, so each looks at all the files, not the pages loaded.
@@ -138,6 +152,8 @@ export function DrivePage({
     const f: ArtifactFilters = {};
     // Browsing shows one folder; a search or a filter looks through the whole Drive, as Google Drive's does.
     if (!filtered) f.folderId = folder;
+    // Inside a folder, everything in it: it follows the folder's project.
+    if (projectOfNew !== undefined && (filtered || !folder)) f.projectId = projectOfNew;
     if (search) f.q = search;
     if (kinds.length > 0) f.kinds = kinds;
     if (channelIds.length > 0) f.channelIds = channelIds;
@@ -149,7 +165,7 @@ export function DrivePage({
     if (who !== "all") f.who = who;
     if (sort !== "recent") f.sort = sort;
     return f;
-  }, [search, kinds, channelIds, authors, who, sort, filtered, folder]);
+  }, [search, kinds, channelIds, authors, who, sort, filtered, folder, projectOfNew]);
   const list = useArtifacts(org.id, filters);
 
   const remover = useDeleteArtifact((ids) => {
@@ -163,7 +179,10 @@ export function DrivePage({
   );
   const upload = (files: File[]) => {
     setUploadsHidden(false);
-    void uploader.upload(files, { folderId: folder });
+    void uploader.upload(files, {
+      folderId: folder,
+      ...(!folder && projectOfNew !== undefined ? { projectId: projectOfNew } : {}),
+    });
   };
 
   // A folder that's gone (deleted, or a stale link): back to the top level.
@@ -175,9 +194,9 @@ export function DrivePage({
   const needle = search.toLocaleLowerCase();
   const subfolders = filtered
     ? needle && kinds.length === 0 && channelIds.length === 0 && authors.length === 0 && who === "all"
-      ? arrange.folders.filter((f) => f.name.toLocaleLowerCase().includes(needle))
+      ? arrange.folders.filter((f) => f.name.toLocaleLowerCase().includes(needle) && ofProject(f.projectId))
       : []
-    : (folderChildren(arrange.folders).get(folder ?? "") ?? []);
+    : (folderChildren(arrange.folders).get(folder ?? "") ?? []).filter((f) => folder || ofProject(f.projectId));
   const openFolder = (id: string | null) => {
     clearSelection();
     onFolder(id);
@@ -387,7 +406,19 @@ export function DrivePage({
             : []),
         ]
       : null;
-  const newFolderHere = () => arrange.newFolder(folder);
+  const newFolderHere = () => arrange.newFolder(folder, projectOfNew);
+  /** Top-level items alone take a project (inside a folder they follow it). */
+  const fileable = arrange.hasProjects && uploads;
+  const pickedTopLevel =
+    fileable && pickedCount > 0 && picked.every((a) => !a.folderId) && pickedFolders.every((f) => !f.parentId);
+  const fileSelection = () => {
+    const at = new Set([...picked.map((a) => a.projectId ?? null), ...pickedFolders.map((f) => f.projectId ?? null)]);
+    arrange.askProject({
+      files: picked.map((a) => a.id),
+      folders: pickedFolders.map((f) => f.id),
+      current: at.size === 1 ? ([...at][0] ?? null) : null,
+    });
+  };
   const filePicker = useFilePicker({ label: t("files.upload"), onFiles: upload, multiple: true });
   /** Right click or the menu key on the Drive's empty space: what makes something here. */
   const pageMenu = entityMenu((): MenuEntry[] =>
@@ -418,6 +449,12 @@ export function DrivePage({
       ? {
           onRename: arrange.renameFile,
           onMove: (x: Artifact) => arrange.askMove(dragOf("file", x.id), x.folderId ?? null),
+          ...(fileable
+            ? {
+                onProject: (x: Artifact) =>
+                  arrange.askProject({ files: [x.id], folders: [], current: x.projectId ?? null }),
+              }
+            : {}),
           dragging: (x: Artifact) => dragOf("file", x.id),
         }
       : {}),
@@ -499,7 +536,12 @@ export function DrivePage({
       {filePicker.input}
       <div className="drive__main">
         <PageHeader
-          title={trashOpen ? t("artifacts.trashTitle") : (here?.name ?? t("drive.title"))}
+          title={
+            trashOpen
+              ? t("artifacts.trashTitle")
+              : (here?.name ??
+                (shownProject ? t("drive.project.titleOf", { name: shownProject.name }) : t("drive.title")))
+          }
           meta={trashOpen ? t("artifacts.trashHint") : here ? undefined : t("drive.subtitle")}
           lead={
             trashOpen ? (
@@ -540,7 +582,7 @@ export function DrivePage({
                 {uploads && !(list.isSuccess && rows.length === 0 && subfolders.length === 0 && !filtered) && (
                   <>
                     {/* A folder or a live file (ADR 0196 §9); Upload stays the one primary. */}
-                    <NewFileMenu iconOnly={phone} onNewFolder={newFolderHere} />
+                    <NewFileMenu iconOnly={phone} onNewFolder={newFolderHere} projectId={projectOfNew} />
                     <UploadButton
                       size="md"
                       label={t("files.upload")}
@@ -600,6 +642,7 @@ export function DrivePage({
                 />
               }
             >
+              <ProjectFilterPicker withNone value={project} onChange={onProject} />
               <DriveFilters
                 who={who}
                 onWho={setWho}
@@ -648,7 +691,7 @@ export function DrivePage({
                         multiple
                         onFiles={upload}
                       />
-                      <NewFileMenu align="start" onNewFolder={newFolderHere} />
+                      <NewFileMenu align="start" onNewFolder={newFolderHere} projectId={projectOfNew} />
                     </>
                   )
                 }
@@ -672,7 +715,7 @@ export function DrivePage({
                         onFiles={upload}
                         variant="primary"
                       />
-                      <NewFileMenu align="start" onNewFolder={newFolderHere} />
+                      <NewFileMenu align="start" onNewFolder={newFolderHere} projectId={projectOfNew} />
                     </>
                   )
                 }
@@ -793,6 +836,11 @@ export function DrivePage({
                 {uploads && (
                   <Button size="sm" variant="ghost" icon="move" onClick={moveSelection}>
                     <span className="drive-selbar__label">{t("drive.move")}</span>
+                  </Button>
+                )}
+                {pickedTopLevel && (
+                  <Button size="sm" variant="ghost" icon="layers" onClick={fileSelection}>
+                    <span className="drive-selbar__label">{t("drive.project.field")}</span>
                   </Button>
                 )}
                 {canDeleteSelection && (

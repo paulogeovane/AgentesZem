@@ -1733,3 +1733,45 @@ html:not([data-pointer]) .wiki-graph__node:focus-visible {
     transition: none;
   }
 }
+
+/* A task project's wiki (ADR 0171, addendum 2026-11-27): the side column's picker and a page's chip on its bar. */
+.wiki-nav__project {
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.wiki-nav__project-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
+  white-space: nowrap;
+}
+.wiki-project-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: none;
+  font: inherit;
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wiki-project-chip--edit {
+  cursor: pointer;
+}
+.wiki-project-chip--edit:hover,
+.wiki-project-chip--edit:focus-visible {
+  color: var(--ink);
+  background: var(--plate);
+}

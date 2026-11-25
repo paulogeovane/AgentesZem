@@ -1128,7 +1128,7 @@ export async function buildRunContext(
   const taskHere = root ? taskConversationOf(root.meta) : null;
   const workIssueId = issueWork && issueWork.agentId === agent.id ? issueWork.issueId : null;
   const taskAsked = taskHere ? await assignedTo(db, run.orgId, taskHere.issueId, agent.id) : false;
-  // A done task's completion report in its project's channel (ADR 0171): the task and its conversation.
+  // A done task's completion report in its channel (the task's, else its project's main one) (ADR 0171): the task and its conversation.
   const completion = root && channel.kind === "channel" ? issueCompletionOf(root.meta) : null;
   const issueBrief = completion
     ? completion.agentId === agent.id

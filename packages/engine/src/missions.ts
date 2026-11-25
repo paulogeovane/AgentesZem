@@ -74,6 +74,7 @@ import { recordTaskFinished } from "./operator-events";
 import { can, type Membership, requirePermission } from "./organizations";
 import { enqueue } from "./outbox";
 import { maySql } from "./permissions";
+import { inProjectSql } from "./project-scope";
 import { runnerUpdateWay } from "./runner-update";
 import type { SearchDeps } from "./search";
 import { autoThreadTitle, createThreadFromRange } from "./threads";
@@ -878,6 +879,8 @@ export interface ListMissionsInput {
   agentId?: string;
   /** Words of the title or the goal. */
   q?: string;
+  /** One project's missions: the ones whose home channel is the project's (`inProjectSql`; DMs are none's). */
+  projectId?: string;
   limit?: number;
 }
 
@@ -915,6 +918,12 @@ function missionScope(userId: string, orgId: string, input: ListMissionsInput) {
         and ${maySql(sql`${orgId}::uuid`, sql`${userId}::text`, "administrator")}))
     ${channelId ? sql`and m.channel_id = ${channelId}::uuid` : sql``}
     ${agentId ? sql`and m.agent_id = ${agentId}::uuid` : sql``}
+    ${
+      input.projectId
+        ? sql`and exists (select 1 from ${schema.channels} pc where pc.id = m.channel_id
+          and ${inProjectSql(orgId, input.projectId, sql`pc.id`, sql`pc.category_id`)})`
+        : sql``
+    }
     ${like ? sql`and (m.title ilike ${like} or m.goal ilike ${like})` : sql``}`;
 }
 

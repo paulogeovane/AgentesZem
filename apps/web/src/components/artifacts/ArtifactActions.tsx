@@ -211,7 +211,7 @@ export function useArtifactEntries() {
   };
   const build = (
     artifact: Artifact,
-    { onOpen, onVersions, onDelete, download, onRename, onMove }: ArtifactMenuOptions,
+    { onOpen, onVersions, onDelete, download, onRename, onMove, onProject }: ArtifactMenuOptions,
   ): MenuEntry[] => [
     ...(onOpen
       ? ([
@@ -248,6 +248,11 @@ export function useArtifactEntries() {
     ...(onMove
       ? ([{ kind: "item", id: "move", label: t("drive.moveToMenu"), icon: "move", run: onMove }] satisfies MenuEntry[])
       : []),
+    ...(onProject
+      ? ([
+          { kind: "item", id: "project", label: t("drive.project.menu"), icon: "layers", run: onProject },
+        ] satisfies MenuEntry[])
+      : []),
     ...(onVersions
       ? ([
           { kind: "item", id: "versions", label: t("artifacts.seeVersions"), icon: "waiting", run: onVersions },
@@ -273,6 +278,8 @@ export interface ArtifactMenuOptions {
   /** The Drive's own: "Renomear" and "Mover para…" (who adds to the Drive). */
   onRename?: () => void;
   onMove?: () => void;
+  /** "Projeto…": a top-level Drive file's task project (ADR 0171, addendum 2026-11-28). */
+  onProject?: () => void;
 }
 
 /** "…" on a file (viewer header, Drive rows, the details): its actions (`useArtifactEntries`). */

@@ -2541,6 +2541,7 @@
       "mine": "Moi najpierw",
       "working": "Pracujący najpierw"
     },
+    "all": "Wszyscy agenci",
     "showAll": "Pokaż agentów, którzy ze mną nie rozmawiają",
     "collapseAll": "Zwiń wszystkie",
     "expandAll": "Rozwiń wszystkie",
@@ -2667,6 +2668,10 @@
     "sectorsCount_few": "{{count}} działy",
     "sectorsCount_many": "{{count}} działów",
     "sectorsCount_other": "{{count}} działu",
+    "scope": {
+      "label": "Pokazany zespół",
+      "project": "Ten projekt"
+    },
     "viewLabel": "Widok zespołu",
     "view": {
       "list": "Lista",
@@ -5583,6 +5588,11 @@
     }
   },
   "home": {
+    "project": {
+      "links": "Miejsca {{name}}",
+      "board": "Tablica",
+      "note": "Wzmianki, praca, to, co zrobione, i rutyny z kanałów tego projektu. To, co czeka na ciebie, widać ze wszystkich projektów."
+    },
     "greeting": {
       "morning": "Dzień dobry, {{name}}",
       "afternoon": "Dzień dobry, {{name}}",
@@ -8742,6 +8752,114 @@
       "description": "Wysyłanie filmu z Drive do wersji roboczych TikToka twórcy, który tam kończy post. Każde przesłanie wymaga zatwierdzenia."
     }
   },
+  "projects": {
+    "title": "Projekty",
+    "subtitle": "Każdy projekt łączy swoje kanały, zespół i zadania.",
+    "all": "Wszystkie projekty",
+    "switcher": {
+      "unread": "Coś nowego",
+      "unfiled_one": "{{count}} kanał bez projektu",
+      "unfiled_few": "{{count}} kanały bez projektu",
+      "unfiled_many": "{{count}} kanałów bez projektu",
+      "unfiled_other": "{{count}} kanału bez projektu",
+      "unfiledHint": "Kanały bez projektu nie są widoczne na pasku bocznym. Dodaj je do projektu na jego stronie."
+    },
+    "rail": {
+      "label": "Projekty",
+      "menu": "Opcje: {{name}}",
+      "headMenu": "Opcje projektu {{name}}",
+      "open": "Otwórz projekt",
+      "search": "Znajdź projekt",
+      "noMatch": "Nie znaleziono projektu",
+      "collapse": "Pokaż tylko ikony",
+      "expand": "Pokaż nazwy projektów"
+    },
+    "filter": {
+      "label": "Projekt",
+      "menu": "Pokaż",
+      "all": "Cały workspace",
+      "none": "Bez projektu",
+      "gone": "Nieznany projekt"
+    },
+    "notFound": "Ten projekt już nie istnieje.",
+    "empty": {
+      "title": "Nie ma jeszcze projektów",
+      "text": "Projekt łączy kanały, osoby, agentów i zadania pod jedną nazwą. Jego kanały dostają własną sekcję na pasku bocznym."
+    },
+    "count": {
+      "channels_one": "{{count}} kanał",
+      "channels_few": "{{count}} kanały",
+      "channels_many": "{{count}} kanałów",
+      "channels_other": "{{count}} kanału",
+      "people_one": "{{count}} osoba",
+      "people_few": "{{count}} osoby",
+      "people_many": "{{count}} osób",
+      "people_other": "{{count}} osoby",
+      "agents_one": "{{count}} agent",
+      "agents_few": "{{count}} agenci",
+      "agents_many": "{{count}} agentów",
+      "agents_other": "{{count}} agenta",
+      "open_one": "{{count}} otwarte zadanie",
+      "open_few": "{{count}} otwarte zadania",
+      "open_many": "{{count}} otwartych zadań",
+      "open_other": "{{count}} otwartego zadania",
+      "members_one": "{{count}} członek",
+      "members_few": "{{count}} członkowie",
+      "members_many": "{{count}} członków",
+      "members_other": "{{count}} członka"
+    },
+    "tabs": {
+      "channels": "Kanały",
+      "team": "Zespół",
+      "tasks": "Zadania"
+    },
+    "channels": {
+      "new": "Nowy kanał",
+      "addExisting": "Dodaj istniejący kanał",
+      "addExistingHint": "Trafi do sekcji projektu na pasku bocznym.",
+      "pick": "Kanał",
+      "bring": "Dodaj do projektu",
+      "main": "Główny",
+      "makeMain": "Ustaw jako główny",
+      "empty": "W tym projekcie nie ma jeszcze kanałów.",
+      "noCategory": "Tego projektu nie ma jeszcze na pasku bocznym, więc ma tylko swój kanał główny."
+    },
+    "team": {
+      "add": "Dodaj do zespołu",
+      "addButton": "Dodaj",
+      "addHint": "Dołączą do każdego kanału {{project}}, który widzisz, według zasad danego kanału.",
+      "pick": "Osoby i agenci",
+      "people": "Osoby",
+      "agents": "Agenci",
+      "inChannels_one": "W {{count}} z {{total}} kanałów",
+      "inChannels_few": "W {{count}} z {{total}} kanałów",
+      "inChannels_many": "W {{count}} z {{total}} kanałów",
+      "inChannels_other": "W {{count}} z {{total}} kanałów",
+      "remove": "Usuń z zespołu",
+      "removeTitle": "Usunąć {{name}} z zespołu?",
+      "removeBody": "Opuści każdy kanał {{project}}, który widzisz. Osoba zostaje w #general.",
+      "added_one": "{{name}}: dodano do {{count}} kanału.",
+      "added_few": "{{name}}: dodano do {{count}} kanałów.",
+      "added_many": "{{name}}: dodano do {{count}} kanałów.",
+      "added_other": "{{name}}: dodano do {{count}} kanału.",
+      "removed_one": "{{name}}: usunięto z {{count}} kanału.",
+      "removed_few": "{{name}}: usunięto z {{count}} kanałów.",
+      "removed_many": "{{name}}: usunięto z {{count}} kanałów.",
+      "removed_other": "{{name}}: usunięto z {{count}} kanału.",
+      "unchanged": "Dla {{name}} nic się nie zmieniło.",
+      "refused": "{{channels}} zostały bez zmian: nie możesz zmieniać, kto w nich jest.",
+      "empty": "W kanałach tego projektu nie ma jeszcze nikogo.",
+      "rightHand": "W zespole każdego projektu",
+      "unread_one": "{{count}} kanał, w którym cię nie ma, nie jest liczony.",
+      "unread_few": "{{count}} kanały, w których cię nie ma, nie są liczone.",
+      "unread_many": "{{count}} kanałów, w których cię nie ma, nie jest liczonych.",
+      "unread_other": "{{count}} kanału, w którym cię nie ma, nie liczy się."
+    },
+    "tasks": {
+      "board": "Otwórz tablicę projektu",
+      "empty": "Brak otwartych zadań w tym projekcie."
+    }
+  },
   "issues": {
     "handedBy": "przekazane przez <0/>{{name}}",
     "fromDm": "z <0>twojej rozmowy z {{name}}</0>",
@@ -8870,9 +8988,19 @@
       "deleteTitle": "Usunąć projekt {{name}}?",
       "deleteBody": "Jego zadania zostają, bez projektu.",
       "empty": "W tym projekcie nie ma jeszcze zadań.",
-      "channel": "Kanał",
-      "channelHint": "Gdy zadanie z tego projektu zostanie ukończone po raz pierwszy, jego agent otworzy na tym kanale temat z raportem z tego, co dostarczono. Bez kanału nie ma raportu.",
-      "noChannel": "Brak kanału"
+      "channel": "Kanał główny",
+      "channelHint": "Gdy zadanie tego projektu bez własnego kanału zostanie ukończone po raz pierwszy, jego agent otworzy tu wątek z raportem z tego, co dostarczono. Kanał z innej części paska bocznego przechodzi do projektu. Bez kanału nie ma raportu.",
+      "noChannel": "Brak kanału",
+      "channelsHere": "W projekcie",
+      "channelsElsewhere": "Inne kanały (przejdą do projektu)",
+      "sidebar": "Pokaż na pasku bocznym",
+      "sidebarHint": "Projekt staje się na pasku bocznym wszystkich kategorią o tej samej nazwie, z jego kanałami. Zmienia nazwę i jest usuwana razem z projektem. Po usunięciu jej kanały zostają bez kategorii.",
+      "inSidebar": "Na pasku bocznym jako {{name}}.",
+      "sidebarManagers": "Tylko osoby zarządzające kanałami mogą umieścić projekt na pasku bocznym."
+    },
+    "taskChannel": {
+      "label": "Kanał",
+      "none": "Brak kanału"
     },
     "columns": {
       "add": "Dodaj kolumnę",
@@ -10727,7 +10855,10 @@
       "seeAll": "Zobacz wszystkie wątki",
       "noResults": "Nic nie znaleziono",
       "noResultsText": "Spróbuj innego słowa albo wyczyść filtry.",
-      "clear": "Wyczyść filtry"
+      "clear": "Wyczyść filtry",
+      "projectTitle": "Brak wątków w tym projekcie",
+      "project": "Tutaj pojawiają się odpowiedzi na wiadomości w kanałach projektu {{name}}.",
+      "wholeWorkspace": "Zobacz cały workspace"
     },
     "toast": {
       "created_one": "Utworzono wątek z {{count}} wiadomością",
@@ -12815,6 +12946,17 @@
     "unpin": "Odepnij",
     "pinned": "Przypięta na górze wiki.",
     "unpinned": "Już nie jest przypięta.",
+    "project": {
+      "label": "Projekt",
+      "all": "Wszystkie strony",
+      "none": "Bez projektu",
+      "filter": "Pokaż strony z",
+      "move": "Projekt",
+      "moveTitle": "W wiki którego projektu jest ta strona",
+      "moved": "Teraz w wiki projektu {{name}}.",
+      "unfiled": "Nie należy już do projektu.",
+      "newHere": "Nowe strony trafiają do {{name}}."
+    },
     "lock": "Zablokuj (edytują tylko administratorzy)",
     "unlock": "Odblokuj",
     "locked": "Zablokowana",
@@ -13971,6 +14113,22 @@
     "folderEmptyViewer": "Pliki dodane do tego folderu pojawią się tutaj.",
     "move": "Przenieś",
     "moveToMenu": "Przenieś do…",
+    "project": {
+      "menu": "Projekt…",
+      "title": "W którym projekcie na Drive",
+      "hint": "Folder zabiera ze sobą całą zawartość. To, kto widzi każdy plik, się nie zmienia.",
+      "field": "Projekt",
+      "save": "Zapisz",
+      "moved_one": "Teraz na Drive {{name}}.",
+      "moved_few": "{{count}} elementy teraz na Drive {{name}}.",
+      "moved_many": "{{count}} elementów teraz na Drive {{name}}.",
+      "moved_other": "{{count}} elementu teraz na Drive {{name}}.",
+      "unfiled_one": "Już nie w projekcie.",
+      "unfiled_few": "{{count}} elementy już nie w projekcie.",
+      "unfiled_many": "{{count}} elementów już nie w projekcie.",
+      "unfiled_other": "{{count}} elementu już nie w projekcie.",
+      "titleOf": "{{name}} · Drive"
+    },
     "moveTitle_one": "Przenieś {{count}} element",
     "moveTitle_few": "Przenieś {{count}} elementy",
     "moveTitle_many": "Przenieś {{count}} elementów",
@@ -16904,6 +17062,12 @@
       "projectNameTaken": "Projekt o tej nazwie już istnieje.",
       "projectArchived": "Ten projekt jest zarchiwizowany i nie przyjmuje nowych zadań.",
       "projectsFull": "Workspace mieści najwyżej {{max}} projektów. Najpierw usuń jeden.",
+      "projectNoChannels": "Ten projekt nie ma jeszcze kanałów.",
+      "taskChannel": "Ten kanał nie może być kanałem zadania. Wybierz kanał, w którym jesteś.",
+      "projectChannel": "Ten kanał nie może być kanałem głównym projektu. Wybierz kanał, w którym jesteś.",
+      "projectCategoryTaken": "Na pasku bocznym jest już kategoria {{name}}. Wybierz inną nazwę.",
+      "projectCategoryForbidden": "Tylko osoby zarządzające kanałami mogą umieścić projekt na pasku bocznym albo zmienić nazwę lub usunąć projekt, który już tam jest.",
+      "projectChannelMove": "Ten kanał jest w innej części paska bocznego i tylko jego twórca lub osoba zarządzająca kanałami może przenieść go do projektu.",
       "stageFull": "Etap mieści najwyżej {{max}} kolumn. Najpierw usuń jedną z jego kolumn.",
       "deleteForbidden": "Tylko osoba, która utworzyła to zadanie, lub administrator może je usunąć.",
       "audienceEmpty": "Wybierz, kto to widzi."
@@ -16938,6 +17102,8 @@
       "audienceExcludesYou": "Uwzględnij siebie (jedną ze swoich ról albo swoje imię), żeby nadal widzieć tę stronę.",
       "audienceWiderThanFolder": "Ten folder ma ograniczony dostęp: tutaj możesz go tylko bardziej zawęzić. Aby go poszerzyć, zmień folder.",
       "editLimited": "Tę stronę edytują tylko wybrane osoby.",
+      "projectGone": "Ten projekt już nie istnieje.",
+      "projectArchived": "Ten projekt jest zarchiwizowany i nie przyjmuje nowych stron.",
       "editorsExcludeYou": "Dodaj siebie do osób, które edytują, żeby zachować tę stronę.",
       "contextFull": "Już {{max}} strony są zawsze w kontekście agentów. Najpierw usuń jedną.",
       "restoreSlugTaken": "Inna strona ma teraz tę nazwę. Zmień jej nazwę i przywróć ponownie.",
@@ -17118,7 +17284,10 @@
       "accessInvalid": "Nie udało się zapisać tego dostępu. Sprawdź, kto go widzi i kto go edytuje, i spróbuj ponownie."
     },
     "drive": {
-      "folderIntoItself": "Folder nie może trafić do samego siebie ani do folderu w środku."
+      "folderIntoItself": "Folder nie może trafić do samego siebie ani do folderu w środku.",
+      "projectGone": "Ten projekt już nie istnieje.",
+      "projectArchived": "Ten projekt jest zarchiwizowany. Najpierw go przywróć.",
+      "projectInFolder": "Podąża za projektem swojego folderu. Przenieś go poza folder, aby to zmienić."
     },
     "live": {
       "readOnly": "Ten plik jest teraz tylko do odczytu, więc nie można go zmienić.",
@@ -18780,6 +18949,7 @@
       "invites": "Zaproszenia",
       "roles": "Role",
       "vault": "Vault",
+      "agents": "Agenci",
       "access": "Agenci i dostęp",
       "connectors": "Konektory i MCP",
       "skills": "Umiejętności",
@@ -18803,6 +18973,11 @@
     "tab": {
       "account": "Profil"
     },
+    "agents": {
+      "message": "Wiadomość do {{name}}",
+      "settings": "Ustawienia: {{name}}",
+      "actions": "Działania"
+    },
     "sectionText": {
       "account": "Twój profil i wygląd aplikacji dla ciebie.",
       "notifications": "Co dociera do ciebie tutaj jako powiadomienie. Skrzynka zachowuje wszystko.",
@@ -18813,6 +18988,7 @@
       "invites": "Kto może wejść i co dostaje.",
       "roles": "Każda rola dodaje uprawnienia, kanały i agentów.",
       "vault": "Hasła, klucze i kontakty twoich agentów. Haseł nigdy nie widzą.",
+      "agents": "Wszyscy agenci workspace’u, niezależnie od projektu.",
       "access": "Z czego może korzystać każdy agent: jeden poziom na konektor.",
       "connectors": "Usługi i serwery MCP, podłączone dla zespołu albo tylko dla ciebie.",
       "skills": "Instrukcje w Markdown, które agenci otwierają, gdy ich potrzebują.",

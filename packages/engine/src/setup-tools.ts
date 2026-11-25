@@ -60,7 +60,56 @@ import {
 } from "./workspace-actions";
 import { isPersonalWorkspace } from "./workspace-mode";
 
-const { agentActions, agentGroups, agentRuns, agents, channels, machineAccounts, messages, orgRoles, skills } = schema;
+const {
+  agentActions,
+  agentGroups,
+  agentRuns,
+  agents,
+  channelCategories,
+  channels,
+  issueProjects,
+  issues,
+  machineAccounts,
+  messages,
+  orgRoles,
+  skills,
+} = schema;
+
+/**
+ * Where a channel an agent creates goes in the sidebar: the category it names (any capitals; "none": with none), else
+ * the one of the channel it works in, or of its task's project in a task's conversation, so the new channel stays in
+ * the same project (ADR 0171, addendum 2026-11-25). An unknown name is refused with the names that exist.
+ */
+async function categoryForNewChannel(ctx: ToolContext, named: string): Promise<string | null | { error: string }> {
+  const wanted = named.trim();
+  if (wanted.toLowerCase() === "none") return null;
+  if (wanted) {
+    const all = await ctx.db
+      .select({ id: channelCategories.id, name: channelCategories.name })
+      .from(channelCategories)
+      .where(eq(channelCategories.orgId, ctx.orgId));
+    const found = all.find((c) => c.name.toLowerCase() === wanted.toLowerCase());
+    if (found) return found.id;
+    const names = all.map((c) => `"${c.name}"`).join(", ");
+    return {
+      error: names
+        ? `There is no category "${wanted}". The categories are: ${names}, or "none".`
+        : `There is no category "${wanted}": the sidebar has none. Leave \`category\` out.`,
+    };
+  }
+  const [here] = await ctx.db
+    .select({ kind: channels.kind, categoryId: channels.categoryId })
+    .from(channels)
+    .where(and(eq(channels.id, ctx.channelId), eq(channels.orgId, ctx.orgId)));
+  if (here?.kind === "channel") return here.categoryId;
+  if (here?.kind !== "task") return null;
+  const [task] = await ctx.db
+    .select({ categoryId: issueProjects.categoryId })
+    .from(issues)
+    .innerJoin(issueProjects, eq(issueProjects.id, issues.projectId))
+    .where(and(eq(issues.orgId, ctx.orgId), eq(issues.conversationChannelId, ctx.channelId)));
+  return task?.categoryId ?? null;
+}
 
 /** The setup tools' scope: a tool group of its own, loaded when a message is about setting up (ADR 0043). */
 export const SETUP_SCOPE = "setup:write";
@@ -469,7 +518,7 @@ export function createSetupToolSource(deps: {
     {
       name: CREATE_CHANNEL_TOOL,
       description:
-        "Create a channel when a person asks for one, with their rights, and add people (@handle, email or name) and agents (@handles) to it; the person who asked is always in it. No permission needed: the person sees it under your reply with Undo.",
+        "Create a channel when a person asks for one, with their rights, and add people (@handle, email or name) and agents (@handles) to it; the person who asked is always in it. No permission needed: the person sees it under your reply with Undo. It goes in the same sidebar category (project) as the conversation you're in, unless `category` says otherwise: o canal novo fica no mesmo projeto. To carry on the conversation there, then use `post_message` with `move_here`.",
       scope: SETUP_SCOPE,
       inputSchema: {
         type: "object",
@@ -481,6 +530,12 @@ export function createSetupToolSource(deps: {
             description: "Lower-case letters, digits, - or _ (e.g. launch-q4), with or without #.",
           },
           topic: { type: "string", maxLength: 500, description: "What the channel is for." },
+          category: {
+            type: "string",
+            maxLength: 40,
+            description:
+              "Only when the person names one: the sidebar category (a project's section) to put it in, by name, or \"none\". Left out: the category of the conversation you're in.",
+          },
           people: { type: "array", items: { type: "string", minLength: 1, maxLength: 200 }, maxItems: 20 },
           agents: {
             type: "array",
@@ -509,6 +564,9 @@ export function createSetupToolSource(deps: {
           if ((made?.n ?? 0) >= MAX_CHANNELS_PER_RUN) {
             return { content: `You already created ${MAX_CHANNELS_PER_RUN} channels in this turn.`, isError: true };
           }
+          const categoryId = await categoryForNewChannel(ctx, str(input.category));
+          if (categoryId !== null && typeof categoryId === "object")
+            return { content: categoryId.error, isError: true };
           const agents = await agentsByHandle(ctx.db, ctx.orgId, input.agents);
           if (agents.missing.length > 0) return noAgents(ctx, agents.missing);
           const people = new Map<string, string>();
@@ -530,7 +588,7 @@ export function createSetupToolSource(deps: {
                 db,
                 requester,
                 ctx.orgId,
-                { name: str(input.name).trim().replace(/^#/, ""), topic: str(input.topic).trim() },
+                { name: str(input.name).trim().replace(/^#/, ""), topic: str(input.topic).trim(), categoryId },
                 events,
               );
               // Agents first: only they can be refused (their owner or an admin adds them), and a refusal

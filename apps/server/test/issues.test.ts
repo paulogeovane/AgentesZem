@@ -180,6 +180,21 @@ test("projects API: create, list with counts, filter the tasks, rename, archive,
   await api(`/issue-projects/${clinic.id}`, { method: "PATCH", json: { workChannelId: null } });
   const cleared = (await (await api("/issue-projects")).json()) as { projects: { workChannelId: string | null }[] };
   expect(cleared.projects[0]?.workChannelId).toBeNull();
+  // Made by who manages channels, it owns its sidebar category; a task takes a channel of its own.
+  expect(listed.projects[0]).toMatchObject({ categoryId: expect.any(String) });
+  const withChannel = await api("/issues", {
+    json: { title: "No canal", projectId: clinic.id, workChannelId: channelId },
+  });
+  const madeInChannel = (await withChannel.json()) as Task & { workChannelId: string | null };
+  expect(madeInChannel.workChannelId).toBe(channelId);
+  // Out of the counts below.
+  await api(`/issues/${madeInChannel.id}`, { method: "PATCH", json: { status: "canceled" } });
+  const inChannel = inIt.id;
+  const badChannel = await api(`/issues/${inChannel}`, { method: "PATCH", json: { workChannelId: unknown } });
+  expect(await badChannel.json()).toMatchObject({ error: { code: "issue.work_channel" } });
+  const set = await api(`/issues/${inChannel}`, { method: "PATCH", json: { workChannelId: channelId } });
+  expect(await set.json()).toMatchObject({ workChannelId: channelId });
+  await api(`/issues/${inChannel}`, { method: "PATCH", json: { workChannelId: null } });
 
   const renamed = await api(`/issue-projects/${clinic.id}`, {
     method: "PATCH",
@@ -219,6 +234,47 @@ test("projects API: create, list with counts, filter the tasks, rename, archive,
   expect((await api(`/issue-projects/${clinic.id}`, { method: "DELETE" })).status).toBe(404);
   expect(await (await api(`/issues/${inIt.id}`)).json()).toMatchObject({ title: "Lembrete", project: null });
   expect(await (await api("/issue-projects")).json()).toEqual({ projects: [], unfiled: 2 });
+});
+
+test("projects' teams: list, add to and remove from every channel of a project; one member or agent at a time", async () => {
+  const owner = browser(t);
+  await signUp(owner, "owner@example.com");
+  const { orgId, agentId } = await seedOrg(owner);
+  const api = (path: string, init?: Parameters<typeof owner>[1]) =>
+    owner(`/api/app/organizations/${orgId}${path}`, init);
+  const project = (await (await api("/issue-projects", { json: { name: "Obra" } })).json()) as {
+    id: string;
+    categoryId: string;
+  };
+  const made = await api("/channels", { json: { name: "obra", categoryId: project.categoryId } });
+  const { id: obra } = (await made.json()) as { id: string };
+  const member = await joinByInvitation(t, owner, orgId, "bruno@example.com");
+  const me = (await (await member("/api/app/me")).json()) as { user: { id: string } };
+
+  const added = await api(`/issue-projects/${project.id}/team`, { json: { userId: me.user.id } });
+  expect(await added.json()).toEqual({ changed: [obra], failed: [] });
+  expect((await api(`/issue-projects/${project.id}/team`, { json: { agentId } })).status).toBe(200);
+  const teams = (await (await api("/issue-projects/teams")).json()) as {
+    teams: { projectId: string; channels: { channelId: string; people: string[]; agents: string[] }[] }[];
+  };
+  const obraTeam = teams.teams.find((x) => x.projectId === project.id)?.channels[0];
+  expect(obraTeam?.channelId).toBe(obra);
+  expect(obraTeam?.people).toContain(me.user.id);
+  expect(obraTeam?.agents).toEqual([agentId]);
+  // Both, or neither: refused.
+  expect((await api(`/issue-projects/${project.id}/team`, { json: { userId: me.user.id, agentId } })).status).toBe(400);
+  expect((await api(`/issue-projects/${project.id}/team`, { json: {} })).status).toBe(400);
+
+  // Bruno doesn't manage the channel: the change is refused there, by name.
+  const his = await member(`/api/app/organizations/${orgId}/issue-projects/${project.id}/team?agentId=${agentId}`, {
+    method: "DELETE",
+  });
+  expect(await his.json()).toMatchObject({ changed: [], failed: [{ channelId: obra, name: "obra" }] });
+  const removed = await api(`/issue-projects/${project.id}/team?userId=${me.user.id}`, { method: "DELETE" });
+  expect(await removed.json()).toEqual({ changed: [obra], failed: [] });
+  expect((await api("/issue-projects/00000000-0000-7000-8000-000000000000/team", { json: { agentId } })).status).toBe(
+    404,
+  );
 });
 
 test("deleting a task: 204, gone from the list and its address; a member who didn't create it is refused", async () => {

@@ -800,6 +800,12 @@
     },
     "thinksWith": "Denkt met {{label}}"
   },
+  "projects": {
+    "switchHint": "Toont de projecten om een ander te kiezen",
+    "shown": "Getoond",
+    "message": "Bericht",
+    "wikiEmpty": "Nog geen pagina’s in dit project."
+  },
   "team": {
     "entry": "Organogram en kanalen",
     "sectorLead": "{{name}} leidt",
@@ -1071,6 +1077,7 @@
       "general": "naam, logo, tijdzone, context",
       "media": "GIF's, stickers",
       "members": "mensen, team",
+      "agents": "agents, alle agents, projecten",
       "invites": "uitnodigen, uitnodiging, link",
       "roles": "rechten, rollen",
       "usage": "kosten, uitgaven, abonnement, tokens, budget",

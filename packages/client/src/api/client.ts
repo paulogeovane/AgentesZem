@@ -278,6 +278,8 @@ import type {
   ProblemReportPreview,
   ProblemReportPreviewInput,
   ProblemReportSendInput,
+  ProjectTeam,
+  ProjectTeamChange,
   Proposal,
   PushDeviceInput,
   ReactionCount,
@@ -1591,16 +1593,33 @@ export interface ApiClient {
     projects(orgId: string): Promise<IssueProjects>;
     createProject(
       orgId: string,
-      input: { name: string; color?: string; workChannelId?: string | null },
+      input: { name: string; color?: string; workChannelId?: string | null; category?: boolean },
     ): Promise<IssueProject>;
-    /** Rename, recolour, archive or bring back, or set its work channel (`null` clears it). */
+    /**
+     * Rename, recolour, archive or bring back, set its main channel (`null` clears it), or (`category: true`) add it to
+     * the sidebar as a category of its name.
+     */
     updateProject(
       orgId: string,
       projectId: string,
-      patch: { name?: string; color?: string; archived?: boolean; workChannelId?: string | null },
-    ): Promise<IssueProjectRef>;
-    /** Its tasks stay, with no project. */
+      patch: { name?: string; color?: string; archived?: boolean; workChannelId?: string | null; category?: true },
+    ): Promise<IssueProjectRef & Pick<IssueProject, "workChannelId" | "categoryId">>;
+    /** Its tasks stay, with no project; its sidebar category goes, its channels to the ones with none. */
     deleteProject(orgId: string, projectId: string): Promise<void>;
+    /** Each project's team: its channels I see, with who is in the ones I read. */
+    projectTeams(orgId: string): Promise<ProjectTeam[]>;
+    /** "Adicionar à equipe": into every channel of the project I see, each by its own rule. */
+    addToProjectTeam(
+      orgId: string,
+      projectId: string,
+      member: { userId: string } | { agentId: string },
+    ): Promise<ProjectTeamChange>;
+    /** "Remover da equipe": out of every channel of the project I see (a person stays in #general). */
+    removeFromProjectTeam(
+      orgId: string,
+      projectId: string,
+      member: { userId: string } | { agentId: string },
+    ): Promise<ProjectTeamChange>;
   };
   /** Threads (ADR 0029): the Threads page, a thread from a range, moving it, closing and archiving. */
   threads: {
@@ -1824,6 +1843,8 @@ export interface ApiClient {
     lock(orgId: string, slug: string, locked: boolean): Promise<WikiPage>;
     /** "Fixadas": at the top of the wiki for everyone. */
     pin(orgId: string, slug: string, pinned: boolean): Promise<WikiPage>;
+    /** Files a page under a task project's wiki, or under none (null); who edits the page may. */
+    setProject(orgId: string, slug: string, projectId: string | null): Promise<WikiPage>;
     /** Who sees it (null = every member); for people who edit the wiki and manage roles. */
     /** `audience` alone is for anyone who edits the page; the rest takes managing roles. */
     audience(
@@ -1970,13 +1991,27 @@ export interface ApiClient {
     thumbUrl(orgId: string, id: string, options: { version: number; width: 96 | 480 | 960 }): string;
     create(
       orgId: string,
-      input: { title: string; channelId?: string | null; folderId?: string | null; content: ArtifactContent },
+      input: {
+        title: string;
+        channelId?: string | null;
+        folderId?: string | null;
+        /** Its project in the Drive (null: none); left out, its folder's or its conversation's. */
+        projectId?: string | null;
+        content: ArtifactContent;
+      },
     ): Promise<ArtifactDetail>;
     /** Uploads a file as is (multipart, ≤ 50 MB) to the Drive or to a channel; `upload` reports the share sent. */
     upload(
       orgId: string,
       file: File,
-      options?: { title?: string; channelId?: string | null; threadId?: string | null; folderId?: string | null },
+      options?: {
+        title?: string;
+        channelId?: string | null;
+        threadId?: string | null;
+        folderId?: string | null;
+        /** Its project in the Drive (null: none); left out, its folder's or its conversation's. */
+        projectId?: string | null;
+      },
       upload?: UploadOptions,
     ): Promise<ArtifactDetail>;
     /** A new version of an uploaded file (multipart, ≤ 50 MB). */
@@ -2000,9 +2035,21 @@ export interface ApiClient {
     rename(orgId: string, id: string, title: string): Promise<Artifact>;
     /** Puts Drive files in a folder (null: the top level). Who sees them doesn't change. */
     move(orgId: string, ids: string[], folderId: string | null): Promise<{ moved: number }>;
+    /**
+     * Top-level files and folders into a task project's Drive (null: none); a folder takes what is in it along. 400
+     * `drive.project_in_folder` for an item inside a folder (it follows the folder).
+     */
+    setProject(
+      orgId: string,
+      items: { files?: string[]; folders?: string[] },
+      projectId: string | null,
+    ): Promise<{ files: number; folders: number }>;
     /** Every Drive folder of the workspace. */
     folders(orgId: string): Promise<DriveFolder[]>;
-    createFolder(orgId: string, input: { name: string; parentId?: string | null }): Promise<DriveFolder>;
+    createFolder(
+      orgId: string,
+      input: { name: string; parentId?: string | null; projectId?: string | null },
+    ): Promise<DriveFolder>;
     /** Rename, or move (`parentId`, null: the top level); 400 `drive.folder_into_itself`. */
     updateFolder(orgId: string, id: string, patch: { name?: string; parentId?: string | null }): Promise<DriveFolder>;
     /** The folder and its folders go; my files in them to the trash, the rest move up (`kept`). */
@@ -2134,7 +2181,8 @@ export interface ApiClient {
     mute(orgId: string, channelId: string, muted: boolean): Promise<void>;
     markThreadRead(orgId: string, threadId: string): Promise<void>;
     /** How many threads I follow have a reply I haven't read (at most 100). */
-    unreadThreads(orgId: string): Promise<number>;
+    /** With `projectId`, only that project's channels' threads (the sidebar's project). */
+    unreadThreads(orgId: string, projectId?: string): Promise<number>;
     /** The tasks whose conversation has a reply I haven't read, with the ones that mention me (ADR 0145). */
     unreadTasks?(orgId: string): Promise<UnreadTask[]>;
     /** The live files whose conversation has a reply I haven't read, with the ones that mention me (ADR 0199). */

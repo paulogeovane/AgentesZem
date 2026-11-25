@@ -20,6 +20,11 @@ export interface TipProps extends HTMLAttributes<HTMLElement> {
   look: string;
   /** Which of its edges lines up with the element's: its start, its middle or its end. */
   align?: "start" | "center" | "end";
+  /**
+   * Over the element (under it with no room), or beside it on the right: a column of tiles, whose neighbours a tip over
+   * them would cover.
+   */
+  side?: "top" | "right";
   /** How long a resting mouse or pen waits before it opens. The keys' focus and a tap open it at once. */
   delay?: number;
   /** Shown whatever the pointer does, while true (a row of mine with the keys' focus in it). */
@@ -47,6 +52,7 @@ export function Tip({
   tip,
   look,
   align = "start",
+  side = "top",
   delay = TIP_OPEN_MS,
   open: held = false,
   button = false,
@@ -96,7 +102,14 @@ export function Tip({
       const at = anchor.current?.getBoundingClientRect();
       if (!el || !at) return;
       // Its layout size: the entrance's transform would measure it smaller.
-      const to = placeTip(at, { width: el.offsetWidth, height: el.offsetHeight }, align, window.innerWidth);
+      const to = placeTip(
+        at,
+        { width: el.offsetWidth, height: el.offsetHeight },
+        align,
+        window.innerWidth,
+        side,
+        window.innerHeight,
+      );
       el.style.left = `${to.left}px`;
       el.style.top = `${to.top}px`;
     };
@@ -114,7 +127,7 @@ export function Tip({
       window.removeEventListener("scroll", moved, true);
       window.removeEventListener("resize", moved);
     };
-  }, [shown, held, align, hoverClose]);
+  }, [shown, held, align, side, hoverClose]);
   const endPress = () => {
     clearTimeout(press.current?.timer);
     press.current = null;
@@ -153,6 +166,7 @@ export function Tip({
           hover.content.ref(el);
         }}
         className={cx("ac-tip", look)}
+        data-side={side === "right" ? "right" : undefined}
         aria-hidden="true"
         onPointerEnter={hover.content.onPointerEnter}
         onPointerLeave={hover.content.onPointerLeave}

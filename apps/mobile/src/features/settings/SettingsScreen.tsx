@@ -10,6 +10,7 @@ import { UsageScreen } from "../usage/UsageScreen";
 import { VaultScreen } from "../vault/VaultScreen";
 import { AccessScreen } from "./AccessScreen";
 import { AdvancedScreen } from "./AdvancedScreen";
+import { AgentsSettingsScreen } from "./AgentsSettingsScreen";
 import { AppsScreen } from "./AppsScreen";
 import { AuditScreen } from "./AuditScreen";
 import { GeneralScreen } from "./GeneralScreen";
@@ -29,6 +30,7 @@ const SETTINGS_PAGE_VIEWS = {
   "/settings/general": () => <GeneralScreen />,
   "/settings/media": () => <MediaSettingsScreen />,
   "/me/members": () => <MembersPage />,
+  "/settings/agents": () => <AgentsSettingsScreen />,
   "/settings/invites": () => <InvitesScreen />,
   "/settings/roles": () => <RolesScreen />,
   "/usage": () => <UsageScreen initialView="summary" />,

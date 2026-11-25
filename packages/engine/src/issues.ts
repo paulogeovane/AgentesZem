@@ -41,7 +41,7 @@ import {
   setAssignees,
 } from "./issue-assignees";
 import { boardColumns, columnForMove, columnOf, topRank } from "./issue-columns";
-import { type IssueProjectRef, projectForTask, projectsById } from "./issue-projects";
+import { type IssueProjectRef, postableChannel, projectForTask, projectsById } from "./issue-projects";
 import type { IssueWorkMeta } from "./issue-work";
 import { fileIdsOf, getMessage, insertMessage, type MessageView, messageView, postPersonMessage } from "./messages";
 import { enqueueRunJob } from "./mission-runs";
@@ -115,6 +115,11 @@ export interface IssueView {
   createdBy: WorkActor;
   source: IssueSource;
   channelId: string | null;
+  /**
+   * The channel it belongs to (ADR 0171, addendum 2026-11-25), apart from who sees it: its completion report goes there,
+   * else to its project's main channel.
+   */
+  workChannelId: string | null;
   /** Who sees it besides administrators (ADR 0151). */
   audience: IssueAudience;
   /** The issue this one is a sub-issue of. */
@@ -200,6 +205,8 @@ export interface IssueInput {
   labels?: string[];
   githubUrl?: string | null;
   projectId?: string | null;
+  /** Its channel (`checkTaskChannel`). Left out: where it was made when that's a channel, else its project's main one. */
+  workChannelId?: string | null;
 }
 
 export type IssuePatch = Partial<{
@@ -216,6 +223,8 @@ export type IssuePatch = Partial<{
   labels: string[];
   /** Null takes it out of its project. */
   projectId: string | null;
+  /** Its channel (`checkTaskChannel`); null clears it. */
+  workChannelId: string | null;
   /** Null removes it. */
   githubUrl: string | null;
   /**
@@ -664,6 +673,7 @@ async function views(db: Database, rows: IssueRow[], reader?: string): Promise<I
     createdBy: { type: r.createdByType as WorkActor["type"], id: r.createdById },
     source: r.source as unknown as IssueSource,
     channelId: r.channelId,
+    workChannelId: r.workChannelId,
     audience: taskAudienceOf(r, tied),
     parentIssueId: r.parentIssueId,
     pullRequests: r.pullRequests as unknown as IssueView["pullRequests"],
@@ -899,6 +909,55 @@ export async function publishToTaskReaders(
 const announce = (deps: IssueDeps, orgId: string, issue: IssueView, type: "issue.created" | "issue.updated") =>
   publishToTaskReaders(deps, orgId, issue, { type, issue });
 
+/**
+ * A task's channel as someone sets it (ADR 0171, addendum 2026-11-25): a person's, a channel of the workspace they read
+ * and may post in (`postableChannel`); an agent's, a channel of the workspace it is in. Null clears it.
+ */
+async function checkTaskChannel(db: Database, actor: IssueActor, orgId: string, channelId: string | null) {
+  if (channelId === null) return null;
+  const refused = () => new ValidationError("That channel can't be the task's channel", "issue.work_channel");
+  if (actor.type === "person") {
+    const channel = await postableChannel(db, actor.userId, orgId, channelId);
+    if (!channel) throw refused();
+    return channel.id;
+  }
+  const [row] = await db
+    .select({ id: channels.id })
+    .from(channels)
+    .innerJoin(
+      channelMembers,
+      and(eq(channelMembers.channelId, channels.id), eq(channelMembers.agentId, actor.agentId)),
+    )
+    .where(
+      and(
+        eq(channels.id, channelId),
+        eq(channels.orgId, orgId),
+        eq(channels.kind, "channel"),
+        isNull(channels.archivedAt),
+      ),
+    )
+    .catch(() => []);
+  if (!row) throw refused();
+  return row.id;
+}
+
+/** `channelId` when it is a channel of the workspace (not a DM, a task's or a file's conversation) still open. */
+async function channelOrNone(db: Database, orgId: string, channelId: string | null | undefined) {
+  if (!channelId) return null;
+  const [row] = await db
+    .select({ id: channels.id })
+    .from(channels)
+    .where(
+      and(
+        eq(channels.id, channelId),
+        eq(channels.orgId, orgId),
+        eq(channels.kind, "channel"),
+        isNull(channels.archivedAt),
+      ),
+    );
+  return row?.id ?? null;
+}
+
 /** Creates an issue with the next number of the org. */
 export async function createIssue(
   deps: IssueDeps,
@@ -959,6 +1018,12 @@ export async function createIssue(
   const author = actorOf(actor);
   const source: IssueSource =
     input.source ?? (actor.type === "agent" ? { type: "agent", agentId: actor.agentId } : { type: "manual" });
+  const workChannelId =
+    input.workChannelId !== undefined
+      ? await checkTaskChannel(db, actor, orgId, input.workChannelId)
+      : ((await channelOrNone(db, orgId, source.type === "message" ? source.channelId : madeIn)) ??
+        project?.workChannelId ??
+        null);
   const row = await db.transaction(async (tx) => {
     const [counter] = await tx
       .insert(issueCounters)
@@ -981,6 +1046,7 @@ export async function createIssue(
         criteria,
         source: source as unknown as Record<string, unknown>,
         channelId: scope.channelId,
+        workChannelId,
         restricted: scope.restricted,
         audienceUserIds: scope.audienceUserIds,
         parentIssueId: input.parentIssueId ?? null,
@@ -1256,6 +1322,8 @@ export async function updateIssue(
       data: { project: project?.name ?? null },
     });
   }
+  if (patch.workChannelId !== undefined && patch.workChannelId !== current.workChannelId)
+    set.workChannelId = await checkTaskChannel(db, actor, orgId, patch.workChannelId);
   if (patch.githubUrl !== undefined) {
     const url = checkGithubUrl(patch.githubUrl);
     if (url !== current.githubUrl) {
@@ -1870,8 +1938,9 @@ export interface IssueCompletionMeta {
 }
 
 /**
- * A task done for the first time, in a project with a work channel (ADR 0171, addendum 2026-11-24): its first agent
- * opens a topic there and writes the delivery report in it (what was done, files and PRs, how to test, what's left).
+ * A task of a project done for the first time, with a channel of its own or a project with a main channel (ADR 0171,
+ * addenda 2026-11-24 and 2026-11-25; the task's comes first): its first agent opens a topic there and writes the delivery
+ * report in it (what was done, files and PRs, how to test, what's left).
  * The root, written as the agent, carries the task (`meta.issueCompletion`), so the run's context gets the task and
  * its conversation (`issueCompletionBrief`); the run answers in that thread. Once per task (`completion_reported`):
  * a task reopened and done again gets none. Nothing without a channel, without an agent, or for a task some of the
@@ -1885,12 +1954,13 @@ export async function reportCompletion(deps: IssueDeps, orgId: string, issueId: 
     .select()
     .from(issues)
     .where(and(eq(issues.id, issueId), eq(issues.orgId, orgId)));
+  // Only a project's tasks: the agents' own (consultations, hand-offs) made in a channel would report there too.
   if (!issue?.projectId || issue.status !== "done") return;
   const [project] = await db
     .select({ workChannelId: issueProjects.workChannelId })
     .from(issueProjects)
     .where(and(eq(issueProjects.id, issue.projectId), eq(issueProjects.orgId, orgId)));
-  const channelId = project?.workChannelId;
+  const channelId = issue.workChannelId ?? project?.workChannelId;
   if (!channelId) return;
   if (await completionTold(db, issue.id)) return;
   const [channel] = await db

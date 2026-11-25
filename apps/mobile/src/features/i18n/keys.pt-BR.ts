@@ -832,6 +832,12 @@ export const featureKeysPtBR = {
     /** Under the toast that says the agent joined: what it thinks with. */
     thinksWith: "Pensa com {{label}}",
   },
+  projects: {
+    switchHint: "Mostra os projetos para escolher outro",
+    shown: "Em exibição",
+    message: "Mensagem",
+    wikiEmpty: "Nenhuma página neste projeto ainda.",
+  },
   team: {
     entry: "Organograma e canais",
     /** A department's row: who leads it and who stands in. */
@@ -1119,6 +1125,7 @@ export const featureKeysPtBR = {
       general: "nome, logo, fuso, contexto",
       media: "GIFs, figurinhas",
       members: "pessoas, equipe, time",
+      agents: "agentes, todos os agentes, projetos",
       invites: "convidar, convite, link",
       roles: "permissões, cargos",
       usage: "custos, gastos, plano, tokens, orçamento",

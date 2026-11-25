@@ -109,7 +109,9 @@ async function chosenProject(deps: IssueDeps, ctx: ToolContext, input: Record<st
   const name = projectOf(input);
   if (!name) return undefined;
   if (name.toLowerCase() === "none") return null;
-  return (await projectByName(deps, ctx.orgId, name, input.new_project === true ? "new" : "task")).id;
+  if (input.new_project !== true) return (await projectByName(deps, ctx.orgId, name, "task")).id;
+  // A new project gets its sidebar category when the person behind the run may arrange the sidebar (ADR 0171).
+  return (await projectByName(deps, ctx.orgId, name, "new", await personBehindCall(ctx))).id;
 }
 
 /** One issue's line with its assignees' names. */

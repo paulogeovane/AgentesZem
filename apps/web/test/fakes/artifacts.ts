@@ -239,6 +239,7 @@ export function createMockArtifacts(
       .filter((s) => allKinds || !filters.kind || s.meta.kind === filters.kind)
       .filter((s) => allKinds || !filters.kinds?.length || filters.kinds.includes(s.meta.kind))
       .filter((s) => filters.folderId === undefined || (s.meta.folderId ?? null) === filters.folderId)
+      .filter((s) => filters.projectId === undefined || (s.meta.projectId ?? null) === filters.projectId)
       .filter((s) => !filters.channelId || s.meta.channelId === filters.channelId)
       .filter((s) => !filters.channelIds?.length || filters.channelIds.includes(s.meta.channelId ?? ""))
       .filter((s) => !filters.author || s.versions.some((v) => same(v.author, filters.author)))
@@ -378,6 +379,9 @@ export function createMockArtifacts(
           channelId: options.channelId ?? null,
           threadId: options.threadId ?? null,
           folderId: options.folderId ?? null,
+          projectId: options.folderId
+            ? ((await folders(orgId)).find((f) => f.id === options.folderId)?.projectId ?? null)
+            : (options.projectId ?? null),
           createdBy: author,
           updatedBy: author,
           createdAt: at,
@@ -441,8 +445,25 @@ export function createMockArtifacts(
     },
     move: async (orgId, ids, folderId) => {
       record("artifacts.move", ids, folderId);
-      for (const id of ids) (await find(orgId, id)).meta.folderId = folderId;
+      const project = folderId ? ((await folders(orgId)).find((f) => f.id === folderId)?.projectId ?? null) : undefined;
+      for (const id of ids) {
+        const s = await find(orgId, id);
+        s.meta.folderId = folderId;
+        if (project !== undefined) s.meta.projectId = project;
+      }
       return { moved: ids.length };
+    },
+    setProject: async (orgId, items, projectId) => {
+      record("artifacts.setProject", items, projectId);
+      for (const id of items.files ?? []) (await find(orgId, id)).meta.projectId = projectId;
+      const all = await folders(orgId);
+      for (const id of items.folders ?? []) {
+        const ids = inside(all, id);
+        for (const f of all) if (ids.has(f.id)) f.projectId = projectId;
+        for (const s of await store(orgId))
+          if (s.meta.folderId && ids.has(s.meta.folderId)) s.meta.projectId = projectId;
+      }
+      return { files: items.files?.length ?? 0, folders: items.folders?.length ?? 0 };
     },
     folders: async (orgId) => clone(await folders(orgId)),
     createFolder: async (orgId, input) => {
@@ -452,6 +473,9 @@ export function createMockArtifacts(
         id: mockId("folder"),
         name: input.name.trim(),
         parentId: input.parentId ?? null,
+        projectId: input.parentId
+          ? ((await folders(orgId)).find((x) => x.id === input.parentId)?.projectId ?? null)
+          : (input.projectId ?? null),
         createdBy: await me(),
         createdAt: at,
         updatedAt: at,

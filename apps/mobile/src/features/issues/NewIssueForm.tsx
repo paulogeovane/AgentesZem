@@ -25,7 +25,7 @@ import { goBack, successHaptic } from "../shared/parts";
 import { overLimit, TextArea } from "../shared/TextArea";
 import { useWhoSeesLabel } from "../shared/WhoSees";
 import { columnOfIssue, DUE_CHOICES, type DueChoice, dueDateOf } from "./logic";
-import { ProjectDot, useColumnLabel } from "./parts";
+import { ProjectDot, TaskChannelRow, useColumnLabel, useTaskChannelPick } from "./parts";
 import { audienceReady, openTaskPick, type TaskPick } from "./pick";
 import { useStartAgent } from "./useStartAgent";
 
@@ -57,6 +57,14 @@ export function NewIssueForm() {
   const projects = pickableProjects(useIssueProjects(orgId).data?.projects ?? []);
   const [projectId, setProjectId] = useState<string | null>(fromProject ?? null);
   const project = projects.find((p) => p.id === projectId) ?? null;
+  // Its "Canal" (ADR 0171, addendum 2026-11-25): left as it is, the project's main channel (the server's default).
+  const [workChannelId, setWorkChannelId] = useState<string | null | undefined>(undefined);
+  const pickChannel = useTaskChannelPick();
+  // Another project: its own main channel again, unless one was picked.
+  const chooseProject = (id: string | null) => {
+    if (id !== projectId) setWorkChannelId(undefined);
+    setProjectId(id);
+  };
   const column = columnId ? columns.data?.find((c) => c.id === columnId) : undefined;
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
@@ -88,6 +96,7 @@ export function NewIssueForm() {
           priority,
           dueDate: dueDateOf(due),
           ...(project ? { projectId: project.id } : {}),
+          ...(workChannelId !== undefined ? { workChannelId } : {}),
           audience,
         },
       },
@@ -204,9 +213,20 @@ export function NewIssueForm() {
                 label={t("issues.projects.label")}
                 value={project?.name ?? t("issues.projects.none")}
                 chevron
-                onPress={() => pickOn({ what: "project", value: project, apply: setProjectId })}
+                onPress={() => pickOn({ what: "project", value: project, apply: chooseProject })}
               />
             ) : null}
+            <TaskChannelRow
+              project={project}
+              value={workChannelId === undefined ? (project?.workChannelId ?? null) : workChannelId}
+              onPress={() =>
+                pickChannel(
+                  project,
+                  workChannelId === undefined ? (project?.workChannelId ?? null) : workChannelId,
+                  (id) => setWorkChannelId(id),
+                )
+              }
+            />
             <GroupedRow
               icon="flag"
               label={t("issues.form.priority")}

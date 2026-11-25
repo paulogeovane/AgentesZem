@@ -4,6 +4,7 @@ import {
   useAiStatus,
   useChannels,
   useFormerAgents,
+  useProjectTeams,
   useTeam,
   useUnarchiveAgent,
 } from "@agenteschat/client";
@@ -11,7 +12,7 @@ import { errorText } from "@agenteschat/client/lib/errors";
 import { agentGrammar } from "@agenteschat/client/lib/grammar";
 import { makesAgents } from "@agenteschat/client/lib/permissions";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { Button, Card, EmptyState, Icon, PageHeader, Segmented } from "@agenteschat/ui";
+import { Button, Card, ColorDot, EmptyState, Icon, PageHeader, Segmented } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -19,6 +20,9 @@ import { AgentAvatar } from "@/components/AgentAvatar";
 import { DeleteAgentDialog } from "@/components/DeleteAgentDialog";
 import { ErrorState, LoadingCards } from "@/components/Loading";
 import { useOrg } from "@/components/org-context";
+import { ProjectFilterPicker, type ProjectFilterValue, useProjectFilter } from "@/components/ProjectFilter";
+import { ProjectTeamPanel, teamOf } from "@/components/ProjectTeam";
+import { useSidebarProject } from "@/components/sidebar-project";
 import { TeamChart } from "@/components/team/TeamChart";
 import { TeamList } from "@/components/team/TeamList";
 import { TeamMap } from "@/components/team/TeamMap";
@@ -38,9 +42,81 @@ const isView = (v: string | null): v is TeamView => VIEWS.includes(v as TeamView
 /**
  * Equipe (ADR 0148): one page, five views of the same people, agents and setores. Lista, Organograma (who reports to
  * whom), Mapa (one column per channel, as the team works), Setores and Governança e uso. The view is remembered in
- * this browser.
+ * this browser. With a project shown (`?project=`, ADR 0171, addendum 2026-11-28), its team instead: who is in its
+ * channels, added to and taken out of all of them, as on the project's page; its picker goes back to the workspace.
  */
-export function TeamPage() {
+export function TeamPage({
+  project,
+  onProject = () => undefined,
+}: {
+  project?: string;
+  onProject?: (next: ProjectFilterValue) => void;
+} = {}) {
+  const scope = useProjectFilter(project);
+  if (scope.project) return <ProjectTeamView project={scope.project.id} onProject={onProject} />;
+  return <WorkspaceTeam project={project} onProject={onProject} />;
+}
+
+/**
+ * Which team Equipe shows, on top (ADR 0171, addendum 2026-12-01): "Este projeto | Todo o workspace", this project being
+ * the one shown or else the sidebar's. With no project to speak of, the picker (nothing in a workspace with none).
+ */
+function TeamScope({ project, onProject }: { project?: string; onProject: (next: ProjectFilterValue) => void }) {
+  const { t } = useTranslation();
+  const shown = useProjectFilter(project).project;
+  const sidebar = useSidebarProject().current;
+  const mine = shown ?? sidebar;
+  if (!mine) return <ProjectFilterPicker value={project} onChange={onProject} />;
+  return (
+    <Segmented
+      size="sm"
+      className="team__scope"
+      label={t("team.scope.label")}
+      value={shown ? "project" : "all"}
+      onValueChange={(v) => onProject(v === "project" ? mine.id : undefined)}
+      options={[
+        { value: "project", label: t("team.scope.project"), mark: <ColorDot color={mine.color} />, title: mine.name },
+        { value: "all", label: t("projects.filter.all") },
+      ]}
+    />
+  );
+}
+
+/** Equipe with a project shown: its team, with the picker back to the whole workspace. */
+function ProjectTeamView({ project, onProject }: { project: string; onProject: (next: ProjectFilterValue) => void }) {
+  const { t } = useTranslation();
+  const { org } = useOrg();
+  const scope = useProjectFilter(project);
+  const teams = useProjectTeams(org.id);
+  const channels = useChannels(org.id);
+  const team = teamOf(
+    teams.data?.find((x) => x.projectId === project),
+    channels.data ?? [],
+  );
+  if (!scope.project) return null;
+  return (
+    <div className="page team team--project">
+      <PageHeader
+        title={t("team.title")}
+        count={
+          !!teams.data &&
+          [
+            t("projects.count.people", { count: team.people.size }),
+            t("projects.count.agents", { count: team.agents.size }),
+          ].join(" · ")
+        }
+      >
+        <TeamScope project={project} onProject={onProject} />
+      </PageHeader>
+      {(teams.isLoading || channels.isLoading) && <LoadingCards count={2} />}
+      {teams.isError && !teams.data && <ErrorState error={teams.error} onRetry={() => void teams.refetch()} />}
+      {teams.data && channels.data && <ProjectTeamPanel project={scope.project} team={team} />}
+    </div>
+  );
+}
+
+/** Equipe for the whole workspace: the five views, as before projects. */
+function WorkspaceTeam({ project, onProject }: { project?: string; onProject: (next: ProjectFilterValue) => void }) {
   const { t } = useTranslation();
   const { org } = useOrg();
   const team = useTeam(org.id);
@@ -105,6 +181,7 @@ export function TeamPage() {
         }
         actions={!noAgents && makes}
       >
+        <TeamScope project={project} onProject={onProject} />
         <Segmented
           value={view}
           onValueChange={pick}

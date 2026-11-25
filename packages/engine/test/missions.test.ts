@@ -15,6 +15,7 @@ import {
   chooseDecision,
   closeMission,
   createAgent,
+  createIssueProject,
   createJobHandlers,
   createMission,
   createMissionHooks,
@@ -62,6 +63,7 @@ import {
   syncMissionFiles,
   systemWithConversation,
   taskNotice,
+  updateIssueProject,
 } from "../src";
 import { addMember, type Fixture, setup } from "./fixtures";
 import { pairMachine } from "./machine-fixtures";
@@ -1144,6 +1146,14 @@ describe("missions (ADR 0029)", () => {
     expect(await ids({ channelId: crypto.randomUUID() })).toEqual([]);
     expect(await ids({ agentId: f.agent.id })).toEqual([view.id]);
     expect(await ids({ agentId: crypto.randomUUID() })).toEqual([]);
+    // By project (ADR 0171, addendum 2026-11-28): the one whose main channel is its conversation, not another.
+    const projectDeps = { db: f.db, pubsub: f.pubsub };
+    const clinica = await createIssueProject(projectDeps, f.owner.id, f.org.id, { name: "Clínica" });
+    const outro = await createIssueProject(projectDeps, f.owner.id, f.org.id, { name: "Outro" });
+    await updateIssueProject(projectDeps, f.owner.id, f.org.id, clinica.id, { workChannelId: f.general.id });
+    expect(await ids({ projectId: clinica.id })).toEqual([view.id]);
+    expect(await ids({ projectId: outro.id })).toEqual([]);
+    expect((await listMissions(md(), f.owner.id, f.org.id, { projectId: outro.id })).counts.active).toBe(0);
     expect(await ids({ status: "closed" })).toEqual([]);
     await closeMission(md(), f.owner.id, f.org.id, view.id, { outcome: "done" });
     const closed = await listMissions(md(), f.owner.id, f.org.id, { status: "closed" });

@@ -824,6 +824,12 @@
     },
     "thinksWith": "Pensa con {{label}}"
   },
+  "projects": {
+    "switchHint": "Mostra i progetti per sceglierne un altro",
+    "shown": "Mostrato",
+    "message": "Messaggio",
+    "wikiEmpty": "Ancora nessuna pagina in questo progetto."
+  },
   "team": {
     "entry": "Organigramma e canali",
     "sectorLead": "Responsabile: {{name}}",
@@ -1144,6 +1150,7 @@
       "general": "nome, logo, fuso orario, contesto",
       "media": "GIF, sticker",
       "members": "persone, team",
+      "agents": "agenti, tutti gli agenti, progetti",
       "invites": "invita, invito, link",
       "roles": "permessi, ruoli",
       "usage": "costi, spesa, piano, token, budget",

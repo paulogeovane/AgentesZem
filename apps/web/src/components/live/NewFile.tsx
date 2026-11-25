@@ -17,7 +17,9 @@ export const NEW_KINDS: readonly LiveKind[] = ["document", "spreadsheet", "slide
  * Makes a live file and opens it (ADR 0196 §9, ADR 0200): an untitled document, spreadsheet, presentation or canvas, in
  * the Drive or in a conversation, whose page opens with its title selected to be named.
  */
-export function useNewLiveFile(where: { channelId?: string | null; threadId?: string | null } = {}) {
+export function useNewLiveFile(
+  where: { channelId?: string | null; threadId?: string | null; projectId?: string | null } = {},
+) {
   const { t, i18n } = useTranslation();
   const { org } = useOrg();
   const navigate = useNavigate();
@@ -26,7 +28,13 @@ export function useNewLiveFile(where: { channelId?: string | null; threadId?: st
   const make = (kind: LiveKind) => {
     if (create.isPending) return;
     create.mutate(
-      { kind, title: t(`live.kinds.untitled.${kind}`), channelId: where.channelId, threadId: where.threadId },
+      {
+        kind,
+        title: t(`live.kinds.untitled.${kind}`),
+        channelId: where.channelId,
+        threadId: where.threadId,
+        ...(where.projectId !== undefined ? { projectId: where.projectId } : {}),
+      },
       {
         onSuccess: (made) => {
           markJustCreated(made.id);
@@ -49,6 +57,7 @@ export function NewFileMenu({
   align = "end",
   iconOnly = false,
   onNewFolder,
+  projectId,
 }: {
   size?: "sm" | "md";
   align?: "start" | "end";
@@ -56,9 +65,11 @@ export function NewFileMenu({
   iconOnly?: boolean;
   /** Where the Drive lets this person make folders: "New folder" first, apart from the files. */
   onNewFolder?: () => void;
+  /** The Drive's project shown (ADR 0171, addendum 2026-11-28): a new file goes in it (null: none). */
+  projectId?: string | null;
 }) {
   const { t } = useTranslation();
-  const { make, busy } = useNewLiveFile();
+  const { make, busy } = useNewLiveFile(projectId !== undefined ? { projectId } : {});
   return (
     <Menu
       align={align}

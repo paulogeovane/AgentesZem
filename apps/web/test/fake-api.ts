@@ -4301,6 +4301,8 @@ export function createFakeApi(state: FakeState = seedState(), options: { seed?: 
       dms: async () => state.dms,
     },
   };
+  const planning = createMockPlanning(ctx, (method, ...args) => state.calls.push({ method, args }));
+  ctx.lookup.projects = async (orgId) => (await planning.issues.projects(orgId)).projects;
   const threads = createFakeThreads(ctx, (method, ...args) => state.calls.push({ method, args }));
   state.openThread = threads.openByReply;
   const machines = createFakeMachines(ctx, (method, ...args) => state.calls.push({ method, args }));
@@ -4596,7 +4598,7 @@ export function createFakeApi(state: FakeState = seedState(), options: { seed?: 
       () => state.storageUsage,
     ),
     artifacts,
-    ...createMockPlanning(ctx, (method, ...args) => state.calls.push({ method, args })),
+    ...planning,
     mail: mail.client,
     databases: databases.client,
     dashboards: dashboards.client,

@@ -1,13 +1,20 @@
 import type { PubSub } from "@agenteschat/adapters";
-import { and, asc, type Database, eq, inArray, schema, sql } from "@agenteschat/db";
+import { and, asc, type Database, eq, inArray, isNull, or, schema, sql } from "@agenteschat/db";
+import {
+  CATEGORY_NAME_MAX,
+  createChannelCategory,
+  deleteChannelCategory,
+  placeChannel,
+  renameChannelCategory,
+} from "./channel-categories";
 import { requireChannelAccess } from "./channels";
-import { ForbiddenError, isUniqueViolation, NotFoundError, ValidationError } from "./errors";
+import { ConflictError, ForbiddenError, isUniqueViolation, NotFoundError, ValidationError } from "./errors";
 import { publishOrgEvent } from "./events";
 import { can, requireActiveMembership } from "./organizations";
 import { ROLE_COLORS } from "./permissions";
 import { taskSeenSql } from "./task-access";
 
-const { issueProjects, issues } = schema;
+const { issueProjects, issues, channelCategories, channels } = schema;
 
 /** A project's name holds at most this (the dialogs mirror it: packages/client/src/lib/issue-projects.ts). */
 export const PROJECT_NAME_MAX = 80;
@@ -25,11 +32,23 @@ export interface IssueProjectRef {
 /** A project in the projects menu. `open`: the open tasks in it that the reader sees. */
 export interface IssueProjectView extends IssueProjectRef {
   open: number;
-  /** Its delivery board: where a done task's completion report goes (`reportCompletion` in `issues.ts`), or none. */
+  /**
+   * Its main channel: where a done task's completion report goes when the task names no channel of its own
+   * (`reportCompletion` in `issues.ts`), or none.
+   */
   workChannelId: string | null;
+  /** Its section in the sidebar: the channel category it owns (same name), or none yet. */
+  categoryId: string | null;
 }
 
 type ProjectRow = typeof issueProjects.$inferSelect;
+
+const projectView = (p: ProjectRow, open: number): IssueProjectView => ({
+  ...projectRef(p),
+  open,
+  workChannelId: p.workChannelId,
+  categoryId: p.categoryId,
+});
 
 export const projectRef = (p: ProjectRow): IssueProjectRef => ({
   id: p.id,
@@ -103,7 +122,7 @@ export async function listIssueProjects(
   ]);
   const open = new Map(counts.map((c) => [c.projectId, c.open]));
   return {
-    projects: rows.map((p) => ({ ...projectRef(p), open: open.get(p.id) ?? 0, workChannelId: p.workChannelId })),
+    projects: rows.map((p) => projectView(p, open.get(p.id) ?? 0)),
     unfiled: open.get(null) ?? 0,
   };
 }
@@ -113,15 +132,98 @@ async function announce(deps: ProjectDeps, orgId: string) {
 }
 
 /**
- * A project's work channel as a person sets it: a channel of the workspace (never a DM, a task's or a file's
- * conversation) that they read and may post in. Null clears it.
+ * A channel a person names for a project or a task: one of the workspace (never a DM, a task's or a file's
+ * conversation) that they read and may post in. Null when it isn't one.
  */
+export async function postableChannel(db: Database, userId: string, orgId: string, channelId: string) {
+  const access = await requireChannelAccess(db, userId, orgId, channelId).catch(() => null);
+  if (access?.channel.kind !== "channel" || !can(access.membership, "post")) return null;
+  return access.channel;
+}
+
+/** A project's main channel as a person sets it (`postableChannel`). Null clears it. */
 async function checkWorkChannel(db: Database, userId: string, orgId: string, channelId: string | null | undefined) {
   if (channelId === undefined || channelId === null) return channelId;
-  const refused = () => new ValidationError("That channel can't be a project's channel", "issue_project.work_channel");
-  const access = await requireChannelAccess(db, userId, orgId, channelId).catch(() => null);
-  if (access?.channel.kind !== "channel" || !can(access.membership, "post")) throw refused();
-  return access.channel.id;
+  const channel = await postableChannel(db, userId, orgId, channelId);
+  if (!channel) throw new ValidationError("That channel can't be a project's channel", "issue_project.work_channel");
+  return channel.id;
+}
+
+/** The sidebar category a project's name gives: the name, cut to a category's length. */
+const categoryNameOf = (name: string) => name.slice(0, CATEGORY_NAME_MAX).trim();
+
+const categoryTaken = (name: string) =>
+  new ValidationError(`The sidebar already has a category named "${name}"`, "issue_project.category_taken", { name });
+
+/** Changing a project that owns a sidebar section changes the workspace's layout: who manages channels (ADR 0080). */
+const categoryForbidden = () =>
+  new ForbiddenError(
+    "Only people who manage channels can rename or delete a project that is in the sidebar",
+    "issue_project.category_forbidden",
+  );
+
+async function managesChannels(db: Database, userId: string, orgId: string) {
+  return can(await requireActiveMembership(db, userId, orgId), "manage_channels");
+}
+
+/**
+ * Gives a project its section in the sidebar (ADR 0171, addendum 2026-11-25): the category named like it, linked
+ * when one exists that no other project owns, else made at the sidebar's end. Who manages channels only (ADR 0080).
+ * `issue_project.category_taken`: another project owns that name's category.
+ */
+async function linkCategory(deps: ProjectDeps, userId: string, orgId: string, project: ProjectRow) {
+  if (project.categoryId) return project;
+  const name = categoryNameOf(project.name);
+  const [existing] = await deps.db
+    .select({ id: channelCategories.id, owner: issueProjects.id })
+    .from(channelCategories)
+    .leftJoin(issueProjects, eq(issueProjects.categoryId, channelCategories.id))
+    .where(and(eq(channelCategories.orgId, orgId), sql`lower(${channelCategories.name}) = lower(${name})`));
+  if (existing?.owner) throw categoryTaken(name);
+  const categoryId =
+    existing?.id ??
+    (
+      await createChannelCategory(deps.db, userId, orgId, { name }, { pubsub: deps.pubsub }).catch((error: unknown) => {
+        throw error instanceof ConflictError ? categoryTaken(name) : error;
+      })
+    ).id;
+  const [row] = await deps.db
+    .update(issueProjects)
+    .set({ categoryId })
+    .where(eq(issueProjects.id, project.id))
+    .returning()
+    .catch((error: unknown) => {
+      throw isUniqueViolation(error) ? categoryTaken(name) : error;
+    });
+  return row ?? project;
+}
+
+/**
+ * A project's main channel sits in its category: one from elsewhere moves there, as whoever may move it (its creator
+ * or who manages channels, ADR 0080). `issue_project.channel_move` when they may not.
+ */
+async function bringChannel(deps: ProjectDeps, userId: string, orgId: string, project: ProjectRow) {
+  if (!project.categoryId || !project.workChannelId) return;
+  const [channel] = await deps.db
+    .select({ categoryId: channels.categoryId })
+    .from(channels)
+    .where(and(eq(channels.id, project.workChannelId), eq(channels.orgId, orgId)));
+  if (!channel || channel.categoryId === project.categoryId) return;
+  await placeChannel(
+    deps.db,
+    userId,
+    orgId,
+    project.workChannelId,
+    { categoryId: project.categoryId },
+    { pubsub: deps.pubsub },
+  ).catch((error: unknown) => {
+    throw error instanceof ForbiddenError
+      ? new ValidationError(
+          "That channel is in another part of the sidebar and only its creator or who manages channels can move it into the project",
+          "issue_project.channel_move",
+        )
+      : error;
+  });
 }
 
 async function insertProject(
@@ -156,28 +258,44 @@ async function requirePoster(db: Database, userId: string, orgId: string) {
   if (!can(membership, "post")) throw new ForbiddenError();
 }
 
-/** Whoever may create tasks may create, change and delete projects, as with the board's columns. */
+/**
+ * Whoever may create tasks may create, change and delete projects, as with the board's columns. A new project gets
+ * its section in the sidebar (`linkCategory`) when its maker manages channels, unless `category: false`; for anyone
+ * else it has none until such a person adds it ("Editar projeto"). A category another project owns leaves the new one
+ * without. Its main channel then moves into it (`bringChannel`).
+ */
 export async function createIssueProject(
   deps: ProjectDeps,
   userId: string,
   orgId: string,
-  input: { name: string; color?: string; workChannelId?: string | null },
+  input: { name: string; color?: string; workChannelId?: string | null; category?: boolean },
 ): Promise<IssueProjectView> {
   await requirePoster(deps.db, userId, orgId);
   const workChannelId = await checkWorkChannel(deps.db, userId, orgId, input.workChannelId);
-  const row = await insertProject(deps.db, orgId, { ...input, workChannelId });
+  let row = await insertProject(deps.db, orgId, { ...input, workChannelId });
+  if (input.category !== false && (await managesChannels(deps.db, userId, orgId))) {
+    row = await linkCategory(deps, userId, orgId, row).catch((error: unknown) => {
+      if (error instanceof ValidationError && error.code === "issue_project.category_taken") return row;
+      throw error;
+    });
+    await bringChannel(deps, userId, orgId, row);
+  }
   await announce(deps, orgId);
-  return { ...projectRef(row), open: 0, workChannelId: row.workChannelId };
+  return projectView(row, 0);
 }
 
-/** Renames, recolours, archives or brings back a project, or sets its work channel. */
+/**
+ * Renames, recolours, archives or brings back a project, sets its main channel, or (`category: true`) gives it its
+ * section in the sidebar. A project in the sidebar renames its category too, so only who manages channels renames it.
+ * A main channel from elsewhere in the sidebar moves into its category (`bringChannel`). Archiving leaves the category.
+ */
 export async function updateIssueProject(
   deps: ProjectDeps,
   userId: string,
   orgId: string,
   projectId: string,
-  patch: { name?: string; color?: string; archived?: boolean; workChannelId?: string | null },
-): Promise<IssueProjectRef> {
+  patch: { name?: string; color?: string; archived?: boolean; workChannelId?: string | null; category?: boolean },
+): Promise<IssueProjectRef & Pick<IssueProjectView, "workChannelId" | "categoryId">> {
   await requirePoster(deps.db, userId, orgId);
   const [current] = await deps.db
     .select()
@@ -198,23 +316,64 @@ export async function updateIssueProject(
   if (patch.workChannelId !== undefined && patch.workChannelId !== current.workChannelId)
     set.workChannelId = await checkWorkChannel(deps.db, userId, orgId, patch.workChannelId);
   if (patch.archived !== undefined) set.archivedAt = patch.archived ? (current.archivedAt ?? new Date()) : null;
-  if (Object.keys(set).length === 0) return projectRef(current);
-  const [row] = await deps.db
-    .update(issueProjects)
-    .set(set)
-    .where(eq(issueProjects.id, current.id))
-    .returning()
-    // Two renames to one name at once: the unique index refuses the second.
-    .catch((error: unknown) => {
-      throw isUniqueViolation(error) ? nameTaken(set.name ?? current.name) : error;
+  const linking = patch.category === true && !current.categoryId;
+  if (linking && !(await managesChannels(deps.db, userId, orgId))) throw categoryForbidden();
+  const saved = (p: ProjectRow) => ({ ...projectRef(p), workChannelId: p.workChannelId, categoryId: p.categoryId });
+  if (Object.keys(set).length === 0 && !linking) return saved(current);
+  // A new main channel moves into its category before anything is written: one that may not move changes nothing.
+  if (set.workChannelId && current.categoryId)
+    await bringChannel(deps, userId, orgId, { ...current, workChannelId: set.workChannelId });
+  // Its category takes the new name first: a name taken there changes nothing.
+  if (set.name !== undefined && current.categoryId && categoryNameOf(set.name) !== categoryNameOf(current.name)) {
+    if (!(await managesChannels(deps.db, userId, orgId))) throw categoryForbidden();
+    const name = categoryNameOf(set.name);
+    await renameChannelCategory(
+      deps.db,
+      userId,
+      orgId,
+      current.categoryId,
+      { name },
+      { pubsub: deps.pubsub, project: false },
+    ).catch((error: unknown) => {
+      throw error instanceof ConflictError ? categoryTaken(name) : error;
     });
+  }
+  let [row] = Object.keys(set).length
+    ? await deps.db
+        .update(issueProjects)
+        .set(set)
+        .where(eq(issueProjects.id, current.id))
+        .returning()
+        // Two renames to one name at once: the unique index refuses the second.
+        .catch((error: unknown) => {
+          throw isUniqueViolation(error) ? nameTaken(set.name ?? current.name) : error;
+        })
+    : [current];
+  row ??= current;
+  if (linking) {
+    row = await linkCategory(deps, userId, orgId, row);
+    await bringChannel(deps, userId, orgId, row);
+  }
   await announce(deps, orgId);
-  return projectRef(row ?? current);
+  return saved(row);
 }
 
-/** Deletes a project. Its tasks stay, with no project (the column's foreign key clears it). */
+/**
+ * Deletes a project. Its tasks stay, with no project (the column's foreign key clears it). Its sidebar category goes
+ * with it as deleting a category does (its channels to the ones with none), so only who manages channels deletes a
+ * project that has one.
+ */
 export async function deleteIssueProject(deps: ProjectDeps, userId: string, orgId: string, projectId: string) {
   await requirePoster(deps.db, userId, orgId);
+  const [project] = await deps.db
+    .select({ id: issueProjects.id, categoryId: issueProjects.categoryId })
+    .from(issueProjects)
+    .where(and(eq(issueProjects.id, projectId), eq(issueProjects.orgId, orgId)));
+  if (!project) throw new NotFoundError("Project not found");
+  if (project.categoryId) {
+    if (!(await managesChannels(deps.db, userId, orgId))) throw categoryForbidden();
+    await deleteChannelCategory(deps.db, userId, orgId, project.categoryId, { pubsub: deps.pubsub });
+  }
   const gone = await deps.db
     .delete(issueProjects)
     .where(and(eq(issueProjects.id, projectId), eq(issueProjects.orgId, orgId)))
@@ -235,8 +394,47 @@ export async function projectForTask(db: Database, orgId: string, projectId: str
 }
 
 /**
+ * The project a conversation belongs to (ADR 0171, addendum 2026-11-27): for a channel, the project owning its sidebar
+ * category, else the one it is the main channel of; for a task's conversation, the task's project. Archived projects
+ * take nothing new, so they answer null. Files what an agent writes there (a wiki page) under that project.
+ */
+export async function projectOfChannel(db: Database, orgId: string, channelId: string): Promise<ProjectRow | null> {
+  const [here] = await db
+    .select({ kind: channels.kind, categoryId: channels.categoryId })
+    .from(channels)
+    .where(and(eq(channels.id, channelId), eq(channels.orgId, orgId)));
+  if (here?.kind === "task") {
+    const [task] = await db
+      .select({ project: issueProjects })
+      .from(issues)
+      .innerJoin(issueProjects, eq(issueProjects.id, issues.projectId))
+      .where(
+        and(eq(issues.orgId, orgId), eq(issues.conversationChannelId, channelId), isNull(issueProjects.archivedAt)),
+      )
+      .limit(1);
+    return task?.project ?? null;
+  }
+  if (here?.kind !== "channel") return null;
+  const rows = await db
+    .select()
+    .from(issueProjects)
+    .where(
+      and(
+        eq(issueProjects.orgId, orgId),
+        isNull(issueProjects.archivedAt),
+        here.categoryId
+          ? or(eq(issueProjects.categoryId, here.categoryId), eq(issueProjects.workChannelId, channelId))
+          : eq(issueProjects.workChannelId, channelId),
+      ),
+    );
+  // The category's owner first: a channel can be one project's main channel while sitting in another's category.
+  return rows.find((p) => here.categoryId && p.categoryId === here.categoryId) ?? rows[0] ?? null;
+}
+
+/**
  * The project an agent named, in any capitals. An unknown name is refused with the names that exist, so a typo never
- * starts a second project. `new`: the person asked for a new one, so an unknown name is made on the spot. `list`: only
+ * starts a second project. `new`: the person asked for a new one, so an unknown name is made on the spot, with its
+ * sidebar category when `requesterId` (the person behind the agent's run) manages channels, as in the app. `list`: only
  * read, so an archived one will do. Otherwise an archived project is refused: it takes no new task.
  */
 export async function projectByName(
@@ -244,6 +442,7 @@ export async function projectByName(
   orgId: string,
   name: string,
   mode: "task" | "new" | "list" = "task",
+  requesterId?: string | null,
 ) {
   const wanted = cleanName(name);
   const [found] = await deps.db.select().from(issueProjects).where(byName(orgId, wanted));
@@ -255,7 +454,13 @@ export async function projectByName(
   }
   if (found) return found;
   if (mode === "new") {
-    const row = await insertProject(deps.db, orgId, { name: wanted });
+    let row = await insertProject(deps.db, orgId, { name: wanted });
+    if (requesterId && (await managesChannels(deps.db, requesterId, orgId).catch(() => false))) {
+      row = await linkCategory(deps, requesterId, orgId, row).catch((error: unknown) => {
+        if (error instanceof ValidationError && error.code === "issue_project.category_taken") return row;
+        throw error;
+      });
+    }
     await announce(deps, orgId);
     return row;
   }

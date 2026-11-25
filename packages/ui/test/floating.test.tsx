@@ -241,6 +241,22 @@ describe("floating layers", () => {
     // A note's reason: centered on it.
     expect(placeTip({ ...time, left: 100, right: 160 }, { width: 100, height: 20 }, "center", 1280).left).toBe(80);
   });
+
+  test("a tip on the right stands beside its element, its middle on the element's, left of it with no room", () => {
+    const tile = { left: 12, top: 100, right: 52, bottom: 140 };
+    expect(placeTip(tile, { width: 120, height: 24 }, "start", 1280, "right", 800)).toEqual({
+      left: 52 + TIP_GAP,
+      top: 108,
+    });
+    // No room on the right: on the left.
+    expect(
+      placeTip({ ...tile, left: 1200, right: 1240 }, { width: 120, height: 24 }, "start", 1280, "right").left,
+    ).toBe(1200 - TIP_GAP - 120);
+    // Near the window's bottom: moved up to stay inside it.
+    expect(
+      placeTip({ ...tile, top: 780, bottom: 820 }, { width: 120, height: 60 }, "start", 1280, "right", 800).top,
+    ).toBe(800 - EDGE_ROOM - 60);
+  });
 });
 
 describe("DatePicker", () => {

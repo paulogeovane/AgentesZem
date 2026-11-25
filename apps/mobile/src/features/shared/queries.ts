@@ -1,5 +1,6 @@
 import {
   type Approval,
+  type Channel,
   useApprovals,
   useChannels,
   useDms,
@@ -22,6 +23,8 @@ import {
   unreadConversationCount,
   unreadThreadCount,
 } from "../chats/logic";
+import { scopeRows } from "../projects/logic";
+import { useShownProject } from "../projects/useProject";
 import { useDirectory, useNow, useOrgId } from "./hooks";
 
 /**
@@ -62,6 +65,8 @@ const workingOnly: Kept<WorkItem[]> = { next: new WeakMap() };
 const hiddenAgents: Kept<Set<string>> = { next: new WeakMap() };
 const conversations: Kept<ConversationRow[]> = { next: new WeakMap() };
 const unreadThreads: Kept<number> = { next: new WeakMap() };
+const scopedConversations: Kept<ConversationRow[]> = { next: new WeakMap() };
+const scopedChannels: Kept<Channel[]> = { next: new WeakMap() };
 
 /**
  * Everything agents are on: active missions, then agent runs in progress in the
@@ -85,6 +90,18 @@ export function useWorkingNow() {
 const THREAD_LIST = { tab: "all", mine: true, limit: 50 } as const;
 
 /**
+ * The project the lists follow (ADR 0171, addendum of 2026-12-04: the phone): with `scoped` and a project shown, its
+ * own threads (`?project=`, the server's: its channels' threads, no DM's) and the ids of its channels; else none.
+ */
+function useListScope(scoped: boolean) {
+  const shown = useShownProject();
+  const project = scoped ? shown.current : null;
+  const projectId = project?.id ?? null;
+  const threadFilters = useMemo(() => (projectId ? { ...THREAD_LIST, projectId } : THREAD_LIST), [projectId]);
+  return { threadFilters, channelIds: project ? shown.channelIds : null };
+}
+
+/**
  * The agents whose DMs my conversation lists leave out (`hiddenAgentIds`: their DM wouldn't open for me), and whether
  * the directory that names them is still loading.
  */
@@ -97,16 +114,19 @@ export function useHiddenAgents() {
 
 /**
  * Conversas: channels, DMs and my threads and missions, newest first (agent DMs say who is working). Built once per
- * set of lists for every screen that shows them (the home, Recentes, Buscar, Novo…), not once per screen.
+ * set of lists for every screen that shows them (the home, Recentes, Buscar, Novo…), not once per screen. `scoped`:
+ * the lists that follow the project shown (Conversas, its Recentes, Threads) get its channels, every DM and its
+ * threads; Buscar and Novo reach every conversation.
  */
-export function useConversations() {
+export function useConversations({ scoped = false }: { scoped?: boolean } = {}) {
   const orgId = useOrgId();
   const channels = useChannels(orgId);
   const dms = useDms(orgId);
-  const threads = useThreadList(orgId, THREAD_LIST);
+  const scope = useListScope(scoped);
+  const threads = useThreadList(orgId, scope.threadFilters);
   const work = useWorkingNow();
   const { hidden, loading: agentsLoading } = useHiddenAgents();
-  const rows = keptBy(conversations, [channels.data, dms.data, threads.data, work, hidden], () =>
+  const all = keptBy(conversations, [channels.data, dms.data, threads.data, work, hidden], () =>
     buildConversations({
       channels: channels.data ?? [],
       dms: dms.data ?? [],
@@ -115,6 +135,8 @@ export function useConversations() {
       hiddenAgents: hidden,
     }),
   );
+  const { channelIds } = scope;
+  const rows = channelIds ? keptBy(scopedConversations, [all, channelIds], () => scopeRows(all, channelIds)) : all;
   const lists = [channels, dms];
   return {
     rows,
@@ -128,19 +150,26 @@ export function useConversations() {
   };
 }
 
-/** The badge of Conversas: channels and DMs with something unread (the home's Recent list; threads have their tab). */
+/**
+ * The badge of Conversas: channels and DMs with something unread (the home's Recent list; threads have their tab). With
+ * a project shown, its channels only, as the home lists them (DMs always).
+ */
 export function useUnreadConversations() {
   const orgId = useOrgId();
   const channels = useChannels(orgId);
   const dms = useDms(orgId);
+  const { channelIds } = useListScope(true);
   const { hidden, loading } = useHiddenAgents();
+  const listed = channelIds
+    ? keptBy(scopedChannels, [channels.data, channelIds], () =>
+        (channels.data ?? []).filter((c) => channelIds.has(c.id)),
+      )
+    : channels.data;
   // Like the home, it waits for the directory, so a DM the home leaves out never counts.
   return useMemo(
     () =>
-      loading
-        ? 0
-        : unreadConversationCount({ channels: channels.data ?? [], dms: dms.data ?? [], hiddenAgents: hidden }),
-    [channels.data, dms.data, hidden, loading],
+      loading ? 0 : unreadConversationCount({ channels: listed ?? [], dms: dms.data ?? [], hiddenAgents: hidden }),
+    [listed, dms.data, hidden, loading],
   );
 }
 
@@ -161,11 +190,11 @@ export function useAppIconBadge() {
   useEffect(() => () => void Notifications.setBadgeCountAsync(0).catch(() => {}), []);
 }
 
-/** The badge of Threads: thread and mission rows with something unread. */
+/** The badge of Threads: thread and mission rows with something unread (the project's own, with one shown). */
 export function useUnreadThreads() {
   const orgId = useOrgId();
-  // The same query as Conversas' list (shared cache); channels and DMs aren't needed for these rows.
-  const threads = useThreadList(orgId, THREAD_LIST);
+  // The same query as the Threads tab's list (shared cache); channels and DMs aren't needed for these rows.
+  const threads = useThreadList(orgId, useListScope(true).threadFilters);
   return keptBy(unreadThreads, [threads.data], () =>
     unreadThreadCount(
       buildConversations({ channels: [], dms: [], threads: threads.data?.pages.flatMap((p) => p.threads) ?? [] }),

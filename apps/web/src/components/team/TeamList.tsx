@@ -2,7 +2,7 @@ import type { AgentGroup, OrgRole, Team, TeamAgent } from "@agenteschat/client";
 import { useApprovals, useRoles } from "@agenteschat/client";
 import { agentSections } from "@agenteschat/client/lib/agent-groups";
 import { hasAgentOwner, ownerValueOf, ownsAgentAs, roleOfOwnerValue } from "@agenteschat/client/lib/agent-owner";
-import { managesAgent } from "@agenteschat/client/lib/audience";
+import { managesAgent, opensDm } from "@agenteschat/client/lib/audience";
 import { filterTeam, sortTeam, type TeamFilter, type TeamSort } from "@agenteschat/client/lib/team-views";
 import {
   Button,
@@ -58,7 +58,20 @@ export function TeamList({ team, groups }: { team: Team; groups: AgentGroup[] })
   );
 }
 
-function AgentsTable({ agents, groups }: { agents: TeamAgent[]; groups: AgentGroup[] }) {
+/**
+ * The agents' table, Equipe › Lista's tab. `actions`: a column with each one's DM and settings (Configurações ›
+ * Agentes, ADR 0171 addendum 2026-12-02), where the table is the way to every agent rather than one view of the team;
+ * there, in a settings page's narrower column, the role and the channels give it their room.
+ */
+export function AgentsTable({
+  agents,
+  groups,
+  actions = false,
+}: {
+  agents: TeamAgent[];
+  groups: AgentGroup[];
+  actions?: boolean;
+}) {
   const { t } = useTranslation();
   const { org, me } = useOrg();
   const look = useTeamLookups(groups);
@@ -107,7 +120,7 @@ function AgentsTable({ agents, groups }: { agents: TeamAgent[]; groups: AgentGro
     </th>
   );
   const showSector = groupBy !== "sector" && groups.length > 0;
-  const columns = 6 + (showSector ? 1 : 0) + (manages ? 1 : 0);
+  const columns = (actions ? 5 : 6) + (showSector ? 1 : 0) + (manages ? 1 : 0);
   // The count joins the title's own words, so a title led by a face or a mark shares their baseline.
   const section = (key: string, title: (count: ReactNode) => ReactNode, list: TeamAgent[]) =>
     list.length === 0 ? null : (
@@ -135,7 +148,7 @@ function AgentsTable({ agents, groups }: { agents: TeamAgent[]; groups: AgentGro
             </span>
           </Link>
         </td>
-        <td className="team-table__role">{a.role || <span className="muted">—</span>}</td>
+        {!actions && <td className="team-table__role">{a.role || <span className="muted">—</span>}</td>}
         {showSector && (
           <td>
             {sector ? (
@@ -162,35 +175,37 @@ function AgentsTable({ agents, groups }: { agents: TeamAgent[]; groups: AgentGro
             <span className="muted">{t("team.noOwner")}</span>
           )}
         </td>
-        <td>
-          {channels.length === 0 ? (
-            <span className="muted">{t("team.list.noChannel")}</span>
-          ) : (
-            <span className="team-chips">
-              {channels.slice(0, ROW_CHANNELS).map((c) => (
-                <Link
-                  key={c.id}
-                  to="/org/$orgId/c/$channelId"
-                  params={{ orgId: org.id, channelId: c.id }}
-                  className="team-chip"
-                >
-                  <ChannelName name={c.name} private={c.visibility === "private"} />
-                </Link>
-              ))}
-              {channels.length > ROW_CHANNELS && (
-                <span
-                  className="team-chip team-chip--more"
-                  title={channels
-                    .slice(ROW_CHANNELS)
-                    .map((c) => `#${c.name}`)
-                    .join(", ")}
-                >
-                  +{channels.length - ROW_CHANNELS}
-                </span>
-              )}
-            </span>
-          )}
-        </td>
+        {!actions && (
+          <td>
+            {channels.length === 0 ? (
+              <span className="muted">{t("team.list.noChannel")}</span>
+            ) : (
+              <span className="team-chips">
+                {channels.slice(0, ROW_CHANNELS).map((c) => (
+                  <Link
+                    key={c.id}
+                    to="/org/$orgId/c/$channelId"
+                    params={{ orgId: org.id, channelId: c.id }}
+                    className="team-chip"
+                  >
+                    <ChannelName name={c.name} private={c.visibility === "private"} />
+                  </Link>
+                ))}
+                {channels.length > ROW_CHANNELS && (
+                  <span
+                    className="team-chip team-chip--more"
+                    title={channels
+                      .slice(ROW_CHANNELS)
+                      .map((c) => `#${c.name}`)
+                      .join(", ")}
+                  >
+                    +{channels.length - ROW_CHANNELS}
+                  </span>
+                )}
+              </span>
+            )}
+          </td>
+        )}
         <td>
           {waiting.has(a.id) ? (
             <span className="team-now" data-waiting="">
@@ -201,6 +216,42 @@ function AgentsTable({ agents, groups }: { agents: TeamAgent[]; groups: AgentGro
             <AgentNow agent={a} />
           )}
         </td>
+        {actions && (
+          <td className="team-table__acts">
+            <span className="ac-acts">
+              {opensDm(a) && (
+                <Button
+                  asChild
+                  size="sm"
+                  variant="ghost"
+                  iconOnly
+                  aria-label={t("settings.agents.message", { name: a.name })}
+                  title={t("settings.agents.message", { name: a.name })}
+                >
+                  <Link to="/org/$orgId/dm/agent/$agentId" params={{ orgId: org.id, agentId: a.id }}>
+                    <Icon name="message" />
+                  </Link>
+                </Button>
+              )}
+              <Button
+                asChild
+                size="sm"
+                variant="ghost"
+                iconOnly
+                aria-label={t("settings.agents.settings", { name: a.name })}
+                title={t("settings.agents.settings", { name: a.name })}
+              >
+                <Link
+                  to="/org/$orgId/agents/$agentId"
+                  params={{ orgId: org.id, agentId: a.id }}
+                  search={{ tab: "settings" }}
+                >
+                  <Icon name="settings" />
+                </Link>
+              </Button>
+            </span>
+          </td>
+        )}
         {manages && (
           <td className="team-table__menu">
             {directory && managesAgent(a) && (
@@ -328,11 +379,16 @@ function AgentsTable({ agents, groups }: { agents: TeamAgent[]; groups: AgentGro
           <thead>
             <tr>
               {head("name", t("team.list.col.agent"))}
-              {head("role", t("team.list.col.role"))}
+              {!actions && head("role", t("team.list.col.role"))}
               {showSector && head("sector", t("agentGroups.group"))}
               {head("owner", t("team.list.col.owner"))}
-              <th>{t("team.list.col.channels")}</th>
+              {!actions && <th>{t("team.list.col.channels")}</th>}
               <th>{t("team.list.col.now")}</th>
+              {actions && (
+                <th>
+                  <span className="ac-visually-hidden">{t("settings.agents.actions")}</span>
+                </th>
+              )}
               {manages && (
                 <th>
                   <span className="ac-visually-hidden">{t("team.list.col.menu")}</span>

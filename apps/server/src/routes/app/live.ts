@@ -187,6 +187,9 @@ export function liveRoutes(deps: AppDeps) {
             title: z.string().trim().min(1).max(200),
             channelId: z.uuid().nullable().optional(),
             threadId: z.uuid().nullable().optional(),
+            projectId: z.uuid().nullable().optional().openapi({
+              description: "The task project whose Drive it goes in (null = none). Left out: its conversation's.",
+            }),
           }),
         ),
       },
@@ -201,6 +204,7 @@ export function liveRoutes(deps: AppDeps) {
         title: input.title,
         channelId: input.channelId ?? null,
         threadId: input.threadId ?? null,
+        projectId: input.projectId,
       });
       return c.json(await withFacts(userId, orgId, created), 201);
     },

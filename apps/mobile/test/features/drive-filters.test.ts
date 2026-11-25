@@ -70,8 +70,9 @@ describe("the Drive's type chips", () => {
 
   test("the screen asks the server with the chip, refines on the phone, and says why when nothing matches", () => {
     const screen = src("features/drive/DriveScreen.tsx");
-    // Browsing a folder adds it; a search or a chip looks through the whole Drive.
-    expect(screen).toContain("() => ({ ...driveFilters(search, type), ...(browsing ? { folderId } : {}) }),");
+    // Browsing a folder adds it; a search or a chip looks through the whole Drive (the project's, with one shown).
+    expect(screen).toContain("...driveFilters(search, type),\n      ...(browsing ? { folderId } : {}),");
+    expect(screen).toContain("...(scoped ? { projectId: filed } : {}),");
     expect(screen).toContain('const browsing = search === "" && type === "all";');
     expect(screen).toContain("(list.artifacts ?? []).filter((a) => matchesType(a, type))");
     expect(screen).toContain("failed: list.isFetchNextPageError,");

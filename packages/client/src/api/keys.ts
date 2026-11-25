@@ -45,6 +45,8 @@ export const keys = {
   channels: (orgId: string) => ["org", orgId, "channels"] as const,
   /** Under `channels`: archiving one, or bringing one back, refreshes both. */
   archivedChannels: (orgId: string) => ["org", orgId, "channels", "archived"] as const,
+  /** Each project's team (ADR 0171): under `channels`, so who joins or leaves a channel, or a move, refreshes it. */
+  projectTeams: (orgId: string) => ["org", orgId, "channels", "project-teams"] as const,
   channelCard: (orgId: string, channelId: string) => ["org", orgId, "channel", channelId, "card"] as const,
   messageCard: (orgId: string, messageId: string) => ["org", orgId, "message", messageId, "card"] as const,
   idRef: (orgId: string, id: string) => ["org", orgId, "ref", id] as const,
@@ -187,7 +189,11 @@ export const keys = {
   threadList: (orgId: string, filters: object) => ["org", orgId, "threads", "list", filters] as const,
   threadInfo: (orgId: string, threadId: string) => ["org", orgId, "threads", "one", threadId] as const,
   /** How many threads I follow have an unread reply (the Threads entry's mark). */
-  unreadThreads: (orgId: string) => ["org", orgId, "threads", "unread"] as const,
+  /** Under the workspace's key, so reading it again reads every project's too. */
+  unreadThreads: (orgId: string, projectId?: string) =>
+    projectId
+      ? (["org", orgId, "threads", "unread", projectId] as const)
+      : (["org", orgId, "threads", "unread"] as const),
   unreadTasks: (orgId: string) => ["org", orgId, "issues", "unread"] as const,
   /** Live files whose conversation has a reply I haven't read (ADR 0199): under the Drive's, read again with it. */
   unreadFiles: (orgId: string) => ["org", orgId, "artifacts", "unread"] as const,

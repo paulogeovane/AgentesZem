@@ -29,6 +29,7 @@ import { pendingCommandsSql } from "./mission-command-rules";
 import { quietNoticeSql } from "./notices";
 import { can, type Membership, requirePermission } from "./organizations";
 import { maySql } from "./permissions";
+import { inProjectSql } from "./project-scope";
 import { fileConversationReaderSql, taskReaderSql } from "./task-access";
 
 const { threads, messages, channels, channelMembers } = schema;
@@ -935,6 +936,11 @@ export interface ListThreadsInput {
   mine?: boolean;
   /** Words in the title or the root's text. */
   q?: string;
+  /**
+   * One project's threads (ADR 0171, addendum 2026-11-28): the ones of its channels (`inProjectSql`). DMs are no
+   * project's, so they're left out; only ever a narrowing of what the actor reads.
+   */
+  projectId?: string;
   cursor?: string | null;
   limit?: number;
 }
@@ -1137,11 +1143,14 @@ async function queryThreads(
     ? sql`c.id = ${input.channelId}::uuid and (cm.id is not null
         or (c.kind = 'channel' and ${maySql(sql`${orgId}::uuid`, sql`${userId}::text`, "administrator")}))`
     : sql`cm.id is not null`;
+  const inProject = input.projectId
+    ? sql`and ${inProjectSql(orgId, input.projectId, sql`c.id`, sql`c.category_id`)}`
+    : sql``;
   const rows = rowsOf<ThreadSqlRow>(
     await db.execute(sql`with visible as (
         select c.id, c.name, c.kind, cm.created_at as joined_at from ${channels} c
         left join ${channelMembers} cm on cm.org_id = c.org_id and cm.channel_id = c.id and cm.user_id = ${userId}
-        where c.org_id = ${orgId}::uuid and c.archived_at is null and c.kind in ('channel', 'dm') and ${inList}
+        where c.org_id = ${orgId}::uuid and c.archived_at is null and c.kind in ('channel', 'dm') and ${inList} ${inProject}
       ), replies as (
         select m.thread_id as root_id, count(*)::int as reply_count, max(m.created_at) as last_at
         from ${messages} m
@@ -1527,14 +1536,23 @@ export async function markThreadRead(
   });
 }
 
-/** How many threads I follow have a reply I haven't read (the Threads entry's mark), at most `MAX_THREAD_UNREAD`. */
-export async function countUnreadThreads(db: Database, userId: string, orgId: string): Promise<number> {
+/**
+ * How many threads I follow have a reply I haven't read (the Threads entry's mark), at most `MAX_THREAD_UNREAD`. With
+ * `projectId`, only the ones of its channels (ADR 0171, addendum 2026-11-29: the sidebar's project), no DM's.
+ */
+export async function countUnreadThreads(
+  db: Database,
+  userId: string,
+  orgId: string,
+  projectId?: string,
+): Promise<number> {
   await requirePermission(db, userId, orgId, "read");
+  const inProject = projectId ? sql`and ${inProjectSql(orgId, projectId, sql`c.id`, sql`c.category_id`)}` : sql``;
   const [row] = rowsOf<{ n: number | string }>(
     await db.execute(sql`select count(*)::int as n from (
         select distinct ur.thread_id from ${channelMembers} cm
         join ${channels} c on c.id = cm.channel_id and c.org_id = ${orgId}::uuid and c.archived_at is null
-          and c.kind in ('channel', 'dm')
+          and c.kind in ('channel', 'dm') ${inProject}
         join ${messages} ur on ur.channel_id = c.id
           and ${unreadReplySql(orgId, userId, sql`ur.thread_id`, sql`cm.created_at`)}
         where cm.org_id = ${orgId}::uuid and cm.user_id = ${userId}
@@ -1548,6 +1566,8 @@ export async function countUnreadThreads(db: Database, userId: string, orgId: st
 /** A task's conversation with something I haven't read (ADR 0145): replies, and of them the ones that mention me. */
 export interface UnreadTask {
   issueId: string;
+  /** The task's project (the sidebar counts its project's tasks only, ADR 0171, addendum 2026-11-29); null: none. */
+  projectId: string | null;
   /** Replies I haven't read: every one in a conversation I follow, else only those that mention me. */
   unread: number;
   mentions: number;
@@ -1560,8 +1580,14 @@ export interface UnreadTask {
  */
 export async function unreadTaskConversations(db: Database, userId: string, orgId: string): Promise<UnreadTask[]> {
   await requirePermission(db, userId, orgId, "read");
-  const rows = rowsOf<{ id: string; following: boolean; n: number | string; m: number | string }>(
-    await db.execute(sql`select i.id, f.following, u.n, u.m from ${schema.issues} i
+  const rows = rowsOf<{
+    id: string;
+    project_id: string | null;
+    following: boolean;
+    n: number | string;
+    m: number | string;
+  }>(
+    await db.execute(sql`select i.id, i.project_id, f.following, u.n, u.m from ${schema.issues} i
         cross join lateral (select ${followsThreadSql(orgId, userId, sql`i.conversation_root_id`)} as following) f
         cross join lateral (select count(*)::int as n,
             count(*) filter (where ${userId} = any(ur.mentioned_user_ids))::int as m
@@ -1574,6 +1600,7 @@ export async function unreadTaskConversations(db: Database, userId: string, orgI
   );
   return rows.map((r) => ({
     issueId: r.id,
+    projectId: r.project_id ?? null,
     unread: Number(r.following === true ? r.n : r.m),
     mentions: Number(r.m),
   }));

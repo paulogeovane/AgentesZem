@@ -2378,6 +2378,7 @@
       "mine": "Meine zuerst",
       "working": "Arbeitende zuerst"
     },
+    "all": "Alle Agenten",
     "showAll": "Agenten zeigen, die nicht mit mir sprechen",
     "collapseAll": "Alle einklappen",
     "expandAll": "Alle ausklappen",
@@ -2490,6 +2491,10 @@
     "agents_other": "{{count}} Agenten",
     "sectorsCount_one": "{{count}} Abteilung",
     "sectorsCount_other": "{{count}} Abteilungen",
+    "scope": {
+      "label": "Angezeigtes Team",
+      "project": "Dieses Projekt"
+    },
     "viewLabel": "Teamansicht",
     "view": {
       "list": "Liste",
@@ -5226,6 +5231,11 @@
     }
   },
   "home": {
+    "project": {
+      "links": "Orte von {{name}}",
+      "board": "Board",
+      "note": "Erwähnungen, Arbeit, Erledigtes und Routinen aus den Kanälen dieses Projekts. Was auf dich wartet, erscheint aus allen Projekten."
+    },
     "greeting": {
       "morning": "Guten Morgen, {{name}}",
       "afternoon": "Guten Tag, {{name}}",
@@ -8168,6 +8178,94 @@
       "description": "Ein Video aus dem Drive in die TikTok-Entwürfe senden, wo die Person den Post fertigstellt. Jeder Upload fragt nach Freigabe."
     }
   },
+  "projects": {
+    "title": "Projekte",
+    "subtitle": "Jedes Projekt bündelt seine Kanäle, sein Team und seine Aufgaben.",
+    "all": "Alle Projekte",
+    "switcher": {
+      "unread": "Etwas Neues",
+      "unfiled_one": "{{count}} Kanal ohne Projekt",
+      "unfiled_other": "{{count}} Kanäle ohne Projekt",
+      "unfiledHint": "Kanäle ohne Projekt erscheinen nicht in der Seitenleiste. Füge sie auf der Seite eines Projekts hinzu."
+    },
+    "rail": {
+      "label": "Projekte",
+      "menu": "Optionen für {{name}}",
+      "headMenu": "Projektoptionen: {{name}}",
+      "open": "Projekt öffnen",
+      "search": "Projekt suchen",
+      "noMatch": "Kein Projekt gefunden",
+      "collapse": "Nur Symbole anzeigen",
+      "expand": "Projektnamen anzeigen"
+    },
+    "filter": {
+      "label": "Projekt",
+      "menu": "Anzeigen",
+      "all": "Ganzer Workspace",
+      "none": "Kein Projekt",
+      "gone": "Unbekanntes Projekt"
+    },
+    "notFound": "Dieses Projekt gibt es nicht mehr.",
+    "empty": {
+      "title": "Noch keine Projekte",
+      "text": "Ein Projekt bündelt Kanäle, Personen, Agenten und Aufgaben unter einem Namen. Seine Kanäle bekommen einen eigenen Bereich in der Seitenleiste."
+    },
+    "count": {
+      "channels_one": "{{count}} Kanal",
+      "channels_other": "{{count}} Kanäle",
+      "people_one": "{{count}} Person",
+      "people_other": "{{count}} Personen",
+      "agents_one": "{{count}} Agent",
+      "agents_other": "{{count}} Agenten",
+      "open_one": "{{count}} offene Aufgabe",
+      "open_other": "{{count}} offene Aufgaben",
+      "members_one": "{{count}} Mitglied",
+      "members_other": "{{count}} Mitglieder"
+    },
+    "tabs": {
+      "channels": "Kanäle",
+      "team": "Team",
+      "tasks": "Aufgaben"
+    },
+    "channels": {
+      "new": "Neuer Kanal",
+      "addExisting": "Vorhandenen Kanal hinzufügen",
+      "addExistingHint": "Er wandert in den Bereich des Projekts in der Seitenleiste.",
+      "pick": "Kanal",
+      "bring": "Zum Projekt hinzufügen",
+      "main": "Haupt",
+      "makeMain": "Zum Hauptkanal machen",
+      "empty": "Noch keine Kanäle in diesem Projekt.",
+      "noCategory": "Dieses Projekt ist noch nicht in der Seitenleiste und hat daher nur seinen Hauptkanal."
+    },
+    "team": {
+      "add": "Zum Team hinzufügen",
+      "addButton": "Hinzufügen",
+      "addHint": "Sie kommen in jeden Kanal von {{project}}, den du siehst, jeweils nach dessen Regeln.",
+      "pick": "Personen und Agenten",
+      "people": "Personen",
+      "agents": "Agenten",
+      "inChannels_one": "In {{count}} von {{total}} Kanälen",
+      "inChannels_other": "In {{count}} von {{total}} Kanälen",
+      "remove": "Aus dem Team entfernen",
+      "removeTitle": "{{name}} aus dem Team entfernen?",
+      "removeBody": "Verlässt jeden Kanal von {{project}}, den du siehst. Eine Person bleibt in #general.",
+      "added_one": "{{name}} ist {{count}} Kanal beigetreten.",
+      "added_other": "{{name}} ist {{count}} Kanälen beigetreten.",
+      "removed_one": "{{name}} hat {{count}} Kanal verlassen.",
+      "removed_other": "{{name}} hat {{count}} Kanäle verlassen.",
+      "unchanged": "Für {{name}} hat sich nichts geändert.",
+      "refused": "{{channels}} blieben wie sie waren: Du kannst nicht ändern, wer darin ist.",
+      "empty": "Noch niemand in den Kanälen dieses Projekts.",
+      "rightHand": "Im Team jedes Projekts",
+      "unread_one": "{{count}} Kanal, in dem du nicht bist, wird nicht gezählt.",
+      "unread_other": "{{count}} Kanäle, in denen du nicht bist, werden nicht gezählt."
+    },
+    "tasks": {
+      "board": "Projektboard öffnen",
+      "empty": "Keine offenen Aufgaben in diesem Projekt."
+    }
+  },
   "issues": {
     "handedBy": "übergeben von <0/>{{name}}",
     "fromDm": "aus <0>deiner DM mit {{name}}</0>",
@@ -8292,9 +8390,19 @@
       "deleteTitle": "Projekt {{name}} löschen?",
       "deleteBody": "Die Aufgaben bleiben erhalten, ohne Projekt.",
       "empty": "Noch keine Aufgaben in diesem Projekt.",
-      "channel": "Kanal",
-      "channelHint": "Wenn eine Aufgabe dieses Projekts zum ersten Mal erledigt ist, eröffnet ihr Agent in diesem Kanal ein Thema mit einem Bericht über das Gelieferte. Ohne Kanal gibt es keinen Bericht.",
-      "noChannel": "Kein Kanal"
+      "channel": "Hauptkanal",
+      "channelHint": "Wenn eine Aufgabe dieses Projekts ohne eigenen Kanal zum ersten Mal erledigt ist, eröffnet ihr Agent hier ein Thema mit einem Bericht über das Gelieferte. Ein Kanal aus einem anderen Teil der Seitenleiste wandert ins Projekt. Ohne Kanal gibt es keinen Bericht.",
+      "noChannel": "Kein Kanal",
+      "channelsHere": "Im Projekt",
+      "channelsElsewhere": "Andere Kanäle (sie wandern ins Projekt)",
+      "sidebar": "In der Seitenleiste zeigen",
+      "sidebarHint": "Das Projekt wird in der Seitenleiste aller zu einer gleichnamigen Kategorie mit seinen Kanälen. Sie wird mit dem Projekt umbenannt und gelöscht. Danach sind ihre Kanäle ohne Kategorie.",
+      "inSidebar": "In der Seitenleiste als {{name}}.",
+      "sidebarManagers": "Nur wer Kanäle verwaltet, kann ein Projekt in die Seitenleiste bringen."
+    },
+    "taskChannel": {
+      "label": "Kanal",
+      "none": "Kein Kanal"
     },
     "columns": {
       "add": "Spalte hinzufügen",
@@ -10014,7 +10122,10 @@
       "seeAll": "Alle Threads ansehen",
       "noResults": "Nichts gefunden",
       "noResultsText": "Versuch einen anderen Begriff oder setz die Filter zurück.",
-      "clear": "Filter zurücksetzen"
+      "clear": "Filter zurücksetzen",
+      "projectTitle": "Keine Threads in diesem Projekt",
+      "project": "Antworten auf Nachrichten in den Kanälen von {{name}} erscheinen hier.",
+      "wholeWorkspace": "Ganzen Workspace ansehen"
     },
     "toast": {
       "created_one": "Thread mit {{count}} Nachricht erstellt",
@@ -11956,6 +12067,17 @@
     "unpin": "Loslösen",
     "pinned": "Oben im Wiki angeheftet.",
     "unpinned": "Nicht mehr angeheftet.",
+    "project": {
+      "label": "Projekt",
+      "all": "Alle Seiten",
+      "none": "Kein Projekt",
+      "filter": "Seiten anzeigen von",
+      "move": "Projekt",
+      "moveTitle": "In welchem Projekt-Wiki diese Seite steht",
+      "moved": "Jetzt im Wiki von {{name}}.",
+      "unfiled": "Nicht mehr in einem Projekt.",
+      "newHere": "Neue Seiten kommen in {{name}}."
+    },
     "lock": "Sperren (nur Admins bearbeiten)",
     "unlock": "Entsperren",
     "locked": "Gesperrt",
@@ -12972,6 +13094,18 @@
     "folderEmptyViewer": "Dateien in diesem Ordner erscheinen hier.",
     "move": "Verschieben",
     "moveToMenu": "Verschieben nach…",
+    "project": {
+      "menu": "Projekt…",
+      "title": "In welchem Projekt im Drive",
+      "hint": "Ein Ordner nimmt alles darin mit. Wer welche Datei sieht, ändert sich nicht.",
+      "field": "Projekt",
+      "save": "Speichern",
+      "moved_one": "Jetzt im Drive von {{name}}.",
+      "moved_other": "{{count}} Elemente jetzt im Drive von {{name}}.",
+      "unfiled_one": "Nicht mehr in einem Projekt.",
+      "unfiled_other": "{{count}} Elemente nicht mehr in einem Projekt.",
+      "titleOf": "{{name}} · Drive"
+    },
     "moveTitle_one": "{{count}} Element verschieben",
     "moveTitle_other": "{{count}} Elemente verschieben",
     "moveTo": "Ordner",
@@ -15795,6 +15929,12 @@
       "projectNameTaken": "Ein Projekt mit diesem Namen gibt es schon.",
       "projectArchived": "Dieses Projekt ist archiviert und nimmt keine neuen Aufgaben an.",
       "projectsFull": "Ein Workspace hat höchstens {{max}} Projekte. Lösche zuerst eines.",
+      "projectNoChannels": "Dieses Projekt hat noch keine Kanäle.",
+      "taskChannel": "Dieser Kanal kann nicht der Kanal der Aufgabe sein. Wähle einen, in dem du bist.",
+      "projectChannel": "Dieser Kanal kann nicht der Hauptkanal des Projekts sein. Wähle einen, in dem du bist.",
+      "projectCategoryTaken": "In der Seitenleiste gibt es schon eine Kategorie {{name}}. Wähle einen anderen Namen.",
+      "projectCategoryForbidden": "Nur wer Kanäle verwaltet, kann ein Projekt in die Seitenleiste bringen oder eines dort umbenennen oder löschen.",
+      "projectChannelMove": "Dieser Kanal liegt woanders in der Seitenleiste, und nur wer ihn erstellt hat oder Kanäle verwaltet, kann ihn ins Projekt verschieben.",
       "stageFull": "Eine Phase hat höchstens {{max}} Spalten. Lösch zuerst eine ihrer Spalten.",
       "deleteForbidden": "Nur wer diese Aufgabe erstellt hat oder ein Administrator kann sie löschen.",
       "audienceEmpty": "Wähle, wer es sieht."
@@ -15829,6 +15969,8 @@
       "audienceExcludesYou": "Schließ dich selbst ein (eine deiner Rollen oder deinen Namen), um die Seite weiter zu sehen.",
       "audienceWiderThanFolder": "Dieser Ordner ist eingeschränkt: Hier kannst du es nur weiter einschränken. Um ihn zu öffnen, ändere den Ordner.",
       "editLimited": "Nur die ausgewählten Personen bearbeiten diese Seite.",
+      "projectGone": "Dieses Projekt gibt es nicht mehr.",
+      "projectArchived": "Dieses Projekt ist archiviert und nimmt keine neuen Seiten auf.",
       "editorsExcludeYou": "Nimm dich selbst unter die Personen auf, die bearbeiten, um diese Seite zu behalten.",
       "contextFull": "Schon {{max}} Seiten sind immer im Kontext der Agenten. Nimm zuerst eine heraus.",
       "restoreSlugTaken": "Eine andere Seite hat jetzt diesen Namen. Benenne sie um und stelle dann wieder her.",
@@ -16009,7 +16151,10 @@
       "accessInvalid": "Dieser Zugriff ließ sich nicht speichern. Prüfe, wer sie sieht und wer sie bearbeitet, und versuche es erneut."
     },
     "drive": {
-      "folderIntoItself": "Ein Ordner kann nicht in sich selbst oder in einen Ordner darin verschoben werden."
+      "folderIntoItself": "Ein Ordner kann nicht in sich selbst oder in einen Ordner darin verschoben werden.",
+      "projectGone": "Dieses Projekt gibt es nicht mehr.",
+      "projectArchived": "Dieses Projekt ist archiviert. Hol es zuerst zurück.",
+      "projectInFolder": "Es folgt dem Projekt seines Ordners. Verschiebe es aus dem Ordner, um es zu ändern."
     },
     "live": {
       "readOnly": "Diese Datei ist jetzt schreibgeschützt und kann nicht geändert werden.",
@@ -17630,6 +17775,7 @@
       "invites": "Einladungen",
       "roles": "Rollen",
       "vault": "Vault",
+      "agents": "Agenten",
       "access": "Agenten und Zugriff",
       "connectors": "Konnektoren und MCP",
       "skills": "Skills",
@@ -17653,6 +17799,11 @@
     "tab": {
       "account": "Profil"
     },
+    "agents": {
+      "message": "Nachricht an {{name}}",
+      "settings": "Einstellungen von {{name}}",
+      "actions": "Aktionen"
+    },
     "sectionText": {
       "account": "Dein Profil und wie die App für dich aussieht.",
       "notifications": "Was dich hier als Benachrichtigung erreicht. Der Posteingang behält alles.",
@@ -17663,6 +17814,7 @@
       "invites": "Wer hereinkommen kann und was die Person bekommt.",
       "roles": "Jede Rolle fügt Berechtigungen, Kanäle und Agenten hinzu.",
       "vault": "Passwörter, Schlüssel und Kontakte deiner Agenten. Passwörter sehen sie nie.",
+      "agents": "Alle Agenten des Workspace, unabhängig vom Projekt.",
       "access": "Was jeder Agent nutzen kann: eine Stufe pro Konnektor.",
       "connectors": "Dienste und MCP-Server, verbunden für das Team oder nur für dich.",
       "skills": "Markdown-Anweisungen, die Agenten öffnen, wenn sie sie brauchen.",

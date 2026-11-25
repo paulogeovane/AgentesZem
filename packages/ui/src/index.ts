@@ -312,6 +312,7 @@ export {
 } from "./components/PlanMeter";
 export { Popover } from "./components/Popover";
 export { type BadgePresence, PresenceBadge, type PresenceBadgeProps } from "./components/PresenceBadge";
+export { ProjectIcon, projectLetters } from "./components/ProjectIcon";
 export {
   ProviderLogo,
   type ProviderLogoProps,

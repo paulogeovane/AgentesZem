@@ -45,6 +45,9 @@ test("keeps the lists and the latest messages of a chat, without anything off th
   qc.setQueryData(keys.overview("o1"), { approvalsWaitingForMe: 2 });
   const waiting = keys.missionList("o1", JSON.stringify(MISSIONS_WAITING_COUNT));
   qc.setQueryData(waiting, { missions: [], counts: { waitingYou: 1 } });
+  // The sidebar's project's count too (ADR 0171, addendum 2026-11-29).
+  const projectWaiting = keys.missionList("o1", JSON.stringify({ ...MISSIONS_WAITING_COUNT, projectId: "p1" }));
+  qc.setQueryData(projectWaiting, { missions: [], counts: { waitingYou: 2 } });
   const missoes = keys.missionList("o1", JSON.stringify({ status: "open" }));
   qc.setQueryData(missoes, { missions: [], counts: { waitingYou: 1 } });
   qc.setQueryData(keys.credentials("o1"), [{ id: "secret" }]);
@@ -61,6 +64,7 @@ test("keeps the lists and the latest messages of a chat, without anything off th
   expect(next.getQueryData(keys.sidebarItems("o1"))).toEqual({ wiki: "always" });
   expect(next.getQueryData(keys.overview("o1"))).toEqual({ approvalsWaitingForMe: 2 });
   expect(next.getQueryData(waiting)).toEqual({ missions: [], counts: { waitingYou: 1 } });
+  expect(next.getQueryData(projectWaiting)).toEqual({ missions: [], counts: { waitingYou: 2 } });
   expect(next.getQueryData(missoes)).toBeUndefined();
   expect(next.getQueryData(keys.credentials("o1"))).toBeUndefined();
   const kept = next.getQueryData<Message[]>(keys.messages("o1", "c1")) ?? [];

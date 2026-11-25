@@ -1,4 +1,4 @@
-import type { ThreadActor, ThreadInfo } from "@agenteschat/client";
+import type { IssueProject, ThreadActor, ThreadInfo } from "@agenteschat/client";
 import { useChannels, useMissionList, useThreadList } from "@agenteschat/client";
 import { relativeTime } from "@agenteschat/client/lib/format";
 import { previewBody } from "@agenteschat/client/lib/message-body";
@@ -34,8 +34,10 @@ import { MissionStatusChip, missionSummaryStatusKey } from "@/components/mission
 import { NewMissionDialog } from "@/components/missions/MissionDialogs";
 import { MissionsTab } from "@/components/missions/MissionList";
 import { useOrg } from "@/components/org-context";
+import { ProjectFilterPicker, type ProjectFilterValue, useProjectFilter } from "@/components/ProjectFilter";
 import { SelectionBar } from "@/components/SelectionBar";
 import { SidePanel } from "@/components/SidePanel";
+import { inProject } from "@/components/sidebar-project";
 import { ThreadStatusChip, useThreadControls } from "@/components/threads/ThreadBits";
 import { useRightHandLook } from "@/hooks/useRightHandLook";
 import { useOpenParam } from "@/lib/open-param";
@@ -55,11 +57,26 @@ import "./threads.css";
 const actorsOf = (t: ThreadInfo): { type: ThreadActor["type"]; id: string }[] =>
   t.participants.flatMap((p) => (p.id ? [{ type: p.type, id: p.id }] : []));
 
-export function ThreadsPage({ initialTab, initialChannel }: { initialTab?: ThreadsTab; initialChannel?: string }) {
+export function ThreadsPage({
+  initialTab,
+  initialChannel,
+  project,
+  onProject = () => undefined,
+}: {
+  initialTab?: ThreadsTab;
+  initialChannel?: string;
+  /**
+   * The project shown (`?project=`, ADR 0171, addendum 2026-11-28): its channels' threads and missions, no DM's (they
+   * are no project's); absent, the whole workspace.
+   */
+  project?: string;
+  onProject?: (next: ProjectFilterValue) => void;
+}) {
   const { t } = useTranslation();
   const { org } = useOrg();
   const navigate = useNavigate();
   const channels = useChannels(org.id);
+  const scope = useProjectFilter(project);
   const copy = useFilterCopy();
   const agentOptions = useActorFilterOptions().filter((o) => o.value.startsWith("agent:"));
   const [tab, setTab] = useState<ThreadsTab>(initialTab ?? "all");
@@ -90,6 +107,7 @@ export function ThreadsPage({ initialTab, initialChannel }: { initialTab?: Threa
   const noMissions = missions && openMissions.data?.missions.length === 0 && closedMissions.data?.missions.length === 0;
   const filters = {
     tab,
+    ...(project ? { projectId: project } : {}),
     ...(channel[0] ? { channelId: channel[0] } : {}),
     ...(agent[0] ? { agentId: agent[0].slice("agent:".length) } : {}),
     ...(needsYou ? { needsYou: true } : {}),
@@ -98,7 +116,11 @@ export function ThreadsPage({ initialTab, initialChannel }: { initialTab?: Threa
   };
   const list = useThreadList(org.id, filters, !missions);
   // "Missões" + a count chip: the open missions I see (the server counts them).
-  const missionCounts = useMissionList(org.id, { status: "open", limit: 1 }).data?.counts;
+  const missionCounts = useMissionList(org.id, {
+    status: "open",
+    limit: 1,
+    ...(project ? { projectId: project } : {}),
+  }).data?.counts;
   const threads = useMemo(() => list.data?.pages.flatMap((p) => p.threads) ?? [], [list.data]);
   const controls = useThreadControls();
   const toast = useToast();
@@ -132,9 +154,18 @@ export function ThreadsPage({ initialTab, initialChannel }: { initialTab?: Threa
       else next.add(id);
       return next;
     });
+  // With a project shown, its channels only.
   const channelOptions = (channels.data ?? [])
-    .filter((c) => c.isMember)
+    .filter((c) => c.isMember && (!scope.project || inProject(scope.project, c)))
     .map((c) => ({ value: c.id, label: `#${c.name}` }));
+  const pickProject = (next: ProjectFilterValue) => {
+    // A channel of another project would find nothing.
+    const p = next ? scope.projects.find((x) => x.id === next) : undefined;
+    const kept = channel[0] ? channels.data?.find((c) => c.id === channel[0]) : undefined;
+    if (p && kept && !inProject(p, kept)) setChannel([]);
+    setOpenId(null);
+    onProject(next);
+  };
   const bulk = (action: "close" | "archive" | "unarchive") => {
     const targets = selected.filter((x) => x.canManage);
     setPicked(new Set());
@@ -161,6 +192,7 @@ export function ThreadsPage({ initialTab, initialChannel }: { initialTab?: Threa
           }
         />
         <div className="threads-tabs">
+          <ProjectFilterPicker value={project} onChange={pickProject} />
           <Segmented
             label={t("threads.tabsLabel")}
             value={tab}
@@ -275,6 +307,7 @@ export function ThreadsPage({ initialTab, initialChannel }: { initialTab?: Threa
               q: query,
               ...(agent[0] ? { agentId: agent[0].slice("agent:".length) } : {}),
               ...(channel[0] ? { channelId: channel[0] } : {}),
+              ...(project ? { projectId: project } : {}),
             }}
             onNew={() => setNewMission(true)}
             onClear={clearFilters}
@@ -285,7 +318,14 @@ export function ThreadsPage({ initialTab, initialChannel }: { initialTab?: Threa
           <ErrorState error={list.error} onRetry={() => void list.refetch()} />
         )}
         {!missions && list.isSuccess && threads.length === 0 && (
-          <ThreadsEmpty tab={tab} filtered={filtered} onClear={clearFilters} onAll={() => setTab("all")} />
+          <ThreadsEmpty
+            tab={tab}
+            filtered={filtered}
+            project={scope.project}
+            onClear={clearFilters}
+            onAll={() => setTab("all")}
+            onWorkspace={() => pickProject(undefined)}
+          />
         )}
         {!missions && threads.length > 0 && (
           <div className="ac-groups threads-groups" data-selecting={picked.size > 0 || undefined}>
@@ -575,18 +615,24 @@ const lastActor = (a: ThreadActor) => ({ type: a.type, id: a.id ?? "" });
 function ThreadsEmpty({
   tab,
   filtered,
+  project,
   onClear,
   onAll,
+  onWorkspace,
 }: {
   tab: ThreadsTab;
   filtered: boolean;
+  /** The project shown: its own empty state, not the first run's. */
+  project?: IssueProject;
   onClear: () => void;
   onAll: () => void;
+  onWorkspace: () => void;
 }) {
   const { t } = useTranslation();
   const { org } = useOrg();
   const look = useRightHandLook();
-  const channel = useChannels(org.id).data?.find((c) => c.isMember);
+  const channels = useChannels(org.id).data;
+  const channel = channels?.find((c) => c.isMember);
   if (filtered) {
     return (
       <EmptyState
@@ -595,6 +641,35 @@ function ThreadsEmpty({
         actions={<Button onClick={onClear}>{t("threads.empty.clear")}</Button>}
       >
         {t("threads.empty.noResultsText")}
+      </EmptyState>
+    );
+  }
+  if (tab === "all" && project) {
+    // A project with no thread yet: the workspace may have many (ADR 0171, addendum 2026-11-29).
+    const main = project.workChannelId
+      ? channels?.find((c) => c.id === project.workChannelId && c.isMember)
+      : undefined;
+    return (
+      <EmptyState
+        size="panel"
+        mood="deal"
+        title={t("threads.empty.projectTitle")}
+        actions={
+          <>
+            {main && (
+              <Button asChild variant="primary" icon="channel">
+                <Link to="/org/$orgId/c/$channelId" params={{ orgId: org.id, channelId: main.id }}>
+                  {t("empty.goToChannel", { channel: main.name })}
+                </Link>
+              </Button>
+            )}
+            <Button icon="layers" onClick={onWorkspace}>
+              {t("threads.empty.wholeWorkspace")}
+            </Button>
+          </>
+        }
+      >
+        {t("threads.empty.project", { name: project.name })}
       </EmptyState>
     );
   }

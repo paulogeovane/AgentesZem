@@ -170,9 +170,14 @@ export function useFolderActions() {
   return {
     folders: all,
     loaded: folders.isSuccess,
-    newFolder: (parentId: string | null) =>
+    /** A new folder; at the top level, in the project whose Drive is shown (`projectId`, null for none). */
+    newFolder: (parentId: string | null, projectId?: string | null) =>
       askName(t("drive.newFolder"), "", t("drive.create"), (name) =>
-        arrange.createFolder.mutateAsync({ name, parentId }),
+        arrange.createFolder.mutateAsync({
+          name,
+          parentId,
+          ...(!parentId && projectId !== undefined ? { projectId } : {}),
+        }),
       ),
     /** A folder's actions: its "…" and its long press. `may`: who adds to the Drive arranges it. */
     folderMenu: (f: DriveFolder, may: boolean) =>

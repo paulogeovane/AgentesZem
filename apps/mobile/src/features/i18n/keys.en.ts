@@ -859,6 +859,17 @@ export const featureKeysEn = {
     thinksWith: "Thinks with {{label}}",
   },
   /** Equipe (ADR 0148): its row on Agentes and the map's line. */
+  /** Projects on the phone (ADR 0171): the project shown, its switcher and its pages. */
+  projects: {
+    /** The project control under a tab's title: what a tap does, for screen readers. */
+    switchHint: "Shows the projects to pick another",
+    /** Beside the project the app shows, in All projects. */
+    shown: "Shown",
+    /** A project team member's menu: opens their direct messages. */
+    message: "Message",
+    /** The wiki showing one project, none of its pages yet. */
+    wikiEmpty: "No pages in this project yet.",
+  },
   team: {
     entry: "Org chart and channels",
     /** A department's row: who leads it and who stands in. */
@@ -1153,6 +1164,7 @@ export const featureKeysEn = {
       general: "name, logo, time zone, context",
       media: "GIFs, stickers",
       members: "people, team",
+      agents: "agents, every agent, projects",
       invites: "invite, link",
       roles: "permissions",
       usage: "costs, spend, plan, tokens, budget",

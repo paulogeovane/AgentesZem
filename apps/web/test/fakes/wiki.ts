@@ -158,6 +158,7 @@ export function createFakeWiki(ctx: MockContext, log: (method: string, ...args: 
           folder,
           tags: input.tags ?? [],
           body: input.body,
+          projectId: input.projectId ?? null,
           version: 1,
           createdAt: at,
           createdBy: by,
@@ -241,6 +242,12 @@ export function createFakeWiki(ctx: MockContext, log: (method: string, ...args: 
       log("wiki.pin", orgId, slug, pinned);
       const s = await find(orgId, slug);
       s.page = { ...s.page, pinned };
+      return withBacklinks(orgId, s);
+    },
+    setProject: async (orgId, slug, projectId) => {
+      log("wiki.setProject", orgId, slug, projectId);
+      const s = await find(orgId, slug);
+      s.page = { ...s.page, projectId };
       return withBacklinks(orgId, s);
     },
     audience: async (orgId, slug, access) => {

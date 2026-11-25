@@ -19,6 +19,7 @@ import { agents } from "./agents";
 import { users } from "./auth";
 import { channels } from "./chat";
 import { organizations } from "./tenancy";
+import { issueProjects } from "./work";
 
 /**
  * Platform blob storage in Postgres: the fallback when the deployment has
@@ -199,6 +200,11 @@ export const driveFolders = pgTable(
     /** Null: at the Drive's top level. */
     parentId: uuid(),
     name: text().notNull(),
+    /**
+     * The task project whose Drive it is in (ADR 0171, addendum 2026-11-28). Kept in step with where it lives: a folder
+     * inside another carries that one's project, so a top-level folder's decides for everything in it.
+     */
+    projectId: uuid().references((): AnyPgColumn => issueProjects.id, { onDelete: "set null" }),
     createdByType: text().notNull(),
     createdById: text().notNull(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
@@ -206,6 +212,7 @@ export const driveFolders = pgTable(
   },
   (t) => [
     index().on(t.orgId, t.parentId),
+    index().on(t.orgId, t.projectId),
     foreignKey({ columns: [t.parentId], foreignColumns: [t.id] }).onDelete("cascade"),
   ],
 );
@@ -231,6 +238,11 @@ export const artifacts = pgTable(
     threadId: uuid(),
     /** The Drive folder it is in; null = the Drive's top level. */
     folderId: uuid().references(() => driveFolders.id, { onDelete: "set null" }),
+    /**
+     * The task project whose Drive it is in (ADR 0171, addendum 2026-11-28); null = none. In a folder, always that
+     * folder's (kept in step on every move). Not an audience: who sees it is decided as before.
+     */
+    projectId: uuid().references((): AnyPgColumn => issueProjects.id, { onDelete: "set null" }),
     /** `html` is always untrusted: the app renders it only in a sandboxed iframe on another origin. */
     untrusted: boolean().notNull().default(false),
     /** Listed in the Drive and found by search. False for what lives in a conversation (ADR 0113): blocks and polls. */
@@ -281,6 +293,7 @@ export const artifacts = pgTable(
     index().on(t.orgId, t.updatedAt),
     index().on(t.channelId),
     index().on(t.folderId),
+    index().on(t.orgId, t.projectId),
     uniqueIndex().on(t.conversationChannelId),
   ],
 );

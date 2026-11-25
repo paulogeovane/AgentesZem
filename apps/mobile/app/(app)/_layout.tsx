@@ -95,6 +95,7 @@ function AppSheets() {
       switchComputer: sheet([0.8, 1]),
       computerSetup: sheet([0.7, 1]),
       workspaces: sheet([0.76, 1]),
+      projects: sheet([0.6, 1]),
       wikiNew: sheet([0.55, 1]),
       newChannel: sheet([0.45, 1]),
       fileShare: sheet([0.7, 1]),
@@ -114,6 +115,8 @@ function AppSheets() {
       <Sheet.Screen name="computer-setup" options={o.computerSetup} />
       {/* The workspaces as a sheet, from a long press on the workspace's mark in the bar (ADR 0154). */}
       <Sheet.Screen name="workspaces-sheet" options={o.workspaces} />
+      {/* The projects as a sheet, from the tab's project control (ADR 0171, the phone). */}
+      <Sheet.Screen name="projects-sheet" options={o.projects} />
       {/* Another workspace (ADR 0154): a short sheet fitted to its rows. */}
       <Sheet.Screen name="me/add-workspace" options={auto} />
       <Sheet.Screen name="push-ask" options={auto} />

@@ -776,6 +776,12 @@
     },
     "thinksWith": "{{label}}(으)로 생각해요"
   },
+  "projects": {
+    "switchHint": "다른 프로젝트를 고를 수 있게 프로젝트 목록을 보여줍니다",
+    "shown": "표시 중",
+    "message": "메시지",
+    "wikiEmpty": "이 프로젝트에는 아직 페이지가 없습니다."
+  },
   "team": {
     "entry": "조직도와 채널",
     "sectorLead": "담당자: {{name}}",
@@ -998,6 +1004,7 @@
       "general": "이름, 로고, 시간대, 컨텍스트",
       "media": "GIF, 스티커",
       "members": "사람, 팀",
+      "agents": "에이전트, 모든 에이전트, 프로젝트",
       "invites": "초대, 초대장, 링크",
       "roles": "권한, 역할",
       "usage": "비용, 지출, 요금제, 토큰, 예산",

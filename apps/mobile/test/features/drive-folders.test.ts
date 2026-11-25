@@ -13,13 +13,13 @@ describe("the phone's Drive folders", () => {
       "<FolderRows folders={subfolders} onMenu={(f) => arrange.folderMenu(f, mayUpload)} more={mayUpload} />",
     );
     expect(screen).toContain('title={t("drive.folderEmptyTitle")}');
-    // Uploads land in the folder shown.
-    expect(screen).toContain("useDriveUpload(list.refetch, folderId)");
+    // Uploads land in the folder shown (at the top level, in the project whose Drive is shown).
+    expect(screen).toContain("useDriveUpload(list.refetch, folderId, filed)");
   });
 
   test("a long press on a file or a folder opens its actions, as the web's right click", () => {
     const screen = read("src/features/drive/DriveScreen.tsx");
-    expect(screen).toContain("onPress: () => arrange.newFolder(folderId)");
+    expect(screen).toContain("onPress: () => arrange.newFolder(folderId, filed)");
     expect(screen).toContain("useLatest((x: Artifact, open: () => void) => arrange.fileMenu(x, open, mayUpload))");
     expect(screen).toContain("onLongPress={fileMenu}");
     const folders = read("src/features/drive/folders.tsx");

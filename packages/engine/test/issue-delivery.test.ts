@@ -211,6 +211,28 @@ describe("a task done for the first time: its agent's delivery report in the pro
   });
 });
 
+describe("a task's own channel takes the report (ADR 0171, addendum 2026-11-25)", () => {
+  test("the task's channel over its project's main one; a task with no project gets none, even with a channel", async () => {
+    f = await setup();
+    const { deps, entregas, issue } = await projectTask();
+    const obra = await createChannel(f.db, f.owner.id, f.org.id, { name: "obra" });
+    await updateIssue(deps, person(f.owner.id), f.org.id, issue.id, { workChannelId: obra.id });
+    await updateIssue(deps, person(f.owner.id), f.org.id, issue.id, { status: "done" });
+    expect(await messagesIn(entregas.id)).toEqual([]);
+    expect((await messagesIn(obra.id)).map((m) => m.meta.bodyCode)).toEqual(["issue_completed"]);
+
+    // Made by an agent in #obra, with no project: it has #obra, and no report (agents' own tasks stay quiet).
+    const agentActor = { type: "agent" as const, agentId: f.agent.id, channelId: obra.id };
+    const loose = await createIssue(deps, agentActor, f.org.id, {
+      title: "Sem projeto",
+      assignees: [{ type: "agent", id: f.agent.id }],
+    });
+    expect(loose.workChannelId).toBe(obra.id);
+    await updateIssue(deps, person(f.owner.id), f.org.id, loose.id, { status: "done" });
+    expect((await messagesIn(obra.id)).filter((m) => m.meta.bodyCode === "issue_completed")).toHaveLength(1);
+  });
+});
+
 describe("a project's work channel", () => {
   test("a channel of the workspace the person is in; never a DM, nor a private channel they aren't in; null clears it", async () => {
     f = await setup();

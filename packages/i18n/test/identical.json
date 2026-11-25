@@ -1162,7 +1162,11 @@
       "codeTerminal.label",
       "codeSessions.tabs.talk",
       "codeSessions.tabs.terminalN",
-      "connectors.store.agents"
+      "connectors.store.agents",
+      "projects.count.agents",
+      "projects.team.agents",
+      "settings.agents.actions",
+      "settings.section.agents"
     ],
     "de": [
       "aiHub.detail.limits",
@@ -1663,7 +1667,9 @@
       "codeSessions.gitTab.commits",
       "cliTools.progress.subagent",
       "codeTerminal.label",
-      "codeSessions.tabs.terminalN"
+      "codeSessions.tabs.terminalN",
+      "projects.tabs.team",
+      "home.project.board"
     ],
     "it": [
       "live.sheet.args.a1",
@@ -2066,7 +2072,8 @@
       "codeSessions.gitTab.label",
       "codeSessions.files.count",
       "cliTools.files",
-      "connectors.store.account"
+      "connectors.store.account",
+      "projects.tabs.team"
     ],
     "nl": [
       "aiHub.accounts",
@@ -2749,7 +2756,15 @@
       "codeTerminal.label",
       "codeSessions.tabs.terminalN",
       "connectors.store.agents",
-      "connectors.store.account"
+      "connectors.store.account",
+      "projects.count.agents",
+      "projects.tabs.team",
+      "wiki.project.label",
+      "wiki.project.move",
+      "drive.project.menu",
+      "drive.project.field",
+      "projects.filter.label",
+      "settings.section.agents"
     ],
     "ja": [
       "live.sheet.args.k",
@@ -4168,7 +4183,8 @@
       "cliTools.progress.agents",
       "codeTerminal.label",
       "codeSessions.tabs.terminalN",
-      "connectors.store.agents"
+      "connectors.store.agents",
+      "projects.count.agents"
     ],
     "ru": [
       "live.canvas.sizes.short.s",

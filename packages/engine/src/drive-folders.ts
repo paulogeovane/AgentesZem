@@ -1,5 +1,13 @@
 import { and, type Database, eq, inArray, isNull, rowsOf, schema, sql } from "@agenteschat/db";
-import { type ArtifactActor, type ArtifactAuthor, type ArtifactDeps, deleteArtifact } from "./artifacts";
+import {
+  type ArtifactActor,
+  type ArtifactAuthor,
+  type ArtifactDeps,
+  arrangeable,
+  deleteArtifact,
+  driveProject,
+  projectOfPlace,
+} from "./artifacts";
 import { recordAudit } from "./audit";
 import { UUID } from "./authority";
 import { ForbiddenError, NotFoundError, ValidationError } from "./errors";
@@ -13,6 +21,8 @@ export interface FolderView {
   id: string;
   name: string;
   parentId: string | null;
+  /** The task project whose Drive it is in (ADR 0171, addendum 2026-11-28); inside a folder, that one's. */
+  projectId: string | null;
   createdBy: ArtifactAuthor;
   createdAt: string;
   updatedAt: string;
@@ -26,6 +36,7 @@ const folderView = (f: FolderRow): FolderView => ({
   id: f.id,
   name: f.name,
   parentId: f.parentId,
+  projectId: f.projectId,
   createdBy: { type: f.createdByType as ArtifactAuthor["type"], id: f.createdById },
   createdAt: f.createdAt.toISOString(),
   updatedAt: f.updatedAt.toISOString(),
@@ -74,12 +85,17 @@ export async function createFolder(
   deps: ArtifactDeps,
   actor: ArtifactActor,
   orgId: string,
-  input: { name: string; parentId?: string | null },
+  input: { name: string; parentId?: string | null; projectId?: string | null },
 ): Promise<FolderView> {
   const { db } = deps;
   await requireArranger(db, actor, orgId);
   const name = cleanFolderName(input.name);
   const parentId = input.parentId ? (await loadFolder(db, orgId, input.parentId)).id : null;
+  // Inside a folder, its project; at the top, the one asked for, else (an agent) its conversation's.
+  const projectId = await projectOfPlace(db, actor, orgId, {
+    folderId: parentId,
+    projectId: actor.type === "person" ? (input.projectId ?? null) : input.projectId,
+  });
   const [count] = rowsOf<{ n: number }>(
     await db.execute(sql`select count(*)::int as n from drive_folders where org_id = ${orgId}::uuid`),
   );
@@ -90,7 +106,7 @@ export async function createFolder(
   const row = await db.transaction(async (tx) => {
     const [f] = await tx
       .insert(driveFolders)
-      .values({ orgId, parentId, name, createdByType: author.type, createdById: author.id })
+      .values({ orgId, parentId, name, projectId, createdByType: author.type, createdById: author.id })
       .returning();
     if (!f) throw new Error("folder insert returned nothing");
     await recordAudit(tx, {
@@ -138,9 +154,24 @@ export async function updateFolder(
     }
     patch.parentId = parentId;
   }
+  // Into another folder, it and everything in it take that one's project; out to the top, they keep theirs.
+  const moved = patch.parentId && patch.parentId !== current.parentId ? patch.parentId : null;
+  const inherits = moved ? await projectOfPlace(db, actor, orgId, { folderId: moved }) : undefined;
+  const ids = inherits !== undefined ? await subtree(db, orgId, id) : [];
   const row = await db.transaction(async (tx) => {
     const [f] = await tx.update(driveFolders).set(patch).where(eq(driveFolders.id, current.id)).returning();
     if (!f) throw new NotFoundError("Folder not found");
+    if (inherits !== undefined) {
+      await tx
+        .update(driveFolders)
+        .set({ projectId: inherits })
+        .where(and(eq(driveFolders.orgId, orgId), inArray(driveFolders.id, ids)));
+      await tx
+        .update(artifacts)
+        .set({ projectId: inherits })
+        .where(and(eq(artifacts.orgId, orgId), inArray(artifacts.folderId, ids)));
+      f.projectId = inherits;
+    }
     await recordAudit(tx, {
       orgId,
       actor: authorOf(actor),
@@ -152,6 +183,68 @@ export async function updateFolder(
   });
   await publishListChanged(deps.pubsub, orgId, "artifacts");
   return folderView(row);
+}
+
+/**
+ * Files and folders of the Drive's top level put in a task project's Drive, or in none (ADR 0171, addendum
+ * 2026-11-28). A folder takes everything in it along; an item inside a folder follows that folder and is refused
+ * (`drive.project_in_folder`). Files: who may arrange them; folders: who arranges the Drive. A project is not an
+ * audience: nobody sees anything more. Returns how many of each changed.
+ */
+export async function setDriveProject(
+  deps: ArtifactDeps,
+  actor: ArtifactActor,
+  orgId: string,
+  items: { files?: string[]; folders?: string[] },
+  projectId: string | null,
+): Promise<{ files: number; folders: number }> {
+  const { db } = deps;
+  const project = projectId ? await driveProject(db, orgId, projectId) : null;
+  const inFolder = () =>
+    new ValidationError("It follows its folder's project: move it out of the folder first", "drive.project_in_folder");
+  const files: string[] = [];
+  for (const fileId of new Set(items.files ?? [])) {
+    const a = await arrangeable(deps, actor, orgId, fileId);
+    if (a.folderId) throw inFolder();
+    if (a.projectId !== project) files.push(a.id);
+  }
+  const roots: string[] = [];
+  const folderIds = [...new Set(items.folders ?? [])];
+  if (folderIds.length > 0) await requireArranger(db, actor, orgId);
+  for (const folderId of folderIds) {
+    const f = await loadFolder(db, orgId, folderId);
+    if (f.parentId) throw inFolder();
+    roots.push(f.id);
+  }
+  const inside = (await Promise.all(roots.map((r) => subtree(db, orgId, r)))).flat();
+  if (files.length === 0 && inside.length === 0) return { files: 0, folders: 0 };
+  await db.transaction(async (tx) => {
+    if (inside.length > 0) {
+      await tx
+        .update(driveFolders)
+        .set({ projectId: project })
+        .where(and(eq(driveFolders.orgId, orgId), inArray(driveFolders.id, inside)));
+      await tx
+        .update(artifacts)
+        .set({ projectId: project })
+        .where(and(eq(artifacts.orgId, orgId), inArray(artifacts.folderId, inside)));
+    }
+    if (files.length > 0) {
+      await tx
+        .update(artifacts)
+        .set({ projectId: project })
+        .where(and(eq(artifacts.orgId, orgId), inArray(artifacts.id, files)));
+    }
+    await recordAudit(tx, {
+      orgId,
+      actor: authorOf(actor),
+      action: "drive.project_changed",
+      target: { type: "issue_project", id: project },
+      details: { artifactIds: files, folderIds: roots },
+    });
+  });
+  await publishListChanged(deps.pubsub, orgId, "artifacts");
+  return { files: files.length, folders: roots.length };
 }
 
 /**

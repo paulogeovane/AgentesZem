@@ -64,6 +64,7 @@ import { docOf, liveDocMeta, loadStored, toB64 } from "./live/store";
 
 export { tableToCsv };
 
+import { projectOfChannel } from "./issue-projects";
 import { assertStorageRoom } from "./limits";
 import { can, getMembership, requireActiveMembership } from "./organizations";
 import { runItselfReadOutside } from "./outside";
@@ -248,6 +249,8 @@ export interface ArtifactView {
   sharing: FileSharing;
   /** The Drive folder it is in; null = the Drive's top level. */
   folderId: string | null;
+  /** The task project whose Drive it is in (ADR 0171, addendum 2026-11-28); in a folder, the folder's. */
+  projectId: string | null;
 }
 
 /**
@@ -1232,6 +1235,7 @@ function view(a: ArtifactRow, canEdit: boolean): ArtifactView {
     sharing: sharingOf(a),
     access: accessOf(a),
     folderId: a.folderId,
+    projectId: a.projectId,
   };
 }
 
@@ -1350,7 +1354,13 @@ async function placeNew(
   db: Database,
   actor: ArtifactActor,
   orgId: string,
-  input: { title: string; channelId?: string | null; threadId?: string | null; folderId?: string | null },
+  input: {
+    title: string;
+    channelId?: string | null;
+    threadId?: string | null;
+    folderId?: string | null;
+    projectId?: string | null;
+  },
 ) {
   const membership = await requireMember(db, actor, orgId);
   if (membership && !can(membership, "upload_files")) throw new ForbiddenError();
@@ -1362,7 +1372,47 @@ async function placeNew(
     throw new NotFoundError("Channel not found");
   }
   const folderId = input.folderId ? await folderInOrg(db, orgId, input.folderId) : null;
-  return { title, channelId, threadId, folderId };
+  const projectId = await projectOfPlace(db, actor, orgId, { folderId, channelId, projectId: input.projectId });
+  return { title, channelId, threadId, folderId, projectId };
+}
+
+/**
+ * A project of the org a Drive item may be filed under (ADR 0171, addendum 2026-11-28): an archived one takes nothing
+ * new. Its id, or "not found".
+ */
+export async function driveProject(db: Executor, orgId: string, projectId: string) {
+  const [project] = UUID.test(projectId)
+    ? await db
+        .select({ id: schema.issueProjects.id, archivedAt: schema.issueProjects.archivedAt })
+        .from(schema.issueProjects)
+        .where(and(eq(schema.issueProjects.id, projectId), eq(schema.issueProjects.orgId, orgId)))
+    : [];
+  if (!project) throw new ValidationError("That project does not exist", "drive.project_not_found");
+  if (project.archivedAt) throw new ValidationError("That project is archived", "drive.project_archived");
+  return project.id;
+}
+
+/**
+ * The project a new Drive item goes in: its folder's (what lives in a folder follows it), else the one asked for (null:
+ * none), else the project of the conversation it is made in, or for an agent of its run's (`projectOfChannel`), as an
+ * agent's wiki page is filed.
+ */
+export async function projectOfPlace(
+  db: Database,
+  actor: ArtifactActor,
+  orgId: string,
+  place: { folderId: string | null; channelId?: string | null; projectId?: string | null },
+): Promise<string | null> {
+  if (place.folderId) {
+    const [f] = await db
+      .select({ projectId: schema.driveFolders.projectId })
+      .from(schema.driveFolders)
+      .where(and(eq(schema.driveFolders.orgId, orgId), eq(schema.driveFolders.id, place.folderId)));
+    return f?.projectId ?? null;
+  }
+  if (place.projectId !== undefined) return place.projectId ? driveProject(db, orgId, place.projectId) : null;
+  const channelId = place.channelId ?? (actor.type === "agent" ? actor.channelId : null);
+  return channelId ? ((await projectOfChannel(db, orgId, channelId))?.id ?? null) : null;
 }
 
 /** A folder id of this workspace, or "not found". */
@@ -1387,7 +1437,13 @@ async function placeFile(
   db: Database,
   actor: ArtifactActor,
   orgId: string,
-  input: { title: string; channelId?: string | null; threadId?: string | null; folderId?: string | null },
+  input: {
+    title: string;
+    channelId?: string | null;
+    threadId?: string | null;
+    folderId?: string | null;
+    projectId?: string | null;
+  },
 ) {
   const place = await placeNew(db, actor, orgId, input);
   if (actor.type !== "agent" || !actor.runId) return place;
@@ -1414,6 +1470,8 @@ async function insertArtifact(
     channelId: string | null;
     threadId: string | null;
     folderId?: string | null;
+    /** Its project (`projectOfPlace`). */
+    projectId?: string | null;
     untrusted: boolean;
     /** False for what lives only in its conversation (ADR 0113): out of the Drive and of search. */
     inDrive?: boolean;
@@ -1449,6 +1507,7 @@ async function insertArtifact(
         channelId: input.channelId,
         threadId: input.threadId,
         folderId: input.folderId ?? null,
+        projectId: input.projectId ?? null,
         untrusted: input.untrusted,
         inDrive: input.inDrive ?? true,
         excerpt: input.excerpt,
@@ -1587,6 +1646,8 @@ export async function createArtifact(
     channelId?: string | null;
     threadId?: string | null;
     folderId?: string | null;
+    /** Its project in the Drive (null: none); left out, its folder's or its conversation's (`projectOfPlace`). */
+    projectId?: string | null;
     /** Version 1's note (where it came from, ADR 0198). */
     note?: string | null;
   },
@@ -1620,6 +1681,7 @@ async function createDocument(
     channelId?: string | null;
     threadId?: string | null;
     folderId?: string | null;
+    projectId?: string | null;
     note?: string | null;
   },
 ): Promise<ArtifactDetailView> {
@@ -1635,6 +1697,7 @@ async function createDocument(
       channelId: input.channelId,
       threadId: input.threadId,
       folderId: input.folderId,
+      projectId: input.projectId,
       doc,
       note: input.note ?? null,
     });
@@ -1752,6 +1815,8 @@ export async function createFileArtifact(
     channelId?: string | null;
     threadId?: string | null;
     folderId?: string | null;
+    /** Its project in the Drive (null: none); left out, its folder's or its conversation's (`projectOfPlace`). */
+    projectId?: string | null;
     note?: string | null;
     author?: ArtifactAuthor;
     /** What a tool brought back for the agent to work on, not saved for anyone: it stays in the run's conversation. */
@@ -2277,6 +2342,8 @@ export interface ArtifactFilters {
   requesterUserId?: string | null;
   /** In this Drive folder; null = at the Drive's top level; absent = anywhere. */
   folderId?: string | null;
+  /** In this project's Drive (ADR 0171, addendum 2026-11-28); null = of no project; absent = any. Only narrows. */
+  projectId?: string | null;
 }
 
 export type ArtifactSort = "recent" | "name" | "kind";
@@ -2347,6 +2414,11 @@ async function artifactScope(db: Database, actor: ArtifactActor, orgId: string, 
       ? isNull(artifacts.folderId)
       : filters.folderId
         ? eq(artifacts.folderId, filters.folderId)
+        : undefined,
+    filters.projectId === null
+      ? isNull(artifacts.projectId)
+      : filters.projectId
+        ? eq(artifacts.projectId, filters.projectId)
         : undefined,
     filters.channelId ? eq(artifacts.channelId, filters.channelId) : undefined,
     filters.channelIds?.length ? inArray(artifacts.channelId, filters.channelIds) : undefined,
@@ -3152,7 +3224,7 @@ export async function setFileAccess(
  * Who may arrange a file in the Drive (a folder, its name): a person who reads it and adds to the Drive, an agent where
  * it may change the file (`writable`). Only Drive files: what lives in a conversation has no place in a folder.
  */
-async function arrangeable(deps: ArtifactDeps, actor: ArtifactActor, orgId: string, id: string) {
+export async function arrangeable(deps: ArtifactDeps, actor: ArtifactActor, orgId: string, id: string) {
   const a = await writable(deps, actor, orgId, id);
   if (actor.type === "person" && !(await addsToDrive(deps.db, orgId, actor.userId))) throw new ForbiddenError();
   if (!a.inDrive) throw new ValidationError(`a ${a.kind} lives in its conversation`, "artifact.not_in_drive");
@@ -3172,10 +3244,12 @@ export async function moveArtifacts(
   for (const id of new Set(ids)) files.push(await arrangeable(deps, actor, orgId, id));
   const moving = files.filter((a) => a.folderId !== target);
   if (moving.length === 0) return 0;
+  // Into a folder, a file takes its project (what lives in a folder follows it); out to the top level, it keeps its own.
+  const project = target ? { projectId: await projectOfPlace(deps.db, actor, orgId, { folderId: target }) } : {};
   await deps.db.transaction(async (tx) => {
     await tx
       .update(artifacts)
-      .set({ folderId: target })
+      .set({ folderId: target, ...project })
       .where(
         and(
           eq(artifacts.orgId, orgId),
@@ -3972,6 +4046,8 @@ export async function insertLiveArtifact(
     channelId?: string | null;
     threadId?: string | null;
     folderId?: string | null;
+    /** Its project in the Drive (null: none); left out, its folder's or its conversation's (`projectOfPlace`). */
+    projectId?: string | null;
     doc: Y.Doc;
     note?: string | null;
     /** A live file of this workspace whose pictures the new one takes (its copy). */
@@ -4031,6 +4107,7 @@ export async function copyLiveArtifact(
     title?: string;
     channelId?: string | null;
     threadId?: string | null;
+    projectId?: string | null;
     note?: string | null;
     sharing?: FileSharing;
   },
@@ -4042,6 +4119,7 @@ export async function copyLiveArtifact(
       title: input.title ?? a.title,
       channelId: input.channelId,
       threadId: input.threadId,
+      projectId: input.projectId,
       doc,
       note: input.note,
       assetsFrom: a.id,
@@ -4114,8 +4192,26 @@ export async function duplicateLiveFile(
     title: input.title?.trim() || a.title,
     channelId: a.channelId,
     threadId: a.threadId,
+    // A copy in the Drive stays in the original's project, while that one takes files.
+    projectId: a.channelId ? undefined : await openProjectOf(deps.db, orgId, a.projectId),
     sharing: a.channelId ? undefined : sharingOf(a),
   });
+}
+
+/** A project that still takes files (not archived), or null. */
+async function openProjectOf(db: Database, orgId: string, projectId: string | null) {
+  if (!projectId) return null;
+  const [p] = await db
+    .select({ id: schema.issueProjects.id })
+    .from(schema.issueProjects)
+    .where(
+      and(
+        eq(schema.issueProjects.id, projectId),
+        eq(schema.issueProjects.orgId, orgId),
+        isNull(schema.issueProjects.archivedAt),
+      ),
+    );
+  return p?.id ?? null;
 }
 
 /**

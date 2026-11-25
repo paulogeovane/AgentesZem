@@ -98,6 +98,7 @@ describe("the workspace's settings on the phone: who opens what (the web's sub-n
       "org:general",
       "org:media",
       "people:members",
+      "people:agents",
       "people:invites",
       "people:roles",
       "ai:usage",
@@ -139,9 +140,20 @@ describe("the workspace's settings on the phone: who opens what (the web's sub-n
     // No Geral (what the agents know of the workspace) or GIFs: those are the workspace's, for admins. Uso stays:
     // their own plans' meters, in percentages (ADR 0063).
     // The Vault and Skills are every member's (ADR 0144): their own items, and the team's shared with them.
-    expect(ids(["read", "post"])).toEqual(["members", "usage", "connectors", "skills", "vault", "apps", "computers"]);
+    // Configurações › Agentes (ADR 0171, addendum 2026-12-02): every agent of a team's workspace, for every member.
+    expect(ids(["read", "post"])).toEqual([
+      "members",
+      "agents",
+      "usage",
+      "connectors",
+      "skills",
+      "vault",
+      "apps",
+      "computers",
+    ]);
     expect(ids(["read", "manage_agents"])).toEqual([
       "members",
+      "agents",
       "usage",
       "connectors",
       "skills",

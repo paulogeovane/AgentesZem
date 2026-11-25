@@ -25,9 +25,12 @@ export function useStableRows(rows: ConversationRow[]): ConversationRow[] {
   }, [rows]);
 }
 
-/** Conversas' rows (`useConversations`), each kept while nothing in it changes. */
-export function useConversationRows() {
-  const list = useConversations();
+/**
+ * Conversas' rows (`useConversations`), each kept while nothing in it changes. `scoped`: the project shown's (Conversas,
+ * its Recentes and Threads follow it; ADR 0171, the phone).
+ */
+export function useConversationRows(options?: { scoped?: boolean }) {
+  const list = useConversations(options);
   const rows = useStableRows(list.rows);
   return { ...list, rows };
 }

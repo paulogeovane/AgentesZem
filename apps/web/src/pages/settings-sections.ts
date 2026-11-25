@@ -17,6 +17,7 @@ export type SettingsSection =
   | "apps"
   | "general"
   | "members"
+  | "agents"
   | "invites"
   | "roles"
   | "vault"
@@ -61,6 +62,9 @@ export const SETTINGS_SECTIONS: {
   // own speech engine, so the section has nothing to offer there (product decision).
   { id: "voice", icon: "mic", allowed: (o, server) => selfHosted(server) && can(o, "configure") },
   { id: "members", icon: "members", allowed: () => true },
+  // Every agent of the workspace, whatever project the sidebar shows (ADR 0171, addendum 2026-12-02): who can see the
+  // team, a team's workspace only (a personal one's agents are its sidebar).
+  { id: "agents", icon: "agent", allowed: (o) => !isPersonal(o) },
   // Convites (ADR 0184): People's second tab, for who may invite: the requests waiting, the links and the e-mails.
   { id: "invites", icon: "mail", allowed: (o) => can(o, "invite_people") },
   // Cargos (ADR 0085): an entry of its own, for who manages them.

@@ -3,7 +3,7 @@
  * the newer endpoints: artifacts, storage, issues/routines/calendar and custom
  * MCP servers. Same shapes as apps/server/src/routes/app/*; nothing here ships.
  */
-import type { Agent, Channel, Me, Member, Message } from "@agenteschat/client";
+import type { Agent, Channel, IssueProject, Me, Member, Message } from "@agenteschat/client";
 
 export interface MockContext {
   seed: boolean;
@@ -18,6 +18,8 @@ export interface MockContext {
     messages?(orgId: string): Promise<Message[]>;
     /** Direct conversations: their channel and the other participant. */
     dms?(orgId: string): Promise<{ channelId: string; with: { type: "person" | "agent"; id: string } }[]>;
+    /** The task projects, as the planning fake holds them (a project's channels: its category's and its main one). */
+    projects?(orgId: string): Promise<IssueProject[]>;
   };
 }
 

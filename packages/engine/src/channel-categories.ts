@@ -5,7 +5,7 @@ import { ConflictError, ForbiddenError, isUniqueViolation, NotFoundError, Valida
 import { publishOrgEvent } from "./events";
 import { requireActiveMembership, requirePermission } from "./organizations";
 
-const { channelCategories, channels } = schema;
+const { channelCategories, channels, issueProjects } = schema;
 
 export type ChannelCategory = typeof channelCategories.$inferSelect;
 
@@ -164,30 +164,62 @@ export async function createChannelCategory(
   }
 }
 
-/** Renames a category (admins). */
+/**
+ * The project that owns a category, when renaming the category renames it too (ADR 0171, addendum 2026-11-26): its
+ * name as the category shows it changes. `issue_project.name_taken` when another project has the new name.
+ */
+async function projectRenamedWith(db: Database, orgId: string, categoryId: string, name: string) {
+  const [project] = await db
+    .select({ id: issueProjects.id, name: issueProjects.name })
+    .from(issueProjects)
+    .where(and(eq(issueProjects.orgId, orgId), eq(issueProjects.categoryId, categoryId)));
+  if (!project || project.name.slice(0, CATEGORY_NAME_MAX).trim() === name) return null;
+  const [other] = await db
+    .select({ id: issueProjects.id })
+    .from(issueProjects)
+    .where(and(eq(issueProjects.orgId, orgId), sql`lower(${issueProjects.name}) = lower(${name})`));
+  if (other && other.id !== project.id)
+    throw new ValidationError(`A project named "${name}" already exists`, "issue_project.name_taken", { name });
+  return project.id;
+}
+
+/**
+ * Renames a category (admins). A project's category renames its project too (`projectRenamedWith`), unless the
+ * project is what is being renamed (`project: false`, from `updateIssueProject`).
+ */
 export async function renameChannelCategory(
   db: Database,
   actorId: string,
   orgId: string,
   categoryId: string,
   input: { name: string },
-  options: Options = {},
+  options: Options & { project?: false } = {},
 ): Promise<ChannelCategory> {
   await requirePermission(db, actorId, orgId, "manage_channels");
   await requireCategory(db, orgId, categoryId);
   const name = cleanName(input.name);
   await requireFreeName(db, orgId, name, categoryId);
+  const projectId = options.project === false ? null : await projectRenamedWith(db, orgId, categoryId, name);
   try {
-    const [row] = await db
-      .update(channelCategories)
-      .set({ name })
-      .where(and(eq(channelCategories.orgId, orgId), eq(channelCategories.id, categoryId)))
-      .returning();
-    if (!row) throw new NotFoundError("Category not found");
+    const row = await db.transaction(async (tx) => {
+      const [renamed] = await tx
+        .update(channelCategories)
+        .set({ name })
+        .where(and(eq(channelCategories.orgId, orgId), eq(channelCategories.id, categoryId)))
+        .returning();
+      if (!renamed) throw new NotFoundError("Category not found");
+      if (projectId) await tx.update(issueProjects).set({ name }).where(eq(issueProjects.id, projectId));
+      return renamed;
+    });
     await layoutChanged(orgId, options);
+    if (projectId)
+      await publishOrgEvent(options.pubsub, { type: "org.broadcast", orgId, event: { type: "issue.projects" } });
     return row;
   } catch (error) {
-    if (isUniqueViolation(error)) throw new ConflictError(`The category ${name} already exists`);
+    if (isUniqueViolation(error))
+      throw projectId
+        ? new ValidationError(`A project named "${name}" already exists`, "issue_project.name_taken", { name })
+        : new ConflictError(`The category ${name} already exists`);
     throw error;
   }
 }

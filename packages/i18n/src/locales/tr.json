@@ -2378,6 +2378,7 @@
       "mine": "Önce benimkiler",
       "working": "Önce çalışanlar"
     },
+    "all": "Tüm ajanlar",
     "showAll": "Benimle konuşmayan ajanları göster",
     "collapseAll": "Tümünü daralt",
     "expandAll": "Tümünü genişlet",
@@ -2490,6 +2491,10 @@
     "agents_other": "{{count}} ajan",
     "sectorsCount_one": "{{count}} departman",
     "sectorsCount_other": "{{count}} departman",
+    "scope": {
+      "label": "Gösterilen ekip",
+      "project": "Bu proje"
+    },
     "viewLabel": "Ekip görünümü",
     "view": {
       "list": "Liste",
@@ -5204,6 +5209,11 @@
     }
   },
   "home": {
+    "project": {
+      "links": "{{name}} yerleri",
+      "board": "Pano",
+      "note": "Bu projenin kanallarındaki bahsetmeler, iş, yapılanlar ve rutinler. Sizi bekleyenler tüm projelerden görünür."
+    },
     "greeting": {
       "morning": "Günaydın, {{name}}",
       "afternoon": "İyi günler, {{name}}",
@@ -8121,6 +8131,94 @@
       "description": "Drive'daki bir videoyu üreticinin TikTok taslaklarına gönderir, paylaşımı orada tamamlar. Her yükleme onay ister."
     }
   },
+  "projects": {
+    "title": "Projeler",
+    "subtitle": "Her proje kendi kanallarını, ekibini ve görevlerini bir araya getirir.",
+    "all": "Tüm projeler",
+    "switcher": {
+      "unread": "Yeni bir şey var",
+      "unfiled_one": "Projesi olmayan {{count}} kanal",
+      "unfiled_other": "Projesi olmayan {{count}} kanal",
+      "unfiledHint": "Projesi olmayan kanallar kenar çubuğunda gösterilmez. Onları bir projenin sayfasından ekleyin."
+    },
+    "rail": {
+      "label": "Projeler",
+      "menu": "{{name}} seçenekleri",
+      "headMenu": "Proje seçenekleri: {{name}}",
+      "open": "Projeyi aç",
+      "search": "Proje bul",
+      "noMatch": "Proje bulunamadı",
+      "collapse": "Yalnızca simgeleri göster",
+      "expand": "Proje adlarını göster"
+    },
+    "filter": {
+      "label": "Proje",
+      "menu": "Göster",
+      "all": "Tüm workspace",
+      "none": "Proje yok",
+      "gone": "Bilinmeyen proje"
+    },
+    "notFound": "Bu proje artık yok.",
+    "empty": {
+      "title": "Henüz proje yok",
+      "text": "Bir proje kanalları, kişileri, ajanları ve görevleri tek bir ad altında toplar. Kanalları kenar çubuğunda kendi bölümünü alır."
+    },
+    "count": {
+      "channels_one": "{{count}} kanal",
+      "channels_other": "{{count}} kanal",
+      "people_one": "{{count}} kişi",
+      "people_other": "{{count}} kişi",
+      "agents_one": "{{count}} ajan",
+      "agents_other": "{{count}} ajan",
+      "open_one": "{{count}} açık görev",
+      "open_other": "{{count}} açık görev",
+      "members_one": "{{count}} üye",
+      "members_other": "{{count}} üye"
+    },
+    "tabs": {
+      "channels": "Kanallar",
+      "team": "Ekip",
+      "tasks": "Görevler"
+    },
+    "channels": {
+      "new": "Yeni kanal",
+      "addExisting": "Mevcut kanalı ekle",
+      "addExistingHint": "Kenar çubuğunda projenin bölümüne taşınır.",
+      "pick": "Kanal",
+      "bring": "Projeye ekle",
+      "main": "Ana",
+      "makeMain": "Ana kanal yap",
+      "empty": "Bu projede henüz kanal yok.",
+      "noCategory": "Bu proje henüz kenar çubuğunda değil, bu yüzden yalnızca ana kanalı var."
+    },
+    "team": {
+      "add": "Ekibe ekle",
+      "addButton": "Ekle",
+      "addHint": "Gördüğün her {{project}} kanalına, her biri kendi kurallarıyla katılırlar.",
+      "pick": "Kişiler ve ajanlar",
+      "people": "Kişiler",
+      "agents": "Ajanlar",
+      "inChannels_one": "{{total}} kanalın {{count}} tanesinde",
+      "inChannels_other": "{{total}} kanalın {{count}} tanesinde",
+      "remove": "Ekipten çıkar",
+      "removeTitle": "{{name}} ekipten çıkarılsın mı?",
+      "removeBody": "Gördüğün her {{project}} kanalından ayrılır. Bir kişi #general kanalında kalır.",
+      "added_one": "{{name}} {{count}} kanala katıldı.",
+      "added_other": "{{name}} {{count}} kanala katıldı.",
+      "removed_one": "{{name}} {{count}} kanaldan ayrıldı.",
+      "removed_other": "{{name}} {{count}} kanaldan ayrıldı.",
+      "unchanged": "{{name}} için hiçbir şey değişmedi.",
+      "refused": "{{channels}} olduğu gibi kaldı: içinde kimin olduğunu değiştiremezsin.",
+      "empty": "Bu projenin kanallarında henüz kimse yok.",
+      "rightHand": "Her projenin ekibinde",
+      "unread_one": "İçinde olmadığın {{count}} kanal sayılmıyor.",
+      "unread_other": "İçinde olmadığın {{count}} kanal sayılmıyor."
+    },
+    "tasks": {
+      "board": "Proje panosunu aç",
+      "empty": "Bu projede açık görev yok."
+    }
+  },
   "issues": {
     "handedBy": "devreden: <0/>{{name}}",
     "fromDm": "<0>{{name}} ile DM'inden</0>",
@@ -8245,9 +8343,19 @@
       "deleteTitle": "{{name}} projesi silinsin mi?",
       "deleteBody": "Görevleri projesiz olarak kalır.",
       "empty": "Bu projede henüz görev yok.",
-      "channel": "Kanal",
-      "channelHint": "Bu projenin bir görevi ilk kez tamamlandığında, ajanı bu kanalda teslim edilenlerin raporuyla bir konu açar. Kanal yoksa rapor olmaz.",
-      "noChannel": "Kanal yok"
+      "channel": "Ana kanal",
+      "channelHint": "Bu projenin kendi kanalı olmayan bir görevi ilk kez tamamlandığında, ajanı burada teslim edilenlerin raporuyla bir konu açar. Kenar çubuğunun başka bir yerindeki kanal projeye taşınır. Kanal yoksa rapor da olmaz.",
+      "noChannel": "Kanal yok",
+      "channelsHere": "Projede",
+      "channelsElsewhere": "Diğer kanallar (projeye taşınır)",
+      "sidebar": "Kenar çubuğunda göster",
+      "sidebarHint": "Proje, herkesin kenar çubuğunda kanallarını toplayan aynı adlı bir kategori olur. Projeyle birlikte yeniden adlandırılır ve silinir. Silinince kanalları kategorisiz kalır.",
+      "inSidebar": "Kenar çubuğunda {{name}} olarak.",
+      "sidebarManagers": "Bir projeyi kenar çubuğuna yalnızca kanalları yönetenler koyabilir."
+    },
+    "taskChannel": {
+      "label": "Kanal",
+      "none": "Kanal yok"
     },
     "columns": {
       "add": "Sütun ekle",
@@ -9952,7 +10060,10 @@
       "seeAll": "Tüm ileti dizilerini gör",
       "noResults": "Bir şey bulunamadı",
       "noResultsText": "Başka bir terim deneyin ya da filtreleri temizleyin.",
-      "clear": "Filtreleri temizle"
+      "clear": "Filtreleri temizle",
+      "projectTitle": "Bu projede ileti dizisi yok",
+      "project": "{{name}} kanallarındaki mesajlara verilen yanıtlar burada görünür.",
+      "wholeWorkspace": "Tüm workspace'i gör"
     },
     "toast": {
       "created_one": "{{count}} mesajla ileti dizisi oluşturuldu",
@@ -11891,6 +12002,17 @@
     "unpin": "Sabitlemeyi kaldır",
     "pinned": "Wiki'nin en üstüne sabitlendi.",
     "unpinned": "Artık sabitli değil.",
+    "project": {
+      "label": "Proje",
+      "all": "Tüm sayfalar",
+      "none": "Proje yok",
+      "filter": "Şunun sayfalarını göster",
+      "move": "Proje",
+      "moveTitle": "Bu sayfanın bulunduğu proje wikisi",
+      "moved": "Artık {{name}} wikisinde.",
+      "unfiled": "Artık bir projede değil.",
+      "newHere": "Yeni sayfalar {{name}} içine gider."
+    },
     "lock": "Kilitle (yalnızca yöneticiler düzenler)",
     "unlock": "Kilidi aç",
     "locked": "Kilitli",
@@ -12905,6 +13027,18 @@
     "folderEmptyViewer": "Bu klasöre konan dosyalar burada görünür.",
     "move": "Taşı",
     "moveToMenu": "Şuraya taşı…",
+    "project": {
+      "menu": "Proje…",
+      "title": "Drive'da hangi projede",
+      "hint": "Bir klasör içindeki her şeyi yanında götürür. Her dosyayı kimin gördüğü değişmez.",
+      "field": "Proje",
+      "save": "Kaydet",
+      "moved_one": "Artık {{name}} Drive'ında.",
+      "moved_other": "{{count}} öğe artık {{name}} Drive'ında.",
+      "unfiled_one": "Artık bir projede değil.",
+      "unfiled_other": "{{count}} öğe artık bir projede değil.",
+      "titleOf": "{{name}} · Drive"
+    },
     "moveTitle_one": "{{count}} öğeyi taşı",
     "moveTitle_other": "{{count}} öğeyi taşı",
     "moveTo": "Klasörler",
@@ -15724,6 +15858,12 @@
       "projectNameTaken": "Bu adla bir proje zaten var.",
       "projectArchived": "Bu proje arşivlendi ve yeni görev almıyor.",
       "projectsFull": "Bir çalışma alanında en fazla {{max}} proje olabilir. Önce birini silin.",
+      "projectNoChannels": "Bu projenin henüz kanalı yok.",
+      "taskChannel": "Bu kanal görevin kanalı olamaz. İçinde olduğun bir kanal seç.",
+      "projectChannel": "Bu kanal projenin ana kanalı olamaz. İçinde olduğun bir kanal seç.",
+      "projectCategoryTaken": "Kenar çubuğunda zaten {{name}} adlı bir kategori var. Başka bir ad seç.",
+      "projectCategoryForbidden": "Bir projeyi kenar çubuğuna koymayı ya da oradaki bir projeyi yeniden adlandırmayı veya silmeyi yalnızca kanalları yönetenler yapabilir.",
+      "projectChannelMove": "Bu kanal kenar çubuğunun başka bir yerinde ve onu projeye yalnızca oluşturan kişi ya da kanalları yöneten biri taşıyabilir.",
       "stageFull": "Bir aşama en fazla {{max}} sütun alır. Önce sütunlarından birini silin.",
       "deleteForbidden": "Bu görevi yalnızca oluşturan kişi veya bir yönetici silebilir.",
       "audienceEmpty": "Kimlerin göreceğini seçin."
@@ -15758,6 +15898,8 @@
       "audienceExcludesYou": "Sayfayı görmeye devam etmek için kendinizi de ekleyin (rollerinizden biri ya da adınız).",
       "audienceWiderThanFolder": "Bu klasör sınırlı: burada yalnızca daha da daraltabilirsiniz. Açmak için klasörü değiştirin.",
       "editLimited": "Bu sayfayı yalnızca seçilen kişiler düzenler.",
+      "projectGone": "O proje artık yok.",
+      "projectArchived": "O proje arşivlendi ve yeni sayfa almıyor.",
       "editorsExcludeYou": "Bu sayfayı korumak için kendinizi de düzenleyen kişiler arasına ekleyin.",
       "contextFull": "Zaten {{max}} sayfa her zaman ajanların bağlamında. Önce birini çıkar.",
       "restoreSlugTaken": "Artık başka bir sayfa bu adı taşıyor. Onu yeniden adlandır, sonra tekrar geri yükle.",
@@ -15938,7 +16080,10 @@
       "accessInvalid": "Bu erişim kaydedilemedi. Kimin gördüğünü ve kimin düzenlediğini kontrol edip tekrar dene."
     },
     "drive": {
-      "folderIntoItself": "Bir klasör kendi içine ya da içindeki bir klasöre taşınamaz."
+      "folderIntoItself": "Bir klasör kendi içine ya da içindeki bir klasöre taşınamaz.",
+      "projectGone": "O proje artık yok.",
+      "projectArchived": "O proje arşivlendi. Önce geri getirin.",
+      "projectInFolder": "Klasörünün projesini izler. Değiştirmek için klasörden çıkarın."
     },
     "live": {
       "readOnly": "Bu dosya artık salt okunur, bu yüzden değiştirilemez.",
@@ -17559,6 +17704,7 @@
       "invites": "Davetler",
       "roles": "Roller",
       "vault": "Vault",
+      "agents": "Ajanlar",
       "access": "Ajanlar ve erişim",
       "connectors": "Bağlayıcılar ve MCP'ler",
       "skills": "Beceriler",
@@ -17582,6 +17728,11 @@
     "tab": {
       "account": "Profil"
     },
+    "agents": {
+      "message": "{{name}} ile mesajlaş",
+      "settings": "{{name}} ayarları",
+      "actions": "İşlemler"
+    },
     "sectionText": {
       "account": "Profiliniz ve uygulamanın size nasıl göründüğü.",
       "notifications": "Burada size bildirim olarak ulaşanlar. Gelen kutusu her şeyi saklar.",
@@ -17592,6 +17743,7 @@
       "invites": "Kimin girebileceği ve ne alacağı.",
       "roles": "Her rol izin, kanal ve ajan ekler.",
       "vault": "Ajanlarınızın parolaları, anahtarları ve kişileri. Parolaları asla görmezler.",
+      "agents": "Projesi ne olursa olsun, çalışma alanındaki tüm ajanlar.",
       "access": "Her ajanın neleri kullanabileceği: bağlayıcı başına bir düzey.",
       "connectors": "Ekip için ya da yalnızca senin için bağlanan hizmetler ve MCP sunucuları.",
       "skills": "Ajanların ihtiyaç duyduklarında açtıkları Markdown talimatları.",

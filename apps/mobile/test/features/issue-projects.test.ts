@@ -77,7 +77,8 @@ describe("Tarefas' projects on the phone", () => {
     // there.
     expect(pickableProjects(projects)).toHaveLength(19);
     expect(form).toContain("{projects.length > 0 ? (");
-    expect(form).toContain('pickOn({ what: "project", value: project, apply: setProjectId })');
+    expect(form).toContain('pickOn({ what: "project", value: project, apply: chooseProject })');
+    expect(form).toContain("setProjectId(id);");
     expect(src("TaskPickScreen.tsx")).toContain("key: NO_PROJECT,");
   });
 

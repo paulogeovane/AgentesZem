@@ -72,3 +72,36 @@ test("threads API: sign-in and same-origin; from a range, list, move, close, arc
   expect(((await back.json()) as Thread).state).toBe("closed");
   expect(((await (await api(`/threads/${thread.id}`)).json()) as Thread).state).toBe("closed");
 });
+
+test("threads and missions by project (ADR 0171, addendum 2026-11-28): its channels' only; a bad id is refused", async () => {
+  const owner = browser(t);
+  await signUp(owner, "owner@example.com");
+  const { orgId, channelId } = await seedOrg(owner);
+  const api = (path: string, init?: Parameters<typeof owner>[1]) =>
+    owner(`/api/app/organizations/${orgId}${path}`, init);
+  const root = (await (await api(`/channels/${channelId}/messages`, { json: { body: "plano" } })).json()) as {
+    id: string;
+  };
+  await api(`/channels/${channelId}/messages`, { json: { body: "ok", threadId: root.id } });
+  const made = async (name: string) =>
+    ((await (await api("/issue-projects", { json: { name } })).json()) as { id: string }).id;
+  const clinica = await made("Clínica");
+  const outro = await made("Outro");
+  expect(
+    (await api(`/issue-projects/${clinica}`, { method: "PATCH", json: { workChannelId: channelId } })).status,
+  ).toBe(200);
+  const listed = async (query: string) =>
+    ((await (await api(`/threads?${query}`)).json()) as { threads: Thread[] }).threads.map((x) => x.id);
+  expect(await listed(`project=${clinica}`)).toEqual([root.id]);
+  expect(await listed(`project=${outro}`)).toEqual([]);
+  expect((await api("/threads?project=nope")).status).toBe(400);
+  const missions = await api(`/missions?status=open&project=${outro}`);
+  expect(missions.status).toBe(200);
+  expect(((await missions.json()) as { missions: unknown[] }).missions).toEqual([]);
+  // The sidebar's Threads mark (addendum 2026-11-29): the project's own count; a bad id is refused.
+  const unread = await api(`/unread-threads?project=${outro}`);
+  expect(unread.status).toBe(200);
+  expect(await unread.json()).toEqual({ count: 0 });
+  expect((await api("/unread-threads?project=nope")).status).toBe(400);
+  expect((await api("/unread-threads")).status).toBe(200);
+});

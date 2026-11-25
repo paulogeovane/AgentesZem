@@ -800,6 +800,12 @@
     },
     "thinksWith": "{{label}} ile düşünür"
   },
+  "projects": {
+    "switchHint": "Başka birini seçmek için projeleri gösterir",
+    "shown": "Gösterilen",
+    "message": "Mesaj",
+    "wikiEmpty": "Bu projede henüz sayfa yok."
+  },
   "team": {
     "entry": "Organizasyon şeması ve kanallar",
     "sectorLead": "{{name}} yönetiyor",
@@ -1071,6 +1077,7 @@
       "general": "ad, logo, saat dilimi, bağlam",
       "media": "GIF'ler, çıkartmalar",
       "members": "kişiler, ekip",
+      "agents": "ajanlar, tüm ajanlar, projeler",
       "invites": "davet et, davet, bağlantı",
       "roles": "izinler, roller",
       "usage": "maliyet, harcama, plan, token, bütçe",

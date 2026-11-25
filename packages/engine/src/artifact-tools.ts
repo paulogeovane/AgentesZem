@@ -26,6 +26,7 @@ import { personBehindCall } from "./requester";
 import { replyThreadOf } from "./runs";
 import type { ToolContext, ToolDefinition, ToolOutput, ToolSource } from "./tools/types";
 import { neutralizeUntrusted, untrustedBlock } from "./untrusted";
+import { namedProject } from "./wiki-tools";
 
 const MAX_READ_CHARS = 40_000;
 
@@ -339,6 +340,12 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
           },
           since: { type: "string", maxLength: 40, description: "ISO date: only files updated since then." },
           folder: { type: "string", maxLength: 500, description: 'Only files in this Drive folder ("Reports/2026").' },
+          project: {
+            type: "string",
+            maxLength: 80,
+            description:
+              "Only files in this task project's Drive: a project's name, or \"none\" for the files of no project. Left out: every project.",
+          },
           limit: { type: "number" },
         },
         additionalProperties: false,
@@ -351,6 +358,7 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
             ? await folderByPath(deps, actorOf(ctx), ctx.orgId, str(input.folder), { create: false })
             : undefined;
           if (folderId === null) return { content: `No Drive folder "${str(input.folder)}".` };
+          const projectId = await namedProject(deps.db, ctx.orgId, input.project, true);
           const list = await listArtifacts(deps.db, actorOf(ctx), ctx.orgId, {
             q: str(input.query) || undefined,
             kind: (input.kind as ArtifactKind | undefined) ?? undefined,
@@ -358,6 +366,7 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
             since: since && !Number.isNaN(since.getTime()) ? since : undefined,
             requesterUserId: requester,
             folderId,
+            ...(projectId !== undefined ? { projectId } : {}),
             limit: typeof input.limit === "number" && input.limit >= 1 ? Math.min(30, Math.floor(input.limit)) : 30,
           });
           if (list.length === 0) {

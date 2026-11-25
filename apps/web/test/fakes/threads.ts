@@ -61,6 +61,17 @@ export function createFakeThreads(
   };
   const list = async (orgId: string, f: ThreadFilters = {}) => {
     const tab = f.tab ?? "all";
+    // One project's (ADR 0171, addendum 2026-11-28): the threads of its category's channels and its main one.
+    const project = f.projectId ? (await ctx.lookup.projects?.(orgId))?.find((p) => p.id === f.projectId) : undefined;
+    const channels = f.projectId ? await ctx.lookup.channels(orgId) : [];
+    const inProject = (channelId: string) => {
+      const c = channels.find((x) => x.id === channelId);
+      return (
+        !!project &&
+        !!c &&
+        ((!!project.categoryId && c.categoryId === project.categoryId) || c.id === project.workChannelId)
+      );
+    };
     const q = f.q?.trim().toLowerCase();
     const threads = (await store(orgId))
       .filter((t) =>
@@ -73,6 +84,7 @@ export function createFakeThreads(
               : t.state !== "archived",
       )
       .filter((t) => !f.channelId || t.channelId === f.channelId)
+      .filter((t) => !f.projectId || inProject(t.channelId))
       .filter((t) => !f.needsYou || t.needsYou)
       .filter((t) => !q || `${t.title ?? ""} ${t.rootText}`.toLowerCase().includes(q))
       .sort((a, b) => (a.lastActivityAt < b.lastActivityAt ? 1 : -1));

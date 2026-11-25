@@ -1908,6 +1908,18 @@
   "agents.thinksWith": {
     "value": "Thinks with {{label}}"
   },
+  "projects.switchHint": {
+    "value": "Shows the projects to pick another"
+  },
+  "projects.shown": {
+    "value": "Shown"
+  },
+  "projects.message": {
+    "value": "Message"
+  },
+  "projects.wikiEmpty": {
+    "value": "No pages in this project yet."
+  },
   "team.entry": {
     "value": "Org chart and channels"
   },
@@ -2610,6 +2622,9 @@
   },
   "settingsSearch.words.members": {
     "value": "people, team"
+  },
+  "settingsSearch.words.agents": {
+    "value": "agents, every agent, projects"
   },
   "settingsSearch.words.invites": {
     "value": "invite, link"

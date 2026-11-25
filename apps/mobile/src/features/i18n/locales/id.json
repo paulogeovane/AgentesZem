@@ -776,6 +776,12 @@
     },
     "thinksWith": "Berpikir dengan {{label}}"
   },
+  "projects": {
+    "switchHint": "Menampilkan proyek untuk memilih yang lain",
+    "shown": "Ditampilkan",
+    "message": "Pesan",
+    "wikiEmpty": "Belum ada halaman di proyek ini."
+  },
   "team": {
     "entry": "Bagan organisasi dan kanal",
     "sectorLead": "{{name}} memimpin",
@@ -998,6 +1004,7 @@
       "general": "nama, logo, zona waktu, konteks",
       "media": "GIF, stiker",
       "members": "orang, tim",
+      "agents": "agen, semua agen, proyek",
       "invites": "undang, undangan, tautan",
       "roles": "izin, peran",
       "usage": "biaya, pengeluaran, paket, token, anggaran",

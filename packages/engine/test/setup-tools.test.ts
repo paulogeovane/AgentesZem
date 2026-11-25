@@ -9,6 +9,9 @@ import {
   type ConnectAppCard,
   connectorListing,
   createChannel,
+  createChannelCategory,
+  createIssue,
+  createIssueProject,
   createSetupToolSource,
   createToolGateway,
   DEFAULT_AGENT_SCOPES,
@@ -21,6 +24,8 @@ import {
   MAX_CHANNELS_PER_RUN,
   MCP_PRESETS,
   openAgentDm,
+  openTaskConversation,
+  placeChannel,
   presentTools,
   redoAgentAction,
   replyThreadOf,
@@ -432,6 +437,37 @@ describe("create_channel", () => {
       code: "action.changed_since",
     });
     expect(await archived()).toBeNull();
+  });
+
+  test("it goes in the category (project) of the conversation it was asked in, unless the call names one or none", async () => {
+    f = await setup();
+    const deps = { db: f.db, pubsub: f.pubsub };
+    const project = await createIssueProject(deps, f.owner.id, f.org.id, { name: "Clínica" });
+    await placeChannel(f.db, f.owner.id, f.org.id, f.general.id, { categoryId: project.categoryId });
+    const ctx = await runFor(f, f.owner.id, "cria o #agenda aqui no projeto");
+    expect(await call(f, ctx, "create_channel", { name: "agenda" })).toMatchObject({ content: "Created #agenda." });
+    expect((await channelNamed(f, "agenda"))?.categoryId).toBe(project.categoryId);
+
+    await createChannelCategory(f.db, f.owner.id, f.org.id, { name: "Vendas" });
+    await call(f, ctx, "create_channel", { name: "leads", category: "vendas" });
+    expect((await channelNamed(f, "leads"))?.categoryId).not.toBe(project.categoryId);
+    expect((await channelNamed(f, "leads"))?.categoryId).not.toBeNull();
+    await call(f, ctx, "create_channel", { name: "solto", category: "none" });
+    expect((await channelNamed(f, "solto"))?.categoryId).toBeNull();
+    expect(await call(f, ctx, "create_channel", { name: "x", category: "Financeiro" })).toMatchObject({
+      isError: true,
+      content: expect.stringContaining('"Clínica", "Vendas"'),
+    });
+
+    // In a task's conversation: its project's category.
+    const task = await createIssue(deps, { type: "person", userId: f.owner.id }, f.org.id, {
+      title: "Agenda online",
+      projectId: project.id,
+    });
+    const at = await openTaskConversation(f.db, { type: "person", userId: f.owner.id }, f.org.id, task.id);
+    const inTask = await runFor(f, f.owner.id, "cria um canal pra isso", at.channelId);
+    await call(f, inTask, "create_channel", { name: "agenda-online" });
+    expect((await channelNamed(f, "agenda-online"))?.categoryId).toBe(project.categoryId);
   });
 
   test("with the rights of the person who asked: a member can't bring an agent they don't own, and nothing is created", async () => {

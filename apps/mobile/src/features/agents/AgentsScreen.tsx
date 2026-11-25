@@ -20,6 +20,7 @@ import { previewBody } from "@agenteschat/client/lib/message-body";
 import { aiStateOf } from "@agenteschat/client/lib/no-ai";
 import { can } from "@agenteschat/client/lib/permissions";
 import { isOutOfOffice } from "@agenteschat/client/lib/presence";
+import { rightHandOf } from "@agenteschat/client/lib/right-hand";
 import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
 import { Stack, useIsFocused } from "expo-router";
 import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -63,6 +64,9 @@ import { CollapsibleSection, LandRow, useCollapsedSections } from "../chats/Home
 import { usePins } from "../chats/pins";
 import { mayCreate } from "../new/logic";
 import { useMachineOutages } from "../outages/queries";
+import { scopeAgents } from "../projects/logic";
+import { ProjectSwitcher } from "../projects/ProjectSwitcher";
+import { useShownTeam } from "../projects/useProject";
 import { chooseAction } from "../settings/parts";
 import { AgentFace } from "../shared/Face";
 import { FirstUse, LoadFailed } from "../shared/FirstUse";
@@ -153,7 +157,20 @@ function AgentsList() {
       ),
     [statuses],
   );
-  const agents = useMemo(() => dir.agents.filter((a) => listsAgent(org, a)), [dir.agents, org]);
+  // The project shown (ADR 0171, the phone): the right hand (above projects) and its team's agents; every agent of the
+  // workspace is in Configurações › Agentes.
+  const shownTeam = useShownTeam();
+  const teamAgents = shownTeam?.agents ?? null;
+  const rightHandId = rightHandOf(dir.agents)?.id ?? null;
+  const agents = useMemo(
+    () =>
+      scopeAgents(
+        dir.agents.filter((a) => listsAgent(org, a)),
+        teamAgents,
+        rightHandId,
+      ),
+    [dir.agents, org, teamAgents, rightHandId],
+  );
   // The same lines while nothing they come from changes: the rows below are memoized on what each line holds.
   const { waiting, working, free } = useMemo(
     () => teamLines(agents, work, dms.data ?? [], asking, offline, atWork),
@@ -282,7 +299,13 @@ function AgentsList() {
     ? [{ icon: "plus", sf: "plus", label: t("mobile.agents.create"), onPress: () => router.push("/new-agent") }]
     : header.actions;
   return (
-    <LargeTitleScreen title={t("mobile.agents.title")} left={header.left} actions={actions} pull={pull}>
+    <LargeTitleScreen
+      title={t("mobile.agents.title")}
+      left={header.left}
+      actions={actions}
+      pull={pull}
+      below={shownTeam ? <ProjectSwitcher /> : undefined}
+    >
       {/* The rows' shape while the team loads, fading away over the rows as they come in one after the other; a team
           that didn't load is not an empty one. */}
       {load.skeleton ? (
@@ -352,6 +375,21 @@ function AgentsList() {
             land={load.landing}
             landFrom={LEAD_ROWS}
           />
+        ) : null}
+        {shownTeam && !dir.loading ? (
+          // Every agent of the workspace, whatever the project: Configurações › Agentes (ADR 0171, 2026-12-02).
+          <LandRow moves>
+            <ListRow
+              onPress={() => router.push("/settings/agents")}
+              divider
+              accessibilityRole="button"
+              leading={<Tile icon="agent" size={52} />}
+              title={t("sidebarAgents.all")}
+              sub={t("settings.sectionText.agents")}
+              subLines={1}
+              chevron
+            />
+          </LandRow>
         ) : null}
         {archived.length > 0 ? (
           // Under the departments: it travels with them when one closes or opens.

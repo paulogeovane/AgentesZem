@@ -97,6 +97,7 @@ export function createLiveApi(request: Requester, options: { upload?: LiveUpload
           title: input.title,
           ...(input.channelId ? { channelId: input.channelId } : {}),
           ...(input.threadId ? { threadId: input.threadId } : {}),
+          ...(input.projectId !== undefined ? { projectId: input.projectId } : {}),
         },
       }),
     state: (orgId, fileId, version) =>

@@ -3,6 +3,7 @@ import { boolean, index, integer, jsonb, pgTable, text, timestamp, uniqueIndex, 
 import { agents } from "./agents";
 import { users } from "./auth";
 import { organizations } from "./tenancy";
+import { issueProjects } from "./work";
 
 /**
  * The org wiki (ADR 0023): markdown pages every member reads, linked with
@@ -56,6 +57,11 @@ export const wikiPages = pgTable(
     /** The folder whose audience this page follows; null = its own audience, or open. */
     audienceFolder: text(),
     /**
+     * The project it belongs to (ADR 0171, addendum 2026-11-27): a project's wiki shows its pages; the whole wiki still
+     * lists every page. Null: no project. Not an audience: who sees the page is decided as before.
+     */
+    projectId: uuid().references(() => issueProjects.id, { onDelete: "set null" }),
+    /**
      * Where it came from: "Salvar na wiki" (`message`) or an import (`obsidian`, id = the vault's name, `importId` = the
      * run that brought it, the same across its batches and retries).
      */
@@ -78,6 +84,7 @@ export const wikiPages = pgTable(
   (t) => [
     uniqueIndex("wiki_pages_org_slug").on(t.orgId, t.slug).where(sql`${t.deletedAt} is null`),
     index().on(t.orgId, t.updatedAt),
+    index().on(t.orgId, t.projectId),
   ],
 );
 

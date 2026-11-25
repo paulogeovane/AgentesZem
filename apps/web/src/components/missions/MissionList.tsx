@@ -29,7 +29,8 @@ export function MissionsTab({
   onNew,
   onClear,
 }: {
-  filters: { q: string; agentId?: string; channelId?: string };
+  /** `projectId`: one task project's missions (the Threads page's project, ADR 0171, addendum 2026-11-28). */
+  filters: { q: string; agentId?: string; channelId?: string; projectId?: string };
   onNew: () => void;
   onClear: () => void;
 }) {
@@ -42,6 +43,7 @@ export function MissionsTab({
     ...(q ? { q } : {}),
     ...(filters.agentId ? { agentId: filters.agentId } : {}),
     ...(filters.channelId ? { channelId: filters.channelId } : {}),
+    ...(filters.projectId ? { projectId: filters.projectId } : {}),
   };
   const open = useMissionList(org.id, { status: "open", ...where });
   const closed = useMissionList(org.id, { status: "closed", ...where });

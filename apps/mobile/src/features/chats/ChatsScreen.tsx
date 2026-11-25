@@ -33,6 +33,9 @@ import { useOpenStart } from "../me/useStart";
 import { useOpenDm } from "../new/useOpenDm";
 import { OutageNotices } from "../outages/OutageNotice";
 import { useMachineOutages } from "../outages/queries";
+import { scopeAgents } from "../projects/logic";
+import { ProjectSwitcher } from "../projects/ProjectSwitcher";
+import { useShownProject, useShownTeam } from "../projects/useProject";
 import { RightHandAsk } from "../right-hand/Pin";
 import { FirstUse } from "../shared/FirstUse";
 import { useDirectory, useMeId, useOrgId, usePullRefresh } from "../shared/hooks";
@@ -221,7 +224,7 @@ function Home() {
   }, [personal, tabHeader, view, viewTitle, recentLabel, sectorsLabel, setView]);
   // Each row kept while nothing in it changes, and what it says worked out here once for all of them: a row redraws
   // only when its own changed.
-  const list = useConversationRows();
+  const list = useConversationRows({ scoped: true });
   const factsOf = useRowFacts();
   const work = useWorkingNow();
   // A run that stops on your ok hasn't finished: "terminou" is told from all the work, waiting included.
@@ -233,8 +236,14 @@ function Home() {
   const groups = useAgentGroups(orgId).data;
   // The widgets' section is memoized: its toggle stays one function.
   const toggleWidgets = useCallback(() => toggle("widgets"), [toggle]);
-  // An administrator reads every channel (ADR 0151): the ones they aren't in wait at the end of the home.
-  const others = (useChannels(orgId).data ?? []).filter((c) => c.seenAsAdmin);
+  // The project shown (ADR 0171, the phone): its channels, every DM and the right hand; its team's agents to start.
+  const shown = useShownProject();
+  const shownTeam = useShownTeam();
+  // An administrator reads every channel (ADR 0151): the ones they aren't in wait at the end of the home (the project's
+  // own, with one shown).
+  const others = (useChannels(orgId).data ?? []).filter(
+    (c) => c.seenAsAdmin && (!shown.channelIds || shown.channelIds.has(c.id)),
+  );
   // Beside the open conversation (ADR 0212) a conversation opens in the split's pane rather than pushed.
   const opener = useChatOpener();
   const menus = useRowMenus();
@@ -276,13 +285,18 @@ function Home() {
   const pinned = rightHandPin(list.rows, rightHand && canTalk(rightHand) ? rightHand : undefined);
   // The team's agents never talked to, as ones to start (a pinned one stands on the strip): only those whose DM the
   // server opens for me (`agentStarters`), never one I only edit.
+  const teamAgents = shownTeam?.agents ?? null;
   const starters = useMemo(
     () =>
       agentStarters(
-        dir.agents.filter((a) => !isRightHand(a)),
+        scopeAgents(
+          dir.agents.filter((a) => !isRightHand(a)),
+          teamAgents,
+          null,
+        ),
         hidden,
       ),
-    [dir.agents, hidden],
+    [dir.agents, hidden, teamAgents],
   );
   // What an agent's row or face says instead of its last message, for the agents never talked to as well (a pinned
   // one stands on the strip).
@@ -357,6 +371,17 @@ function Home() {
     if (moves) live++;
     return { row: r, facts, live: moves };
   });
+  // The project shown, under the large title (ADR 0171, the phone): none in a workspace with no project.
+  const switcher = shown.current ? <ProjectSwitcher /> : null;
+  const greeting =
+    empty || failed ? null : (
+      <Greeting
+        working={working}
+        finished={finished.finished}
+        onFinishedPress={(f) => finished.dismiss(f.key)}
+        after={ask}
+      />
+    );
   return (
     <LargeTitleScreen
       title={t("mobile.chats.title")}
@@ -365,14 +390,12 @@ function Home() {
       drawnTitle
       backdrop={empty || failed ? undefined : <GreetingSky />}
       below={
-        empty || failed ? undefined : (
-          <Greeting
-            working={working}
-            finished={finished.finished}
-            onFinishedPress={(f) => finished.dismiss(f.key)}
-            after={ask}
-          />
-        )
+        switcher || greeting ? (
+          <>
+            {switcher}
+            {greeting}
+          </>
+        ) : undefined
       }
       pull={pull}
       {...(peekers ? { pastEnd: (scroll) => <TeamPeek scroll={scroll} agents={peekers} /> } : {})}

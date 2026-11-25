@@ -1,5 +1,5 @@
 import type { IssueProject, IssueProjectRef, IssueProjects } from "@agenteschat/client";
-import { useChannels, useIssueProjectAction, useIssueProjects } from "@agenteschat/client";
+import { useChannelCategories, useChannels, useIssueProjectAction, useIssueProjects } from "@agenteschat/client";
 import {
   NO_PROJECT,
   PROJECT_COLORS,
@@ -7,6 +7,13 @@ import {
   pickableProjects,
   projectFilterRows,
 } from "@agenteschat/client/lib/issue-projects";
+import { can } from "@agenteschat/client/lib/permissions";
+import {
+  freeProjectColor,
+  mainChannelChoices,
+  projectChange,
+  taskChannelChoices,
+} from "@agenteschat/client/lib/projects";
 import {
   Button,
   ColorDot,
@@ -20,73 +27,77 @@ import {
   Input,
   Locked,
   Select,
+  type SelectOption,
+  Switch,
 } from "@agenteschat/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFilterCopy } from "@/components/filters";
+import { PrefRow } from "@/components/NoticePrefs";
 import { useOrg } from "@/components/org-context";
 import "@/components/roles/roles.css";
 
-/** The first color no project wears yet, so a new one stands apart without a choice. */
-const freeColor = (projects: IssueProjectRef[]) =>
-  PROJECT_COLORS.find((c) => !projects.some((p) => p.color === c)) ?? PROJECT_COLORS[0] ?? "graphite";
+/** The first color no project wears yet, so a new one stands apart without a choice (shared with the phone). */
+const freeColor = freeProjectColor;
 
 /** The work channel select's "none": its tasks are worked on in the asker's DM with the agent. */
 const NO_CHANNEL = "none";
 
 /**
- * "Novo projeto" and "Editar projeto": a name, one of the roles' colors and its work channel ("Canal": where an agent
- * works on its tasks, one of the channels I'm in, or none). Mounted while open. `onDone` gets the
- * project as saved, so whoever opened it from a task's field can put the task in it.
+ * "Novo projeto" and "Editar projeto": a name, one of the roles' colors, its main channel ("Canal principal": where its
+ * tasks' completion reports go when a task names no channel) and its place in the sidebar, a channel category of its
+ * name (ADR 0171, addendum 2026-11-25). A project in the sidebar offers the channels of its category, and the others I
+ * may move, which move into it. Only who manages channels puts a project in the sidebar. Mounted while open. `onDone`
+ * gets the project as saved, so whoever opened it from a task's field can put the task in it.
  */
 export function ProjectDialog({
   project,
   onClose,
   onDone,
 }: {
-  /** The project to edit (with its work channel when the projects list gave it). None: a new one. */
-  project?: IssueProjectRef & Pick<IssueProject, "workChannelId">;
+  /** The project to edit (with its main channel and category when the projects list gave them). None: a new one. */
+  project?: IssueProjectRef & Pick<IssueProject, "workChannelId" | "categoryId">;
   onClose: () => void;
   onDone?: (project: IssueProjectRef) => void;
 }) {
   const { t } = useTranslation();
-  const { org } = useOrg();
+  const { org, me } = useOrg();
   const action = useIssueProjectAction(org.id);
   const projects = useIssueProjects(org.id).data?.projects ?? [];
+  const manages = can(org, "manage_channels");
+  const categoryId = project?.categoryId ?? null;
+  const category = (useChannelCategories(org.id).data ?? []).find((c) => c.id === categoryId);
+  // A new project goes to the sidebar by default for who may put it there; an existing one, once asked.
+  const [inSidebar, setInSidebar] = useState(project ? categoryId !== null : manages);
   const [name, setName] = useState(project?.name ?? "");
   const [picked, setPicked] = useState<string | null>(project?.color ?? null);
   const color = picked ?? freeColor(projects);
   const channels = useChannels(org.id).data ?? [];
   const [workChannelId, setWorkChannelId] = useState<string | null>(project?.workChannelId ?? null);
-  // The channels I'm in, and the one it has now even when I left it (shown by name so it isn't cleared by mistake).
-  const channelOptions = [
+  // The channels I'm in, and the one it has now even when I left it (shown by name so it isn't cleared by mistake). In
+  // the sidebar: its category's, then the others I may move, which move into it.
+  const { here, elsewhere } = mainChannelChoices(channels, project, me.user.id, org);
+  const grouped = elsewhere.length > 0;
+  const channelOptions: SelectOption[] = [
     { value: NO_CHANNEL, label: t("issues.projects.noChannel") },
-    ...channels
-      .filter((c) => c.isMember || c.id === project?.workChannelId)
-      .map((c) => ({ value: c.id, label: `#${c.name}` })),
+    ...here.map((c) => ({
+      value: c.id,
+      label: `#${c.name}`,
+      ...(grouped ? { group: t("issues.projects.channelsHere") } : {}),
+    })),
+    ...elsewhere.map((c) => ({ value: c.id, label: `#${c.name}`, group: t("issues.projects.channelsElsewhere") })),
   ];
   const save = () => {
-    const value = name.trim();
-    if (!value || action.isPending) return;
-    const channelChanged = workChannelId !== (project?.workChannelId ?? null);
-    if (project && value === project.name && color === project.color && !channelChanged) return onClose();
-    action.mutate(
-      project
-        ? {
-            type: "update",
-            projectId: project.id,
-            name: value,
-            color,
-            ...(channelChanged ? { workChannelId } : {}),
-          }
-        : { type: "create", name: value, color, ...(workChannelId ? { workChannelId } : {}) },
-      {
-        onSuccess: (saved) => {
-          if (saved) onDone?.(saved);
-          onClose();
-        },
+    if (!name.trim() || action.isPending) return;
+    // The same change the phone's "Editar projeto" sends (`projectChange`): nothing when nothing changed.
+    const change = projectChange(project, { name, color, workChannelId, inSidebar, manages });
+    if (!change) return onClose();
+    action.mutate(change, {
+      onSuccess: (saved) => {
+        if (saved) onDone?.(saved);
+        onClose();
       },
-    );
+    });
   };
   return (
     <Dialog
@@ -140,6 +151,22 @@ export function ProjectDialog({
                 options={channelOptions}
               />
             </Field>
+            <PrefRow
+              id="issue-project-sidebar"
+              icon="layers"
+              label={t("issues.projects.sidebar")}
+              hint={t("issues.projects.sidebarHint")}
+              status={
+                categoryId
+                  ? t("issues.projects.inSidebar", { name: category?.name ?? project?.name ?? "" })
+                  : manages
+                    ? undefined
+                    : t("issues.projects.sidebarManagers")
+              }
+              control={
+                <Switch checked={inSidebar} onCheckedChange={setInSidebar} disabled={!manages || categoryId !== null} />
+              }
+            />
           </DialogBody>
         </Locked>
         <DialogFooter>
@@ -276,5 +303,24 @@ export function useProjectOptions(current: IssueProjectRef | null | undefined, m
     })),
     { value: NO_PROJECT, label: t("issues.projects.none"), leading: <ColorDot /> },
     ...(mayCreate ? [{ value: NEW_PROJECT, label: t("issues.projects.new"), action: true }] : []),
+  ];
+}
+
+/** A task's "Canal" select's "none". */
+export const NO_TASK_CHANNEL = "none";
+
+/**
+ * A task's "Canal" choices (ADR 0171, addendum 2026-11-25): "Sem canal", then the channels I'm in of its project's
+ * sidebar category, or all of them when its project has none (or it has no project), and the one it has now even when
+ * I left it or it moved, so it isn't cleared by mistake.
+ */
+export function useTaskChannelOptions(projectId: string | null | undefined, current: string | null | undefined) {
+  const { t } = useTranslation();
+  const { org } = useOrg();
+  const channels = useChannels(org.id).data ?? [];
+  const project = (useIssueProjects(org.id).data?.projects ?? []).find((p) => p.id === projectId);
+  return [
+    { value: NO_TASK_CHANNEL, label: t("issues.taskChannel.none") },
+    ...taskChannelChoices(channels, project, current).map((c) => ({ value: c.id, label: `#${c.name}` })),
   ];
 }

@@ -1,4 +1,4 @@
-import type { Agent, AppNotification, Mission, Routine } from "@agenteschat/client";
+import type { Agent, AppNotification, Channel, IssueProject, Mission, Routine } from "@agenteschat/client";
 import {
   useAiStatus,
   useChannels,
@@ -6,6 +6,7 @@ import {
   useMissionList,
   useNotificationAction,
   useNotifications,
+  useProjectTeams,
   useRoutines,
   useSendDm,
   useSetStart,
@@ -29,9 +30,9 @@ import { isRightHand } from "@agenteschat/client/lib/right-hand";
 import { dayPart } from "@agenteschat/client/lib/welcome";
 import { WORKING_POLL_MS, type WorkItem, workByAgent, workingNow } from "@agenteschat/client/lib/working";
 import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Composer, EmptyState, GroupHeading, Icon, PageHeader, Select } from "@agenteschat/ui";
+import { ColorDot, Composer, EmptyState, GroupHeading, Icon, PageHeader, Select } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { type ReactNode, type RefObject, useRef, useState } from "react";
+import { type ReactNode, type RefObject, useMemo, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useFirstRun } from "@/components/FirstRun";
@@ -39,6 +40,8 @@ import { useMissionsWaitingYou } from "@/components/missions/MissionWaiting";
 import { useNotificationOpener } from "@/components/NotificationOpen";
 import { Face, Headline, SystemFace } from "@/components/NotificationParts";
 import { useOrg } from "@/components/org-context";
+import { ProjectFilterPicker, type ProjectFilterValue, useProjectFilter } from "@/components/ProjectFilter";
+import { inProject } from "@/components/sidebar-project";
 import { HomeMural } from "@/components/widgets/HomeMural";
 import { WidgetNoticeActions, widgetNoticeLine } from "@/components/widgets/WidgetNotice";
 import { useDirectory } from "@/hooks/useDirectory";
@@ -58,10 +61,42 @@ import "./notifications.css";
 
 type Dir = ReturnType<typeof useDirectory>;
 
-export function HomePage() {
+/**
+ * Início with a project shown (`?project=`, ADR 0171, addendum 2026-11-28): what happens in its channels (mentions of
+ * me, work, what got done, routines reporting there) and its agents to ask; what waits on me stays whole, wherever it
+ * comes from (an approval or a question blocks someone, and has no project of its own). Null: the whole workspace.
+ */
+function useHomeScope(project: IssueProject | undefined) {
+  const { org } = useOrg();
+  const channels = useChannels(org.id).data;
+  const teams = useProjectTeams(org.id, project !== undefined);
+  return useMemo(() => {
+    if (!project) return null;
+    const byId = new Map((channels ?? []).map((c) => [c.id, c]));
+    const team = teams.data?.find((x) => x.projectId === project.id);
+    return {
+      project,
+      /** A conversation of the project's (one I see): DMs and other projects' channels are not. */
+      has: (channelId: string | null | undefined) => {
+        const c = channelId ? byId.get(channelId) : undefined;
+        return !!c && inProject(project, c);
+      },
+      agents: new Set((team?.channels ?? []).flatMap((c) => c.agents)),
+    };
+  }, [project, channels, teams.data]);
+}
+
+export function HomePage({
+  project,
+  onProject = () => undefined,
+}: {
+  project?: string;
+  onProject?: (next: ProjectFilterValue) => void;
+} = {}) {
   const { t } = useTranslation();
   const { org, me } = useOrg();
   const dir = useDirectory(org.id);
+  const scope = useHomeScope(useProjectFilter(project).project);
   const now = useNow(60_000);
   const waitingList = useNotifications(org.id, "waiting");
   const inbox = useNotifications(org.id, "all");
@@ -77,20 +112,25 @@ export function HomePage() {
   // My widgets that stopped updating wait on me too (ADR 0135), with Resolve.
   const failures = homeWidgetFailures(allItems(inbox.data), now);
   const missions = mine.filter((m) => waitingParts(m).length > 0);
-  const mentions = homeMentions(allItems(inbox.data), now);
-  const done = homeDone(allItems(inbox.data), now);
+  // With a project shown, what happened in its channels only (what waits on me stays whole: `useHomeScope`).
+  const inScope = (channelId: string | null | undefined) => !scope || scope.has(channelId);
+  const mentions = homeMentions(allItems(inbox.data), now).filter((n) => inScope(n.source.channelId));
+  const done = homeDone(allItems(inbox.data), now).filter((n) => inScope(n.source.channelId));
   // A run stopped on my ok or my answer waits on me: it is in "Esperando você", not working.
   const working = workByAgent(
-    workingNow(runs.data, active.data?.missions).filter((w) => !w.waiting && listed(w.agentId)),
+    workingNow(runs.data, active.data?.missions).filter((w) => !w.waiting && listed(w.agentId) && inScope(w.channelId)),
   );
   // Being deleted, its routines' slots pass: none is ahead (the server says so too, once the list is read again).
-  const upcoming = org.deletion ? [] : upcomingRoutines(routines.data ?? [], now);
+  const upcoming = (org.deletion ? [] : upcomingRoutines(routines.data ?? [], now)).filter(
+    (r) => !scope || (r.target.type === "conversation" && scope.has(r.target.channelId)),
+  );
   const waitingCount = waiting.length + failures.length + missions.length + mentions.length;
 
   // Who I may ask, the one I talked to last first.
   const lastTalk = new Map((dms.data ?? []).map((d) => [d.with.id, d.lastMessage?.createdAt ?? ""]));
+  // With a project shown, the right hand (above projects) and the agents of its channels.
   const askable = dir.agents
-    .filter((a) => listsAgent(org, a) && canTalk(a))
+    .filter((a) => listsAgent(org, a) && canTalk(a) && (!scope || isRightHand(a) || scope.agents.has(a.id)))
     .sort((a, b) => (lastTalk.get(b.id) ?? "").localeCompare(lastTalk.get(a.id) ?? ""));
 
   // The right hand's first-run checklist (ADR 0155 §6), while a row is left: one line back to it, never a second list.
@@ -115,8 +155,15 @@ export function HomePage() {
       <PageHeader
         title={t(`home.greeting.${dayPart(new Date(now).getHours())}`, { name: firstName(me.user.name) })}
         meta={loaded && summary}
-        actions={<StartChoice />}
+        actions={
+          <>
+            <ProjectFilterPicker value={project} onChange={onProject} />
+            <StartChoice />
+          </>
+        }
       />
+
+      {scope && <ProjectHeader project={scope.project} />}
 
       {showSteps && lodi && (
         <Link
@@ -220,6 +267,55 @@ export function HomePage() {
         </Section>
       )}
     </div>
+  );
+}
+
+/**
+ * The project Início shows: its colour and name, and the way to its places: its main channel (when I see it), its
+ * board, wiki, Drive and team, and its page.
+ */
+function ProjectHeader({ project }: { project: IssueProject }) {
+  const { t } = useTranslation();
+  const { org } = useOrg();
+  const orgId = org.id;
+  const main: Channel | undefined = useChannels(orgId).data?.find((c) => c.id === project.workChannelId);
+  const search = { project: project.id };
+  return (
+    <section className="home-project" aria-label={project.name}>
+      <Link
+        className="home-project__name"
+        to="/org/$orgId/projects/$projectId"
+        params={{ orgId, projectId: project.id }}
+      >
+        <ColorDot color={project.color} />
+        <span>{project.name}</span>
+      </Link>
+      <nav className="home-project__links" aria-label={t("home.project.links", { name: project.name })}>
+        {main && (
+          <Link to="/org/$orgId/c/$channelId" params={{ orgId, channelId: main.id }}>
+            <Icon name="channel" size={14} />
+            {main.name}
+          </Link>
+        )}
+        <Link to="/org/$orgId/issues" params={{ orgId }} search={search}>
+          <Icon name="issues" size={14} />
+          {t("home.project.board")}
+        </Link>
+        <Link to="/org/$orgId/wiki" params={{ orgId }} search={search}>
+          <Icon name="book" size={14} />
+          {t("shell.wiki")}
+        </Link>
+        <Link to="/org/$orgId/drive" params={{ orgId }} search={search}>
+          <Icon name="drive" size={14} />
+          {t("shell.drive")}
+        </Link>
+        <Link to="/org/$orgId/team" params={{ orgId }} search={search}>
+          <Icon name="agent" size={14} />
+          {t("shell.team")}
+        </Link>
+      </nav>
+      <p className="home-project__note small muted">{t("home.project.note")}</p>
+    </section>
   );
 }
 

@@ -39,7 +39,7 @@ export function ConversationListScreen() {
 
 function ConversationList() {
   const { t } = useTranslation();
-  const list = useConversationRows();
+  const list = useConversationRows({ scoped: true });
   const factsOf = useRowFacts();
   const dir = useDirectory();
   const orgId = useOrgId();

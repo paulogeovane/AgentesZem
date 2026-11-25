@@ -38,6 +38,7 @@ import {
   restoreArtifact,
   type StoredDownload,
   setBlockState,
+  setDriveProject,
   setFileAccess,
   setFileSharing,
   storedArtifactFile,
@@ -298,14 +299,33 @@ export const Artifact = z
         "A live file's conversation (ADR 0199), once someone opened or wrote in it; null until then and for other kinds.",
     }),
     folderId: z.uuid().nullable().openapi({ description: "The Drive folder it is in; null = the top level." }),
+    projectId: z
+      .uuid()
+      .nullable()
+      .optional()
+      .openapi({ description: "The task project whose Drive it is in (in a folder, the folder's); null = none." }),
   })
   .openapi("Artifact");
+
+/** A new Drive item's project: an id, or null for none. Left out: its folder's, else its conversation's. */
+const NewProjectId = z
+  .uuid()
+  .nullable()
+  .optional()
+  .openapi({
+    description: "The task project whose Drive it goes in (null = none). Left out: its folder's or its conversation's.",
+  });
 
 const Folder = z
   .object({
     id: z.uuid(),
     name: z.string(),
     parentId: z.uuid().nullable(),
+    projectId: z
+      .uuid()
+      .nullable()
+      .optional()
+      .openapi({ description: "The task project whose Drive it is in (inside a folder, that one's); null = none." }),
     createdBy: Author,
     createdAt: z.string(),
     updatedAt: z.string(),
@@ -507,6 +527,10 @@ export function artifactRoutes(deps: AppDeps) {
             .union([z.literal("root"), z.uuid()])
             .optional()
             .openapi({ description: "In this Drive folder, or `root` for the top level. Absent: anywhere." }),
+          project: z
+            .union([z.uuid(), z.literal("none")])
+            .optional()
+            .openapi({ description: 'In this task project\'s Drive (its id), or "none" for the files of no project.' }),
           cursor: z
             .string()
             .regex(/^\d{1,7}$/)
@@ -543,6 +567,7 @@ export function artifactRoutes(deps: AppDeps) {
         authors: query.authors,
         who: query.who,
         ...(query.folder ? { folderId: query.folder === "root" ? null : query.folder } : {}),
+        ...(query.project ? { projectId: query.project === "none" ? null : query.project } : {}),
         ...(query.changed ? { changedBy: author } : { author }),
       };
       const limit = query.limit ?? 100;
@@ -579,6 +604,7 @@ export function artifactRoutes(deps: AppDeps) {
             title: z.string().min(1).max(200),
             channelId: z.uuid().nullable().optional(),
             folderId: z.uuid().nullable().optional(),
+            projectId: NewProjectId,
             content: ContentInput,
           }),
         ),
@@ -609,6 +635,13 @@ export function artifactRoutes(deps: AppDeps) {
             channelId: z.uuid().optional(),
             threadId: z.uuid().optional(),
             folderId: z.uuid().optional().openapi({ description: "A Drive folder to put it in." }),
+            projectId: z
+              .union([z.uuid(), z.literal("none")])
+              .optional()
+              .openapi({
+                description:
+                  "The task project whose Drive it goes in, or \"none\". Left out: its folder's or its conversation's.",
+              }),
           }),
         ),
       },
@@ -625,6 +658,7 @@ export function artifactRoutes(deps: AppDeps) {
         channelId: form.channelId ?? null,
         threadId: form.threadId ?? null,
         folderId: form.folderId ?? null,
+        ...(form.projectId ? { projectId: form.projectId === "none" ? null : form.projectId } : {}),
       });
       return c.json(await withFacts(userId, orgId, created), 201);
     },
@@ -1223,6 +1257,40 @@ export function artifactRoutes(deps: AppDeps) {
 
   app.openapi(
     createRoute({
+      method: "post",
+      path: "/organizations/{orgId}/drive/project",
+      tags,
+      security,
+      summary:
+        "Put top-level Drive files and folders in a task project's Drive (null: none); a folder takes what is in it along. Who sees them doesn't change",
+      request: {
+        params: OrgParams,
+        body: body(
+          z.object({
+            files: z.array(z.uuid()).max(ARTIFACT_PAGE_MAX).optional(),
+            folders: z.array(z.uuid()).max(ARTIFACT_PAGE_MAX).optional(),
+            projectId: z.uuid().nullable(),
+          }),
+        ),
+      },
+      responses: { 200: json(z.object({ files: z.number().int(), folders: z.number().int() })), ...errors },
+    }),
+    async (c) => {
+      const { orgId } = c.req.valid("param");
+      const { files, folders, projectId } = c.req.valid("json");
+      const changed = await setDriveProject(
+        artifacts(),
+        person(c.get("user").id),
+        orgId,
+        { files, folders },
+        projectId,
+      );
+      return c.json(changed, 200);
+    },
+  );
+
+  app.openapi(
+    createRoute({
       method: "get",
       path: "/organizations/{orgId}/drive-folders",
       tags,
@@ -1246,7 +1314,7 @@ export function artifactRoutes(deps: AppDeps) {
       summary: "Create a Drive folder (at the top level, or inside `parentId`)",
       request: {
         params: OrgParams,
-        body: body(z.object({ name: FolderName, parentId: z.uuid().nullable().optional() })),
+        body: body(z.object({ name: FolderName, parentId: z.uuid().nullable().optional(), projectId: NewProjectId })),
       },
       responses: { 201: json(Folder, "Created"), ...errors },
     }),

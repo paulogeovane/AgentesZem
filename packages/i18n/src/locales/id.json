@@ -2298,6 +2298,7 @@
       "mine": "Milik saya dulu",
       "working": "Yang bekerja dulu"
     },
+    "all": "Semua agen",
     "showAll": "Tampilkan agen yang tidak berbicara dengan saya",
     "collapseAll": "Ciutkan semua",
     "expandAll": "Bentangkan semua",
@@ -2403,6 +2404,10 @@
     "people_other": "{{count}} orang",
     "agents_other": "{{count}} agen",
     "sectorsCount_other": "{{count}} departemen",
+    "scope": {
+      "label": "Tim yang ditampilkan",
+      "project": "Proyek ini"
+    },
     "viewLabel": "Tampilan tim",
     "view": {
       "list": "Daftar",
@@ -5043,6 +5048,11 @@
     }
   },
   "home": {
+    "project": {
+      "links": "Tempat {{name}}",
+      "board": "Papan",
+      "note": "Sebutan, pekerjaan, yang sudah selesai, dan rutinitas dari kanal proyek ini. Yang menunggumu tampil dari semua proyek."
+    },
     "greeting": {
       "morning": "Selamat pagi, {{name}}",
       "afternoon": "Selamat siang, {{name}}",
@@ -7888,6 +7898,84 @@
       "description": "Kirim video Drive ke draf TikTok kreator, yang menyelesaikan postingannya di sana. Setiap unggahan meminta persetujuan."
     }
   },
+  "projects": {
+    "title": "Proyek",
+    "subtitle": "Setiap proyek mengumpulkan kanal, tim, dan tugasnya.",
+    "all": "Semua proyek",
+    "switcher": {
+      "unread": "Ada yang baru",
+      "unfiled_other": "{{count}} kanal tanpa proyek",
+      "unfiledHint": "Kanal tanpa proyek tidak ditampilkan di bilah samping. Tambahkan ke proyek di halamannya."
+    },
+    "rail": {
+      "label": "Proyek",
+      "menu": "Opsi {{name}}",
+      "headMenu": "Opsi proyek {{name}}",
+      "open": "Buka proyek",
+      "search": "Cari proyek",
+      "noMatch": "Tidak ada proyek yang ditemukan",
+      "collapse": "Tampilkan ikon saja",
+      "expand": "Tampilkan nama proyek"
+    },
+    "filter": {
+      "label": "Proyek",
+      "menu": "Tampilkan",
+      "all": "Seluruh workspace",
+      "none": "Tanpa proyek",
+      "gone": "Proyek tidak dikenal"
+    },
+    "notFound": "Proyek ini sudah tidak ada.",
+    "empty": {
+      "title": "Belum ada proyek",
+      "text": "Proyek mengumpulkan kanal, orang, agen, dan tugas dalam satu nama. Kanalnya mendapat bagian sendiri di bilah samping."
+    },
+    "count": {
+      "channels_other": "{{count}} kanal",
+      "people_other": "{{count}} orang",
+      "agents_other": "{{count}} agen",
+      "open_other": "{{count}} tugas terbuka",
+      "members_other": "{{count}} anggota"
+    },
+    "tabs": {
+      "channels": "Kanal",
+      "team": "Tim",
+      "tasks": "Tugas"
+    },
+    "channels": {
+      "new": "Kanal baru",
+      "addExisting": "Tambahkan kanal yang ada",
+      "addExistingHint": "Kanal pindah ke bagian proyek di bilah samping.",
+      "pick": "Kanal",
+      "bring": "Tambahkan ke proyek",
+      "main": "Utama",
+      "makeMain": "Jadikan utama",
+      "empty": "Belum ada kanal di proyek ini.",
+      "noCategory": "Proyek ini belum ada di bilah samping, jadi hanya punya kanal utamanya."
+    },
+    "team": {
+      "add": "Tambahkan ke tim",
+      "addButton": "Tambahkan",
+      "addHint": "Mereka masuk ke setiap kanal {{project}} yang kamu lihat, masing-masing dengan aturannya sendiri.",
+      "pick": "Orang dan agen",
+      "people": "Orang",
+      "agents": "Agen",
+      "inChannels_other": "Di {{count}} dari {{total}} kanal",
+      "remove": "Keluarkan dari tim",
+      "removeTitle": "Keluarkan {{name}} dari tim?",
+      "removeBody": "Keluar dari setiap kanal {{project}} yang kamu lihat. Seseorang tetap di #general.",
+      "added_other": "{{name}} bergabung ke {{count}} kanal.",
+      "removed_other": "{{name}} keluar dari {{count}} kanal.",
+      "unchanged": "Tidak ada yang berubah untuk {{name}}.",
+      "refused": "{{channels}} tetap seperti semula: kamu tidak bisa mengubah siapa yang ada di dalamnya.",
+      "empty": "Belum ada siapa pun di kanal proyek ini.",
+      "rightHand": "Di tim setiap proyek",
+      "unread_other": "{{count}} kanal yang tidak kamu ikuti tidak dihitung."
+    },
+    "tasks": {
+      "board": "Buka papan proyek",
+      "empty": "Tidak ada tugas terbuka di proyek ini."
+    }
+  },
   "issues": {
     "handedBy": "diserahkan oleh <0/>{{name}}",
     "fromDm": "dari <0>DM kamu dengan {{name}}</0>",
@@ -8010,9 +8098,19 @@
       "deleteTitle": "Hapus proyek {{name}}?",
       "deleteBody": "Tugasnya tetap ada, tanpa proyek.",
       "empty": "Belum ada tugas di proyek ini.",
-      "channel": "Kanal",
-      "channelHint": "Saat tugas proyek ini selesai untuk pertama kalinya, agennya membuka topik di kanal ini berisi laporan apa yang diserahkan. Tanpa kanal, tidak ada laporan.",
-      "noChannel": "Tanpa kanal"
+      "channel": "Kanal utama",
+      "channelHint": "Saat tugas proyek ini yang tidak punya kanal sendiri selesai untuk pertama kali, agennya membuka topik di sini berisi laporan hal yang diserahkan. Kanal dari bagian lain sidebar pindah ke proyek. Tanpa kanal, tidak ada laporan.",
+      "noChannel": "Tanpa kanal",
+      "channelsHere": "Di proyek",
+      "channelsElsewhere": "Kanal lain (pindah ke proyek)",
+      "sidebar": "Tampilkan di sidebar",
+      "sidebarHint": "Proyek menjadi kategori bernama sama di sidebar semua orang, berisi kanal-kanalnya. Kategori itu diganti nama dan dihapus bersama proyek. Setelah dihapus, kanal-kanalnya tanpa kategori.",
+      "inSidebar": "Di sidebar sebagai {{name}}.",
+      "sidebarManagers": "Hanya orang yang mengelola kanal yang bisa menaruh proyek di sidebar."
+    },
+    "taskChannel": {
+      "label": "Kanal",
+      "none": "Tanpa kanal"
     },
     "columns": {
       "add": "Tambah kolom",
@@ -9667,7 +9765,10 @@
       "seeAll": "Lihat semua utas",
       "noResults": "Tidak ada hasil",
       "noResultsText": "Coba kata lain atau hapus filter.",
-      "clear": "Hapus filter"
+      "clear": "Hapus filter",
+      "projectTitle": "Tidak ada utas di proyek ini",
+      "project": "Balasan untuk pesan di kanal {{name}} muncul di sini.",
+      "wholeWorkspace": "Lihat seluruh workspace"
     },
     "toast": {
       "created_other": "Utas dibuat dengan {{count}} pesan",
@@ -11549,6 +11650,17 @@
     "unpin": "Lepas sematan",
     "pinned": "Disematkan di bagian atas wiki.",
     "unpinned": "Tidak disematkan lagi.",
+    "project": {
+      "label": "Proyek",
+      "all": "Semua halaman",
+      "none": "Tanpa proyek",
+      "filter": "Tampilkan halaman dari",
+      "move": "Proyek",
+      "moveTitle": "Wiki proyek tempat halaman ini berada",
+      "moved": "Sekarang di wiki {{name}}.",
+      "unfiled": "Tidak lagi dalam proyek.",
+      "newHere": "Halaman baru masuk ke {{name}}."
+    },
     "lock": "Kunci (hanya admin yang bisa mengedit)",
     "unlock": "Buka kunci",
     "locked": "Dikunci",
@@ -12496,6 +12608,16 @@
     "folderEmptyViewer": "File yang dimasukkan ke folder ini muncul di sini.",
     "move": "Pindahkan",
     "moveToMenu": "Pindahkan ke…",
+    "project": {
+      "menu": "Proyek…",
+      "title": "Di proyek mana dalam Drive",
+      "hint": "Folder membawa semua isinya. Siapa yang melihat setiap file tidak berubah.",
+      "field": "Proyek",
+      "save": "Simpan",
+      "moved_other": "{{count}} item kini di Drive {{name}}.",
+      "unfiled_other": "{{count}} item tidak lagi di proyek.",
+      "titleOf": "{{name}} · Drive"
+    },
     "moveTitle_other": "Pindahkan {{count}} item",
     "moveTo": "Folder",
     "moveSearch": "Cari folder",
@@ -15262,6 +15384,12 @@
       "projectNameTaken": "Sudah ada proyek dengan nama itu.",
       "projectArchived": "Proyek ini diarsipkan dan tidak menerima tugas baru.",
       "projectsFull": "Satu workspace memuat paling banyak {{max}} proyek. Hapus satu dulu.",
+      "projectNoChannels": "Proyek ini belum punya kanal.",
+      "taskChannel": "Kanal itu tidak bisa menjadi kanal tugas. Pilih kanal yang kamu ikuti.",
+      "projectChannel": "Kanal itu tidak bisa menjadi kanal utama proyek. Pilih kanal yang kamu ikuti.",
+      "projectCategoryTaken": "Sidebar sudah punya kategori {{name}}. Pilih nama lain.",
+      "projectCategoryForbidden": "Hanya orang yang mengelola kanal yang bisa menaruh proyek di sidebar, atau mengganti nama atau menghapus proyek yang sudah ada di sana.",
+      "projectChannelMove": "Kanal itu ada di bagian lain sidebar, dan hanya pembuatnya atau orang yang mengelola kanal yang bisa memindahkannya ke proyek.",
       "stageFull": "Satu tahap paling banyak punya {{max}} kolom. Hapus dulu salah satu kolomnya.",
       "deleteForbidden": "Hanya pembuat tugas ini atau administrator yang bisa menghapusnya.",
       "audienceEmpty": "Pilih siapa yang melihat."
@@ -15296,6 +15424,8 @@
       "audienceExcludesYou": "Sertakan dirimu (salah satu peranmu, atau namamu) supaya tetap bisa melihat halaman ini.",
       "audienceWiderThanFolder": "Folder ini terbatas: di sini kamu hanya bisa mempersempitnya lagi. Untuk membukanya, ubah foldernya.",
       "editLimited": "Hanya orang yang dipilih yang bisa mengedit halaman ini.",
+      "projectGone": "Proyek itu sudah tidak ada.",
+      "projectArchived": "Proyek itu diarsipkan dan tidak menerima halaman baru.",
       "editorsExcludeYou": "Sertakan dirimu di antara orang yang mengedit, supaya halaman ini tetap bisa kamu kelola.",
       "contextFull": "Sudah ada {{max}} halaman yang selalu dalam konteks agen. Keluarkan satu dulu.",
       "restoreSlugTaken": "Halaman lain kini memakai nama ini. Ganti namanya, lalu pulihkan lagi.",
@@ -15476,7 +15606,10 @@
       "accessInvalid": "Akses ini tidak bisa disimpan. Periksa siapa yang melihat dan siapa yang mengedit, lalu coba lagi."
     },
     "drive": {
-      "folderIntoItself": "Folder tidak bisa dimasukkan ke dirinya sendiri atau ke folder di dalamnya."
+      "folderIntoItself": "Folder tidak bisa dimasukkan ke dirinya sendiri atau ke folder di dalamnya.",
+      "projectGone": "Proyek itu sudah tidak ada.",
+      "projectArchived": "Proyek itu diarsipkan. Pulihkan dulu.",
+      "projectInFolder": "Ini mengikuti proyek foldernya. Pindahkan keluar dari folder untuk mengubahnya."
     },
     "live": {
       "readOnly": "File ini sekarang hanya bisa dibaca, jadi tidak bisa diubah.",
@@ -17077,6 +17210,7 @@
       "invites": "Undangan",
       "roles": "Peran",
       "vault": "Vault",
+      "agents": "Agen",
       "access": "Agen dan akses",
       "connectors": "Konektor dan MCP",
       "skills": "Skill",
@@ -17100,6 +17234,11 @@
     "tab": {
       "account": "Profil"
     },
+    "agents": {
+      "message": "Pesan ke {{name}}",
+      "settings": "Pengaturan {{name}}",
+      "actions": "Tindakan"
+    },
     "sectionText": {
       "account": "Profilmu dan tampilan aplikasi untukmu.",
       "notifications": "Apa yang sampai padamu sebagai notifikasi di sini. Kotak masuk menyimpan semuanya.",
@@ -17110,6 +17249,7 @@
       "invites": "Siapa yang bisa masuk dan apa yang didapat.",
       "roles": "Setiap peran menambah izin, kanal, dan agen.",
       "vault": "Kata sandi, kunci, dan kontak agenmu. Mereka tidak pernah melihat kata sandi.",
+      "agents": "Semua agen di workspace, apa pun proyeknya.",
       "access": "Yang bisa dipakai tiap agen: satu tingkat per konektor.",
       "connectors": "Layanan dan server MCP, dihubungkan untuk tim atau hanya untukmu.",
       "skills": "Instruksi Markdown yang dibuka agen saat dibutuhkan.",

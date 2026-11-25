@@ -8,8 +8,9 @@ import {
   useUnreadTasks,
 } from "@agenteschat/client";
 import { dueLabel } from "@agenteschat/client/lib/format";
-import { liveProjectFilter, NO_PROJECT } from "@agenteschat/client/lib/issue-projects";
+import { liveProjectFilter, NO_PROJECT, projectFilterOf } from "@agenteschat/client/lib/issue-projects";
 import { assigneeNames } from "@agenteschat/client/lib/issues";
+import { useLocalSearchParams } from "expo-router";
 import { Fragment, memo, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -43,6 +44,7 @@ import { mediaRowAxis } from "@/ui/media-row";
 import { router } from "@/ui/navigation";
 import { useRowDirectory } from "../chat/row-data";
 import { mayCreate } from "../new/logic";
+import { useShownProject } from "../projects/useProject";
 import { Face } from "../shared/Face";
 import { FirstUse, LoadFailed } from "../shared/FirstUse";
 import { useColors, useMeId, useOrgId, usePullRefresh } from "../shared/hooks";
@@ -93,8 +95,11 @@ export function IssuesScreen() {
   const all = useIssues(orgId);
   const projects = useIssueProjects(orgId).data?.projects ?? [];
   const [view, setView] = useState<TaskView>("list");
-  // "": every task. A project's id, or `none`.
-  const [filter, setFilter] = useState("");
+  // "": every task. A project's id, or `none`. It opens on the project the app shows (ADR 0171, the phone), or the one
+  // a project's page opened it for (`?project=`); the chip reaches every task and the others.
+  const { project: asked } = useLocalSearchParams<{ project?: string }>();
+  const { current: shownProject } = useShownProject();
+  const [filter, setFilter] = useState(() => projectFilterOf(asked) ?? shownProject?.id ?? "");
   // A project deleted while it was picked: every task again.
   const shown = liveProjectFilter(projects, filter);
   const project = projects.find((p) => p.id === shown);

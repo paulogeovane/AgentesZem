@@ -1,4 +1,12 @@
-import { useAuthConfig, useChannels, useOverview, useSidebarItems, useWikiTree } from "@agenteschat/client";
+import {
+  useAuthConfig,
+  useChannels,
+  useIssueProjects,
+  useOverview,
+  useProjectTeams,
+  useSidebarItems,
+  useWikiTree,
+} from "@agenteschat/client";
 import { AGENT_SECTIONS, AGENT_TABS, PERSONAL_AGENT_TABS } from "@agenteschat/client/lib/agent-edit";
 import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
 import { canTalk, listsAgent, managesAgent, opensDm } from "@agenteschat/client/lib/audience";
@@ -9,7 +17,7 @@ import { settingsSectionNameKey } from "@agenteschat/client/lib/personal-view";
 import { isRightHand } from "@agenteschat/client/lib/right-hand";
 import { offersCode } from "@agenteschat/client/lib/sidebar-items";
 import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Avatar, CommandPalette, Icon, type PaletteItem } from "@agenteschat/ui";
+import { Avatar, ColorDot, CommandPalette, Icon, type PaletteItem } from "@agenteschat/ui";
 import { useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -19,6 +27,7 @@ import { NewChannelDialog } from "@/components/NewChannelDialog";
 import { useNewAgent } from "@/components/new-agent/new-agent-context";
 import { useOrg } from "@/components/org-context";
 import { MyFace } from "@/components/ProfilePhoto";
+import { inProject, useSidebarProject } from "@/components/sidebar-project";
 import { useDirectory } from "@/hooks/useDirectory";
 import { type ThemePreference, useTheme } from "@/lib/theme";
 import { SETTINGS_SECTIONS } from "@/pages/settings-sections";
@@ -35,6 +44,7 @@ export function CommandMenu() {
   const { org, me } = useOrg();
   const dir = useDirectory(org.id);
   const channels = useChannels(org.id);
+  const projects = useIssueProjects(org.id);
   const server = useAuthConfig().data;
   // Code only where it has anything for me, as in the sidebar (ADR 0215 §12).
   const code = offersCode(useOverview(org.id).data?.code, useSidebarItems(org.id).data);
@@ -63,7 +73,7 @@ export function CommandMenu() {
   }, []);
 
   const goTo = t("palette.goTo");
-  const items = useMemo<PaletteItem[]>(() => {
+  const everything = useMemo<PaletteItem[]>(() => {
     const orgId = org.id;
     const list: PaletteItem[] = [];
     for (const c of channels.data ?? []) {
@@ -110,6 +120,7 @@ export function CommandMenu() {
       { key: "waiting", to: "/org/$orgId/notifications", icon: "inbox", label: t("shell.waiting") },
       { key: "proposals", to: "/org/$orgId/proposals", icon: "bulb", label: t("shell.proposals") },
       { key: "issues", to: "/org/$orgId/issues", icon: "issues", label: t("shell.issues") },
+      { key: "projects", to: "/org/$orgId/projects", icon: "layers", label: t("projects.title") },
       { key: "routines", to: "/org/$orgId/routines", icon: "routines", label: t("shell.routines") },
       { key: "task-manager", to: "/org/$orgId/task-manager", icon: "stageProgress", label: t("taskManager.title") },
       { key: "code", to: "/org/$orgId/code", icon: "code", label: t("shell.code") },
@@ -129,6 +140,30 @@ export function CommandMenu() {
         mark: <Icon name={p.icon} size={16} />,
         // Every page here takes only the org id.
         onSelect: () => void navigate({ to: p.to as "/org/$orgId/issues", params: { orgId } }),
+      });
+    }
+    // Every agent of the workspace, whatever the sidebar's project (ADR 0171, addendum 2026-12-02): Configurações ›
+    // Agentes.
+    if (!isPersonal(org))
+      list.push({
+        key: "g:all-agents",
+        group: goTo,
+        label: t("sidebarAgents.all"),
+        sub: t("settings.title"),
+        keywords: `${t("shell.team")} ${t("settings.section.agents")}`,
+        mark: <Icon name="agent" size={16} />,
+        onSelect: () => void navigate({ to: "/org/$orgId/settings/$section", params: { orgId, section: "agents" } }),
+      });
+    // Each project's page (ADR 0171, addendum 2026-11-26); the archived ones only when searched for.
+    for (const p of projects.data?.projects ?? []) {
+      list.push({
+        key: `pr:${p.id}`,
+        group: goTo,
+        label: p.name,
+        sub: t("issues.projects.label"),
+        mark: <ColorDot color={p.color} />,
+        searchOnly: p.archived,
+        onSelect: () => void navigate({ to: "/org/$orgId/projects/$projectId", params: { orgId, projectId: p.id } }),
       });
     }
     for (const p of wiki.data ?? []) {
@@ -306,6 +341,7 @@ export function CommandMenu() {
     return list;
   }, [
     channels.data,
+    projects.data,
     wiki.data,
     dir.agents,
     dir.members,
@@ -320,6 +356,30 @@ export function CommandMenu() {
     newAgent,
     theme,
   ]);
+
+  // The sidebar's project first (ADR 0171, addendum 2026-11-29): its channels, its team's agents, its page and its wiki's
+  // pages lead "Ir para…", the rest of the workspace after them. Nothing is hidden: a search still finds everything.
+  const project = useSidebarProject().current;
+  const teams = useProjectTeams(org.id, open && project !== null).data;
+  const items = useMemo(() => {
+    if (!project) return everything;
+    const team = new Set((teams?.find((x) => x.projectId === project.id)?.channels ?? []).flatMap((c) => c.agents));
+    const ours = new Set([
+      `pr:${project.id}`,
+      ...(channels.data ?? []).flatMap((c) => (inProject(project, c) ? [`c:${c.id}`] : [])),
+      ...[...team].map((id) => `a:${id}`),
+      ...(wiki.data ?? []).flatMap((p) => (p.projectId === project.id ? [`w:${p.slug}`] : [])),
+    ]);
+    // Only within "Ir para…", whose items stay where they are among the other groups.
+    const slots = everything.flatMap((item, i) => (item.group === goTo ? [i] : []));
+    const going = slots.map((i) => everything[i] as PaletteItem);
+    const ranked = [...going.filter((i) => ours.has(i.key)), ...going.filter((i) => !ours.has(i.key))];
+    const out = [...everything];
+    slots.forEach((slot, k) => {
+      out[slot] = ranked[k] as PaletteItem;
+    });
+    return out;
+  }, [everything, project, teams, channels.data, wiki.data, goTo]);
 
   // "Pedir a um agente": the agents I can talk to, with what was typed.
   const askable = useMemo(() => dir.agents.filter((a) => canTalk(a)), [dir.agents]);

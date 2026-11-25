@@ -207,6 +207,8 @@ import type {
   PlanServes,
   Poll,
   ProblemReportPreview,
+  ProjectTeam,
+  ProjectTeamChange,
   Proposal,
   ReactionCount,
   Reminder,
@@ -303,6 +305,7 @@ const threadQuery = (f: Partial<ThreadFilters>) => ({
   tab: f.tab,
   channelId: f.channelId,
   agentId: f.agentId,
+  project: f.projectId,
   needsYou: f.needsYou ? "true" : undefined,
   mine: f.mine ? "true" : undefined,
   q: f.q?.trim() || undefined,
@@ -326,6 +329,7 @@ const artifactQuery = (f: ArtifactFilters) => ({
   who: f.who,
   sort: f.sort && f.sort !== "recent" ? f.sort : undefined,
   folder: f.folderId === null ? "root" : f.folderId,
+  project: f.projectId === null ? "none" : f.projectId,
 });
 
 /**
@@ -389,7 +393,12 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
           muted ? { method: "PUT", json: {} } : { method: "DELETE" },
         ),
       markThreadRead: (orgId, threadId) => request<void>(`${org(orgId)}/threads/${enc(threadId)}/read`, { json: {} }),
-      unreadThreads: async (orgId) => (await request<{ count: number }>(`${org(orgId)}/unread-threads`)).count,
+      unreadThreads: async (orgId, projectId) =>
+        (
+          await request<{ count: number }>(
+            `${org(orgId)}/unread-threads${projectId ? `?project=${encodeURIComponent(projectId)}` : ""}`,
+          )
+        ).count,
       unreadTasks: async (orgId) => (await request<{ tasks: UnreadTask[] }>(`${org(orgId)}/unread-tasks`)).tasks,
       unreadFiles: async (orgId) => (await request<{ files: UnreadFile[] }>(`${org(orgId)}/unread-files`)).files,
     },
@@ -1639,6 +1648,7 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
         if (options.channelId) form.append("channelId", options.channelId);
         if (options.threadId) form.append("threadId", options.threadId);
         if (options.folderId) form.append("folderId", options.folderId);
+        if (options.projectId !== undefined) form.append("projectId", options.projectId ?? "none");
         return files.upload<ArtifactDetail>(`${org(orgId)}/artifacts/files`, form, upload);
       },
       uploadVersion: (orgId, id, file, options = {}) => {
@@ -1659,6 +1669,8 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
         request<Artifact>(`${org(orgId)}/artifacts/${enc(id)}`, { method: "PATCH", json: { title } }),
       move: (orgId, ids, folderId) =>
         request<{ moved: number }>(`${org(orgId)}/artifacts/move`, { json: { ids, folderId } }),
+      setProject: (orgId, items, projectId) =>
+        request<{ files: number; folders: number }>(`${org(orgId)}/drive/project`, { json: { ...items, projectId } }),
       folders: async (orgId) => (await request<{ folders: DriveFolder[] }>(`${org(orgId)}/drive-folders`)).folders,
       createFolder: (orgId, input) => request<DriveFolder>(`${org(orgId)}/drive-folders`, { json: input }),
       updateFolder: (orgId, id, patch) =>
@@ -1728,6 +1740,15 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
         request<IssueProjectRef>(`${org(orgId)}/issue-projects/${enc(projectId)}`, { method: "PATCH", json: patch }),
       deleteProject: (orgId, projectId) =>
         request<void>(`${org(orgId)}/issue-projects/${enc(projectId)}`, { method: "DELETE" }),
+      projectTeams: async (orgId) =>
+        (await request<{ teams: ProjectTeam[] }>(`${org(orgId)}/issue-projects/teams`)).teams,
+      addToProjectTeam: (orgId, projectId, member) =>
+        request<ProjectTeamChange>(`${org(orgId)}/issue-projects/${enc(projectId)}/team`, { json: member }),
+      removeFromProjectTeam: (orgId, projectId, member) =>
+        request<ProjectTeamChange>(`${org(orgId)}/issue-projects/${enc(projectId)}/team`, {
+          method: "DELETE",
+          query: member,
+        }),
     },
     threads: {
       list: (orgId, filters = {}) => request<ThreadPage>(`${org(orgId)}/threads`, { query: threadQuery(filters) }),
@@ -1754,6 +1775,7 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
               channelId: query.channelId,
               agentId: query.agentId,
               q: query.q || undefined,
+              project: query.projectId,
               limit: query.limit === undefined ? undefined : String(query.limit),
             },
           }),
@@ -1933,6 +1955,8 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
         request<WikiPage>(`${org(orgId)}/wiki/pages/${enc(slug)}/lock`, { json: { locked } }),
       pin: (orgId, slug, pinned) =>
         request<WikiPage>(`${org(orgId)}/wiki/pages/${enc(slug)}/pin`, { json: { pinned } }),
+      setProject: (orgId, slug, projectId) =>
+        request<WikiPage>(`${org(orgId)}/wiki/pages/${enc(slug)}/project`, { json: { projectId } }),
       audience: (orgId, slug, access) =>
         request<WikiPage>(`${org(orgId)}/wiki/pages/${enc(slug)}/audience`, { method: "PUT", json: access }),
       folderAudience: (orgId, folder) => request(`${org(orgId)}/wiki/folder-audience?folder=${enc(folder)}`),

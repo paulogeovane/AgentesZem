@@ -1,4 +1,10 @@
-import type { Issue, IssueColumn, IssueProjectRef } from "@agenteschat/client";
+import {
+  type Issue,
+  type IssueColumn,
+  type IssueProject,
+  type IssueProjectRef,
+  useChannels,
+} from "@agenteschat/client";
 import { dueLabel, dueTone, joinNames } from "@agenteschat/client/lib/format";
 import { githubLinkLabel } from "@agenteschat/client/lib/github-link";
 import {
@@ -9,6 +15,7 @@ import {
   isOpen,
   taskAgentId,
 } from "@agenteschat/client/lib/issues";
+import { taskChannelChoices } from "@agenteschat/client/lib/projects";
 import { stepPhrase } from "@agenteschat/client/lib/work";
 import { bodyTones } from "@agenteschat/ui/agent/engine";
 import type { TFunction } from "i18next";
@@ -19,6 +26,7 @@ import Animated, { FadeIn } from "react-native-reanimated";
 import {
   Chip,
   CodeWords,
+  GroupedRow,
   Icon,
   IconButton,
   type IconName,
@@ -38,8 +46,9 @@ import { mediaRowAxis } from "@/ui/media-row";
 import { router } from "@/ui/navigation";
 import { useRowDirectory } from "../chat/row-data";
 import { Face } from "../shared/Face";
-import { useColors } from "../shared/hooks";
+import { useColors, useOrgId } from "../shared/hooks";
 import { agentLook } from "../shared/logic";
+import { pickOne } from "../shared/PickerSheet";
 import { MentionCount, Tile, useSurface } from "../shared/parts";
 import { criteriaProgress, type IssueState, issueState, latestPr } from "./logic";
 
@@ -561,3 +570,61 @@ const styles = StyleSheet.create({
   columnActs: { alignItems: "flex-start", paddingTop: 2 },
   columnEnd: { marginLeft: "auto" },
 });
+
+/** The "Sem canal" choice of a task's "Canal" picker. */
+const NO_TASK_CHANNEL = "none";
+
+/**
+ * A task's "Canal" picker (ADR 0171, addendum 2026-11-25), in the app's picker with its search: "Sem canal", then the
+ * channels I'm in of its project's sidebar category (all of mine when it has none) and the one it has now, its project's
+ * main channel marked. `apply` gets the channel's id, or null for none.
+ */
+export function useTaskChannelPick() {
+  const { t } = useTranslation();
+  const channels = useChannels(useOrgId()).data ?? [];
+  return (
+    project: Pick<IssueProject, "categoryId" | "workChannelId"> | null | undefined,
+    current: string | null,
+    apply: (channelId: string | null) => void,
+  ) =>
+    void pickOne({
+      title: t("issues.taskChannel.label"),
+      value: current ?? NO_TASK_CHANNEL,
+      search: true,
+      options: [
+        { key: NO_TASK_CHANNEL, label: t("issues.taskChannel.none"), leading: { kind: "icon", name: "circle" } },
+        ...taskChannelChoices(channels, project ?? null, current).map((c) => ({
+          key: c.id,
+          label: `#${c.name}`,
+          leading: { kind: "icon" as const, name: "hash" as const },
+          ...(c.id === project?.workChannelId ? { sub: t("projects.channels.main") } : {}),
+        })),
+      ],
+    }).then((key) => {
+      if (key !== null) apply(key === NO_TASK_CHANNEL ? null : key);
+    });
+}
+
+/** The "Canal" row of a task's form: the channel's name (its project's main one by default), or "Sem canal". */
+export function TaskChannelRow({
+  value,
+  project,
+  onPress,
+}: {
+  value: string | null;
+  project: Pick<IssueProject, "workChannelId"> | null | undefined;
+  onPress: () => void;
+}) {
+  const { t } = useTranslation();
+  const channel = useChannels(useOrgId()).data?.find((c) => c.id === value);
+  return (
+    <GroupedRow
+      icon="hash"
+      label={t("issues.taskChannel.label")}
+      value={channel ? `#${channel.name}` : t("issues.taskChannel.none")}
+      {...(channel && channel.id === project?.workChannelId ? { valueNote: t("projects.channels.main") } : {})}
+      chevron
+      onPress={onPress}
+    />
+  );
+}

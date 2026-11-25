@@ -800,6 +800,12 @@
     },
     "thinksWith": "Denkt mit {{label}}"
   },
+  "projects": {
+    "switchHint": "Zeigt die Projekte, um ein anderes zu wählen",
+    "shown": "Angezeigt",
+    "message": "Nachricht",
+    "wikiEmpty": "Noch keine Seiten in diesem Projekt."
+  },
   "team": {
     "entry": "Organigramm und Kanäle",
     "sectorLead": "{{name}} leitet",
@@ -1071,6 +1077,7 @@
       "general": "Name, Logo, Zeitzone, Kontext",
       "media": "GIFs, Sticker",
       "members": "Personen, Team",
+      "agents": "Agenten, alle Agenten, Projekte",
       "invites": "einladen, Einladung, Link",
       "roles": "Berechtigungen, Rollen",
       "usage": "Kosten, Ausgaben, Plan, Tokens, Budget",

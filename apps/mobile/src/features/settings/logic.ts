@@ -21,6 +21,7 @@ import { can } from "@agenteschat/client/lib/permissions";
 import { type ModeSwitchLine, personalSettingsHost, personalSettingsNav } from "@agenteschat/client/lib/personal-view";
 import { zoneDisplayName } from "@agenteschat/client/lib/routines";
 import { skillWaitingChip } from "@agenteschat/client/lib/skills";
+import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
 import type { TFunction } from "i18next";
 import type { IconName } from "@/ui";
 
@@ -36,6 +37,7 @@ export type SettingsSection =
   | "apps"
   | "general"
   | "members"
+  | "agents"
   | "invites"
   | "roles"
   | "audit"
@@ -87,6 +89,15 @@ export const SETTINGS_SECTIONS: readonly SettingsEntry[] = [
   { id: "media", group: "org", icon: "sticker", href: "/settings/media", allowed: (o) => can(o, "configure") },
   // Everyone, as on the web: who invites finds the requests there, a member who may not suggests someone (ADR 0090).
   { id: "members", group: "people", icon: "members", href: "/me/members", allowed: (o) => can(o, "read") },
+  // Every agent of the workspace, whatever project the app shows (ADR 0171, addendum 2026-12-02): a team's workspace
+  // only (a personal one's agents are its Agentes tab).
+  {
+    id: "agents",
+    group: "people",
+    icon: "agent",
+    href: "/settings/agents",
+    allowed: (o) => can(o, "read") && !isPersonal(o),
+  },
   // Convites (ADR 0184): who waits on an answer, the links and the invitations sent, for whoever invites.
   { id: "invites", group: "people", icon: "mail", href: "/settings/invites", allowed: (o) => can(o, "invite_people") },
   // Cargos (ADR 0085): who manages roles, as on the web.

@@ -2,6 +2,7 @@ import { type ErrorBoundaryProps, useLocalSearchParams } from "expo-router";
 import { ChatScreen } from "@/features/chat/ChatScreen";
 import { chatHref } from "@/features/links/logic";
 import { useRememberPlace } from "@/features/me/useStart";
+import { useFollowProject } from "@/features/projects/useProject";
 import { isSafeId } from "@/features/shared/logic";
 import { FocusLive } from "@/features/shared/parts";
 import { ScreenError } from "@/features/shared/ScreenError";
@@ -30,6 +31,8 @@ export default function ChatRoute() {
   useSettleStill(params);
   // Where "Onde você parou" opens the next time the app starts (ADR 0108).
   useRememberPlace(chatHref(channelId, threadId));
+  // A channel of another project makes that one the project the app shows (ADR 0171, the phone), as on the web.
+  useFollowProject(channelId);
   return (
     <FocusLive>
       <ChatScreen

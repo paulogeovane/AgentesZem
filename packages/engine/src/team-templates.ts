@@ -5,10 +5,13 @@ import type { AppLocale } from "@agenteschat/i18n/locale";
 import { takenHandles } from "./agents";
 import { type AiStatusDeps, orgHasAi } from "./ai-status";
 import type { AgentAppearance } from "./appearance";
+import { placeChannel } from "./channel-categories";
 import { addChannelMember, CHANNEL_NAME_PATTERN } from "./channels";
 import type { ContextDeps } from "./context/summaries";
+import { ConflictError, ForbiddenError, ValidationError } from "./errors";
 import { publishMessageCreated } from "./events";
 import { firstName } from "./format";
+import { createIssueProject } from "./issue-projects";
 import { getMessage, insertMessage, messageView } from "./messages";
 import { requirePermission } from "./organizations";
 import { enqueue } from "./outbox";
@@ -20,6 +23,7 @@ import {
   createTeam,
   postTeamCard,
   rightHandDm,
+  type TeamCreated,
   type TeamDeps,
   type TeamParams,
 } from "./team-proposals";
@@ -327,6 +331,14 @@ export async function useTeamTemplate(
     const now = await getMessage(deps.db, orgId, card.id);
     if (deps.pubsub && now) await publishMessageCreated(deps.pubsub, messageView(now));
   }
+  if (made.card.state === "created" && !isPersonalTemplate(id))
+    await startFirstProject(
+      deps,
+      userId,
+      orgId,
+      made.card.created,
+      org || serverText(locale, `teamTemplates.${id}.name`),
+    );
   // With no plan to wait for, the team can work now: it says hi (on a hold, once the first plan starts).
   if (made.card.state === "created" && (await billingHold(deps.db, orgId)) === null)
     await enqueue(deps.db, {
@@ -336,6 +348,43 @@ export async function useTeamTemplate(
       dedupeKey: `${TEAM_HELLO_JOB}:${orgId}`,
     });
   return { channelId: dm.id, messageId: card.id, state: made.card.state, error: made.card.error ?? null };
+}
+
+/**
+ * The workspace's first project (ADR 0162, addendum 2026-11-26), when a template team is made where there is none
+ * yet: named like the workspace, with its sidebar category (for who manages channels, as "Novo projeto" gives it),
+ * #general as its main channel and moved into it with the channels the template just made, so its team is the
+ * template's agents, the person, and whoever is in #general. The team says hi in #general as before. A project that
+ * can't be made leaves the team as it is: the onboarding never fails for it.
+ */
+async function startFirstProject(
+  deps: TeamDeps,
+  userId: string,
+  orgId: string,
+  created: TeamCreated | undefined,
+  name: string,
+) {
+  const { channels, issueProjects } = schema;
+  const [some] = await deps.db
+    .select({ id: issueProjects.id })
+    .from(issueProjects)
+    .where(eq(issueProjects.orgId, orgId))
+    .limit(1);
+  if (some || !name.trim()) return;
+  try {
+    const [general] = await deps.db
+      .select({ id: channels.id })
+      .from(channels)
+      .where(and(eq(channels.orgId, orgId), eq(channels.name, "general"), isNull(channels.archivedAt)));
+    const project = await createIssueProject(deps, userId, orgId, { name, workChannelId: general?.id ?? null });
+    if (!project.categoryId) return;
+    for (const channelId of created?.channelIds ?? []) {
+      await placeChannel(deps.db, userId, orgId, channelId, { categoryId: project.categoryId }, deps);
+    }
+  } catch (error) {
+    if (!(error instanceof ValidationError || error instanceof ForbiddenError || error instanceof ConflictError))
+      throw error;
+  }
 }
 
 /* ---------- The team's hello (ADR 0162) ---------- */

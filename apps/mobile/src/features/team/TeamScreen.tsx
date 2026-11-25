@@ -18,6 +18,7 @@ import {
   sectorSupervisor,
   supervisorOf,
 } from "@agenteschat/client/lib/team-views";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useOrg } from "@/providers/org";
@@ -31,6 +32,7 @@ import {
   RowPressable,
   SCREEN_X,
   SectionHeader,
+  Segmented,
   SideScroll,
   SkeletonList,
   Text,
@@ -38,6 +40,8 @@ import {
 } from "@/ui";
 import { router } from "@/ui/navigation";
 import { chatHref } from "../links/logic";
+import { ProjectTeamPanel } from "../projects/ProjectTeamPanel";
+import { useShownTeam } from "../projects/useProject";
 import { AgentFace, Face } from "../shared/Face";
 import { LoadFailed } from "../shared/FirstUse";
 import { useColors, useDirectory, useOrgId, usePullRefresh } from "../shared/hooks";
@@ -78,6 +82,8 @@ export function TeamScreen() {
   const pull = usePullRefresh(() =>
     Promise.allSettled([team.refetch(), groups.refetch(), channels.refetch(), members.refetch(), roles.refetch()]),
   );
+  const shownTeam = useShownTeam();
+  const [scope, setScope] = useState<"project" | "all">("project");
   const lodi = rightHandOf(dir.agents);
   const agents = (team.data?.agents ?? []).filter((a) => a.id !== lodi?.id);
   const people = new Set((members.data ?? []).map((m) => m.userId));
@@ -118,7 +124,23 @@ export function TeamScreen() {
         : {})}
       refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} />}
     >
-      {team.isPending ? (
+      {/* With a project shown (ADR 0171, addendum 2026-12-01): "Este projeto | Todo o workspace" on top, its team first. */}
+      {shownTeam ? (
+        <View style={styles.scope}>
+          <Segmented
+            wide
+            items={[
+              { key: "project", label: t("team.scope.project") },
+              { key: "all", label: t("projects.filter.all") },
+            ]}
+            value={scope}
+            onChange={(k) => setScope(k === "all" ? "all" : "project")}
+          />
+        </View>
+      ) : null}
+      {shownTeam && scope === "project" ? (
+        <ProjectTeamPanel project={shownTeam.project} team={shownTeam.team} />
+      ) : team.isPending ? (
         // The rows' own shape while the team loads, never an empty chart counting nobody.
         <SkeletonList rows={4} />
       ) : team.isError && !team.data ? (
@@ -455,6 +477,7 @@ function ChannelCard({
 }
 
 const styles = StyleSheet.create({
+  scope: { paddingHorizontal: SCREEN_X, paddingBottom: 8 },
   // Under the large title's words, tucked to it as Memória's and Wiki's lines are.
   summary: { paddingHorizontal: SCREEN_X, marginTop: -4 },
   page: { paddingHorizontal: SCREEN_X },

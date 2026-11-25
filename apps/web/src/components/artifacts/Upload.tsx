@@ -30,7 +30,10 @@ export function useDriveUpload(onUploaded?: (saved: ArtifactDetail, file: File) 
   const [queue, setQueue] = useState<UploadItem[]>([]);
   const mark = (i: number, status: UploadItem["status"]) =>
     setQueue((q) => q.map((item, j) => (j === i ? { ...item, status } : item)));
-  const upload = async (files: File[], target?: { artifactId: string } | { folderId: string | null }) => {
+  const upload = async (
+    files: File[],
+    target?: { artifactId: string } | { folderId: string | null; projectId?: string | null },
+  ) => {
     setQueue(files.map((f) => ({ name: f.name, status: "waiting" })));
     for (const [i, file] of files.entries()) {
       if (!fitsUpload(file)) {

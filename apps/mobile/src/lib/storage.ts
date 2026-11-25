@@ -66,6 +66,8 @@ export const STORED = {
   homeCollapsed: "home-collapsed",
   /** How Conversas lists a team's conversations: "recent" (by latest activity) or "sectors" (by the agents' sectors). */
   homeView: "home-view",
+  /** The project shown per person per workspace (ADR 0171, the phone): `{ "<user>.<org>": "<project>" }`. */
+  projects: "projects",
   /** Conversas' sector sections the person collapsed, in Setores (JSON list of section keys). */
   homeSectorsCollapsed: "home-sectors-collapsed",
   /** The Threads tab's sections the person collapsed (JSON list). */

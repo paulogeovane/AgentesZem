@@ -258,7 +258,7 @@ describe("viewer", () => {
     expect(chat).toContain("api.artifacts.upload(orgId, uploadPart(file), {");
     expect(chat).not.toContain("as unknown as Parameters<typeof api.artifacts.upload>[1]");
     expect(src("features/drive/useDriveUpload.ts")).toContain(
-      "api.artifacts.upload(orgId, uploadPart(file), folderId ? { folderId } : {})",
+      "folderId ? { folderId } : projectId !== undefined ? { projectId } : {},",
     );
     expect(src("features/files/upload-part.ts")).toContain("bytes: () => source.bytes()");
   });

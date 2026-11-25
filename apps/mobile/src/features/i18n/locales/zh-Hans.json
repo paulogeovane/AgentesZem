@@ -776,6 +776,12 @@
     },
     "thinksWith": "使用 {{label}} 思考"
   },
+  "projects": {
+    "switchHint": "显示项目以选择其他项目",
+    "shown": "当前显示",
+    "message": "发消息",
+    "wikiEmpty": "此项目中还没有页面。"
+  },
   "team": {
     "entry": "组织架构图和频道",
     "sectorLead": "{{name}} 负责",
@@ -998,6 +1004,7 @@
       "general": "名称, 标志, 时区, 上下文",
       "media": "GIF, 贴纸",
       "members": "成员, 团队",
+      "agents": "智能体, 所有智能体, 项目",
       "invites": "邀请, 邀请函, 链接",
       "roles": "权限, 角色",
       "usage": "费用, 开销, 套餐, token, 预算",

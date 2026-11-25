@@ -6602,6 +6602,532 @@ html:not([data-pointer]) .sidebar__jump:focus-visible {
   gap: var(--space-2);
   margin-top: -8px;
 }
+/* A page's project picker (ADR 0171, addendum 2026-11-28): Início, Threads, Drive and Equipe show one project or the
+   whole workspace. */
+.project-filter {
+  gap: 6px;
+  max-width: 240px;
+  min-width: 0;
+}
+.project-filter__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/*
+ * The project column (ProjectRail.tsx, ADR 0171 addenda 2026-11-30 and 2026-12-01): the top of the navigation at the
+ * sidebar's left edge. The sidebar keeps its own layout beside it: the column sits in its left padding
+ * (`--project-rail` more of it), full height, on a step darker paper with a hairline. On top, the workspace's header
+ * (moved here from the sidebar, its logo alone when compact); then "Projetos" as the sidebar's parts are titled; then
+ * a row per project with a channel row's metrics: its 20px colour square with its initials, its name, at its end the
+ * mentions of me (a red count), swapped for its ⋯ on hover; unread, the name bold with a channel's pill at the edge;
+ * the chosen one on the sidebar's chosen plate. Compact (`data-compact`), the squares alone, the chosen one ringed. A
+ * phone's drawer and the icon rail are always compact.
+ */
+.sidebar[data-projects] {
+  --project-rail: 216px;
+}
+.sidebar[data-projects="compact"] {
+  --project-rail: 64px;
+}
+.sidebar > .project-rail {
+  position: absolute;
+  z-index: 2;
+  inset-block: 0;
+  left: 0;
+  width: var(--project-rail);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 8px 12px;
+  background: color-mix(in srgb, var(--ink) 3%, var(--side));
+  border-right: 1px solid var(--line);
+}
+/* The workspace's header, as it was on top of the sidebar (its sky behind it, edge to edge of the column). */
+.project-rail__top {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 8px;
+}
+.project-rail__top > .workspace-sky--side {
+  left: -8px;
+  right: -8px;
+}
+.project-rail[data-compact] .project-rail__top {
+  align-self: stretch;
+  align-items: center;
+}
+.project-rail[data-compact] .project-rail__top .sidebar__org {
+  min-height: 40px;
+}
+.sidebar__org-button--mark {
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+.sidebar__org .sidebar__org-button.sidebar__org-button--mark {
+  padding: 0;
+}
+.project-rail[data-compact] {
+  align-items: center;
+  padding-inline: 0;
+}
+/* "Projetos" and the chevron, as the sidebar's parts' headers ("Canais", "Agentes"). */
+.project-rail__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  padding: 0 2px 0 8px;
+}
+.project-rail[data-compact] .project-rail__head {
+  justify-content: center;
+  padding: 0;
+}
+.project-rail__title {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 16px;
+  letter-spacing: -0.005em;
+  color: var(--ink-muted);
+}
+.project-rail__toggle {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--control-r-sm);
+  background: none;
+  color: var(--faint);
+  cursor: pointer;
+}
+.project-rail__toggle:hover {
+  background: var(--side-hover);
+  color: var(--ink);
+}
+html:not([data-pointer]) .project-rail__toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+/* With many projects: a quiet field that filters them. */
+.project-rail__search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--control-h-sm);
+  padding: 0 8px;
+  border-radius: var(--control-r-sm);
+  background: var(--plate-soft);
+  color: var(--faint);
+}
+.project-rail__search:focus-within {
+  box-shadow: var(--focus-ring);
+}
+.project-rail__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font: inherit;
+  font-size: var(--control-fs-sm);
+  color: var(--ink);
+}
+.project-rail__search input::placeholder {
+  color: var(--faint);
+}
+.project-rail__search input::-webkit-search-cancel-button {
+  display: none;
+}
+.project-rail__none {
+  margin: 4px 10px;
+  font-size: 12px;
+  color: var(--faint);
+}
+/* Out to the column's edges, so the chosen row's bar isn't cut by the list's scroll box. */
+.project-rail__list {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 -8px;
+  padding: 2px 8px;
+  list-style: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.project-rail[data-compact] .project-rail__list {
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding-inline: 0;
+  scrollbar-width: none;
+}
+.project-rail[data-compact] .project-rail__list::-webkit-scrollbar {
+  display: none;
+}
+.project-rail__item {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.project-rail[data-compact] .project-rail__item {
+  justify-content: center;
+}
+/* The bar at the edge: none, short for something unread, taller on hover, tall for the chosen one. */
+.project-rail__item::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  border-radius: 0 3px 3px 0;
+  background: var(--ink);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.project-rail[data-compact] .project-rail__item::before {
+  left: 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+}
+.project-rail__item[data-unread]::before {
+  width: 4px;
+  height: 8px;
+  border-radius: 0 4px 4px 0;
+}
+.project-rail[data-compact] .project-rail__item:not([data-active]):hover::before {
+  height: 20px;
+}
+.project-rail[data-compact] .project-rail__item[data-active]::before {
+  height: 36px;
+}
+/* A row: a channel row's metrics (32px, 14px words, 8px in, r10), its square, its name. */
+.project-rail__tile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 32px 0 8px;
+  border: 0;
+  border-radius: var(--control-r-sm);
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  text-align: left;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.project-rail__tile:hover {
+  background: var(--side-hover);
+  color: var(--ink);
+}
+.project-rail__tile[aria-current="true"] {
+  background: var(--side-chosen);
+  color: var(--ink);
+  font-weight: 600;
+}
+.project-rail__item[data-unread] .project-rail__tile {
+  color: var(--ink);
+  font-weight: 650;
+}
+html:not([data-pointer]) .project-rail__tile:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+/* The project's icon (`ProjectIcon`), or a tool's plain tile: 20px, an agent tile's radius (30% of the side). */
+.project-rail__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 30%;
+}
+.project-rail__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.project-rail__count.ac-count {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+/* Its ⋯ over the row's end on hover or with the keys' focus in the row, where its count or dot was. */
+.project-rail__more.ac-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+  transform: translateY(-50%);
+  opacity: 0;
+}
+.project-rail__item:is(:hover, :focus-within) .project-rail__more.ac-btn,
+.project-rail__more.ac-btn[aria-expanded="true"] {
+  opacity: 1;
+}
+.project-rail:not([data-compact]) .project-rail__item:is(:hover, :focus-within) .project-rail__count {
+  visibility: hidden;
+}
+@media (hover: none) {
+  .project-rail__more.ac-btn {
+    opacity: 1;
+  }
+  .project-rail__item:has(.project-rail__more) .project-rail__count {
+    right: 34px;
+  }
+}
+/* Compact: the squares alone, 40px, the chosen one ringed; the mentions on the square's corner. */
+.project-rail[data-compact] .project-rail__tile {
+  flex: none;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--control-r-md);
+}
+.project-rail[data-compact] .project-rail__tile:hover,
+.project-rail[data-compact] .project-rail__tile[aria-current="true"] {
+  background: none;
+}
+.project-rail[data-compact] .project-rail__mark {
+  width: 40px;
+  height: 40px;
+}
+.project-rail[data-compact] .project-rail__item:not([data-active]) .project-rail__tile:not(:hover) .project-rail__mark {
+  filter: saturate(0.85);
+}
+.project-rail[data-compact] .project-rail__tile[aria-current="true"] .project-rail__mark {
+  box-shadow:
+    0 0 0 2px var(--chrome, var(--side)),
+    0 0 0 4px var(--prj, var(--ink));
+}
+.project-rail[data-compact] .project-rail__count.ac-count {
+  top: auto;
+  right: 8px;
+  bottom: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 11px;
+  transform: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 3%, var(--side));
+}
+/* Novo projeto and Todos os projetos: rows with a plain square, squares alone when compact. */
+.project-rail__tile--tool {
+  padding-right: 8px;
+  color: var(--ink-muted);
+}
+.project-rail__tile--tool .project-rail__mark {
+  background: var(--plate-soft);
+  color: var(--muted);
+}
+.project-rail__tile--tool:hover,
+.project-rail__tile--tool:hover .project-rail__mark {
+  color: var(--ink);
+}
+.project-rail[data-compact] .project-rail__tile--tool:hover .project-rail__mark {
+  background: var(--plate);
+}
+.project-rail__tile--tool[aria-current="page"] {
+  background: var(--side-chosen);
+  color: var(--ink);
+}
+.project-rail[data-compact] .project-rail__tile--tool[aria-current="page"] {
+  background: none;
+}
+.project-rail[data-compact] .project-rail__tile--tool[aria-current="page"] .project-rail__mark {
+  background: var(--side-chosen);
+  color: var(--ink);
+}
+.project-rail__item[data-drop] {
+  --drop-inset: 4px;
+}
+.project-rail__tile[draggable="true"] {
+  -webkit-user-drag: element;
+}
+.project-rail__end {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.project-rail[data-compact] .project-rail__end {
+  align-items: center;
+  gap: 8px;
+  width: 40px;
+}
+.project-rail__key {
+  margin-left: 8px;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-rail__item::before {
+    transition: height 0.15s var(--out);
+  }
+  .project-rail__tile,
+  .project-rail__more.ac-btn {
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s var(--out),
+      opacity 0.15s;
+  }
+}
+/* The sidebar's width takes the column's along, full and as the icon rail (a tablet's floating one keeps its room). */
+@media (min-width: 761px) {
+  .sidebar[data-projects] {
+    flex-basis: calc(272px + var(--project-rail));
+    width: calc(272px + var(--project-rail));
+    min-width: calc(272px + var(--project-rail));
+    padding-left: calc(12px + var(--project-rail));
+  }
+  .sidebar[data-projects][data-rail="true"] {
+    flex-basis: calc(68px + var(--project-rail));
+    width: calc(68px + var(--project-rail));
+    min-width: calc(68px + var(--project-rail));
+    padding-left: calc(10px + var(--project-rail));
+  }
+  .shell:has(> .sidebar[data-float="true"][data-projects]) {
+    padding-left: calc(68px + 64px);
+  }
+  /* The column is the window's chrome (ADR 0171, addendum 2026-12-05): the desktop title bar's paper runs down it with
+     no seam (desktop.css), and the rest of the sidebar is a panel set into it, a hairline on its left and top that
+     turns the sheet's corner where it meets the column. */
+  .sidebar[data-projects] {
+    --chrome: color-mix(in srgb, var(--ink) 3%, var(--side));
+    background: var(--chrome);
+  }
+  .sidebar[data-projects]::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 var(--project-rail);
+    border-top-left-radius: var(--radius-section);
+    background: var(--side);
+    box-shadow: inset 1px 1px 0 var(--line);
+    pointer-events: none;
+  }
+  .sidebar[data-projects] > .project-rail {
+    background: var(--chrome);
+    border-right: 0;
+  }
+}
+/* A phone's drawer: a narrower compact column, and the drawer no wider than the screen leaves. */
+@media (max-width: 760px) {
+  .sidebar[data-projects] {
+    --project-rail: 56px;
+  }
+  .shell .sidebar[data-projects] {
+    width: min(calc(296px + var(--project-rail)), calc(100vw - 56px));
+    padding-left: calc(12px + var(--project-rail));
+  }
+  .sidebar > .project-rail {
+    border-radius: var(--radius-section) 0 0 var(--radius-section);
+  }
+  .project-rail[data-compact] .project-rail__tile,
+  .project-rail[data-compact] .project-rail__mark {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+  .project-rail[data-compact] .project-rail__count.ac-count {
+    right: 4px;
+  }
+}
+/* "N canais sem projeto": quiet, under the project's channels. */
+.sidebar__item.sidebar__unfiled {
+  color: var(--faint);
+  font-size: 12px;
+}
+.sidebar[data-rail="true"] .sidebar__unfiled {
+  display: none;
+}
+/* The sidebar's head with a project chosen (ProjectRail.tsx ProjectHeader): where the workspace's header was, as tall,
+   the project's colour square and its name in the workspace name's type, its ⋯ at the end. On the icon rail, the
+   square alone (its menu's button). */
+.sidebar__project {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 2px 0 8px;
+}
+/* 30px: the icon's 10 cells three pixels each (six on a Retina screen), as crisp as the column's 20 and 40. */
+.sidebar__project-mark.ac-projicon {
+  width: 30px;
+  height: 30px;
+}
+.sidebar__project-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 20px;
+  letter-spacing: -0.015em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sidebar__project-more.ac-btn {
+  flex: none;
+  color: var(--ink-muted);
+}
+.sidebar__project-more.ac-btn:hover,
+.sidebar__project-more.ac-btn[aria-expanded="true"] {
+  color: var(--ink);
+}
+.sidebar[data-rail="true"] .sidebar__project {
+  justify-content: center;
+  padding: 0;
+}
+.sidebar__project-rail {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--control-r-md);
+  background: none;
+  cursor: pointer;
+}
+.sidebar__project-rail:hover {
+  background: var(--side-hover);
+}
+html:not([data-pointer]) .sidebar__project-rail:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
 /* The same 32px box as the field beside it, a bare icon until hovered (Agora's too, beside the bell in a personal
    workspace). */
 :is(.sidebar__collapse, .sidebar__agora).ac-btn {
@@ -15995,4 +16521,19 @@ html:not([data-pointer]) .store-back:focus-visible {
     font-size: 24px;
     line-height: 30px;
   }
+}
+
+/* The project column's sky (ADR 0171, addendum 2026-12-06): the header's sky, a little taller, fades out downward, so
+   it ends in the column's paper instead of on a straight line under the workspace's header. */
+.project-rail__top > .workspace-sky--side {
+  height: 96px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+}
+.sidebar[data-projects="wide"] .project-rail__top > .workspace-sky--side {
+  /* As wide as the bar's sky above it (the column and the sidebar, 488px), so both draw the same sky across, cut at the
+     column's edge: no seam where the bar ends. */
+  right: auto;
+  width: calc(216px + 272px);
+  clip-path: inset(0 calc(100% - 216px) 0 0);
 }

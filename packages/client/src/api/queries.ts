@@ -199,6 +199,7 @@ import type {
   PersonLimits,
   ProblemReportPreviewInput,
   ProblemReportSendInput,
+  ProjectTeamChange,
   Proposal,
   ReactionCount,
   Reminder,
@@ -1627,7 +1628,11 @@ export function useRenameChannelCategory(orgId: string) {
     ...optimistic(qc, ({ categoryId, name }: { categoryId: string; name: string }) => [
       edit<ChannelCategory[]>(keys.channelCategories(orgId), patchIn<ChannelCategory>(categoryId, { name })),
     ]),
-    onSettled: () => void refreshLayout(qc, orgId),
+    // A project's category renames its project too (ADR 0171): the projects and the tasks that name it.
+    onSettled: () => {
+      void refreshLayout(qc, orgId);
+      void qc.invalidateQueries({ queryKey: keys.issues(orgId) });
+    },
   });
 }
 
@@ -5144,12 +5149,23 @@ export function useDriveArrange(orgId: string) {
   return {
     // A new folder needs its id: it shows with the answer, before the lists read again.
     createFolder: useMutation({
-      mutationFn: (input: { name: string; parentId?: string | null }) => api.artifacts.createFolder(orgId, input),
+      mutationFn: (input: { name: string; parentId?: string | null; projectId?: string | null }) =>
+        api.artifacts.createFolder(orgId, input),
       onSuccess: (folder) =>
         qc.setQueryData<DriveFolder[]>(folders, (list) =>
           list && !list.some((f) => f.id === folder.id) ? [...list, folder] : list,
         ),
       ...options,
+    }),
+    // Into a task project's Drive (ADR 0171, addendum 2026-11-28): top-level files and folders, a folder with what is
+    // in it, so the folders and every list read again.
+    setProject: useMutation({
+      mutationFn: (input: { files?: string[]; folders?: string[]; projectId: string | null }) =>
+        api.artifacts.setProject(orgId, { files: input.files, folders: input.folders }, input.projectId),
+      onSettled: () => {
+        void qc.invalidateQueries({ queryKey: keys.artifacts(orgId) });
+        void qc.invalidateQueries({ queryKey: folders });
+      },
     }),
     // Renamed or moved at once; a move into itself is refused and goes back.
     updateFolder: useMutation({
@@ -5164,7 +5180,11 @@ export function useDriveArrange(orgId: string) {
           }),
         ),
       ]),
-      ...options,
+      // Moved into another folder, it and what is in it take that one's project: the folders read again too.
+      onSettled: () => {
+        void qc.invalidateQueries({ queryKey: keys.artifacts(orgId) });
+        void qc.invalidateQueries({ queryKey: folders });
+      },
     }),
     // The folder and the ones inside it go at once.
     deleteFolder: useMutation({
@@ -5509,6 +5529,8 @@ export function useUploadFile(orgId: string) {
       title?: string;
       channelId?: string | null;
       folderId?: string | null;
+      /** Its project in the Drive (null: none); left out, its folder's or its conversation's. */
+      projectId?: string | null;
       artifactId?: string;
       note?: string;
     }): Promise<ArtifactDetail> =>
@@ -5518,6 +5540,7 @@ export function useUploadFile(orgId: string) {
             title: input.title,
             channelId: input.channelId,
             folderId: input.folderId,
+            ...(input.projectId !== undefined ? { projectId: input.projectId } : {}),
           }),
     meta: { silent: true },
     onSettled: () => qc.invalidateQueries({ queryKey: keys.artifacts(orgId) }),
@@ -5831,7 +5854,7 @@ export const useIssueProjects = (orgId: string) => {
 };
 
 type IssueProjectChange =
-  | { type: "create"; name: string; color: string; workChannelId?: string | null }
+  | { type: "create"; name: string; color: string; workChannelId?: string | null; category?: boolean }
   | {
       type: "update";
       projectId: string;
@@ -5839,6 +5862,8 @@ type IssueProjectChange =
       color?: string;
       archived?: boolean;
       workChannelId?: string | null;
+      /** Add it to the sidebar as a category of its name. */
+      category?: true;
     }
   | { type: "delete"; projectId: string };
 
@@ -5853,6 +5878,7 @@ export function useIssueProjectAction(orgId: string) {
             name: action.name,
             color: action.color,
             ...(action.workChannelId !== undefined ? { workChannelId: action.workChannelId } : {}),
+            ...(action.category !== undefined ? { category: action.category } : {}),
           });
         case "update": {
           const { type: _type, projectId, ...patch } = action;
@@ -5893,8 +5919,37 @@ export function useIssueProjectAction(orgId: string) {
         ),
       ];
     }),
-    // The tasks carry their project's name and colour: they read again too.
-    onSettled: () => void qc.invalidateQueries({ queryKey: keys.issues(orgId) }),
+    // The tasks carry their project's name and colour: they read again too. A project owns its sidebar category
+    // (ADR 0171): the channels and the categories read again at once, before the workspace's broadcast.
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: keys.issues(orgId) });
+      void qc.invalidateQueries({ queryKey: keys.channels(orgId) });
+      void qc.invalidateQueries({ queryKey: keys.channelCategories(orgId) });
+    },
+  });
+}
+
+/** Each project's team (ADR 0171, addendum 2026-11-26): its channels I see, with who is in the ones I read. */
+export const useProjectTeams = (orgId: string, enabled = true) => {
+  const api = useApi();
+  return useQuery({ queryKey: keys.projectTeams(orgId), queryFn: () => api.issues.projectTeams(orgId), enabled });
+};
+
+/** "Adicionar à equipe" and "Remover da equipe": every channel of the project I see, each by its own rule. */
+export function useProjectTeamAction(orgId: string) {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (action: {
+      type: "add" | "remove";
+      projectId: string;
+      member: { userId: string } | { agentId: string };
+    }): Promise<ProjectTeamChange> =>
+      action.type === "add"
+        ? api.issues.addToProjectTeam(orgId, action.projectId, action.member)
+        : api.issues.removeFromProjectTeam(orgId, action.projectId, action.member),
+    // The channels' members and the teams read again at once, before the workspace's broadcast.
+    onSettled: () => void qc.invalidateQueries({ queryKey: keys.channels(orgId) }),
   });
 }
 
@@ -6974,6 +7029,7 @@ type WikiChange =
   | { type: "move"; slug: string; folder: string }
   | { type: "lock"; slug: string; locked: boolean }
   | { type: "pin"; slug: string; pinned: boolean }
+  | { type: "project"; slug: string; projectId: string | null }
   | { type: "context"; slug: string; on: boolean }
   | { type: "audience"; slug: string; access: WikiAccess }
   | { type: "who"; slug: string; audience: WikiAccess["audience"] }
@@ -6990,6 +7046,7 @@ function wikiPatch(action: WikiChange): Partial<WikiPageSummary> | null {
   if (action.type === "move") return { folder: action.folder };
   if (action.type === "lock") return { locked: action.locked };
   if (action.type === "pin") return { pinned: action.pinned };
+  if (action.type === "project") return { projectId: action.projectId };
   if (action.type === "context") return { agentContext: action.on };
   return null;
 }
@@ -7013,6 +7070,8 @@ export function useWikiAction(orgId: string) {
           return api.wiki.lock(orgId, action.slug, action.locked);
         case "pin":
           return api.wiki.pin(orgId, action.slug, action.pinned);
+        case "project":
+          return api.wiki.setProject(orgId, action.slug, action.projectId);
         case "context":
           return api.wiki.context(orgId, action.slug, action.on);
         case "audience":
@@ -8223,11 +8282,11 @@ function refreshThreadUnread(qc: QueryClient, orgId: string) {
 }
 
 /** How many threads I follow have a reply I haven't read (the Threads entry's mark); live via `applyUnreadEvent`. */
-export function useUnreadThreads(orgId: string) {
+export function useUnreadThreads(orgId: string, projectId?: string) {
   const api = useApi();
   return useQuery({
-    queryKey: keys.unreadThreads(orgId),
-    queryFn: () => part(api, "reads").unreadThreads(orgId),
+    queryKey: keys.unreadThreads(orgId, projectId),
+    queryFn: () => part(api, "reads").unreadThreads(orgId, projectId),
     enabled: Boolean(api.reads),
     staleTime: 30_000,
   });
@@ -8277,8 +8336,9 @@ export function useFileUnread(orgId: string, artifactId: string) {
  * The Tarefas entry's marks, as a channel's: how many tasks have a reply I haven't read in their conversation (it goes
  * bold) and every mention of me there not read yet (its red number).
  */
-export function useTasksUnread(orgId: string) {
-  const list = useUnreadTasks(orgId).data ?? [];
+export function useTasksUnread(orgId: string, projectId?: string) {
+  // The sidebar's project's tasks only, when it has one (ADR 0171, addendum 2026-11-29).
+  const list = (useUnreadTasks(orgId).data ?? []).filter((u) => !projectId || u.projectId === projectId);
   return {
     unread: list.filter((u) => u.unread > 0).length,
     mentions: list.reduce((n, u) => n + u.mentions, 0),

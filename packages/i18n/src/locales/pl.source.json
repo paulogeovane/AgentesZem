@@ -5915,6 +5915,9 @@
   "sidebarAgents.sort.working": {
     "value": "Working first"
   },
+  "sidebarAgents.all": {
+    "value": "All agents"
+  },
   "sidebarAgents.showAll": {
     "value": "Show agents that don't talk to me"
   },
@@ -6196,6 +6199,12 @@
       "one": "{{count}} department",
       "other": "{{count}} departments"
     }
+  },
+  "team.scope.label": {
+    "value": "Team shown"
+  },
+  "team.scope.project": {
+    "value": "This project"
   },
   "team.viewLabel": {
     "value": "Team view"
@@ -12804,6 +12813,15 @@
   },
   "approval.titles.github.delete_repository": {
     "value": "Delete the repository {{repo}}"
+  },
+  "home.project.links": {
+    "value": "{{name}}'s places"
+  },
+  "home.project.board": {
+    "value": "Board"
+  },
+  "home.project.note": {
+    "value": "Mentions, work, what got done and routines of this project's channels. What waits on you shows from every project."
   },
   "home.greeting.morning": {
     "value": "Good morning, {{name}}"
@@ -19804,6 +19822,210 @@
   "scopes.tiktok_videos_write.description": {
     "value": "Send a Drive video to the creator's TikTok drafts, where they finish the post. Each upload asks for approval."
   },
+  "projects.title": {
+    "value": "Projects"
+  },
+  "projects.subtitle": {
+    "value": "Each project gathers its channels, its team and its tasks."
+  },
+  "projects.all": {
+    "value": "All projects"
+  },
+  "projects.switcher.unread": {
+    "value": "Something new"
+  },
+  "projects.switcher.unfiled": {
+    "value": {
+      "one": "{{count}} channel with no project",
+      "other": "{{count}} channels with no project"
+    }
+  },
+  "projects.switcher.unfiledHint": {
+    "value": "Channels with no project aren't listed in the sidebar. Add them to a project on its page."
+  },
+  "projects.rail.label": {
+    "value": "Projects"
+  },
+  "projects.rail.menu": {
+    "value": "{{name}} options"
+  },
+  "projects.rail.headMenu": {
+    "value": "Project options: {{name}}"
+  },
+  "projects.rail.open": {
+    "value": "Open project"
+  },
+  "projects.rail.search": {
+    "value": "Find a project"
+  },
+  "projects.rail.noMatch": {
+    "value": "No project found"
+  },
+  "projects.rail.collapse": {
+    "value": "Show only icons"
+  },
+  "projects.rail.expand": {
+    "value": "Show project names"
+  },
+  "projects.filter.label": {
+    "value": "Project"
+  },
+  "projects.filter.menu": {
+    "value": "Show"
+  },
+  "projects.filter.all": {
+    "value": "Whole workspace"
+  },
+  "projects.filter.none": {
+    "value": "No project"
+  },
+  "projects.filter.gone": {
+    "value": "Unknown project"
+  },
+  "projects.notFound": {
+    "value": "This project no longer exists."
+  },
+  "projects.empty.title": {
+    "value": "No projects yet"
+  },
+  "projects.empty.text": {
+    "value": "A project gathers channels, people, agents and tasks under one name. Its channels get their own section in the sidebar."
+  },
+  "projects.count.channels": {
+    "value": {
+      "one": "{{count}} channel",
+      "other": "{{count}} channels"
+    }
+  },
+  "projects.count.people": {
+    "value": {
+      "one": "{{count}} person",
+      "other": "{{count}} people"
+    }
+  },
+  "projects.count.agents": {
+    "value": {
+      "one": "{{count}} agent",
+      "other": "{{count}} agents"
+    }
+  },
+  "projects.count.open": {
+    "value": {
+      "one": "{{count}} open task",
+      "other": "{{count}} open tasks"
+    }
+  },
+  "projects.count.members": {
+    "value": {
+      "one": "{{count}} member",
+      "other": "{{count}} members"
+    }
+  },
+  "projects.tabs.channels": {
+    "value": "Channels"
+  },
+  "projects.tabs.team": {
+    "value": "Team"
+  },
+  "projects.tabs.tasks": {
+    "value": "Tasks"
+  },
+  "projects.channels.new": {
+    "value": "New channel"
+  },
+  "projects.channels.addExisting": {
+    "value": "Add existing channel"
+  },
+  "projects.channels.addExistingHint": {
+    "value": "It moves into the project's section of the sidebar."
+  },
+  "projects.channels.pick": {
+    "value": "Channel"
+  },
+  "projects.channels.bring": {
+    "value": "Add to the project"
+  },
+  "projects.channels.main": {
+    "value": "Main"
+  },
+  "projects.channels.makeMain": {
+    "value": "Make main"
+  },
+  "projects.channels.empty": {
+    "value": "No channels in this project yet."
+  },
+  "projects.channels.noCategory": {
+    "value": "This project isn't in the sidebar yet, so it has only its main channel."
+  },
+  "projects.team.add": {
+    "value": "Add to team"
+  },
+  "projects.team.addButton": {
+    "value": "Add"
+  },
+  "projects.team.addHint": {
+    "value": "They join every channel of {{project}} you see, each by its own rules."
+  },
+  "projects.team.pick": {
+    "value": "People and agents"
+  },
+  "projects.team.people": {
+    "value": "People"
+  },
+  "projects.team.agents": {
+    "value": "Agents"
+  },
+  "projects.team.inChannels": {
+    "value": {
+      "one": "In {{count}} of {{total}} channels",
+      "other": "In {{count}} of {{total}} channels"
+    }
+  },
+  "projects.team.remove": {
+    "value": "Remove from team"
+  },
+  "projects.team.removeTitle": {
+    "value": "Remove {{name}} from the team?"
+  },
+  "projects.team.removeBody": {
+    "value": "They leave every channel of {{project}} you see. A person stays in #general."
+  },
+  "projects.team.added": {
+    "value": {
+      "one": "{{name}} joined {{count}} channel.",
+      "other": "{{name}} joined {{count}} channels."
+    }
+  },
+  "projects.team.removed": {
+    "value": {
+      "one": "{{name}} left {{count}} channel.",
+      "other": "{{name}} left {{count}} channels."
+    }
+  },
+  "projects.team.unchanged": {
+    "value": "Nothing changed for {{name}}."
+  },
+  "projects.team.refused": {
+    "value": "{{channels}} stayed as they were: you can't change who is in them."
+  },
+  "projects.team.empty": {
+    "value": "No one in this project's channels yet."
+  },
+  "projects.team.rightHand": {
+    "value": "On every project's team"
+  },
+  "projects.team.unread": {
+    "value": {
+      "one": "{{count}} channel you're not in isn't counted.",
+      "other": "{{count}} channels you're not in aren't counted."
+    }
+  },
+  "projects.tasks.board": {
+    "value": "Open project board"
+  },
+  "projects.tasks.empty": {
+    "value": "No open tasks in this project."
+  },
   "issues.handedBy": {
     "value": "handed by <0/>{{name}}"
   },
@@ -20111,12 +20333,36 @@
     "value": "No tasks in this project yet."
   },
   "issues.projects.channel": {
-    "value": "Channel"
+    "value": "Main channel"
   },
   "issues.projects.channelHint": {
-    "value": "When a task of this project is done for the first time, its agent opens a topic in this channel with a report of what was delivered. With none, there is no report."
+    "value": "When a task of this project with no channel of its own is done for the first time, its agent opens a topic here with a report of what was delivered. A channel from elsewhere in the sidebar moves into the project. With none, there is no report."
   },
   "issues.projects.noChannel": {
+    "value": "No channel"
+  },
+  "issues.projects.channelsHere": {
+    "value": "In the project"
+  },
+  "issues.projects.channelsElsewhere": {
+    "value": "Other channels (they move into the project)"
+  },
+  "issues.projects.sidebar": {
+    "value": "Show in the sidebar"
+  },
+  "issues.projects.sidebarHint": {
+    "value": "The project becomes a category of the same name in everyone's sidebar, holding its channels. It is renamed and deleted with the project. Deleting it leaves its channels with no category."
+  },
+  "issues.projects.inSidebar": {
+    "value": "In the sidebar as {{name}}."
+  },
+  "issues.projects.sidebarManagers": {
+    "value": "Only people who manage channels can put a project in the sidebar."
+  },
+  "issues.taskChannel.label": {
+    "value": "Channel"
+  },
+  "issues.taskChannel.none": {
     "value": "No channel"
   },
   "issues.columns.add": {
@@ -24333,6 +24579,15 @@
   },
   "threads.empty.clear": {
     "value": "Clear filters"
+  },
+  "threads.empty.projectTitle": {
+    "value": "No threads in this project"
+  },
+  "threads.empty.project": {
+    "value": "Replies to messages in {{name}}'s channels show up here."
+  },
+  "threads.empty.wholeWorkspace": {
+    "value": "See the whole workspace"
   },
   "threads.toast.created": {
     "value": {
@@ -29113,6 +29368,33 @@
   "wiki.unpinned": {
     "value": "No longer pinned."
   },
+  "wiki.project.label": {
+    "value": "Project"
+  },
+  "wiki.project.all": {
+    "value": "All pages"
+  },
+  "wiki.project.none": {
+    "value": "No project"
+  },
+  "wiki.project.filter": {
+    "value": "Show the pages of"
+  },
+  "wiki.project.move": {
+    "value": "Project"
+  },
+  "wiki.project.moveTitle": {
+    "value": "Which project's wiki this page is in"
+  },
+  "wiki.project.moved": {
+    "value": "Now in {{name}}'s wiki."
+  },
+  "wiki.project.unfiled": {
+    "value": "No longer in a project."
+  },
+  "wiki.project.newHere": {
+    "value": "New pages go in {{name}}."
+  },
   "wiki.lock": {
     "value": "Lock (only admins edit)"
   },
@@ -31698,6 +31980,36 @@
   },
   "drive.moveToMenu": {
     "value": "Move to…"
+  },
+  "drive.project.menu": {
+    "value": "Project…"
+  },
+  "drive.project.title": {
+    "value": "Which project's Drive"
+  },
+  "drive.project.hint": {
+    "value": "A folder takes everything in it along. Who sees each file doesn't change."
+  },
+  "drive.project.field": {
+    "value": "Project"
+  },
+  "drive.project.save": {
+    "value": "Save"
+  },
+  "drive.project.moved": {
+    "value": {
+      "one": "Now in {{name}}'s Drive.",
+      "other": "{{count}} items now in {{name}}'s Drive."
+    }
+  },
+  "drive.project.unfiled": {
+    "value": {
+      "one": "No longer in a project.",
+      "other": "{{count}} items no longer in a project."
+    }
+  },
+  "drive.project.titleOf": {
+    "value": "{{name}} · Drive"
   },
   "drive.moveTitle": {
     "value": {
@@ -38783,6 +39095,24 @@
   "errors.issue.projectsFull": {
     "value": "A workspace holds at most {{max}} projects. Delete one first."
   },
+  "errors.issue.projectNoChannels": {
+    "value": "This project has no channels yet."
+  },
+  "errors.issue.taskChannel": {
+    "value": "That channel can't be the task's channel. Pick one you're in."
+  },
+  "errors.issue.projectChannel": {
+    "value": "That channel can't be the project's main channel. Pick one you're in."
+  },
+  "errors.issue.projectCategoryTaken": {
+    "value": "The sidebar already has a category named {{name}}. Pick another name."
+  },
+  "errors.issue.projectCategoryForbidden": {
+    "value": "Only people who manage channels can put a project in the sidebar, or rename or delete one that is there."
+  },
+  "errors.issue.projectChannelMove": {
+    "value": "That channel is elsewhere in the sidebar, and only its creator or someone who manages channels can move it into the project."
+  },
   "errors.issue.stageFull": {
     "value": "A stage holds at most {{max}} columns. Delete one of its columns first."
   },
@@ -38872,6 +39202,12 @@
   },
   "errors.wiki.editLimited": {
     "value": "Only the people chosen edit this page."
+  },
+  "errors.wiki.projectGone": {
+    "value": "That project no longer exists."
+  },
+  "errors.wiki.projectArchived": {
+    "value": "That project is archived and takes no new pages."
   },
   "errors.wiki.editorsExcludeYou": {
     "value": "Include yourself among the people who edit, to keep this page."
@@ -39307,6 +39643,15 @@
   },
   "errors.drive.folderIntoItself": {
     "value": "A folder can't go inside itself or a folder inside it."
+  },
+  "errors.drive.projectGone": {
+    "value": "That project no longer exists."
+  },
+  "errors.drive.projectArchived": {
+    "value": "That project is archived. Bring it back first."
+  },
+  "errors.drive.projectInFolder": {
+    "value": "It follows its folder's project. Move it out of the folder to change it."
   },
   "errors.live.readOnly": {
     "value": "This file is read-only now, so it can't be changed."
@@ -43354,6 +43699,9 @@
   "settings.section.vault": {
     "value": "Vault"
   },
+  "settings.section.agents": {
+    "value": "Agents"
+  },
   "settings.section.access": {
     "value": "Agents and access"
   },
@@ -43414,6 +43762,15 @@
   "settings.tab.account": {
     "value": "Profile"
   },
+  "settings.agents.message": {
+    "value": "Message {{name}}"
+  },
+  "settings.agents.settings": {
+    "value": "{{name}}'s settings"
+  },
+  "settings.agents.actions": {
+    "value": "Actions"
+  },
   "settings.sectionText.account": {
     "value": "Your profile and how the app looks for you."
   },
@@ -43440,6 +43797,9 @@
   },
   "settings.sectionText.vault": {
     "value": "Your agents' passwords, keys and contacts. They never see a password."
+  },
+  "settings.sectionText.agents": {
+    "value": "Every agent in the workspace, whatever the project."
   },
   "settings.sectionText.access": {
     "value": "What each agent can use: one level per connector."

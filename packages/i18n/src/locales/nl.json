@@ -2378,6 +2378,7 @@
       "mine": "Mijn agents eerst",
       "working": "Aan het werk eerst"
     },
+    "all": "Alle agents",
     "showAll": "Agents tonen die niet met mij praten",
     "collapseAll": "Alles inklappen",
     "expandAll": "Alles uitklappen",
@@ -2490,6 +2491,10 @@
     "agents_other": "{{count}} agenten",
     "sectorsCount_one": "{{count}} afdeling",
     "sectorsCount_other": "{{count}} afdelingen",
+    "scope": {
+      "label": "Getoond team",
+      "project": "Dit project"
+    },
     "viewLabel": "Teamweergave",
     "view": {
       "list": "Lijst",
@@ -5226,6 +5231,11 @@
     }
   },
   "home": {
+    "project": {
+      "links": "Plekken van {{name}}",
+      "board": "Bord",
+      "note": "Vermeldingen, werk, wat af is en routines uit de kanalen van dit project. Wat op jou wacht, staat er uit alle projecten."
+    },
     "greeting": {
       "morning": "Goedemorgen, {{name}}",
       "afternoon": "Goedemiddag, {{name}}",
@@ -8206,6 +8216,94 @@
       "description": "Een video uit de Drive naar de TikTok-concepten van de maker sturen, die de post daar afmaakt. Elke upload vraagt om goedkeuring."
     }
   },
+  "projects": {
+    "title": "Projecten",
+    "subtitle": "Elk project bundelt zijn kanalen, zijn team en zijn taken.",
+    "all": "Alle projecten",
+    "switcher": {
+      "unread": "Iets nieuws",
+      "unfiled_one": "{{count}} kanaal zonder project",
+      "unfiled_other": "{{count}} kanalen zonder project",
+      "unfiledHint": "Kanalen zonder project staan niet in de zijbalk. Voeg ze op de pagina van een project toe."
+    },
+    "rail": {
+      "label": "Projecten",
+      "menu": "Opties voor {{name}}",
+      "headMenu": "Projectopties: {{name}}",
+      "open": "Project openen",
+      "search": "Project zoeken",
+      "noMatch": "Geen project gevonden",
+      "collapse": "Alleen pictogrammen tonen",
+      "expand": "Projectnamen tonen"
+    },
+    "filter": {
+      "label": "Project",
+      "menu": "Tonen",
+      "all": "Hele workspace",
+      "none": "Geen project",
+      "gone": "Onbekend project"
+    },
+    "notFound": "Dit project bestaat niet meer.",
+    "empty": {
+      "title": "Nog geen projecten",
+      "text": "Een project bundelt kanalen, mensen, agenten en taken onder één naam. De kanalen krijgen een eigen sectie in de zijbalk."
+    },
+    "count": {
+      "channels_one": "{{count}} kanaal",
+      "channels_other": "{{count}} kanalen",
+      "people_one": "{{count}} persoon",
+      "people_other": "{{count}} personen",
+      "agents_one": "{{count}} agent",
+      "agents_other": "{{count}} agenten",
+      "open_one": "{{count}} open taak",
+      "open_other": "{{count}} open taken",
+      "members_one": "{{count}} lid",
+      "members_other": "{{count}} leden"
+    },
+    "tabs": {
+      "channels": "Kanalen",
+      "team": "Team",
+      "tasks": "Taken"
+    },
+    "channels": {
+      "new": "Nieuw kanaal",
+      "addExisting": "Bestaand kanaal toevoegen",
+      "addExistingHint": "Het gaat naar de sectie van het project in de zijbalk.",
+      "pick": "Kanaal",
+      "bring": "Aan project toevoegen",
+      "main": "Hoofd",
+      "makeMain": "Hoofdkanaal maken",
+      "empty": "Nog geen kanalen in dit project.",
+      "noCategory": "Dit project staat nog niet in de zijbalk en heeft dus alleen zijn hoofdkanaal."
+    },
+    "team": {
+      "add": "Aan team toevoegen",
+      "addButton": "Toevoegen",
+      "addHint": "Ze komen in elk kanaal van {{project}} dat je ziet, elk volgens zijn eigen regels.",
+      "pick": "Mensen en agenten",
+      "people": "Mensen",
+      "agents": "Agenten",
+      "inChannels_one": "In {{count}} van {{total}} kanalen",
+      "inChannels_other": "In {{count}} van {{total}} kanalen",
+      "remove": "Uit team verwijderen",
+      "removeTitle": "{{name}} uit het team verwijderen?",
+      "removeBody": "Verlaat elk kanaal van {{project}} dat je ziet. Een persoon blijft in #general.",
+      "added_one": "{{name}} is lid geworden van {{count}} kanaal.",
+      "added_other": "{{name}} is lid geworden van {{count}} kanalen.",
+      "removed_one": "{{name}} heeft {{count}} kanaal verlaten.",
+      "removed_other": "{{name}} heeft {{count}} kanalen verlaten.",
+      "unchanged": "Er is niets veranderd voor {{name}}.",
+      "refused": "{{channels}} bleven zoals ze waren: je kunt niet wijzigen wie erin zit.",
+      "empty": "Nog niemand in de kanalen van dit project.",
+      "rightHand": "In het team van elk project",
+      "unread_one": "{{count}} kanaal waar je niet in zit, telt niet mee.",
+      "unread_other": "{{count}} kanalen waar je niet in zit, tellen niet mee."
+    },
+    "tasks": {
+      "board": "Projectbord openen",
+      "empty": "Geen open taken in dit project."
+    }
+  },
   "issues": {
     "handedBy": "overgedragen door <0/>{{name}}",
     "fromDm": "uit <0>je DM met {{name}}</0>",
@@ -8330,9 +8428,19 @@
       "deleteTitle": "Project {{name}} verwijderen?",
       "deleteBody": "De taken blijven bestaan, zonder project.",
       "empty": "Nog geen taken in dit project.",
-      "channel": "Kanaal",
-      "channelHint": "Als een taak van dit project voor het eerst klaar is, opent de agent ervan een onderwerp in dit kanaal met een rapport van wat is opgeleverd. Zonder kanaal komt er geen rapport.",
-      "noChannel": "Geen kanaal"
+      "channel": "Hoofdkanaal",
+      "channelHint": "Als een taak van dit project zonder eigen kanaal voor het eerst klaar is, opent de agent ervan hier een onderwerp met een verslag van wat er is opgeleverd. Een kanaal uit een ander deel van de zijbalk gaat naar het project. Zonder kanaal geen verslag.",
+      "noChannel": "Geen kanaal",
+      "channelsHere": "In het project",
+      "channelsElsewhere": "Andere kanalen (ze gaan naar het project)",
+      "sidebar": "Tonen in de zijbalk",
+      "sidebarHint": "Het project wordt in ieders zijbalk een categorie met dezelfde naam, met de kanalen ervan. Die wordt met het project hernoemd en verwijderd. Daarna zijn de kanalen zonder categorie.",
+      "inSidebar": "In de zijbalk als {{name}}.",
+      "sidebarManagers": "Alleen wie kanalen beheert, kan een project in de zijbalk zetten."
+    },
+    "taskChannel": {
+      "label": "Kanaal",
+      "none": "Geen kanaal"
     },
     "columns": {
       "add": "Kolom toevoegen",
@@ -10058,7 +10166,10 @@
       "seeAll": "Alle threads bekijken",
       "noResults": "Niets gevonden",
       "noResultsText": "Probeer een andere term of wis de filters.",
-      "clear": "Filters wissen"
+      "clear": "Filters wissen",
+      "projectTitle": "Geen threads in dit project",
+      "project": "Antwoorden op berichten in de kanalen van {{name}} verschijnen hier.",
+      "wholeWorkspace": "Hele workspace bekijken"
     },
     "toast": {
       "created_one": "Thread gemaakt met {{count}} bericht",
@@ -12027,6 +12138,17 @@
     "unpin": "Losmaken",
     "pinned": "Bovenaan de wiki vastgezet.",
     "unpinned": "Niet meer vastgezet.",
+    "project": {
+      "label": "Project",
+      "all": "Alle pagina’s",
+      "none": "Geen project",
+      "filter": "Pagina’s tonen van",
+      "move": "Project",
+      "moveTitle": "In welke projectwiki deze pagina staat",
+      "moved": "Nu in de wiki van {{name}}.",
+      "unfiled": "Niet meer in een project.",
+      "newHere": "Nieuwe pagina’s komen in {{name}}."
+    },
     "lock": "Vergrendelen (alleen beheerders bewerken)",
     "unlock": "Ontgrendelen",
     "locked": "Vergrendeld",
@@ -13044,6 +13166,18 @@
     "folderEmptyViewer": "Bestanden in deze map verschijnen hier.",
     "move": "Verplaatsen",
     "moveToMenu": "Verplaatsen naar…",
+    "project": {
+      "menu": "Project…",
+      "title": "In welk project van de Drive",
+      "hint": "Een map neemt alles erin mee. Wie elk bestand ziet, verandert niet.",
+      "field": "Project",
+      "save": "Opslaan",
+      "moved_one": "Nu in de Drive van {{name}}.",
+      "moved_other": "{{count}} items nu in de Drive van {{name}}.",
+      "unfiled_one": "Niet meer in een project.",
+      "unfiled_other": "{{count}} items niet meer in een project.",
+      "titleOf": "{{name}} · Drive"
+    },
     "moveTitle_one": "{{count}} item verplaatsen",
     "moveTitle_other": "{{count}} items verplaatsen",
     "moveTo": "Mappen",
@@ -15863,6 +15997,12 @@
       "projectNameTaken": "Er bestaat al een project met die naam.",
       "projectArchived": "Dit project is gearchiveerd en krijgt geen nieuwe taken.",
       "projectsFull": "Een workspace heeft hoogstens {{max}} projecten. Verwijder er eerst een.",
+      "projectNoChannels": "Dit project heeft nog geen kanalen.",
+      "taskChannel": "Dat kanaal kan niet het kanaal van de taak zijn. Kies er een waar je in zit.",
+      "projectChannel": "Dat kanaal kan niet het hoofdkanaal van het project zijn. Kies er een waar je in zit.",
+      "projectCategoryTaken": "De zijbalk heeft al een categorie {{name}}. Kies een andere naam.",
+      "projectCategoryForbidden": "Alleen wie kanalen beheert, kan een project in de zijbalk zetten, of er een die daar staat hernoemen of verwijderen.",
+      "projectChannelMove": "Dat kanaal staat ergens anders in de zijbalk, en alleen wie het maakte of kanalen beheert, kan het naar het project verplaatsen.",
       "stageFull": "Een fase heeft hoogstens {{max}} kolommen. Verwijder eerst een van de kolommen.",
       "deleteForbidden": "Alleen wie deze taak heeft gemaakt of een beheerder kan hem verwijderen.",
       "audienceEmpty": "Kies wie het ziet."
@@ -15897,6 +16037,8 @@
       "audienceExcludesYou": "Neem jezelf op (een van je rollen, of je naam) om de pagina te blijven zien.",
       "audienceWiderThanFolder": "Deze map is beperkt: hier kun je alleen verder inperken. Wil je hem openzetten, pas dan de map aan.",
       "editLimited": "Alleen de gekozen mensen bewerken deze pagina.",
+      "projectGone": "Dat project bestaat niet meer.",
+      "projectArchived": "Dat project is gearchiveerd en neemt geen nieuwe pagina’s aan.",
       "editorsExcludeYou": "Neem jezelf op bij de mensen die bewerken, om deze pagina te houden.",
       "contextFull": "Er staan al {{max}} pagina's altijd in de context van de agents. Haal er eerst een weg.",
       "restoreSlugTaken": "Een andere pagina heeft nu deze naam. Hernoem die en zet dan opnieuw terug.",
@@ -16077,7 +16219,10 @@
       "accessInvalid": "Deze toegang kon niet worden opgeslagen. Controleer wie het ziet en wie het bewerkt en probeer het opnieuw."
     },
     "drive": {
-      "folderIntoItself": "Een map kan niet in zichzelf of in een map daarin."
+      "folderIntoItself": "Een map kan niet in zichzelf of in een map daarin.",
+      "projectGone": "Dat project bestaat niet meer.",
+      "projectArchived": "Dat project is gearchiveerd. Haal het eerst terug.",
+      "projectInFolder": "Het volgt het project van zijn map. Haal het uit de map om het te wijzigen."
     },
     "live": {
       "readOnly": "Dit bestand is nu alleen-lezen en kan dus niet worden gewijzigd.",
@@ -17698,6 +17843,7 @@
       "invites": "Uitnodigingen",
       "roles": "Rollen",
       "vault": "Vault",
+      "agents": "Agents",
       "access": "Agents en toegang",
       "connectors": "Connectors en MCP's",
       "skills": "Skills",
@@ -17721,6 +17867,11 @@
     "tab": {
       "account": "Profiel"
     },
+    "agents": {
+      "message": "Bericht aan {{name}}",
+      "settings": "Instellingen van {{name}}",
+      "actions": "Acties"
+    },
     "sectionText": {
       "account": "Je profiel en hoe de app er voor jou uitziet.",
       "notifications": "Wat je hier als melding bereikt. De inbox bewaart alles.",
@@ -17731,6 +17882,7 @@
       "invites": "Wie erin kan en wat diegene krijgt.",
       "roles": "Elke rol voegt rechten, kanalen en agents toe.",
       "vault": "Wachtwoorden, sleutels en contacten van je agents. Wachtwoorden zien ze nooit.",
+      "agents": "Alle agents van de workspace, welk project ook.",
       "access": "Wat elke agent kan gebruiken: één niveau per connector.",
       "connectors": "Diensten en MCP-servers, gekoppeld voor het team of alleen voor jou.",
       "skills": "Markdown-instructies die agents openen als ze ze nodig hebben.",

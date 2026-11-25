@@ -1,4 +1,5 @@
 import {
+  addToProjectTeam,
   askAgentToImplement,
   commentIssue,
   createIssue,
@@ -14,9 +15,11 @@ import {
   listIssueColumns,
   listIssueProjects,
   listIssues,
+  listProjectTeams,
   openTaskConversation,
   PROJECT_NAME_MAX,
   ROLE_COLORS,
+  removeFromProjectTeam,
   setCriterion,
   setIssueAudience,
   updateIssue,
@@ -66,18 +69,57 @@ const WorkChannelId = z.uuid().nullable().openapi({
   description:
     "A channel of the workspace you read and may post in (never a DM or a task's or a file's conversation; `null` clears it). Refused: `issue_project.work_channel`.",
 });
-const Project = ProjectRef.extend({
-  open: z.number().int().openapi({ description: "Open tasks in it that you see." }),
+const ProjectChannels = {
   workChannelId: z.uuid().nullable().openapi({
     description:
-      "Its delivery board: a task done for the first time gets its agent's completion report in a new topic here. None: no report.",
+      "Its main channel: a task done for the first time with no channel of its own gets its agent's completion report in a new topic here. None: no report.",
   }),
+  categoryId: z.uuid().nullable().openapi({
+    description: "Its section in the sidebar: the channel category it owns, renamed and deleted with it. None yet.",
+  }),
+};
+const ProjectSaved = ProjectRef.extend(ProjectChannels).openapi("IssueProjectSaved");
+const Project = ProjectRef.extend({
+  open: z.number().int().openapi({ description: "Open tasks in it that you see." }),
+  ...ProjectChannels,
 }).openapi("IssueProject");
+const TaskChannelId = z.uuid().nullable().openapi({
+  description:
+    "The task's channel: its completion report goes there (else to its project's main channel). A channel of the workspace you read and may post in; `null` clears it. Left out on create: its project's main channel. Refused: `issue.work_channel`.",
+});
 const ProjectId = z
   .uuid()
   .nullable()
   .openapi({ description: "The task's one project (`null`: none). An archived project takes no new task." });
 const ProjectParams = OrgParams.extend({ projectId: z.uuid() });
+const ProjectTeam = z
+  .object({
+    projectId: z.uuid(),
+    channels: z.array(
+      z.object({
+        channelId: z.uuid(),
+        count: z.number().int().openapi({ description: "People and agents in it." }),
+        reads: z.boolean().openapi({ description: "You read it: `people` and `agents` are its members." }),
+        people: z.array(z.string()),
+        agents: z.array(z.uuid()),
+      }),
+    ),
+  })
+  .openapi("ProjectTeam");
+const TeamMemberBody = z
+  .object({ userId: z.string().min(1).optional(), agentId: z.uuid().optional() })
+  .refine((m) => (m.userId === undefined) !== (m.agentId === undefined), { message: "userId or agentId, one of them" })
+  .openapi({ description: "A person (`userId`) or an agent (`agentId`)." });
+const memberOf = (m: { userId?: string; agentId?: string }) =>
+  m.userId !== undefined ? { userId: m.userId } : { agentId: m.agentId as string };
+const TeamChange = z
+  .object({
+    changed: z.array(z.uuid()).openapi({ description: "The channels they were added to (or taken out of)." }),
+    failed: z.array(
+      z.object({ channelId: z.uuid(), name: z.string(), code: z.string().nullable(), message: z.string() }),
+    ),
+  })
+  .openapi("ProjectTeamChange");
 
 const ConversationRef = z.object({
   channelId: z.uuid().openapi({ description: "The conversation's own channel (kind `task`): the chat's routes." }),
@@ -113,6 +155,9 @@ const Issue = z
     createdBy: Actor,
     source: z.record(z.string(), z.unknown()),
     channelId: z.uuid().nullable(),
+    workChannelId: z.uuid().nullable().openapi({
+      description: "The channel it belongs to, apart from who sees it: its completion report goes there.",
+    }),
     audience: z
       .object({
         mode: z.enum(["everyone", "people"]),
@@ -296,6 +341,7 @@ export function issueRoutes(deps: AppDeps) {
             dueDate: DueDate.optional(),
             labels: z.array(z.string().max(40)).max(20).optional(),
             projectId: ProjectId.optional(),
+            workChannelId: TaskChannelId.optional(),
             githubUrl: GithubUrl.optional(),
             parentIssueId: z.uuid().nullable().optional(),
             attachmentIds: z
@@ -348,6 +394,7 @@ export function issueRoutes(deps: AppDeps) {
             dueDate: DueDate.optional(),
             labels: z.array(z.string().max(40)).max(20).optional(),
             projectId: ProjectId.optional(),
+            workChannelId: TaskChannelId.optional(),
             githubUrl: GithubUrl.optional(),
             criteria: z
               .array(z.object({ id: z.string().optional(), text: z.string().max(500) }))
@@ -502,7 +549,8 @@ export function issueRoutes(deps: AppDeps) {
       tags,
       security,
       summary: "Create a project (whoever may create tasks)",
-      description: "`issue_project.name_taken`: another project has that name, whatever its capitals.",
+      description:
+        "`issue_project.name_taken`: another project has that name, whatever its capitals. Who manages channels also gets its sidebar category (same name; an existing one no project owns is taken), unless `category: false`; its main channel moves into it.",
       request: {
         params: OrgParams,
         body: body(
@@ -510,6 +558,7 @@ export function issueRoutes(deps: AppDeps) {
             name: z.string().min(1).max(PROJECT_NAME_MAX),
             color: ProjectColor.optional(),
             workChannelId: WorkChannelId.optional(),
+            category: z.boolean().optional().openapi({ description: "`false`: no sidebar category." }),
           }),
         ),
       },
@@ -527,7 +576,9 @@ export function issueRoutes(deps: AppDeps) {
       path: "/organizations/{orgId}/issue-projects/{projectId}",
       tags,
       security,
-      summary: "Rename, recolour, archive or bring back a project, or set its work channel",
+      summary: "Rename, recolour, archive or bring back a project, set its main channel, or add it to the sidebar",
+      description:
+        "A project in the sidebar renames its category too: who manages channels only (`issue_project.category_forbidden`; a category name taken: `issue_project.category_taken`). A main channel elsewhere in the sidebar moves into its category, if you may move it (`issue_project.channel_move`).",
       request: {
         params: ProjectParams,
         body: body(
@@ -536,10 +587,13 @@ export function issueRoutes(deps: AppDeps) {
             color: ProjectColor.optional(),
             archived: z.boolean().optional(),
             workChannelId: WorkChannelId.optional(),
+            category: z.literal(true).optional().openapi({
+              description: "Give it its sidebar category (who manages channels): one of its name, or a new one.",
+            }),
           }),
         ),
       },
-      responses: { 200: json(ProjectRef), ...errors },
+      responses: { 200: json(ProjectSaved), ...errors },
     }),
     async (c) => {
       const { orgId, projectId } = c.req.valid("param");
@@ -555,6 +609,8 @@ export function issueRoutes(deps: AppDeps) {
       tags,
       security,
       summary: "Delete a project. Its tasks stay, with no project",
+      description:
+        "Its sidebar category goes too, its channels to the ones with none: who manages channels only (`issue_project.category_forbidden`).",
       request: { params: ProjectParams },
       responses: { 204: noContent[204], ...errors },
     }),
@@ -562,6 +618,63 @@ export function issueRoutes(deps: AppDeps) {
       const { orgId, projectId } = c.req.valid("param");
       await deleteIssueProject(issues, c.get("user").id, orgId, projectId);
       return c.body(null, 204);
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: "get",
+      path: "/organizations/{orgId}/issue-projects/teams",
+      tags,
+      security,
+      summary: "Each project's team: its channels you see, with who is in the ones you read",
+      description:
+        "A project's channels are its sidebar category's and its main channel. Only the ones you see (public, yours, your roles', or every one for an administrator); who is in one only where you read it (a member, or an administrator), else just how many.",
+      request: { params: OrgParams },
+      responses: { 200: json(z.object({ teams: z.array(ProjectTeam) })), ...errors },
+    }),
+    async (c) => {
+      const { orgId } = c.req.valid("param");
+      return c.json({ teams: await listProjectTeams(db, c.get("user").id, orgId) }, 200);
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: "post",
+      path: "/organizations/{orgId}/issue-projects/{projectId}/team",
+      tags,
+      security,
+      summary: "Add a person or an agent to every channel of the project you see",
+      description:
+        "Each channel by its own rule (who manages it adds people; an agent, its owner or who manages agents). A channel that refuses is listed in `failed`; the others still take them. `issue_project.no_channels`: the project has none.",
+      request: { params: ProjectParams, body: body(TeamMemberBody) },
+      responses: { 200: json(TeamChange), ...errors },
+    }),
+    async (c) => {
+      const { orgId, projectId } = c.req.valid("param");
+      return c.json(
+        await addToProjectTeam(issues, c.get("user").id, orgId, projectId, memberOf(c.req.valid("json"))),
+        200,
+      );
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: "delete",
+      path: "/organizations/{orgId}/issue-projects/{projectId}/team",
+      tags,
+      security,
+      summary: "Take a person or an agent out of every channel of the project you see",
+      description: "Each channel by its own rule; a person stays in #general. Refusals are listed in `failed`.",
+      request: { params: ProjectParams, query: TeamMemberBody },
+      responses: { 200: json(TeamChange), ...errors },
+    }),
+    async (c) => {
+      const { orgId, projectId } = c.req.valid("param");
+      const member = memberOf(c.req.valid("query"));
+      return c.json(await removeFromProjectTeam(issues, c.get("user").id, orgId, projectId, member), 200);
     },
   );
 

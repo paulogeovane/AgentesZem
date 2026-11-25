@@ -93,7 +93,7 @@ import { useToast } from "@/lib/toast";
 import { useIssueRealtime } from "@/realtime/context";
 import { AssigneeFaces, AssigneesField } from "./IssueAssignees";
 import { IssueDeleteButton, IssueDeleteProvider, useIssueDeleting } from "./IssueDelete";
-import { NEW_PROJECT, ProjectDialog, useProjectOptions } from "./IssueProjects";
+import { NEW_PROJECT, NO_TASK_CHANNEL, ProjectDialog, useProjectOptions, useTaskChannelOptions } from "./IssueProjects";
 import { PRIORITY_ICON } from "./IssuesToolbar";
 import "./issues.css";
 
@@ -1021,7 +1021,7 @@ function useWhoSeesShown(i: Issue) {
 }
 
 /**
- * The task's fields as one strip under who made it, at every width: Projeto, Coluna, Responsável, Prioridade, Prazo and Quem
+ * The task's fields as one strip under who made it, at every width: Projeto, Canal, Coluna, Responsável, Prioridade, Prazo and Quem
  * vê, each its icon or face and its value (its name on hover and to a screen reader), then after a hairline its pull
  * requests, labels and GitHub link. With no link yet, "GitHub" opens the field to paste one.
  */
@@ -1035,6 +1035,9 @@ function PropsLine({ issue: i }: { issue: Issue }) {
   const action = useIssueAction(org.id);
   const setProject = (projectId: string | null) => action.mutate({ type: "update", id: i.id, patch: { projectId } });
   const projectOptions = useProjectOptions(i.project, can(org, "post"));
+  const channelOptions = useTaskChannelOptions(i.project?.id, i.workChannelId);
+  const setChannel = (workChannelId: string | null) =>
+    action.mutate({ type: "update", id: i.id, patch: { workChannelId } });
   const whoSees = useWhoSeesShown(i);
   const prop = (label: string, control: ReactNode) => (
     <span className="issue-prop" title={label}>
@@ -1055,6 +1058,16 @@ function PropsLine({ issue: i }: { issue: Issue }) {
         />,
       )}
       {newProject && <ProjectDialog onClose={() => setNewProject(false)} onDone={(p) => setProject(p.id)} />}
+      {prop(
+        t("issues.taskChannel.label"),
+        <Select
+          size="sm"
+          aria-label={t("issues.taskChannel.label")}
+          value={i.workChannelId ?? NO_TASK_CHANNEL}
+          onValueChange={(v) => setChannel(v === NO_TASK_CHANNEL ? null : v)}
+          options={channelOptions}
+        />,
+      )}
       {prop(
         t("issues.column"),
         <Select

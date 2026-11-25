@@ -86,7 +86,7 @@ export async function issueWorkBrief(
     .join("\n\n");
 }
 
-/** `meta.issueCompletion`: the root of a task's completion report in its project's channel (`reportCompletion`). */
+/** `meta.issueCompletion`: the root of a task's completion report in its channel (`reportCompletion`). */
 export function issueCompletionOf(meta: Record<string, unknown> | null | undefined) {
   const v = meta?.issueCompletion as Partial<IssueWorkMeta> | undefined;
   if (!v || typeof v !== "object" || typeof v.issueId !== "string" || typeof v.agentId !== "string") return null;
@@ -98,7 +98,7 @@ const COMPLETION_MESSAGES = 40;
 const COMPLETION_MESSAGE_CHARS = 1_500;
 
 /**
- * The block of the run that writes a done task's completion report in its project's channel (ADR 0171, addendum
+ * The block of the run that writes a done task's completion report in its channel (ADR 0171, addendum
  * 2026-11-24): the task now (description, criteria, PRs, files) and the latest of its conversation, where the work was
  * done and talked about, and what the report says. Nothing of a confidential conversation (ADR 0190).
  */
@@ -160,7 +160,7 @@ export async function issueCompletionBrief(db: Executor, orgId: string, issueId:
     });
   return [
     `# Your task: report task #${issue.number} done`,
-    `Task #${issue.number} "${issue.title}" was just marked done. This thread, in its project's channel, is its delivery report: everyone in the channel reads it.`,
+    `Task #${issue.number} "${issue.title}" was just marked done. This thread, in the task's channel, is its delivery report: everyone in the channel reads it.`,
     issue.description.trim() ? `## Description\n${issue.description.trim()}` : "",
     criteria ? `## Acceptance criteria\n${criteria}` : "",
     prs ? `## Pull requests linked\n${prs}` : "",

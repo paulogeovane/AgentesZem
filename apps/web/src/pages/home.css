@@ -200,3 +200,45 @@ html:not([data-pointer]) :is(a, button).home-row:focus-visible {
 html:not([data-pointer]) .home-continue:focus-visible {
   box-shadow: var(--field-ring);
 }
+
+/* The project Início shows (ADR 0171, addendum 2026-11-28): its colour and name, and the way to its places. */
+.home-project {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--card-shadow);
+}
+.home-project__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.home-project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.home-project__links > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+.home-project__links > a:hover,
+.home-project__name:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.home-project__note {
+  flex-basis: 100%;
+  margin: 0;
+}

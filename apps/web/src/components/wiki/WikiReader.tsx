@@ -52,6 +52,7 @@ import { ObsidianMark } from "./ObsidianMark";
 import { WikiAskDialog } from "./WikiAsk";
 import { WikiAudienceDialog, WikiWhoSeesDialog } from "./WikiAudience";
 import { WikiBulkDeleteDialog } from "./WikiBulk";
+import { WikiNewPageProject, WikiPageProject } from "./WikiProject";
 import { WikiFolderPicker, WikiTagsEdit } from "./WikiProps";
 import { WikiRichEditor, type WikiRichEditorHandle } from "./WikiRichEditor";
 
@@ -621,6 +622,7 @@ const sameDraft = (a: Draft, b: Draft) =>
 export function WikiReader({
   slug,
   initial,
+  projectId = null,
   pages,
   onCreate,
   onDiscard,
@@ -628,6 +630,8 @@ export function WikiReader({
 }: {
   slug?: string;
   initial?: { title: string; folder: string };
+  /** A new page's project: the one whose wiki is shown (ADR 0171, addendum 2026-11-27). */
+  projectId?: string | null;
   pages: WikiPageSummary[];
   onCreate: (title: string, folder?: string) => void;
   onDiscard?: () => void;
@@ -766,12 +770,27 @@ export function WikiReader({
     const tags = draft.tags;
     if (isNew) {
       action.mutate(
-        { type: "create", input: { title, folder: draft.folder.trim(), body, tags, audience: newAudience } },
+        {
+          type: "create",
+          input: {
+            title,
+            folder: draft.folder.trim(),
+            body,
+            tags,
+            audience: newAudience,
+            ...(projectId ? { projectId } : {}),
+          },
+        },
         {
           onSuccess: (created) => {
             toast.show(t("wiki.created"));
             stopEdit();
-            void navigate({ to: "/org/$orgId/wiki/$slug", params: { orgId: org.id, slug: created.slug } });
+            // Still in the project's wiki it was written in.
+            void navigate({
+              to: "/org/$orgId/wiki/$slug",
+              params: { orgId: org.id, slug: created.slug },
+              search: projectId ? { project: projectId } : {},
+            });
           },
           onError: (e) => toast.show(errorText(t, e, i18n.language), "error"),
         },
@@ -1009,6 +1028,8 @@ export function WikiReader({
                 <span aria-hidden="true">/</span> {c}
               </span>
             ))}
+            {p && !editing && <WikiPageProject page={p} edits={writes && (!p.locked || admin)} />}
+            {isNew && <WikiNewPageProject projectId={projectId} />}
           </div>
           <div className="wiki-top__acts">{actions}</div>
         </div>

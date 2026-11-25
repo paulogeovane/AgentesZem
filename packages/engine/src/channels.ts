@@ -205,8 +205,9 @@ export async function createChannel(
   }
   const visibility = input.visibility ?? "public";
   const audienceRoleIds = await channelRoleIds(db, orgId, visibility, input.audienceRoleIds);
+  let made: Channel;
   try {
-    const made = await db.transaction(async (tx) => {
+    made = await db.transaction(async (tx) => {
       const [channel] = await tx
         .insert(channels)
         .values({
@@ -224,11 +225,51 @@ export async function createChannel(
       await tx.insert(channelMembers).values({ orgId, channelId: channel.id, userId: actorId });
       return channel;
     });
-    await publishChannelsChanged(options.pubsub, orgId);
-    return made;
   } catch (error) {
     if (isUniqueViolation(error)) throw new ConflictError(`#${name} already exists`);
     throw error;
+  }
+  await publishChannelsChanged(options.pubsub, orgId);
+  if (made.categoryId && made.visibility === "public") await seatProjectTeam(db, actorId, orgId, made, options);
+  return made;
+}
+
+/**
+ * A new public channel in a project's sidebar category starts with the project's team (ADR 0171, addendum
+ * 2026-11-26): the people and agents of the category's other channels its creator reads (a member, or an
+ * administrator), so nobody's place in a private channel is copied by someone outside it. Each joins as
+ * `addChannelMember` lets the creator add them: people always (they manage their new channel), an agent only when it is
+ * theirs or one they manage, answering on its own as when added by hand; the others are left out quietly. A private
+ * channel starts with its creator alone, as always: whom it is for is chosen.
+ */
+async function seatProjectTeam(
+  db: Database,
+  actorId: string,
+  orgId: string,
+  channel: Channel,
+  options: { pubsub?: PubSub },
+) {
+  const admin = maySql(sql`${orgId}::uuid`, sql`${actorId}::text`, "administrator");
+  const team = rowsOf<{ user_id: string | null; agent_id: string | null }>(
+    await db.execute(sql`select distinct m.user_id, m.agent_id
+      from ${schema.issueProjects} p
+      join ${channels} o on o.org_id = p.org_id and o.category_id = p.category_id and o.id <> ${channel.id}::uuid
+        and o.kind = 'channel' and o.archived_at is null
+      join ${channelMembers} m on m.channel_id = o.id
+      left join ${agents} a on a.id = m.agent_id
+      where p.org_id = ${orgId}::uuid and p.category_id = ${channel.categoryId}::uuid
+        and (m.agent_id is null or a.archived_at is null)
+        and (m.user_id is null or m.user_id <> ${actorId})
+        and (${admin} or exists (select 1 from ${channelMembers} me
+          where me.channel_id = o.id and me.user_id = ${actorId}))`),
+  );
+  for (const m of team) {
+    const member = m.user_id ? { userId: m.user_id } : m.agent_id ? { agentId: m.agent_id } : null;
+    if (!member) continue;
+    await addChannelMember(db, actorId, orgId, channel.id, member, options).catch((error: unknown) => {
+      if (error instanceof ForbiddenError || error instanceof ValidationError) return;
+      throw error;
+    });
   }
 }
 

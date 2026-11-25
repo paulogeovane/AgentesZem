@@ -1,5 +1,6 @@
 import { type Artifact, isLiveFileKind, LIVE_PRESENCE_BATCH, useArtifacts, useLivePresence } from "@agenteschat/client";
 import { folderChildren, folderTrail } from "@agenteschat/client/lib/drive";
+import { NO_PROJECT } from "@agenteschat/client/lib/issue-projects";
 import { can } from "@agenteschat/client/lib/permissions";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -20,6 +21,7 @@ import {
 import { noteCardsScrolled } from "../files/pdf-preview";
 import { LIVE_ICON, LIVE_KINDS_MADE, LIVE_SF } from "../live-files/routes";
 import { useCreateLive } from "../live-files/shared/useCreateLive";
+import { ProjectFilterChip, useProjectFilter } from "../projects/ProjectFilterChip";
 import { chooseAction } from "../settings/parts";
 import { FirstUse, LoadFailed } from "../shared/FirstUse";
 import { useOrgId, usePullRefresh, useWhen } from "../shared/hooks";
@@ -89,14 +91,27 @@ function DriveBody({ highlightId = null, folderId = null }: { highlightId?: stri
   const [shown, setShown] = useState(PAGE);
   const search = useDeferredValue(q.trim());
   const browsing = search === "" && type === "all";
+  // The project's Drive (ADR 0171, addendum 2026-11-28): its top-level folders and files, and only its files in a
+  // search; inside a folder, everything in it (it follows its folder's project). It opens on the project the app shows.
+  const [project, setProject] = useProjectFilter();
+  const filed = project === "" ? undefined : project === NO_PROJECT ? null : project;
+  const scoped = filed !== undefined && (!browsing || !folderId);
   const filters = useMemo(
-    () => ({ ...driveFilters(search, type), ...(browsing ? { folderId } : {}) }),
-    [search, type, browsing, folderId],
+    () => ({
+      ...driveFilters(search, type),
+      ...(browsing ? { folderId } : {}),
+      ...(scoped ? { projectId: filed } : {}),
+    }),
+    [search, type, browsing, folderId, scoped, filed],
   );
   const arrange = useFolderActions();
   const trail = folderTrail(arrange.folders, folderId);
   const here = trail.at(-1) ?? null;
-  const subfolders = browsing ? (folderChildren(arrange.folders).get(folderId ?? "") ?? []) : [];
+  const subfolders = browsing
+    ? (folderChildren(arrange.folders).get(folderId ?? "") ?? []).filter(
+        (f) => folderId || filed === undefined || (f.projectId ?? null) === filed,
+      )
+    : [];
   const list = useArtifacts(orgId, filters);
   const pull = usePullRefresh(list.refetch);
   const matches = useMemo(() => (list.artifacts ?? []).filter((a) => matchesType(a, type)), [list.artifacts, type]);
@@ -140,7 +155,7 @@ function DriveBody({ highlightId = null, folderId = null }: { highlightId?: stri
   // One long press for every card, reading the menu as of this render: a new one each render would draw every card
   // again (they are memoized) at each letter typed in the search.
   const fileMenu = useLatest((x: Artifact, open: () => void) => arrange.fileMenu(x, open, mayUpload));
-  const uploader = useDriveUpload(list.refetch, folderId);
+  const uploader = useDriveUpload(list.refetch, folderId, filed);
   const maker = useCreateLive();
   const newItems: HeaderMenuItem[] = [
     ...LIVE_KINDS_MADE.map((kind) => ({
@@ -149,12 +164,18 @@ function DriveBody({ highlightId = null, folderId = null }: { highlightId?: stri
       label: t(`live.kinds.${kind}`),
       onPress: () => void maker.make(kind),
     })),
-    { icon: "drive", sf: "folder.badge.plus", label: t("drive.newFolder"), onPress: () => arrange.newFolder(folderId) },
+    {
+      icon: "drive",
+      sf: "folder.badge.plus",
+      label: t("drive.newFolder"),
+      onPress: () => arrange.newFolder(folderId, filed),
+    },
     { icon: "share", sf: "square.and.arrow.up", label: t("files.upload"), onPress: uploader.pick },
   ];
   const clear = () => {
     setQ("");
     setType("all");
+    setProject("");
     setShown(PAGE);
   };
   const visible = sections.reduce((n, s) => n + s.items.length, 0);
@@ -165,7 +186,8 @@ function DriveBody({ highlightId = null, folderId = null }: { highlightId?: stri
     matched: matches.length,
     hasNextPage,
     placeholder: list.isPlaceholderData,
-    filtered: search !== "" || type !== "all",
+    // A project's Drive with nothing in it isn't the Drive's first use: its own empty list, with the way back to all.
+    filtered: search !== "" || type !== "all" || (scoped && subfolders.length === 0),
   });
   // The grid fades in over the rows' shape, and a day that comes with "Show more" fades in under the others; what
   // shows when the screen opens doesn't fade card by card.
@@ -211,6 +233,14 @@ function DriveBody({ highlightId = null, folderId = null }: { highlightId?: stri
           setShown(PAGE);
         }}
       />
+      {folderId ? null : (
+        <ProjectFilterChip
+          value={project}
+          onChange={setProject}
+          allLabel={t("projects.filter.all")}
+          noneLabel={t("projects.filter.none")}
+        />
+      )}
       <FolderRows folders={subfolders} onMenu={(f) => arrange.folderMenu(f, mayUpload)} more={mayUpload} />
       {view === "loading" ? (
         // Loading, or still looking for files of the type: the rows' own shape, never a spinner.

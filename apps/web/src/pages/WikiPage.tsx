@@ -31,6 +31,13 @@ import { ObsidianMark } from "@/components/wiki/ObsidianMark";
 import { WikiAudienceDialog } from "@/components/wiki/WikiAudience";
 import { WikiBulkAgentsDialog, WikiBulkDeleteDialog, WikiTrash } from "@/components/wiki/WikiBulk";
 import { useVaultDrop, VaultDropOverlay, WikiImportDialog } from "@/components/wiki/WikiImport";
+import {
+  pagesOfProject,
+  projectOfFilter,
+  useWikiProjects,
+  type WikiProjectFilter,
+  WikiProjectPicker,
+} from "@/components/wiki/WikiProject";
 import { AuthorAvatar, PageOutline, WikiReader } from "@/components/wiki/WikiReader";
 import { useDirectory } from "@/hooks/useDirectory";
 import { useRightHandLook } from "@/hooks/useRightHandLook";
@@ -67,17 +74,30 @@ const isFresh = (p: WikiPageSummary) =>
 
 type View = "home" | "graph" | "trash";
 
+/** `?project=`: a project's id or `none` (ADR 0171, addendum 2026-11-27); anything else shows every page. */
+export const wikiProjectSearch = (search: Record<string, unknown>): { project?: string } =>
+  typeof search.project === "string" && search.project ? { project: search.project } : {};
+
+/** A link's search that keeps the chosen project. */
+const keepProject = (project: WikiProjectFilter) => (project ? { project } : {});
+
 /**
  * The org wiki: pages on the left
  * (pinned, folders, tags, Obsidian import); the home, a page or the graph in
  * the middle. A vault dropped anywhere opens the import.
  */
-export function WikiPage({ slug, newTitle }: { slug?: string; newTitle?: string }) {
+export function WikiPage({ slug, newTitle, project }: { slug?: string; newTitle?: string; project?: string }) {
   const { t } = useTranslation();
   const { org } = useOrg();
   const navigate = useNavigate();
   const tree = useWikiTree(org.id);
+  // Every page links and resolves `[[…]]`; the side column and the home show the chosen project's (`?project=`).
   const pages = tree.data ?? [];
+  const listed = useMemo(() => pagesOfProject(pages, project), [pages, project]);
+  const chooseProject = (next: WikiProjectFilter) =>
+    void (slug
+      ? navigate({ to: "/org/$orgId/wiki/$slug", params: { orgId: org.id, slug }, search: keepProject(next) })
+      : navigate({ to: "/org/$orgId/wiki", params: { orgId: org.id }, search: keepProject(next) }));
   const [view, setView] = useState<View>("home");
   const [writing, setWriting] = useState<{ title: string; folder: string } | null>(null);
   const [importing, setImporting] = useState<{ files?: Promise<VaultFile[]> } | null>(null);
@@ -134,6 +154,7 @@ export function WikiPage({ slug, newTitle }: { slug?: string; newTitle?: string 
         key={`new:${writing.title}`}
         initial={writing}
         pages={pages}
+        projectId={projectOfFilter(project)}
         onCreate={startNew}
         onDiscard={() => setWriting(null)}
         onTag={setTag}
@@ -148,7 +169,8 @@ export function WikiPage({ slug, newTitle }: { slug?: string; newTitle?: string 
   else
     center = (
       <WikiHome
-        pages={pages}
+        pages={listed}
+        project={project}
         onNew={() => startNew()}
         onImport={() => setImporting({})}
         onGraph={() => setView("graph")}
@@ -159,7 +181,9 @@ export function WikiPage({ slug, newTitle }: { slug?: string; newTitle?: string 
   return (
     <div className="wiki" {...drop.props}>
       <WikiNav
-        pages={pages}
+        pages={listed}
+        project={project}
+        onProject={chooseProject}
         loading={tree.isLoading}
         current={writing ? undefined : slug}
         outline={writing || view === "graph" ? [] : outline}
@@ -180,7 +204,7 @@ export function WikiPage({ slug, newTitle }: { slug?: string; newTitle?: string 
           setView("trash");
           setWriting(null);
           setNavOpen(false);
-          if (slug) void navigate({ to: "/org/$orgId/wiki", params: { orgId: org.id } });
+          if (slug) void navigate({ to: "/org/$orgId/wiki", params: { orgId: org.id }, search: keepProject(project) });
         }}
         onNew={() => startNew()}
         onImport={() => setImporting({})}
@@ -212,6 +236,8 @@ export function WikiPage({ slug, newTitle }: { slug?: string; newTitle?: string 
 /** Left pane: search, home and graph, pinned pages, the folder tree, tags, Obsidian import. */
 function WikiNav({
   pages,
+  project,
+  onProject,
   loading,
   current,
   outline,
@@ -227,6 +253,9 @@ function WikiNav({
   onClose,
 }: {
   pages: WikiPageSummary[];
+  /** The project whose pages it lists (`?project=`), and choosing another. */
+  project: WikiProjectFilter;
+  onProject: (next: WikiProjectFilter) => void;
   loading: boolean;
   current?: string;
   outline: { level: number; text: string; id: string }[];
@@ -280,7 +309,12 @@ function WikiNav({
         id: "open",
         label: t("contextMenu.open"),
         icon: "arrowRight",
-        run: () => void navigate({ to: "/org/$orgId/wiki/$slug", params: { orgId: org.id, slug: p.slug } }),
+        run: () =>
+          void navigate({
+            to: "/org/$orgId/wiki/$slug",
+            params: { orgId: org.id, slug: p.slug },
+            search: keepProject(project),
+          }),
       },
       {
         kind: "item",
@@ -319,6 +353,7 @@ function WikiNav({
         <Link
           to="/org/$orgId/wiki/$slug"
           params={{ orgId: org.id, slug: p.slug }}
+          search={keepProject(project)}
           className="wiki-row"
           aria-current={p.slug === current ? "page" : undefined}
           onClick={onClose}
@@ -441,6 +476,7 @@ function WikiNav({
           </Menu>
         )}
       </div>
+      <WikiProjectPicker value={project} onChange={onProject} />
       <SearchField
         size="sm"
         aria-label={t("wiki.search")}
@@ -593,7 +629,10 @@ function HomeHead({
   onImport,
   onNav,
   empty,
+  project,
 }: {
+  /** The project whose wiki is shown: its name in the title, and where new pages go. */
+  project?: WikiProjectFilter;
   onNew: () => void;
   onImport: () => void;
   onNav: () => void;
@@ -602,12 +641,15 @@ function HomeHead({
 }) {
   const { t } = useTranslation();
   const { org } = useOrg();
+  const { projects } = useWikiProjects();
+  const chosen = project ? projects.find((p) => p.id === project) : undefined;
   return (
     <PageHeader
-      title={t("wiki.homeTitle", { org: org.name })}
+      title={t("wiki.homeTitle", { org: chosen?.name ?? org.name })}
       meta={
         <>
-          {t("wiki.subtitle")} <HelpLink slug="wiki">{t("wiki.how")}</HelpLink>
+          {chosen && !chosen.archived ? t("wiki.project.newHere", { name: chosen.name }) : t("wiki.subtitle")}{" "}
+          <HelpLink slug="wiki">{t("wiki.how")}</HelpLink>
         </>
       }
       actions={
@@ -635,12 +677,14 @@ function HomeHead({
 /** The home: recently edited pages, what the agents read most, folders and the graph. */
 function WikiHome({
   pages,
+  project,
   onNew,
   onImport,
   onGraph,
   onNav,
 }: {
   pages: WikiPageSummary[];
+  project: WikiProjectFilter;
   onNew: () => void;
   onImport: () => void;
   onGraph: () => void;
@@ -660,7 +704,7 @@ function WikiHome({
     a.type === "agent" ? (dir.agentById.get(a.id)?.name ?? "") : (dir.memberById.get(a.id)?.name ?? "");
   return (
     <div className="wiki-home">
-      <HomeHead onNew={onNew} onImport={onImport} onNav={onNav} />
+      <HomeHead onNew={onNew} onImport={onImport} onNav={onNav} project={project} />
       <div className="ac-groups">
         <section className="wiki-home__sec" aria-label={t("wiki.recent")}>
           <GroupHeading title={t("wiki.recent")} />
@@ -670,6 +714,7 @@ function WikiHome({
                 key={p.slug}
                 to="/org/$orgId/wiki/$slug"
                 params={{ orgId: org.id, slug: p.slug }}
+                search={keepProject(project)}
                 className="wiki-card"
               >
                 {/* The source tag ends the folder's line: a long folder gives way ("…") instead of running under it. */}

@@ -569,7 +569,8 @@ describe("the kit's token (a 32 pt pill with a 44 pt ×)", () => {
 describe("Configurações › Pessoas: Membros · Convites · Cargos", () => {
   test("Convites sits between Membros and Cargos, for whoever invites, with the requests waiting as its value", async () => {
     const people = SETTINGS_SECTIONS.filter((s) => s.group === "people").map((s) => s.id);
-    expect(people).toEqual(["members", "invites", "roles"]);
+    // Agentes (ADR 0171, addendum 2026-12-02) beside Membros: every agent of the workspace, whatever the project.
+    expect(people).toEqual(["members", "agents", "invites", "roles"]);
     const invites = SETTINGS_SECTIONS.find((s) => s.id === "invites");
     expect(invites?.allowed({ id: "o", name: "Acme", role: "member", permissions: ["read"] })).toBe(false);
     expect(invites?.allowed({ id: "o", name: "Acme", role: "member", permissions: ["invite_people"] })).toBe(true);

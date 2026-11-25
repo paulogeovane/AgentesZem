@@ -386,7 +386,7 @@ describe("a task's conversation (ADR 0145)", () => {
     });
     expect(asked.mentionedUserIds).toEqual([bia.id]); // caio isn't in #secreto
     expect(await unreadTaskConversations(f.db, bia.id, f.org.id)).toEqual([
-      { issueId: issue.id, unread: 1, mentions: 1 },
+      { issueId: issue.id, projectId: null, unread: 1, mentions: 1 },
     ]);
     expect(await unreadTaskConversations(f.db, caio.id, f.org.id)).toEqual([]);
     // My own message is never unread for me; the task's creator follows its conversation (its root is theirs).
@@ -395,7 +395,7 @@ describe("a task's conversation (ADR 0145)", () => {
     // A plain reply after: Bia doesn't follow the conversation, so only the mention counts; the creator sees it.
     await postPersonMessage(deps, bia.id, f.org.id, at.channelId, { body: "Confiro hoje", threadId: at.rootId });
     expect(await unreadTaskConversations(f.db, f.owner.id, f.org.id)).toEqual([
-      { issueId: issue.id, unread: 1, mentions: 0 },
+      { issueId: issue.id, projectId: null, unread: 1, mentions: 0 },
     ]);
 
     // Read there, it's gone.
@@ -418,11 +418,11 @@ describe("a task's conversation (ADR 0145)", () => {
     const agent = { type: "agent" as const, agentId: f.agent.id, channelId: f.general.id };
     await commentIssue(deps, agent, f.org.id, issue.id, "@bia pode revisar o texto?");
     expect(await unreadTaskConversations(f.db, bia.id, f.org.id)).toEqual([
-      { issueId: issue.id, unread: 1, mentions: 1 },
+      { issueId: issue.id, projectId: null, unread: 1, mentions: 1 },
     ]);
     // The task's creator follows its conversation: the agent's reply is unread for them, with no mention.
     expect(await unreadTaskConversations(f.db, f.owner.id, f.org.id)).toEqual([
-      { issueId: issue.id, unread: 1, mentions: 0 },
+      { issueId: issue.id, projectId: null, unread: 1, mentions: 0 },
     ]);
   });
 

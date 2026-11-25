@@ -380,6 +380,7 @@ export function missionRoutes(deps: AppDeps) {
           channelId: z.uuid().optional(),
           agentId: z.uuid().optional(),
           q: z.string().max(200).optional().openapi({ description: "Words of the title or the goal." }),
+          project: z.uuid().optional().openapi({ description: "One task project's missions: those of its channels." }),
           limit: z.coerce.number().int().min(1).max(200).optional(),
         }),
       },
@@ -387,7 +388,9 @@ export function missionRoutes(deps: AppDeps) {
     }),
     async (c) => {
       const { orgId } = c.req.valid("param");
-      return c.json(await listMissions(missions(), c.get("user").id, orgId, c.req.valid("query")), 200);
+      const { project, ...query } = c.req.valid("query");
+      const input = { ...query, ...(project ? { projectId: project } : {}) };
+      return c.json(await listMissions(missions(), c.get("user").id, orgId, input), 200);
     },
   );
 

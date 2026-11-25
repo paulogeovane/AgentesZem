@@ -1,3 +1,4 @@
+import { and, type Database, eq, schema, sql } from "@agenteschat/db";
 import { type ActionRecord, actWithUndo } from "./agent-actions";
 import { getAgentCached } from "./agents";
 import { agentRoom } from "./artifacts";
@@ -13,6 +14,7 @@ import {
   getWikiPage,
   recordWikiReads,
   searchWikiForRun,
+  setWikiPageProject,
   updateWikiPage,
   type WikiActor,
   type WikiDeps,
@@ -28,6 +30,47 @@ const WIKI_PERSONAL = {
 };
 
 const str = (v: unknown) => (typeof v === "string" ? v : "");
+
+/** The tools' `project`: a task project's name, in any capitals, or "none" (ADR 0171, addendum 2026-11-27). */
+const projectField = (what: string) => ({
+  type: "string",
+  maxLength: 80,
+  description: `${what} A project's name, or "none".`,
+});
+
+/**
+ * The project an agent named: its id, null for "none", undefined when it named none. An unknown or archived name is
+ * an error with the names there are, so a typo never files a page out of sight.
+ */
+export async function namedProject(
+  db: Database,
+  orgId: string,
+  value: unknown,
+  archivedToo = false,
+): Promise<string | null | undefined> {
+  const wanted = str(value).trim();
+  if (!wanted) return undefined;
+  if (wanted.toLowerCase() === "none") return null;
+  const { issueProjects } = schema;
+  const [found] = await db
+    .select({ id: issueProjects.id, archivedAt: issueProjects.archivedAt })
+    .from(issueProjects)
+    .where(and(eq(issueProjects.orgId, orgId), sql`lower(${issueProjects.name}) = lower(${wanted})`));
+  if (found && (archivedToo || !found.archivedAt)) return found.id;
+  const names = (
+    await db
+      .select({ name: issueProjects.name })
+      .from(issueProjects)
+      .where(and(eq(issueProjects.orgId, orgId), sql`${issueProjects.archivedAt} is null`))
+  ).map((p) => `"${p.name}"`);
+  throw new Error(
+    found
+      ? `The project "${wanted}" is archived and takes no new page.`
+      : names.length
+        ? `There is no project named "${wanted}". The projects are: ${names.join(", ")}, or "none".`
+        : `There is no project named "${wanted}": the workspace has none. Leave \`project\` out.`,
+  );
+}
 const failed = (error: unknown): ToolOutput => ({
   content: `Failed: ${error instanceof Error ? error.message : String(error)}`,
   isError: true,
@@ -97,14 +140,22 @@ export function createWikiToolSource(deps: Omit<WikiDeps, "db">): ToolSource {
       scope: "wiki:read",
       inputSchema: {
         type: "object",
-        properties: { query: { type: "string", minLength: 1, maxLength: 300 } },
+        properties: {
+          query: { type: "string", minLength: 1, maxLength: 300 },
+          project: projectField(
+            "Only this project's pages. Left out: every page, the ones of this conversation's project first.",
+          ),
+        },
         required: ["query"],
         additionalProperties: false,
       },
       async execute(input, ctx) {
         try {
           const actor = await wikiActorOfCall(ctx);
-          const { pages, held } = await searchWikiForRun(wiki(ctx), actor, ctx.orgId, str(input.query), 8);
+          const project = await namedProject(ctx.db, ctx.orgId, input.project, true);
+          const { pages, held } = await searchWikiForRun(wiki(ctx), actor, ctx.orgId, str(input.query), 8, {
+            ...(project !== undefined ? { project } : {}),
+          });
           const note =
             held && (await sendHeldToDm({ db: ctx.db, pubsub: deps.pubsub }, heldRun(ctx))) ? RESTRICTED_HERE : "";
           if (pages.length === 0) return { content: note || "No wiki pages match." };
@@ -182,6 +233,9 @@ export function createWikiToolSource(deps: Omit<WikiDeps, "db">): ToolSource {
           tags: { type: "array", items: { type: "string", maxLength: 40 }, maxItems: 20 },
           note: { type: "string", maxLength: 300, description: "What and why (shown in the history)" },
           visible_to: visibleToField,
+          project: projectField(
+            "The project whose wiki it goes in. Left out: this conversation's project (its channel's), if any.",
+          ),
         },
         required: ["title", "body"],
         additionalProperties: false,
@@ -192,6 +246,7 @@ export function createWikiToolSource(deps: Omit<WikiDeps, "db">): ToolSource {
         try {
           const audience =
             (await chosenAudience(ctx, input.visible_to)) ?? (await audienceOfConversation(ctx.db, ctx.channelId));
+          const projectId = await namedProject(ctx.db, ctx.orgId, input.project);
           const p = await actWithUndo(
             ctx,
             (db) =>
@@ -202,6 +257,7 @@ export function createWikiToolSource(deps: Omit<WikiDeps, "db">): ToolSource {
                 folder: str(input.folder) || undefined,
                 tags: Array.isArray(input.tags) ? (input.tags as string[]) : undefined,
                 note: str(input.note) || undefined,
+                ...(projectId !== undefined ? { projectId } : {}),
               }),
             (page) => ({
               kind: "wiki.page_created",
@@ -233,6 +289,7 @@ export function createWikiToolSource(deps: Omit<WikiDeps, "db">): ToolSource {
           section: { type: "string", maxLength: 200, description: "Heading text (without #)" },
           base_version: { type: "integer", minimum: 1 },
           note: { type: "string", maxLength: 300 },
+          project: projectField("Also move the page to this project's wiki."),
         },
         required: ["page", "mode", "content"],
         additionalProperties: false,
@@ -249,12 +306,14 @@ export function createWikiToolSource(deps: Omit<WikiDeps, "db">): ToolSource {
           if (mode === "replace_section" && !str(input.section)) {
             return { content: "replace_section needs `section`.", isError: true };
           }
+          const projectId = await namedProject(ctx.db, ctx.orgId, input.project);
           let before = 0;
           const p = await actWithUndo(
             ctx,
             async (db) => {
               const deps = { ...wiki(ctx), db };
               before = (await getWikiPage(db, actor, ctx.orgId, page)).version;
+              if (projectId !== undefined) await setWikiPageProject(deps, actor, ctx.orgId, page, projectId);
               return mode === "replace"
                 ? updateWikiPage(deps, actor, ctx.orgId, page, {
                     baseVersion: input.base_version as number,

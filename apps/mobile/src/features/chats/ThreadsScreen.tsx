@@ -1,9 +1,12 @@
 import { Stack } from "expo-router";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl } from "react-native";
 import { STORED } from "@/lib/storage";
 import { Button, LargeTitleScreen, SkeletonList, useWide } from "@/ui";
 import { router } from "@/ui/navigation";
+import { ProjectSwitcher } from "../projects/ProjectSwitcher";
+import { useShownProject } from "../projects/useProject";
 import { LoadFailed } from "../shared/FirstUse";
 import { usePullRefresh } from "../shared/hooks";
 import { PushedLargeTitle } from "../shared/PushedLargeTitle";
@@ -65,8 +68,16 @@ export function ThreadsScreen({ pushed = false }: { pushed?: boolean }) {
 function ThreadsList({ pushed = false }: { pushed?: boolean }) {
   const { t } = useTranslation();
   const header = useTabHeader();
+  // The project shown (ADR 0171, the phone): its channels' threads and missions (`?project=`, no DM's). "Ver todo o
+  // workspace" from its empty list reads every one until another project is picked.
+  const { current } = useShownProject();
+  const [whole, setWhole] = useState(false);
+  const currentId = current?.id ?? null;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another project picked shows its own again
+  useEffect(() => setWhole(false), [currentId]);
+  const project = whole ? null : current;
   // Rows kept while nothing in them changes, their words worked out once here: a row redraws only when its own did.
-  const list = useConversationRows();
+  const list = useConversationRows({ scoped: !whole });
   const factsOf = useRowFacts();
   const { collapsed, toggle } = useCollapsedSections(STORED.threadsCollapsed, THREAD_SECTIONS);
   const rows = threadRows(list.rows);
@@ -100,6 +111,20 @@ function ThreadsList({ pushed = false }: { pushed?: boolean }) {
       ) : list.failed && rows.length === 0 ? (
         // Nothing kept to read: the list's error, with the way to ask again.
         <LoadFailed onRetry={() => void list.refetch()} />
+      ) : rows.length === 0 && project ? (
+        // A project with no thread yet says so, with the way to every thread of the workspace.
+        <TeamSkyEmpty
+          title={t("threads.empty.projectTitle")}
+          text={t("threads.empty.project", { name: project.name })}
+          action={
+            <Button
+              variant="secondary"
+              size="sm"
+              label={t("threads.empty.wholeWorkspace")}
+              onPress={() => setWhole(true)}
+            />
+          }
+        />
       ) : rows.length === 0 ? (
         <TeamSkyEmpty
           title={t("mobile.empty.threads.title")}
@@ -149,7 +174,13 @@ function ThreadsList({ pushed = false }: { pushed?: boolean }) {
       </PushedLargeTitle>
     );
   return (
-    <LargeTitleScreen title={t("mobile.threads.title")} {...header} pull={pull}>
+    <LargeTitleScreen
+      title={t("mobile.threads.title")}
+      {...(whole && current ? { subtitle: t("projects.filter.all") } : {})}
+      {...header}
+      below={current ? <ProjectSwitcher /> : undefined}
+      pull={pull}
+    >
       {body}
     </LargeTitleScreen>
   );

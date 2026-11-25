@@ -77,6 +77,16 @@ export const STORAGE_KEYS = {
   sidebarCollapsed: "agentes.sidebar.collapsed",
   /** Prefix (`.<user id>.<org id>`): the sidebar categories that person closed in that workspace (JSON array of ids). */
   sidebarSections: "agentes.sidebar.sections",
+  /**
+   * Prefix (`.<user id>.<org id>`): the project the person last chose or opened a channel of there, whose channels and
+   * agents the sidebar shows (ADR 0171, addendum 2026-11-27).
+   */
+  sidebarProject: "agentes.sidebar.project",
+  /**
+   * Prefix (`.<user id>`): "wide" or "compact", how the person left the project column at the sidebar's edge (ADR 0171,
+   * addendum 2026-11-30). None: wide, compact in a narrow window.
+   */
+  projectColumn: "agentes.sidebar.projectColumn",
   /** Prefix (`.<user id>.<org id>`): "1" or "0", the person opened or closed a channel's members column there. */
   membersColumn: "agentes.members.column",
   /** Prefix (`.<user id>.<org id>`): "1" or "0", the person opened or closed the sidebar of a DM with an agent there. */

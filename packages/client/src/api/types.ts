@@ -4079,6 +4079,8 @@ export interface Artifact {
   canShare?: boolean;
   /** The Drive folder it is in; null = the top level. Absent from an older server. */
   folderId?: string | null;
+  /** The task project whose Drive it is in (ADR 0171, addendum 2026-11-28); in a folder, the folder's. */
+  projectId?: string | null;
   /** A live file's conversation (ADR 0199), once someone opened or wrote in it; null until then and for other kinds. */
   conversation?: FileConversation | null;
 }
@@ -4112,6 +4114,8 @@ export interface DriveFolder {
   name: string;
   /** Null: at the Drive's top level. */
   parentId: string | null;
+  /** The task project whose Drive it is in; inside a folder, that one's. Absent from an older server. */
+  projectId?: string | null;
   createdBy: ArtifactAuthor;
   createdAt: string;
   updatedAt: string;
@@ -4229,6 +4233,8 @@ export interface ArtifactFilters {
   sort?: "recent" | "name" | "kind";
   /** In this Drive folder; null = the top level; absent = anywhere. */
   folderId?: string | null;
+  /** In this task project's Drive; null = of no project; absent = any (ADR 0171, addendum 2026-11-28). */
+  projectId?: string | null;
 }
 
 /** A page of the Drive: the next one starts at `nextCursor`; the first also counts the files per kind. */
@@ -4306,6 +4312,11 @@ export interface Issue {
   /** The channel it lives in (from a message, or chosen). */
   channelId: string | null;
   /**
+   * Its "Canal": the channel it belongs to, apart from who sees it; its completion report goes there, else to its
+   * project's main channel. Absent on an older server.
+   */
+  workChannelId?: string | null;
+  /**
    * Who sees it besides administrators (ADR 0151). `channelId`: those people are whoever is in that conversation now.
    * Absent on an older server: as `everyone`.
    */
@@ -4373,6 +4384,8 @@ export interface IssueInput {
   dueDate?: string | null;
   labels?: string[];
   projectId?: string | null;
+  /** Its channel. Left out: its project's main channel. */
+  workChannelId?: string | null;
   githubUrl?: string | null;
   /** Drive files uploaded from the new-issue box (only on create): linked to the issue. */
   attachmentIds?: string[];
@@ -4390,6 +4403,8 @@ export type IssuePatch = Partial<
   columnId?: string;
   /** Null takes it out of its project. */
   projectId?: string | null;
+  /** Its channel; null clears it. */
+  workChannelId?: string | null;
   /**
    * The whole list of acceptance criteria, in order (edited in place): an `id` keeps that criterion and its check,
    * one without is new, one left out is removed.
@@ -4410,8 +4425,35 @@ export interface IssueProjectRef {
 /** A project in the projects menu, with the open tasks in it that I see. */
 export interface IssueProject extends IssueProjectRef {
   open: number;
-  /** Its delivery board: a task done for the first time gets its agent's completion report in a new topic there; none, no report. */
+  /**
+   * Its main channel: a task done for the first time with no channel of its own gets its agent's completion report in
+   * a new topic there; none, no report.
+   */
   workChannelId?: string | null;
+  /** Its section in the sidebar: the channel category it owns (same name), or none yet. */
+  categoryId?: string | null;
+}
+
+/**
+ * A project's team as I may see it (ADR 0171, addendum 2026-11-26): its channels I see (its sidebar category's and its
+ * main channel), with how many are in each and, where I read it, who.
+ */
+export interface ProjectTeam {
+  projectId: string;
+  channels: {
+    channelId: string;
+    count: number;
+    /** I read it: `people` and `agents` are its members; else they're empty and only `count` says. */
+    reads: boolean;
+    people: string[];
+    agents: string[];
+  }[];
+}
+
+/** What "Adicionar à equipe" / "Remover da equipe" did: the channels changed, and the ones that refused. */
+export interface ProjectTeamChange {
+  changed: string[];
+  failed: { channelId: string; name: string; code: string | null; message: string }[];
 }
 
 /** The projects by name (archived last) and how many of my open tasks have none. */
@@ -5665,6 +5707,8 @@ export interface WikiPageSummary {
   agentEditorIds?: string[] | null;
   /** The folder whose audience it follows. */
   audienceFolder?: string | null;
+  /** The task project whose wiki it is in (ADR 0171, addendum 2026-11-27); null or missing = none. */
+  projectId?: string | null;
   /** The start of the text, plain, for cards. */
   excerpt?: string;
   /** An imported page: `obsidian`, `github` or `files` (`WikiImportSource`). */
@@ -5956,6 +6000,8 @@ export interface WikiPageInput {
   body: string;
   /** Who sees it (ADR 0151), inside its folder's audience. */
   audience?: AudienceChoice;
+  /** The task project whose wiki it goes in (null = none). */
+  projectId?: string | null;
 }
 
 /** `PUT …/wiki/pages/{slug}`: `baseVersion` is the version edited (409 `version_conflict` if it moved). */
@@ -6020,6 +6066,8 @@ export interface ThreadContext {
 /** A task's conversation with something I haven't read (`GET …/unread-tasks`, ADR 0145). */
 export interface UnreadTask {
   issueId: string;
+  /** The task's project; null or missing: none. */
+  projectId?: string | null;
   /** Replies I haven't read: every one where I follow the conversation, else only those that mention me. */
   unread: number;
   mentions: number;
@@ -6111,6 +6159,8 @@ export interface ThreadFilters {
   tab?: ThreadTab;
   channelId?: string;
   agentId?: string;
+  /** One task project's threads: those of its channels (ADR 0171, addendum 2026-11-28). */
+  projectId?: string;
   needsYou?: boolean;
   mine?: boolean;
   q?: string;
@@ -6281,6 +6331,8 @@ export interface MissionListQuery {
   agentId?: string;
   /** Words of the title or the goal. */
   q?: string;
+  /** One task project's missions: those of its channels. */
+  projectId?: string;
   limit?: number;
 }
 

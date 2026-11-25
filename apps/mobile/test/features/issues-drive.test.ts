@@ -677,6 +677,8 @@ describe("a task's number and title on one row; its conversation on the card", (
     );
     expect(fields).toEqual([
       ["issues.projects.label", "pickProject"],
+      // Its "Canal" (ADR 0171, addendum 2026-11-25): where its completion report goes.
+      ["issues.taskChannel.label", "pickChannel"],
       ["issues.column", "pickColumn"],
       ["issues.form.assignee", "pickAssignee"],
       ["issues.form.priority", "pickPriority"],

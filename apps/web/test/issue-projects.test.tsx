@@ -5,7 +5,7 @@ setupDom();
 
 import { ISSUES_VIEW_DEFAULT } from "@agenteschat/client/lib/issues-view";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
-import { createFakeApi, ENG_ID, ORG_ID, seedState } from "./fake-api";
+import { createFakeApi, ENG_ID, GENERAL_ID, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
 
 afterEach(() => cleanup());
@@ -328,6 +328,88 @@ describe("Tarefas: projects", () => {
     await click(within(dialog).getByRole("button", { name: "Salvar" }));
     await settle(8);
     expect((await saved())?.workChannelId).toBeNull();
+  });
+
+  test("Nova tarefa: Canal starts at the project's main channel, follows the project, and a pick is kept", async () => {
+    const { api, clinic, bakery } = await withProjects();
+    await api.issues.updateProject(ORG_ID, clinic.id, { workChannelId: ENG_ID });
+    await go(api, `?project=${clinic.id}`);
+    await click(screen().getByRole("button", { name: "Nova tarefa" }));
+    const dialog = screen().getByRole("dialog", { name: "Nova tarefa" });
+    expect(within(dialog).getByRole("button", { name: "Canal: #eng" })).toBeTruthy();
+    await type(within(dialog).getByLabelText("Título"), "No eng");
+    await click(within(dialog).getByRole("button", { name: "Criar tarefa" }));
+    await settle(6);
+    const made = async (title: string) => (await api.issues.list(ORG_ID, {})).find((i) => i.title === title);
+    expect((await made("No eng"))?.workChannelId).toBe(ENG_ID);
+
+    // Another project, with none: no channel; then one picked by hand.
+    await click(screen().getByRole("button", { name: "Nova tarefa" }));
+    const again = screen().getByRole("dialog", { name: "Nova tarefa" });
+    await key(within(again).getByRole("button", { name: "Projeto: Clínica Teo" }), "Enter");
+    await click(within(screen().getByRole("menu")).getByRole("menuitemcheckbox", { name: bakery.name }));
+    await settle(3);
+    const canal = within(again).getByRole("button", { name: "Canal" });
+    await key(canal, "Enter");
+    const options = within(screen().getByRole("menu")).getAllByRole("menuitemcheckbox");
+    expect(options.map((o) => o.textContent)).toEqual(["Sem canal", "#eng", "#general"]);
+    await click(within(screen().getByRole("menu")).getByRole("menuitemcheckbox", { name: "#general" }));
+    await settle(3);
+    expect(within(again).getByRole("button", { name: "Canal: #general" })).toBeTruthy();
+    await type(within(again).getByLabelText("Título"), "No general");
+    await click(within(again).getByRole("button", { name: "Criar tarefa" }));
+    await settle(6);
+    expect((await made("No general"))?.workChannelId).toBe(GENERAL_ID);
+  });
+
+  test("the task's dialog: Canal picks the task's own channel, and Sem canal clears it", async () => {
+    const { api } = await withProjects();
+    await go(api, "?open=131");
+    const strip = screen().getByRole("dialog").querySelector(".issue-props") as HTMLElement;
+    const field = () => within(strip).getByRole("combobox", { name: "Canal" });
+    expect(field().textContent).toBe("Sem canal");
+    await key(field(), "Enter");
+    await click(within(screen().getByRole("listbox")).getByRole("option", { name: "#eng" }));
+    await settle(6);
+    expect((await api.issues.get(ORG_ID, 131)).workChannelId).toBe(ENG_ID);
+    expect(field().textContent).toBe("#eng");
+    await key(field(), "Enter");
+    await click(within(screen().getByRole("listbox")).getByRole("option", { name: "Sem canal" }));
+    await settle(6);
+    expect((await api.issues.get(ORG_ID, 131)).workChannelId).toBeNull();
+  });
+
+  test("Editar projeto: Mostrar na barra lateral adds a project to the sidebar once; who doesn't manage channels reads why", async () => {
+    const { state, api, clinic } = await withProjects();
+    const patches: unknown[] = [];
+    const update = api.issues.updateProject;
+    api.issues.updateProject = (orgId, projectId, patch) => {
+      patches.push(patch);
+      return update(orgId, projectId, patch);
+    };
+    await go(api, `?project=${clinic.id}`);
+    const edit = async () => {
+      await key(screen().getByRole("button", { name: "Mais opções" }), "Enter");
+      await click(within(screen().getByRole("menu")).getByRole("menuitem", { name: "Editar projeto" }));
+      await settle(3);
+      return screen().getByRole("dialog", { name: "Editar projeto" });
+    };
+    const dialog = await edit();
+    const toggle = within(dialog).getByRole("switch", { name: "Mostrar na barra lateral" });
+    expect(toggle.getAttribute("aria-checked")).toBe("false");
+    await click(toggle);
+    await click(within(dialog).getByRole("button", { name: "Salvar" }));
+    await settle(8);
+    expect(patches).toEqual([expect.objectContaining({ category: true })]);
+    cleanup();
+
+    const org = state.me?.organizations[0];
+    if (org) org.permissions = ["read", "post"];
+    await go(api, `?project=${clinic.id}`);
+    const theirs = await edit();
+    const off = within(theirs).getByRole("switch", { name: "Mostrar na barra lateral" });
+    expect(off.hasAttribute("disabled") || off.getAttribute("aria-disabled") === "true").toBe(true);
+    expect(theirs.textContent).toContain("Só quem gerencia canais pode colocar um projeto na barra lateral.");
   });
 
   test("who can't create tasks sees the projects and their boards, and nothing to make or change one", async () => {

@@ -155,12 +155,25 @@ export function threadRoutes(deps: AppDeps) {
       tags,
       security,
       summary: "Threads you can see, most recent activity first",
-      request: { params: OrgParams, query: ListQuery.extend({ channelId: z.uuid().optional() }) },
+      request: {
+        params: OrgParams,
+        query: ListQuery.extend({
+          channelId: z.uuid().optional(),
+          project: z.uuid().optional().openapi({
+            description: "One task project's threads: those of its channels (its sidebar category's and its main one).",
+          }),
+        }),
+      },
       responses: { 200: json(ThreadList), ...errors },
     }),
     async (c) => {
       const { orgId } = c.req.valid("param");
-      const list = await listThreads(db, c.get("user").id, { orgId, ...c.req.valid("query") });
+      const { project, ...query } = c.req.valid("query");
+      const list = await listThreads(db, c.get("user").id, {
+        orgId,
+        ...query,
+        ...(project ? { projectId: project } : {}),
+      });
       return c.json(list, 200);
     },
   );
@@ -326,17 +339,31 @@ export function threadRoutes(deps: AppDeps) {
       tags,
       security,
       summary: "How many threads you follow have a reply you haven't read (at most 100)",
-      request: { params: OrgParams },
+      request: {
+        params: OrgParams,
+        query: z.object({
+          project: z.uuid().optional().openapi({
+            description:
+              "Only one task project's threads: those of its channels (its sidebar category's and its main one).",
+          }),
+        }),
+      },
       responses: { 200: json(z.object({ count: z.number().int() })), ...errors },
     }),
     async (c) => {
       const { orgId } = c.req.valid("param");
-      return c.json({ count: await countUnreadThreads(db, c.get("user").id, orgId) }, 200);
+      const { project } = c.req.valid("query");
+      return c.json({ count: await countUnreadThreads(db, c.get("user").id, orgId, project) }, 200);
     },
   );
 
   const UnreadTask = z
-    .object({ issueId: z.uuid(), unread: z.number().int(), mentions: z.number().int() })
+    .object({
+      issueId: z.uuid(),
+      projectId: z.uuid().nullable().openapi({ description: "The task's project, or null: the sidebar's own count." }),
+      unread: z.number().int(),
+      mentions: z.number().int(),
+    })
     .openapi("UnreadTask");
   app.openapi(
     createRoute({

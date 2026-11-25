@@ -159,7 +159,7 @@ describe("a screen of rows", () => {
       expect(screen).toContain("onHold={menus.openRowMenu}");
       expect(screen).toContain("holdActions={menus.rowActionsOf}");
       expect(screen).toContain("onMute={muteRow}");
-      expect(screen).toContain("useConversationRows()");
+      expect(screen).toContain("useConversationRows({ scoped: true })");
     }
     // Ver todos: the home's large title, rows of its shape while it loads (never "Loading…"), the sheet its menu needs.
     expect(all).toContain("<PushedLargeTitle");

@@ -10,7 +10,7 @@ import { renderApp, screen, settle } from "./render";
 
 /**
  * The sidebar's parts (Canais, Agentes, Mensagens diretas): small-capitals titles set apart by space, one + each
- * (Canais: Novo canal, Nova categoria; Agentes: Criar agente, Novo grupo; Mensagens diretas: Nova mensagem), the
+ * (Canais: Novo canal, Nova categoria, the projects; Agentes: Criar agente, Novo grupo; Mensagens diretas: Nova mensagem), the
  * sidebar's own menu on a right click in its empty space, and the buttons over a row's end on hover or focus.
  */
 
@@ -170,7 +170,8 @@ describe("one + per part", () => {
     await go();
     expect(head("Canais").contains(within(nav()).getByRole("button", { name: "Novo canal ou categoria" }))).toBe(true);
     let menu = await openPlus("Novo canal ou categoria");
-    expect(labels(menu)).toEqual(["Novo canal", "Nova categoria"]);
+    // Then the projects (ADR 0171, addendum 2026-11-26): a new one, and the list.
+    expect(labels(menu)).toEqual(["Novo canal", "Nova categoria", "Novo projeto", "Todos os projetos"]);
     await click(within(menu).getByRole("menuitem", { name: "Novo canal" }));
     expect(screen().getByRole("dialog", { name: "Criar canal" })).toBeTruthy();
     cleanup();
@@ -182,7 +183,11 @@ describe("one + per part", () => {
 
   test("a member creates channels but not categories: Novo canal alone", async () => {
     await go(asMember());
-    expect(labels(await openPlus("Novo canal ou categoria"))).toEqual(["Novo canal"]);
+    expect(labels(await openPlus("Novo canal ou categoria"))).toEqual([
+      "Novo canal",
+      "Novo projeto",
+      "Todos os projetos",
+    ]);
   });
 
   test("Agentes: Criar agente opens the new agent's dialog over the page (ADR 0164); Equipe is a tool row of its own", async () => {

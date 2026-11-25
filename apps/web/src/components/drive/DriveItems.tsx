@@ -39,6 +39,8 @@ export interface ItemProps {
   /** "Renomear" and "Mover para…", and dragging it into a folder: absent for who can't arrange the Drive. */
   onRename?: (a: Artifact) => void;
   onMove?: (a: Artifact) => void;
+  /** "Projeto…" (top-level files only: in a folder, its project is the folder's). */
+  onProject?: (a: Artifact) => void;
   /** What dragging it carries: the selection when it is in it, else itself. */
   dragging?: (a: Artifact) => DriveDrag;
   /** The selection's menu when it is part of one (null: its own). */
@@ -61,13 +63,14 @@ export function DriveCard({
   onDelete,
   onRename,
   onMove,
+  onProject,
   dragging,
   selectionMenu,
 }: ItemProps & { onDelete: (a: Artifact) => void }) {
   const { t, i18n } = useTranslation();
   const authorName = useAuthorName();
   const name = authorName(a.createdBy);
-  const menu = useItemMenu(a, { onOpen, onDelete, onRename, onMove }, selectionMenu);
+  const menu = useItemMenu(a, { onOpen, onDelete, onRename, onMove, onProject }, selectionMenu);
   return (
     <>
       <article
@@ -122,7 +125,7 @@ export function DriveCard({
  */
 function useItemMenu(
   a: Artifact,
-  handlers: Pick<ItemProps, "onOpen" | "onRename" | "onMove"> & { onDelete: (a: Artifact) => void },
+  handlers: Pick<ItemProps, "onOpen" | "onRename" | "onMove" | "onProject"> & { onDelete: (a: Artifact) => void },
   selectionMenu: ItemProps["selectionMenu"],
 ) {
   const entries = useArtifactEntries();
@@ -139,12 +142,13 @@ function useItemMenu(
 /** The item's handlers as the file menu takes them. */
 const menuOptions = (
   a: Artifact,
-  h: Pick<ItemProps, "onOpen" | "onRename" | "onMove"> & { onDelete: (a: Artifact) => void },
+  h: Pick<ItemProps, "onOpen" | "onRename" | "onMove" | "onProject"> & { onDelete: (a: Artifact) => void },
 ) => ({
   onOpen: () => h.onOpen(a),
   onDelete: () => h.onDelete(a),
   ...(h.onRename ? { onRename: () => h.onRename?.(a) } : {}),
   ...(h.onMove ? { onMove: () => h.onMove?.(a) } : {}),
+  ...(h.onProject && !a.folderId ? { onProject: () => h.onProject?.(a) } : {}),
 });
 
 /** A list row: checkbox, the kind's icon and the title (a folder row's columns), who, where, when, "…". */
@@ -158,6 +162,7 @@ export function DriveRow({
   onDelete,
   onRename,
   onMove,
+  onProject,
   dragging,
   selectionMenu,
 }: ItemProps & { onDelete: (a: Artifact) => void }) {
@@ -165,7 +170,7 @@ export function DriveRow({
   const authorName = useAuthorName();
   const name = authorName(a.createdBy);
   const when = relativeTime(t, i18n.language, a.updatedAt);
-  const menu = useItemMenu(a, { onOpen, onDelete, onRename, onMove }, selectionMenu);
+  const menu = useItemMenu(a, { onOpen, onDelete, onRename, onMove, onProject }, selectionMenu);
   return (
     <>
       <li
@@ -212,7 +217,7 @@ export function DriveRow({
           {when}
         </time>
         <span className="drive-row__more">
-          <ArtifactMoreMenu artifact={a} {...menuOptions(a, { onOpen, onDelete, onRename, onMove })} />
+          <ArtifactMoreMenu artifact={a} {...menuOptions(a, { onOpen, onDelete, onRename, onMove, onProject })} />
         </span>
       </li>
       {menu.dialog}

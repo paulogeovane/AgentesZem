@@ -848,6 +848,12 @@
     },
     "thinksWith": "Myśli za pomocą {{label}}"
   },
+  "projects": {
+    "switchHint": "Pokazuje projekty, aby wybrać inny",
+    "shown": "Wyświetlany",
+    "message": "Wiadomość",
+    "wikiEmpty": "W tym projekcie nie ma jeszcze stron."
+  },
   "team": {
     "entry": "Schemat organizacyjny i kanały",
     "sectorLead": "{{name}} prowadzi",
@@ -1217,6 +1223,7 @@
       "general": "nazwa, logo, strefa czasowa, kontekst",
       "media": "GIF-y, naklejki",
       "members": "osoby, zespół",
+      "agents": "agenci, wszyscy agenci, projekty",
       "invites": "zaproś, zaproszenie, link",
       "roles": "uprawnienia, role",
       "usage": "koszty, wydatki, plan, tokeny, budżet",

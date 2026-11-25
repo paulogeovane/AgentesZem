@@ -2529,6 +2529,8 @@ export const en = {
     add: "New agent or department",
     order: "Order",
     sort: { workspace: "Workspace's order", mine: "Mine first", working: "Working first" },
+    /** ⌘K's way to Settings › Agents: every agent of the workspace, whatever the project. */
+    all: "All agents",
     showAll: "Show agents that don't talk to me",
     collapseAll: "Collapse all",
     expandAll: "Expand all",
@@ -2671,6 +2673,7 @@ export const en = {
     sectorsCount_one: "{{count}} department",
     sectorsCount_other: "{{count}} departments",
     /** Equipe's five views (ADR 0148), a segmented control in the header. */
+    scope: { label: "Team shown", project: "This project" },
     viewLabel: "Team view",
     view: {
       list: "List",
@@ -5674,6 +5677,12 @@ export const en = {
     },
   },
   home: {
+    /** Início with a project shown (ADR 0171, addendum 2026-11-28): its name and the way to its places. */
+    project: {
+      links: "{{name}}'s places",
+      board: "Board",
+      note: "Mentions, work, what got done and routines of this project's channels. What waits on you shows from every project.",
+    },
     greeting: {
       morning: "Good morning, {{name}}",
       afternoon: "Good afternoon, {{name}}",
@@ -8678,6 +8687,112 @@ export const en = {
         "Send a Drive video to the creator's TikTok drafts, where they finish the post. Each upload asks for approval.",
     },
   },
+  /** Projects as the workspace's unit (ADR 0171, addendum 2026-11-26): its channels, its team and its tasks. */
+  projects: {
+    title: "Projects",
+    subtitle: "Each project gathers its channels, its team and its tasks.",
+    /** The sidebar's add menu and the way back from a project's page. */
+    all: "All projects",
+    /** The sidebar shows one project at a time, picked in the project column at its left edge. */
+    switcher: {
+      /** A project's tile in the rail, after its name for screen readers: something unread in its channels. */
+      unread: "Something new",
+      /** Under the channels, for who manages channels: the channels that belong to no project and aren't listed. */
+      unfiled_one: "{{count}} channel with no project",
+      unfiled_other: "{{count}} channels with no project",
+      unfiledHint: "Channels with no project aren't listed in the sidebar. Add them to a project on its page.",
+    },
+    /** The column of projects at the sidebar's left edge: each one's colour square and name, or only the squares. */
+    rail: {
+      /** The column's title, and the list's name for screen readers. */
+      label: "Projects",
+      /** A project row's ⋯ button and right-click menu. */
+      menu: "{{name}} options",
+      /** The sidebar's head with a project chosen: its ⋯ (Abrir projeto, Editar, Arquivar). */
+      headMenu: "Project options: {{name}}",
+      open: "Open project",
+      /** The filter field at the column's top, with many projects. */
+      search: "Find a project",
+      noMatch: "No project found",
+      /** The chevron that shows only the colour squares, and the one that shows the names again. */
+      collapse: "Show only icons",
+      expand: "Show project names",
+    },
+    /** A page's project picker (Início, Threads, Drive, Equipe): what it shows, one project or the whole workspace. */
+    filter: {
+      label: "Project",
+      menu: "Show",
+      all: "Whole workspace",
+      none: "No project",
+      /** A project in the address that no longer exists (or that you can't see). */
+      gone: "Unknown project",
+    },
+    notFound: "This project no longer exists.",
+    empty: {
+      title: "No projects yet",
+      text: "A project gathers channels, people, agents and tasks under one name. Its channels get their own section in the sidebar.",
+    },
+    count: {
+      channels_one: "{{count}} channel",
+      channels_other: "{{count}} channels",
+      people_one: "{{count}} person",
+      people_other: "{{count}} people",
+      agents_one: "{{count}} agent",
+      agents_other: "{{count}} agents",
+      open_one: "{{count}} open task",
+      open_other: "{{count}} open tasks",
+      members_one: "{{count}} member",
+      members_other: "{{count}} members",
+    },
+    tabs: {
+      channels: "Channels",
+      team: "Team",
+      tasks: "Tasks",
+    },
+    channels: {
+      new: "New channel",
+      addExisting: "Add existing channel",
+      addExistingHint: "It moves into the project's section of the sidebar.",
+      pick: "Channel",
+      bring: "Add to the project",
+      /** Beside the project's main channel. */
+      main: "Main",
+      makeMain: "Make main",
+      empty: "No channels in this project yet.",
+      noCategory: "This project isn't in the sidebar yet, so it has only its main channel.",
+    },
+    /** The project's team: whoever is in its channels. */
+    team: {
+      add: "Add to team",
+      addButton: "Add",
+      addHint: "They join every channel of {{project}} you see, each by its own rules.",
+      pick: "People and agents",
+      people: "People",
+      agents: "Agents",
+      /** Under a team member's name: how many of the project's channels (the ones you read) they're in. */
+      inChannels_one: "In {{count}} of {{total}} channels",
+      inChannels_other: "In {{count}} of {{total}} channels",
+      remove: "Remove from team",
+      removeTitle: "Remove {{name}} from the team?",
+      removeBody: "They leave every channel of {{project}} you see. A person stays in #general.",
+      added_one: "{{name}} joined {{count}} channel.",
+      added_other: "{{name}} joined {{count}} channels.",
+      removed_one: "{{name}} left {{count}} channel.",
+      removed_other: "{{name}} left {{count}} channels.",
+      unchanged: "Nothing changed for {{name}}.",
+      /** Under the toast: the channels that kept who was in them. */
+      refused: "{{channels}} stayed as they were: you can't change who is in them.",
+      empty: "No one in this project's channels yet.",
+      /** Under the right hand's name on a project's team: it isn't in or out of projects. */
+      rightHand: "On every project's team",
+      unread_one: "{{count}} channel you're not in isn't counted.",
+      unread_other: "{{count}} channels you're not in aren't counted.",
+    },
+    tasks: {
+      board: "Open project board",
+      empty: "No open tasks in this project.",
+    },
+  },
   issues: {
     /** A task another agent handed over: on its card and after its title in the list. */
     handedBy: "handed by <0/>{{name}}",
@@ -8792,11 +8907,25 @@ export const en = {
       deleteTitle: "Delete the project {{name}}?",
       deleteBody: "Its tasks stay, with no project.",
       empty: "No tasks in this project yet.",
-      /** The field in "New project"/"Edit project": where its tasks' completion reports go. */
-      channel: "Channel",
+      /** The field in "New project"/"Edit project": where its tasks' completion reports go when a task has no channel. */
+      channel: "Main channel",
       channelHint:
-        "When a task of this project is done for the first time, its agent opens a topic in this channel with a report of what was delivered. With none, there is no report.",
+        "When a task of this project with no channel of its own is done for the first time, its agent opens a topic here with a report of what was delivered. A channel from elsewhere in the sidebar moves into the project. With none, there is no report.",
       noChannel: "No channel",
+      /** Groups of the main channel's list, for a project in the sidebar: its category's channels, then the others. */
+      channelsHere: "In the project",
+      channelsElsewhere: "Other channels (they move into the project)",
+      /** The project as a channel category in the sidebar (ADR 0171, addendum 2026-11-25). */
+      sidebar: "Show in the sidebar",
+      sidebarHint:
+        "The project becomes a category of the same name in everyone's sidebar, holding its channels. It is renamed and deleted with the project. Deleting it leaves its channels with no category.",
+      inSidebar: "In the sidebar as {{name}}.",
+      sidebarManagers: "Only people who manage channels can put a project in the sidebar.",
+    },
+    /** A task's own channel: its completion report goes there, else to its project's main channel. */
+    taskChannel: {
+      label: "Channel",
+      none: "No channel",
     },
     columns: {
       add: "Add column",
@@ -10492,6 +10621,11 @@ export const en = {
       noResults: "Nothing found",
       noResultsText: "Try another term or clear the filters.",
       clear: "Clear filters",
+      /** Threads showing one project, none in its channels yet. */
+      projectTitle: "No threads in this project",
+      project: "Replies to messages in {{name}}'s channels show up here.",
+      /** Shows the whole workspace's threads instead. */
+      wholeWorkspace: "See the whole workspace",
     },
     toast: {
       created_one: "Thread created with {{count}} message",
@@ -12412,6 +12546,18 @@ export const en = {
     unpin: "Unpin",
     pinned: "Pinned to the top of the wiki.",
     unpinned: "No longer pinned.",
+    /** Each task project has its wiki: the pages filed under it (ADR 0171, addendum 2026-11-27). */
+    project: {
+      label: "Project",
+      all: "All pages",
+      none: "No project",
+      filter: "Show the pages of",
+      move: "Project",
+      moveTitle: "Which project's wiki this page is in",
+      moved: "Now in {{name}}'s wiki.",
+      unfiled: "No longer in a project.",
+      newHere: "New pages go in {{name}}.",
+    },
     lock: "Lock (only admins edit)",
     unlock: "Unlock",
     locked: "Locked",
@@ -13449,6 +13595,21 @@ export const en = {
     folderEmptyViewer: "Files put in this folder show up here.",
     move: "Move",
     moveToMenu: "Move to…",
+    /** A task project's Drive (ADR 0171, addendum 2026-11-28): the top-level files and folders filed under it. */
+    project: {
+      /** The item's menu entry, and the dialog's title. */
+      menu: "Project…",
+      title: "Which project's Drive",
+      hint: "A folder takes everything in it along. Who sees each file doesn't change.",
+      field: "Project",
+      save: "Save",
+      moved_one: "Now in {{name}}'s Drive.",
+      moved_other: "{{count}} items now in {{name}}'s Drive.",
+      unfiled_one: "No longer in a project.",
+      unfiled_other: "{{count}} items no longer in a project.",
+      /** The Drive's title when a project is shown. */
+      titleOf: "{{name}} · Drive",
+    },
     moveTitle_one: "Move {{count}} item",
     moveTitle_other: "Move {{count}} items",
     moveTo: "Folders",
@@ -16147,6 +16308,14 @@ export const en = {
       projectNameTaken: "A project with that name already exists.",
       projectArchived: "This project is archived and takes no new tasks.",
       projectsFull: "A workspace holds at most {{max}} projects. Delete one first.",
+      projectNoChannels: "This project has no channels yet.",
+      taskChannel: "That channel can't be the task's channel. Pick one you're in.",
+      projectChannel: "That channel can't be the project's main channel. Pick one you're in.",
+      projectCategoryTaken: "The sidebar already has a category named {{name}}. Pick another name.",
+      projectCategoryForbidden:
+        "Only people who manage channels can put a project in the sidebar, or rename or delete one that is there.",
+      projectChannelMove:
+        "That channel is elsewhere in the sidebar, and only its creator or someone who manages channels can move it into the project.",
       stageFull: "A stage holds at most {{max}} columns. Delete one of its columns first.",
       deleteForbidden: "Only who created this task or an administrator can delete it.",
       audienceEmpty: "Choose who sees it.",
@@ -16194,6 +16363,8 @@ export const en = {
       audienceWiderThanFolder:
         "This folder is limited: here you can only narrow it further. To open it, change the folder.",
       editLimited: "Only the people chosen edit this page.",
+      projectGone: "That project no longer exists.",
+      projectArchived: "That project is archived and takes no new pages.",
       editorsExcludeYou: "Include yourself among the people who edit, to keep this page.",
       contextFull: "{{max}} pages are already always in the agents' context. Take one out first.",
       restoreSlugTaken: "Another page has this name now. Rename it, then restore again.",
@@ -16391,6 +16562,9 @@ export const en = {
     },
     drive: {
       folderIntoItself: "A folder can't go inside itself or a folder inside it.",
+      projectGone: "That project no longer exists.",
+      projectArchived: "That project is archived. Bring it back first.",
+      projectInFolder: "It follows its folder's project. Move it out of the folder to change it.",
     },
     /** Spreadsheets, presentations and canvases people and agents edit together (ADR 0196). */
     live: {
@@ -18146,6 +18320,7 @@ export const en = {
       roles: "Roles",
       /** The feature's name: it stays “Vault” in every language. */
       vault: "Vault",
+      agents: "Agents",
       access: "Agents and access",
       connectors: "Connectors and MCPs",
       skills: "Skills",
@@ -18172,6 +18347,8 @@ export const en = {
     advanced: "Advanced",
     /** An entry's own tab, beside the sections its page holds. */
     tab: { account: "Profile" },
+    /** Configurações › Agentes: each row's buttons, at its end. */
+    agents: { message: "Message {{name}}", settings: "{{name}}'s settings", actions: "Actions" },
     sectionText: {
       account: "Your profile and how the app looks for you.",
       notifications: "What reaches you as an alert here. The inbox keeps everything.",
@@ -18182,6 +18359,7 @@ export const en = {
       invites: "Who can come in and what they get.",
       roles: "Each role adds permissions, channels and agents.",
       vault: "Your agents' passwords, keys and contacts. They never see a password.",
+      agents: "Every agent in the workspace, whatever the project.",
       access: "What each agent can use: one level per connector.",
       connectors: "Services and MCP servers, connected for the team or just for you.",
       skills: "Markdown instructions agents open when they need them.",

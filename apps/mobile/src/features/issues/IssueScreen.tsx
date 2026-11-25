@@ -12,6 +12,7 @@ import {
   useIssue,
   useIssueAction,
   useIssueColumns,
+  useIssueProjects,
   useTaskUnread,
 } from "@agenteschat/client";
 import { errorText } from "@agenteschat/client/lib/errors";
@@ -92,7 +93,15 @@ import {
   taskConversationHref,
   workLines,
 } from "./logic";
-import { AssigneeFace, GithubChip, ProjectDot, PropChip, useColumnLabel, useStepText } from "./parts";
+import {
+  AssigneeFace,
+  GithubChip,
+  ProjectDot,
+  PropChip,
+  useColumnLabel,
+  useStepText,
+  useTaskChannelPick,
+} from "./parts";
 import { firstAgentAdded, openTaskPick, type TaskPick } from "./pick";
 import { useStartAgent } from "./useStartAgent";
 
@@ -316,6 +325,12 @@ function Head({ issue: i }: { issue: Issue }) {
           value={i.project?.name ?? t("issues.projects.none")}
           leading={<ProjectDot color={i.project?.color} />}
           onPress={pickers.pickProject}
+        />
+        <PropChip
+          label={t("issues.taskChannel.label")}
+          value={pickers.channel ? `#${pickers.channel.name}` : t("issues.taskChannel.none")}
+          icon="hash"
+          onPress={pickers.pickChannel}
         />
         <PropChip
           label={t("issues.column")}
@@ -942,9 +957,19 @@ function useIssuePickers(i: Issue) {
   const choose = (title: string, options: ActionChoice[]) => chooseAction(title, options, t("common.cancel"));
   const board = columns.data ?? [];
   const column = columnOfIssue(i, board);
+  // Its "Canal" (ADR 0171, addendum 2026-11-25): its completion report goes there, else to its project's main channel.
+  const channels = useChannels(orgId).data;
+  const channel = i.workChannelId ? channels?.find((c) => c.id === i.workChannelId) : undefined;
+  const project = useIssueProjects(orgId).data?.projects.find((p) => p.id === i.project?.id);
+  const pickTaskChannel = useTaskChannelPick();
   return {
     column,
     columnLabel,
+    channel,
+    pickChannel: () =>
+      pickTaskChannel(project, i.workChannelId ?? null, (workChannelId) => {
+        if (workChannelId !== (i.workChannelId ?? null)) update({ type: "update", id: i.id, patch: { workChannelId } });
+      }),
     // Columns not loaded (or failed): the stages, as before the board had columns.
     pickColumn: () =>
       board.length > 0

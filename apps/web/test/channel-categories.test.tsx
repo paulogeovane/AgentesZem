@@ -101,7 +101,7 @@ describe("Criar canal in a category made there (ADR 0080)", () => {
 
   test("the new channel lands in the category made from its picker, not before it exists", async () => {
     const state = await go();
-    // Canais' +: Novo canal or Nova categoria.
+    // Canais' +: Novo canal or Nova categoria, then the projects.
     const plus = within(nav()).getByRole("button", { name: "Novo canal ou categoria" });
     await act(async () => {
       fireEvent.keyDown(plus, { key: "Enter" });
@@ -113,7 +113,7 @@ describe("Criar canal in a category made there (ADR 0080)", () => {
       within(menu)
         .getAllByRole("menuitem")
         .map((i) => i.textContent),
-    ).toEqual(["Novo canal", "Nova categoria"]);
+    ).toEqual(["Novo canal", "Nova categoria", "Novo projeto", "Todos os projetos"]);
     await click(within(menu).getByRole("menuitem", { name: "Novo canal" }));
     await settle(2);
     const dialog = screen().getByRole("dialog", { name: "Criar canal" });

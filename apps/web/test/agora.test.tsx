@@ -185,13 +185,13 @@ async function go(state: FakeState) {
 }
 
 describe("the button", () => {
-  test("between Ir para… and the collapse: the task manager's icon at rest, its tip says nobody works", async () => {
+  test("after Ir para… (the collapse before it): the task manager's icon at rest, its tip says nobody works", async () => {
     await go(seedState());
     const row = nav().querySelector(".sidebar__jump-row") as HTMLElement;
     expect([...row.children].map((c) => c.getAttribute("aria-label") ?? c.className)).toEqual([
+      "Minimizar barra lateral",
       "sidebar__jump",
       "Agora",
-      "Minimizar barra lateral",
     ]);
     expect(agora().dataset.mark).toBe("idle");
     expect(agora().getAttribute("title")).toBe("Nenhum agente trabalhando agora");
@@ -496,26 +496,25 @@ describe("the list", () => {
 });
 
 describe("the rail and the Mac app", () => {
-  test("its box is the collapse's: 32 beside ⌘K, the rail's 40px tile, 40 under a finger; the title bar keeps ⌘K centred", () => {
+  test("its box is the collapse's: 32 beside ⌘K, the rail's 40px tile, 40 under a finger", () => {
     const css = readFileSync(join(import.meta.dir, "../src/layout.css"), "utf8");
     expect(css).toContain(":is(.sidebar__collapse, .sidebar__agora).ac-btn {");
     expect(css).toContain('.sidebar[data-rail="true"] :is(.sidebar__collapse, .sidebar__agora).ac-btn {');
     expect(css).toContain('.sidebar:not([data-rail="true"]) :is(.sidebar__collapse, .sidebar__agora).ac-btn {');
     const desktop = readFileSync(join(import.meta.dir, "../src/desktop.css"), "utf8");
-    expect(desktop).toContain("--titlebar-end: calc(var(--control-h-sm) + 12px);");
     expect(desktop).toContain(".sidebar__org--person .sidebar__agora");
   });
 
-  test("the rail: Agora is a tile under ⌘K, the toggle under it", async () => {
+  test("the rail: the toggle on top, ⌘K under it, Agora a tile under ⌘K", async () => {
     await go(seedState());
     await click(within(nav()).getByRole("button", { name: "Minimizar barra lateral" }));
     try {
       expect(nav().dataset.rail).toBe("true");
       const row = nav().querySelector(".sidebar__jump-row") as HTMLElement;
       expect([...row.children].map((c) => c.getAttribute("aria-label") ?? c.className)).toEqual([
+        "Expandir barra lateral",
         "sidebar__jump",
         "Agora",
-        "Expandir barra lateral",
       ]);
     } finally {
       await click(within(nav()).getByRole("button", { name: "Expandir barra lateral" }));

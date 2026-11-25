@@ -226,6 +226,58 @@ describe("the wiki", () => {
     expect(document.body.textContent).toContain("Página salva.");
   });
 
+  test("a project's wiki: ?project= lists its pages, a new page goes in it, the page's chip moves it (ADR 0171, addendum 2026-11-27)", async () => {
+    const state = seedState();
+    const api = createFakeApi(state, { seed: true });
+    const project = await api.issues.createProject(ORG_ID, { name: "Obra Sul", color: "teal" });
+    await api.wiki.setProject(ORG_ID, "deploy", project.id);
+    const { router } = await renderApp(`/org/${ORG_ID}/wiki?project=${project.id}`, { api });
+    await settle(8);
+    const tree = screen().getByRole("navigation", { name: "Páginas" });
+    expect(within(tree).getByRole("link", { name: "Deploy" }).getAttribute("href")).toBe(
+      `/org/${ORG_ID}/wiki/deploy?project=${project.id}`,
+    );
+    expect(within(tree).queryByRole("link", { name: "Onboarding" })).toBeNull();
+    expect(screen().getByRole("button", { name: "Projeto: Obra Sul" })).toBeTruthy();
+
+    // A new page while the project is chosen is saved in it.
+    await click(screen().getByRole("button", { name: "Nova página" }));
+    await settle(4);
+    await type(screen().getByLabelText("Título"), "Cronograma");
+    await click(screen().getByRole("button", { name: "Markdown" }));
+    await type(screen().getByRole("combobox", { name: "Texto de Cronograma" }), "Fundação em março.");
+    await click(screen().getByRole("button", { name: /^Salvar/ }));
+    await settle(6);
+    expect(state.calls.find((c) => c.method === "wiki.create")?.args[1]).toMatchObject({
+      title: "Cronograma",
+      projectId: project.id,
+    });
+    expect(router.state.location.search).toMatchObject({ project: project.id });
+
+    // "Todas as páginas" shows every page again.
+    await router.navigate({ to: `/org/${ORG_ID}/wiki`, search: {} } as never);
+    await settle(6);
+    expect(
+      within(screen().getByRole("navigation", { name: "Páginas" })).getByRole("link", { name: "Onboarding" }),
+    ).toBeTruthy();
+
+    // On a page, who edits it sees its project on the bar and moves it out.
+    await router.navigate({ to: `/org/${ORG_ID}/wiki/deploy` } as never);
+    await settle(6);
+    const bar = document.querySelector(".wiki-top") as HTMLElement;
+    const chip = within(bar).getByRole("button", { name: "Projeto: Obra Sul" });
+    chip.focus();
+    await act(async () => fireEvent.keyDown(chip, { key: "Enter" }));
+    await settle(2);
+    const none = [...document.querySelectorAll<HTMLElement>('[role="menuitemradio"]')].find(
+      (o) => o.textContent === "Sem projeto",
+    );
+    if (!none) throw new Error("no Sem projeto");
+    await click(none);
+    await settle(4);
+    expect(state.calls.findLast((c) => c.method === "wiki.setProject")?.args.slice(1)).toEqual(["deploy", null]);
+  });
+
   test("one column: the page's actions on its bar, who sees it under the title", async () => {
     await go("wiki/deploy");
     const bar = document.querySelector(".wiki-top") as HTMLElement;

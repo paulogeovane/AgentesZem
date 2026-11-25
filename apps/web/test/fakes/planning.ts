@@ -24,6 +24,7 @@ import type {
   IssueActivity,
   IssueColumn,
   IssuePatch,
+  IssueProject,
   IssueProjectRef,
   IssueStatus,
   Routine,
@@ -198,7 +199,8 @@ interface Store {
   issues: Issue[];
   columns: IssueColumn[];
   /** None until a test makes one, as a workspace that never used projects. */
-  projects: IssueProjectRef[];
+  /** With its main channel and sidebar category, as the projects list gives them. */
+  projects: (IssueProjectRef & Pick<IssueProject, "workChannelId" | "categoryId">)[];
   activity: Map<string, IssueActivity[]>;
   routines: Routine[];
   runs: Map<string, RoutineRun[]>;
@@ -552,6 +554,11 @@ export function createMockPlanning(
           createdBy: author,
           source: { type: "manual" },
           channelId: null,
+          // As the server does: picked, else its project's main channel.
+          workChannelId:
+            input.workChannelId !== undefined
+              ? input.workChannelId
+              : (s.projects.find((p) => p.id === input.projectId)?.workChannelId ?? null),
           pullRequests: [],
           githubUrl: null,
           // Files from the new-task box: linked, and kept on the "created" event (their Drive titles stand in as ids).
@@ -795,6 +802,8 @@ export function createMockPlanning(
           name: input.name.trim(),
           color: input.color ?? "graphite",
           archived: false,
+          workChannelId: input.workChannelId ?? null,
+          categoryId: null,
         };
         s.projects.push(project);
         return clone({ ...project, open: 0 });
@@ -814,6 +823,26 @@ export function createMockPlanning(
         const s = await store(orgId);
         s.projects = s.projects.filter((p) => p.id !== projectId);
         for (const i of s.issues) if (i.project?.id === projectId) i.project = null;
+      },
+      // A project's team is who is in its channels: its category's and its main one, as the server reads them. The fake
+      // keeps no channel members, so each channel's is empty.
+      projectTeams: async (orgId) => {
+        const s = await store(orgId);
+        const channels = await ctx.lookup.channels(orgId);
+        return s.projects.map((p) => ({
+          projectId: p.id,
+          channels: channels
+            .filter((c) => (p.categoryId && c.categoryId === p.categoryId) || c.id === p.workChannelId)
+            .map((c) => ({ channelId: c.id, count: 0, reads: true, people: [], agents: [] })),
+        }));
+      },
+      addToProjectTeam: async (_orgId, projectId, member) => {
+        record("issues.addToProjectTeam", projectId, member);
+        return { changed: [], failed: [] };
+      },
+      removeFromProjectTeam: async (_orgId, projectId, member) => {
+        record("issues.removeFromProjectTeam", projectId, member);
+        return { changed: [], failed: [] };
       },
       delete: async (orgId, id) => {
         record("issues.delete", orgId, id);

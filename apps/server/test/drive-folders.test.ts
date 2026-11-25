@@ -52,3 +52,46 @@ test("Drive folders over the API: create, nest, upload into, list, move, rename,
   expect(await gone.json()).toEqual({ trashed: 1, kept: 0 });
   expect(((await (await api("/drive-folders")).json()) as { folders: unknown[] }).folders).toEqual([]);
 });
+
+test("a task project's Drive over the API: upload into it, list by project or none, file a folder, refuse inside one", async () => {
+  const owner = browser(t);
+  await signUp(owner, "owner@example.com");
+  const { orgId } = await seedOrg(owner);
+  const api = (path: string, init?: Parameters<typeof owner>[1]) =>
+    owner(`/api/app/organizations/${orgId}${path}`, init);
+  const project = (await (await api("/issue-projects", { json: { name: "Clínica" } })).json()) as { id: string };
+
+  const upload = async (name: string, fields: Record<string, string> = {}) => {
+    const form = new FormData();
+    form.append("file", new File(["hello"], name, { type: "text/plain" }));
+    for (const [k, v] of Object.entries(fields)) form.append(k, v);
+    const res = await api("/artifacts/files", { method: "POST", body: form });
+    expect(res.status).toBe(201);
+    return (await res.json()) as { id: string; projectId: string | null };
+  };
+  const filed = await upload("a.txt", { projectId: project.id });
+  expect(filed.projectId).toBe(project.id);
+  const loose = await upload("b.txt");
+  expect(loose.projectId).toBeNull();
+
+  const ids = async (query: string) =>
+    ((await (await api(`/artifacts?${query}`)).json()) as { artifacts: { id: string }[] }).artifacts.map((a) => a.id);
+  expect(await ids(`project=${project.id}`)).toEqual([filed.id]);
+  expect(await ids("project=none")).toEqual([loose.id]);
+
+  const folder = (await (await api("/drive-folders", { json: { name: "Atas", projectId: project.id } })).json()) as {
+    id: string;
+    projectId: string;
+  };
+  expect(folder.projectId).toBe(project.id);
+  const inside = await upload("c.txt", { folderId: folder.id });
+  expect(inside.projectId).toBe(project.id);
+
+  const refused = await api("/drive/project", { json: { files: [inside.id], projectId: null } });
+  expect(refused.status).toBe(400);
+  expect(await refused.json()).toMatchObject({ error: { code: "drive.project_in_folder" } });
+  const changed = await api("/drive/project", { json: { folders: [folder.id], files: [filed.id], projectId: null } });
+  expect(await changed.json()).toEqual({ files: 1, folders: 1 });
+  expect((await ids("project=none")).sort()).toEqual([filed.id, inside.id, loose.id].sort());
+  expect(await ids(`project=${project.id}`)).toEqual([]);
+});

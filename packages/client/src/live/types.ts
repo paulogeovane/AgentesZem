@@ -43,6 +43,8 @@ export interface CreateLiveFileInput {
   title: string;
   channelId?: string | null;
   threadId?: string | null;
+  /** Its project in the Drive (null: none); left out, its conversation's (ADR 0171, addendum 2026-11-28). */
+  projectId?: string | null;
 }
 
 /** Someone in a live file now, as the Drive's and messages' cards show them (hidden people never come). */

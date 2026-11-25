@@ -2298,6 +2298,7 @@
       "mine": "我的优先",
       "working": "工作中优先"
     },
+    "all": "所有智能体",
     "showAll": "显示不与我对话的智能体",
     "collapseAll": "全部收起",
     "expandAll": "全部展开",
@@ -2403,6 +2404,10 @@
     "people_other": "{{count}} 人",
     "agents_other": "{{count}} 个智能体",
     "sectorsCount_other": "{{count}} 个部门",
+    "scope": {
+      "label": "显示的团队",
+      "project": "此项目"
+    },
     "viewLabel": "团队视图",
     "view": {
       "list": "列表",
@@ -5027,6 +5032,11 @@
     }
   },
   "home": {
+    "project": {
+      "links": "{{name}} 的去处",
+      "board": "看板",
+      "note": "此项目各频道的提及、工作、已完成事项和例行任务。等待你处理的事项会显示所有项目的。"
+    },
     "greeting": {
       "morning": "早上好，{{name}}",
       "afternoon": "下午好，{{name}}",
@@ -7892,6 +7902,84 @@
       "description": "把 Drive 中的视频发到创作者的 TikTok 草稿，由其在那里完成发布。每次上传都需要审批。"
     }
   },
+  "projects": {
+    "title": "项目",
+    "subtitle": "每个项目汇集它的频道、团队和任务。",
+    "all": "所有项目",
+    "switcher": {
+      "unread": "有新消息",
+      "unfiled_other": "{{count}} 个频道没有项目",
+      "unfiledHint": "没有项目的频道不会显示在侧边栏中。请在项目页面中添加它们。"
+    },
+    "rail": {
+      "label": "项目",
+      "menu": "{{name}} 选项",
+      "headMenu": "项目选项：{{name}}",
+      "open": "打开项目",
+      "search": "查找项目",
+      "noMatch": "未找到项目",
+      "collapse": "仅显示图标",
+      "expand": "显示项目名称"
+    },
+    "filter": {
+      "label": "项目",
+      "menu": "显示",
+      "all": "整个工作区",
+      "none": "无项目",
+      "gone": "未知项目"
+    },
+    "notFound": "此项目已不存在。",
+    "empty": {
+      "title": "还没有项目",
+      "text": "项目把频道、成员、智能体和任务归到一个名称下。它的频道在侧边栏中有自己的分区。"
+    },
+    "count": {
+      "channels_other": "{{count}} 个频道",
+      "people_other": "{{count}} 人",
+      "agents_other": "{{count}} 个智能体",
+      "open_other": "{{count}} 个未完成任务",
+      "members_other": "{{count}} 位成员"
+    },
+    "tabs": {
+      "channels": "频道",
+      "team": "团队",
+      "tasks": "任务"
+    },
+    "channels": {
+      "new": "新建频道",
+      "addExisting": "添加现有频道",
+      "addExistingHint": "它会移到侧边栏中该项目的分区。",
+      "pick": "频道",
+      "bring": "添加到项目",
+      "main": "主频道",
+      "makeMain": "设为主频道",
+      "empty": "此项目还没有频道。",
+      "noCategory": "此项目还不在侧边栏中，所以只有主频道。"
+    },
+    "team": {
+      "add": "添加到团队",
+      "addButton": "添加",
+      "addHint": "他们会加入你能看到的 {{project}} 的每个频道，各按其规则。",
+      "pick": "成员和智能体",
+      "people": "成员",
+      "agents": "智能体",
+      "inChannels_other": "在 {{total}} 个频道中的 {{count}} 个",
+      "remove": "从团队中移除",
+      "removeTitle": "要把 {{name}} 从团队中移除吗？",
+      "removeBody": "将离开你能看到的 {{project}} 的每个频道。成员会留在 #general。",
+      "added_other": "{{name}} 加入了 {{count}} 个频道。",
+      "removed_other": "{{name}} 离开了 {{count}} 个频道。",
+      "unchanged": "{{name}} 没有任何变化。",
+      "refused": "{{channels}} 保持不变：你无法更改其中的成员。",
+      "empty": "此项目的频道中还没有人。",
+      "rightHand": "在每个项目的团队中",
+      "unread_other": "未计入你不在其中的 {{count}} 个频道。"
+    },
+    "tasks": {
+      "board": "打开项目看板",
+      "empty": "此项目没有未完成的任务。"
+    }
+  },
   "issues": {
     "handedBy": "由 <0/>{{name}} 移交",
     "fromDm": "来自<0>你与 {{name}} 的私信</0>",
@@ -8014,9 +8102,19 @@
       "deleteTitle": "删除项目「{{name}}」？",
       "deleteBody": "其中的任务会保留，不再属于任何项目。",
       "empty": "这个项目里还没有任务。",
-      "channel": "频道",
-      "channelHint": "此项目的任务首次完成时，负责的智能体会在此频道开一个话题，报告交付了什么。没有频道则不报告。",
-      "noChannel": "无频道"
+      "channel": "主频道",
+      "channelHint": "此项目中没有自己频道的任务首次完成时，其智能体会在这里开一个话题，报告交付的内容。侧边栏其他位置的频道会移入此项目。没有频道就没有报告。",
+      "noChannel": "无频道",
+      "channelsHere": "项目内",
+      "channelsElsewhere": "其他频道（会移入项目）",
+      "sidebar": "在侧边栏中显示",
+      "sidebarHint": "项目会在所有人的侧边栏中成为同名分类，收纳它的频道。分类随项目一起改名和删除。删除后，其频道将不属于任何分类。",
+      "inSidebar": "在侧边栏中显示为 {{name}}。",
+      "sidebarManagers": "只有管理频道的人才能把项目放到侧边栏。"
+    },
+    "taskChannel": {
+      "label": "频道",
+      "none": "无频道"
     },
     "columns": {
       "add": "添加列",
@@ -9656,7 +9754,10 @@
       "seeAll": "查看所有话题",
       "noResults": "什么都没找到",
       "noResultsText": "换个关键词试试，或清除筛选条件。",
-      "clear": "清除筛选"
+      "clear": "清除筛选",
+      "projectTitle": "此项目中没有话题",
+      "project": "{{name}} 频道中消息的回复会显示在这里。",
+      "wholeWorkspace": "查看整个工作区"
     },
     "toast": {
       "created_other": "已用 {{count}} 条消息创建话题",
@@ -11563,6 +11664,17 @@
     "unpin": "取消置顶",
     "pinned": "已置顶到 Wiki 顶部。",
     "unpinned": "已取消置顶。",
+    "project": {
+      "label": "项目",
+      "all": "所有页面",
+      "none": "无项目",
+      "filter": "显示以下项目的页面",
+      "move": "项目",
+      "moveTitle": "此页面所在的项目 Wiki",
+      "moved": "现在位于 {{name}} 的 Wiki 中。",
+      "unfiled": "已不在任何项目中。",
+      "newHere": "新页面将放入 {{name}}。"
+    },
     "lock": "锁定（仅管理员可编辑）",
     "unlock": "解锁",
     "locked": "已锁定",
@@ -12510,6 +12622,16 @@
     "folderEmptyViewer": "放入此文件夹的文件会显示在这里。",
     "move": "移动",
     "moveToMenu": "移动到…",
+    "project": {
+      "menu": "项目…",
+      "title": "放在 Drive 的哪个项目",
+      "hint": "文件夹会带上其中的所有内容。谁能看到每个文件不会改变。",
+      "field": "项目",
+      "save": "保存",
+      "moved_other": "{{count}} 项现在在 {{name}} 的 Drive 中。",
+      "unfiled_other": "{{count}} 项不再属于任何项目。",
+      "titleOf": "{{name}} · Drive"
+    },
     "moveTitle_other": "移动 {{count}} 项",
     "moveTo": "文件夹",
     "moveSearch": "搜索文件夹",
@@ -15272,6 +15394,12 @@
       "projectNameTaken": "已有同名项目。",
       "projectArchived": "这个项目已归档，不能再加入新任务。",
       "projectsFull": "一个工作区最多有 {{max}} 个项目。请先删除一个。",
+      "projectNoChannels": "此项目还没有频道。",
+      "taskChannel": "该频道不能作为任务的频道。请选择你所在的频道。",
+      "projectChannel": "该频道不能作为项目的主频道。请选择你所在的频道。",
+      "projectCategoryTaken": "侧边栏中已有名为 {{name}} 的分类。请换一个名称。",
+      "projectCategoryForbidden": "只有管理频道的人才能把项目放到侧边栏，或重命名、删除已在侧边栏中的项目。",
+      "projectChannelMove": "该频道在侧边栏的其他位置，只有其创建者或管理频道的人才能把它移入项目。",
       "stageFull": "一个阶段最多 {{max}} 列。请先删除其中一列。",
       "deleteForbidden": "只有这项任务的创建者或管理员可以删除它。",
       "audienceEmpty": "请选择谁能看到。"
@@ -15306,6 +15434,8 @@
       "audienceExcludesYou": "请把你自己（你的某个角色或你的名字）包括在内，才能继续看到此页面。",
       "audienceWiderThanFolder": "这个文件夹的范围有限：在这里只能进一步缩小范围。要放开，请修改文件夹。",
       "editLimited": "只有被选中的成员可以编辑此页面。",
+      "projectGone": "该项目已不存在。",
+      "projectArchived": "该项目已归档，不再接收新页面。",
       "editorsExcludeYou": "请把你自己加入可编辑的成员中，才能保留此页面的编辑权。",
       "contextFull": "已有 {{max}} 页始终在智能体的上下文中。请先移出一页。",
       "restoreSlugTaken": "现在另一个页面使用了这个名称。请先为它重命名，再重新恢复。",
@@ -15486,7 +15616,10 @@
       "accessInvalid": "无法保存此访问设置。请检查谁可以查看、谁可以编辑，然后重试。"
     },
     "drive": {
-      "folderIntoItself": "文件夹不能移入自身或其中的文件夹。"
+      "folderIntoItself": "文件夹不能移入自身或其中的文件夹。",
+      "projectGone": "该项目已不存在。",
+      "projectArchived": "该项目已归档。请先恢复它。",
+      "projectInFolder": "它跟随所在文件夹的项目。将其移出文件夹才能更改。"
     },
     "live": {
       "readOnly": "这个文件现在是只读的，无法更改。",
@@ -17087,6 +17220,7 @@
       "invites": "邀请",
       "roles": "角色",
       "vault": "Vault",
+      "agents": "智能体",
       "access": "智能体和访问权限",
       "connectors": "连接器和 MCP",
       "skills": "技能",
@@ -17110,6 +17244,11 @@
     "tab": {
       "account": "个人资料"
     },
+    "agents": {
+      "message": "给 {{name}} 发消息",
+      "settings": "{{name}} 的设置",
+      "actions": "操作"
+    },
     "sectionText": {
       "account": "你的个人资料和应用外观。",
       "notifications": "在这里以通知形式推送给你的内容。收件箱会保留所有内容。",
@@ -17120,6 +17259,7 @@
       "invites": "谁可以加入，以及会得到什么。",
       "roles": "每个角色都会增加权限、频道和智能体。",
       "vault": "你的智能体的密码、密钥和联系人。它们永远看不到密码。",
+      "agents": "工作区的所有智能体，不论属于哪个项目。",
       "access": "每个智能体可以使用什么：每个连接器一个级别。",
       "connectors": "为团队或只为你连接的服务和 MCP 服务器。",
       "skills": "智能体在需要时打开的 Markdown 指令。",

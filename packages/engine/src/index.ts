@@ -282,6 +282,8 @@ export * from "./plan-usage";
 export * from "./problem-report";
 export * from "./process-vitals";
 export * from "./profile";
+export * from "./project-scope";
+export * from "./project-team";
 export * from "./push";
 export * from "./push-messages";
 export * from "./push-relay";

@@ -277,3 +277,44 @@ test("wiki API: a bad note doesn't sink its batch; delete an import, the trash, 
   const on = await api(`/wiki/pages/${trash.pages[1]?.id}/context`, { json: { on: true } });
   expect(((await on.json()) as { agentContext: boolean }).agentContext).toBe(true);
 });
+
+test("wiki API: a project's wiki — the filter, a page's project and who may move it (ADR 0171, addendum 2026-11-27)", async () => {
+  const owner = browser(t);
+  await signUp(owner, "owner@example.com");
+  const { orgId } = await seedOrg(owner);
+  const bia = await joinByInvitation(t, owner, orgId, "bia@example.com");
+  const api = (b: typeof owner, path: string, init?: Parameters<typeof owner>[1]) =>
+    b(`/api/app/organizations/${orgId}${path}`, init);
+  const errorCode = async (res: Response) => ((await res.json()) as { error: { code: string } }).error.code;
+  const titles = async (query: string) =>
+    ((await (await api(owner, `/wiki/pages${query}`)).json()) as { pages: { title: string }[] }).pages
+      .map((p) => p.title)
+      .sort();
+
+  const project = (await (await api(owner, "/issue-projects", { json: { name: "Clínica" } })).json()) as { id: string };
+  const made = await api(owner, "/wiki/pages", { json: { title: "Agenda", body: "x", projectId: project.id } });
+  expect(made.status).toBe(201);
+  expect(((await made.json()) as { projectId: string | null }).projectId).toBe(project.id);
+  await api(owner, "/wiki/pages", { json: { title: "Solta", body: "x" } });
+
+  expect(await titles("")).toEqual(["Agenda", "Solta"]);
+  expect(await titles(`?project=${project.id}`)).toEqual(["Agenda"]);
+  expect(await titles("?project=none")).toEqual(["Solta"]);
+  const tree = (await (await api(owner, `/wiki/tree?project=${project.id}`)).json()) as { pages: unknown[] };
+  expect(tree.pages).toHaveLength(1);
+  expect((await api(owner, "/wiki/pages?project=nada")).status).toBe(400);
+
+  // Who edits the page moves it; a locked page only who may edit it then; an unknown project is refused.
+  const moved = await api(bia, "/wiki/pages/solta/project", { json: { projectId: project.id } });
+  expect(moved.status).toBe(200);
+  expect(((await moved.json()) as { projectId: string | null }).projectId).toBe(project.id);
+  await api(owner, "/wiki/pages/solta/lock", { json: { locked: true } });
+  const locked = await api(bia, "/wiki/pages/solta/project", { json: { projectId: null } });
+  expect(locked.status).toBe(403);
+  expect(await errorCode(locked)).toBe("wiki.locked");
+  const unknown = await api(owner, "/wiki/pages/solta/project", { json: { projectId: crypto.randomUUID() } });
+  expect(unknown.status).toBe(400);
+  expect(await errorCode(unknown)).toBe("wiki.project_not_found");
+  expect((await api(owner, "/wiki/pages/solta/project", { json: { projectId: null } })).status).toBe(200);
+  expect(await titles("?project=none")).toEqual(["Solta"]);
+});

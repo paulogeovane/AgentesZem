@@ -667,6 +667,8 @@ describe("Configurações do workspace", () => {
       "Sua conta",
       // The people, where a member who may not invite suggests someone (ADR 0090).
       "Pessoas",
+      // Every agent of the workspace, whatever the project (ADR 0171, addendum 2026-12-02).
+      "Agentes",
       // The AI accounts and their meters, in percentages (ADR 0063).
       "IA e uso",
       // With the Vault as a tab: their own logins, keys and contacts (ADR 0144).
@@ -678,7 +680,7 @@ describe("Configurações do workspace", () => {
     expect(
       within(nav)
         .getAllByRole("link")
-        .slice(4)
+        .slice(5)
         .map((l) => l.lastChild?.textContent),
     ).toEqual(["Dispositivos", "Sobre o agentes.chat"]);
     // Settings opens on their account: what the agents know of the workspace is not theirs to read.

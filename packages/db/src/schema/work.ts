@@ -16,7 +16,7 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import { users } from "./auth";
-import { channels } from "./chat";
+import { channelCategories, channels } from "./chat";
 import { organizations } from "./tenancy";
 
 export const issueStatusEnum = pgEnum("issue_status", ["todo", "in_progress", "in_review", "done", "canceled"]);
@@ -76,11 +76,16 @@ export const issueProjects = pgTable(
      * report in a new topic here (`reportCompletion` in the engine's `issues.ts`); none, no report.
      */
     workChannelId: uuid().references(() => channels.id, { onDelete: "set null" }),
+    /**
+     * Its section in the sidebar (ADR 0171, addendum 2026-11-25): the channel category of the same name, at most one
+     * project's. Renamed and deleted with the project (`issue-projects.ts`); deleting the category clears it.
+     */
+    categoryId: uuid().references(() => channelCategories.id, { onDelete: "set null" }),
     archivedAt: timestamp({ withTimezone: true }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   // Agents name a project by its name, so two can't differ only by case.
-  (t) => [uniqueIndex("issue_projects_org_name").on(t.orgId, sql`lower(${t.name})`)],
+  (t) => [uniqueIndex("issue_projects_org_name").on(t.orgId, sql`lower(${t.name})`), uniqueIndex().on(t.categoryId)],
 );
 
 /**
@@ -125,6 +130,11 @@ export const issues = pgTable(
     /** `{ type: "manual" | "message" | "agent" | "webhook", … }`. */
     source: jsonb().$type<Record<string, unknown>>().notNull().default({ type: "manual" }),
     channelId: uuid(),
+    /**
+     * The channel the task belongs to (ADR 0171, addendum 2026-11-25), apart from `channelId` (who sees it): its
+     * completion report goes there, else to its project's main channel. Set from where it was made, or picked.
+     */
+    workChannelId: uuid().references((): AnyPgColumn => channels.id, { onDelete: "set null" }),
     /**
      * Limited to `audienceUserIds` (ADR 0151), with no `channelId`: who sees it is that list, and administrators always.
      * Not limited: the workspace, or the people of the conversation in `channelId`.
