@@ -733,6 +733,14 @@ describe("Conversas as Canais e equipe (the shown project's)", () => {
     // No project shown: everyone.
     expect(projectSections(rows, null).map((s) => s.rows.length)).toEqual([1, 3]);
     expect(projectSections([channel], team).map((s) => s.key)).toEqual(["channels"]);
+    // An agent talked to isn't also a row to start; the right hand leads the team.
+    const starter = { ...dm("atlas", "agent", "0"), key: "a:atlas", channelId: "", at: null };
+    const lodi = dm("lodi", "agent", "9");
+    expect(projectSections([...rows, starter], team, lodi)[1]?.rows.map((r) => r.key)).toEqual([
+      "dm:lodi",
+      "dm:atlas",
+      "dm:bruno",
+    ]);
     expect(dmInTeam(dm("theo", "agent", "1"), team)).toBe(false);
     expect(dmInTeam(channel, team)).toBe(true);
     expect(homeViewOf("project")).toBe("project");

@@ -547,15 +547,27 @@ export const dmInTeam = (r: ConversationRow, team: ProjectTeamIds | null) =>
   r.kind !== "dm" || !team || (r.with.type === "agent" ? team.agents.has(r.with.id) : team.people.has(r.with.id));
 
 /**
- * Canais e equipe (ADR 0171, the phone): the shown project's channels by latest activity, then its team, the agents
- * and people of its channels, each by its conversation's latest activity (an agent never talked to, from `rows`'
- * starters, after them). Threads and missions stay in Recentes and Threads; an empty section is left out.
+ * Canais e equipe (ADR 0171, the phone): the shown project's channels by latest activity, then its team: the right
+ * hand first (above every project, ADR 0137), then the agents and people of its channels, each by its conversation's
+ * latest activity, an agent never talked to (from `rows`' starters) after them and only once. Threads and missions
+ * stay in Recentes and Threads; an empty section is left out.
  */
-export function projectSections(rows: readonly ConversationRow[], team: ProjectTeamIds | null): HomeProjectSection[] {
+export function projectSections(
+  rows: readonly ConversationRow[],
+  team: ProjectTeamIds | null,
+  rightHand: ConversationRow | null = null,
+): HomeProjectSection[] {
   const ordered = recentRows([...rows]);
+  // One row per person or agent: their conversation, else the row to start one.
+  const seen = new Set<string>(rightHand?.kind === "dm" ? [rightHand.with.id] : []);
+  const members = ordered.filter((r) => {
+    if (r.kind !== "dm" || !dmInTeam(r, team) || seen.has(r.with.id)) return false;
+    seen.add(r.with.id);
+    return true;
+  });
   const sections: HomeProjectSection[] = [
     { key: "channels", rows: ordered.filter((r) => r.kind === "channel") },
-    { key: "team", rows: ordered.filter((r) => r.kind === "dm" && dmInTeam(r, team)) },
+    { key: "team", rows: rightHand ? [rightHand, ...members] : members },
   ];
   return sections.filter((s) => s.rows.length > 0);
 }

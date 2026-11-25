@@ -5,7 +5,11 @@ WORKDIR /app
 # A named volume mounted on an empty image directory takes its owner: FILES_DIR in docker-compose.yml.
 RUN install -d -o bun -g bun /data/files
 COPY . .
-RUN bun install --frozen-lockfile \
+# Only the server's and the web app's packages (not the phone's or the desktop's), and Bun's package cache and Vite's
+# kept on the build machine between builds: a change to the code downloads nothing again.
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    --mount=type=cache,target=/app/apps/web/node_modules/.vite \
+    bun install --frozen-lockfile --filter '@agenteschat/server' --filter '@agenteschat/web' \
  && bun run --filter '@agenteschat/web' build \
  && bun build apps/server/runner/main.ts --target=node --banner '#!/usr/bin/env node' --outfile apps/web/dist/runner/agentes-runner.mjs
 # The root filesystem can be read-only: the server writes only to /tmp and FILES_DIR, and the

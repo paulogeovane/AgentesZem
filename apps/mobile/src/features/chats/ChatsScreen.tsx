@@ -319,10 +319,11 @@ function Home() {
   );
   // Recentes: every conversation by its latest activity, the pinned ones in their place (the strip holds the pins).
   const recent = recentRows(shownRows);
-  // Canais e equipe: the project's channels, then its team, its agents never talked to as well (as the web's sidebar).
+  // Canais e equipe: the project's channels, then its team with the right hand first (as the web's sidebar), its agents
+  // never talked to as well, each once.
   const sections = useMemo(
-    () => (view === "project" ? projectSections([...shownRows, ...starters], team) : []),
-    [view, shownRows, starters, team],
+    () => (view === "project" ? projectSections([...shownRows, ...starters], team, pinned.pin ?? null) : []),
+    [view, shownRows, starters, team, pinned.pin],
   );
   // In the split with nothing open yet, the most recent conversation opens beside the list (the right hand's after
   // every row of Recentes: it is never one of them).
