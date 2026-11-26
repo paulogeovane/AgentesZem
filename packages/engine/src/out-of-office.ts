@@ -1,6 +1,6 @@
-import type { PlanUsage } from "@agenteschat/adapters";
-import { and, type Database, eq, inArray, schema } from "@agenteschat/db";
-import { NEXT_ACCOUNT_KINDS } from "@agenteschat/providers/plans";
+import type { PlanUsage } from "@zemagent/adapters";
+import { and, type Database, eq, inArray, schema } from "@zemagent/db";
+import { NEXT_ACCOUNT_KINDS } from "@zemagent/providers/plans";
 import type { Agent } from "./agents";
 import { movableKindSql } from "./ai-accounts/chain";
 import { accountsServing } from "./ai-accounts/serves";

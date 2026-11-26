@@ -26,7 +26,7 @@ export interface IslandProps {
   }[];
   /** Agents working beyond the three shown. */
   more: number;
-  /** Where a tap goes: agenteschat://island?org=…&channel=…[&thread=…][&message=…]. */
+  /** Where a tap goes: zemagent://island?org=…&channel=…[&thread=…][&message=…]. */
   url: string;
 }
 
@@ -39,12 +39,12 @@ export interface LiveActivityTarget {
 }
 
 /**
- * The island's link, read (`agenteschat://island?org=…&channel=…`, or the same without its scheme as expo-router may
+ * The island's link, read (`zemagent://island?org=…&channel=…`, or the same without its scheme as expo-router may
  * hand it over); null for anything else, or one missing its workspace or conversation. By hand: React Native's URL has
  * no `searchParams.get`.
  */
 export function liveActivityTargetOf(url: string): LiveActivityTarget | null {
-  const match = /^(?:agenteschat:\/\/\/?)?\/?island\/?\?([^#]*)/.exec(url.trim());
+  const match = /^(?:zemagent:\/\/\/?)?\/?island\/?\?([^#]*)/.exec(url.trim());
   if (!match) return null;
   const query: Record<string, string> = {};
   for (const pair of (match[1] ?? "").split("&")) {

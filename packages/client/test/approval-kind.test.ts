@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { resources } from "@agenteschat/i18n";
-import { LOCALE_CODES } from "@agenteschat/i18n/locale";
 import { QueryClient } from "@tanstack/react-query";
+import { resources } from "@zemagent/i18n";
+import { LOCALE_CODES } from "@zemagent/i18n/locale";
 import type { TFunction } from "i18next";
 import i18next from "i18next";
 import { ApiError, type Approval, type ApprovalEmail, cacheApproval, keys } from "../src/index";

@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { ptBR } from "@agenteschat/i18n/pt-BR";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { ptBR } from "@zemagent/i18n/pt-BR";
 import { STORAGE_KEYS, storage } from "@/lib/storage";
 import { ADA_ID, createFakeApi, type FakeState, ORG_ID, seedState, withRightHand } from "./fake-api";
 import { renderApp, screen, settle } from "./render";

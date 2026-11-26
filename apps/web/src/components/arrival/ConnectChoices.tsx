@@ -1,6 +1,6 @@
-import { joinNames } from "@agenteschat/client/lib/format";
-import { type AiChoice, PLAN_CHOICES, type PlanChoice, planLabel, planMark } from "@agenteschat/client/lib/no-ai";
-import { Icon, ProviderLogo } from "@agenteschat/ui";
+import { joinNames } from "@zemagent/client/lib/format";
+import { type AiChoice, PLAN_CHOICES, type PlanChoice, planLabel, planMark } from "@zemagent/client/lib/no-ai";
+import { Icon, ProviderLogo } from "@zemagent/ui";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 

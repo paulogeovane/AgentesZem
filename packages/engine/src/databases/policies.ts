@@ -1,4 +1,4 @@
-import { and, type Database, eq, inArray, schema } from "@agenteschat/db";
+import { and, type Database, eq, inArray, schema } from "@zemagent/db";
 import { getAgent, requireAgentManager } from "../agents";
 import { recordAudit } from "../audit";
 import { caches } from "../cache";

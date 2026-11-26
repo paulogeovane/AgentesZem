@@ -1,5 +1,5 @@
-import type { Agent, Member } from "@agenteschat/client";
-import { Button, Menu } from "@agenteschat/ui";
+import type { Agent, Member } from "@zemagent/client";
+import { Button, Menu } from "@zemagent/ui";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MenuEntries } from "@/components/DesktopMenus";

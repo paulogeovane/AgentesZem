@@ -1,4 +1,4 @@
-import { previewBody } from "@agenteschat/client/lib/message-body";
+import { previewBody } from "@zemagent/client/lib/message-body";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet } from "react-native";
 import type { AgentMode } from "@/agent/poses";

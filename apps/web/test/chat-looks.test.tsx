@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { keys, type Message } from "@agenteschat/client";
-import type { ChatPrefs } from "@agenteschat/client/lib/chat-look";
-import { MessageLookContext, MessageText, Message as Row } from "@agenteschat/ui";
 import { act, cleanup, fireEvent, render, within } from "@testing-library/react";
+import { keys, type Message } from "@zemagent/client";
+import type { ChatPrefs } from "@zemagent/client/lib/chat-look";
+import { MessageLookContext, MessageText, Message as Row } from "@zemagent/ui";
 import { type ReactNode, useLayoutEffect } from "react";
 import { usePageTextSize } from "@/chat/look";
 import {

@@ -1,4 +1,3 @@
-import { BoundedMap } from "@agenteschat/ui/bounded-map";
 import {
   hashKey,
   type InfiniteData,
@@ -15,6 +14,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import { BoundedMap } from "@zemagent/ui/bounded-map";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { moveInGroups } from "../lib/agent-groups";
 import { type LevelsBefore, levelsBefore } from "../lib/approvals-level";

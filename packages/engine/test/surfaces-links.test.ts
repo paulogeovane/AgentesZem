@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { type RealtimeEvent, userTopic } from "@agenteschat/adapters";
-import { and, eq, like, schema } from "@agenteschat/db";
+import { type RealtimeEvent, userTopic } from "@zemagent/adapters";
+import { and, eq, like, schema } from "@zemagent/db";
 import {
   activeLink,
   activeLinkOf,

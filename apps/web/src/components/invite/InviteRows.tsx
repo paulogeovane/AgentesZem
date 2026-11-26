@@ -1,7 +1,7 @@
-import type { Channel, OrgRole } from "@agenteschat/client";
-import { daysBetween, formatShortDate, heldWhole, joinNames, relativeTime } from "@agenteschat/client/lib/format";
-import { sortRoles } from "@agenteschat/client/lib/roles";
-import { Icon, type IconName } from "@agenteschat/ui";
+import type { Channel, OrgRole } from "@zemagent/client";
+import { daysBetween, formatShortDate, heldWhole, joinNames, relativeTime } from "@zemagent/client/lib/format";
+import { sortRoles } from "@zemagent/client/lib/roles";
+import { Icon, type IconName } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import type { ReactNode } from "react";
 

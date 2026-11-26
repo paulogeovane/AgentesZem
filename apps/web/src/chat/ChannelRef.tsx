@@ -1,8 +1,8 @@
-import { useArchivedChannels, useChannelCard, useChannelsPick, useJoinChannel } from "@agenteschat/client";
-import { joinable } from "@agenteschat/client/lib/channel-access";
-import { channelCardFacts, resolveChannelRef } from "@agenteschat/client/lib/channel-refs";
-import { Button, Chip, Icon, movesByKeys, Popover, useHoverCard } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
+import { useArchivedChannels, useChannelCard, useChannelsPick, useJoinChannel } from "@zemagent/client";
+import { joinable } from "@zemagent/client/lib/channel-access";
+import { channelCardFacts, resolveChannelRef } from "@zemagent/client/lib/channel-refs";
+import { Button, Chip, Icon, movesByKeys, Popover, useHoverCard } from "@zemagent/ui";
 import { type FocusEvent, type KeyboardEvent, type MouseEvent, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useRestoreChannel } from "@/components/entity-menus";

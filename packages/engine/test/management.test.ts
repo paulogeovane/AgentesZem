@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { noPlatformCredentials } from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
+import { noPlatformCredentials } from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
 import {
   acceptInvitation,
   addChannelMember,

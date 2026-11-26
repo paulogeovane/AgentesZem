@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import type {
   AgentStatus,
   AgentStatusLine,
@@ -7,11 +8,10 @@ import type {
   MemberPresence,
   MemberStatus,
   Person,
-} from "@agenteschat/client";
-import { agentStateIn, agentWorkingIn, keys, useApi } from "@agenteschat/client";
-import { agentWork } from "@agenteschat/client/lib/agent-work";
-import { type AgentFace, agentFaceOf, agentStatusText, isAgentOff, liveLine } from "@agenteschat/client/lib/presence";
-import { useQuery } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { agentStateIn, agentWorkingIn, keys, useApi } from "@zemagent/client";
+import { agentWork } from "@zemagent/client/lib/agent-work";
+import { type AgentFace, agentFaceOf, agentStatusText, isAgentOff, liveLine } from "@zemagent/client/lib/presence";
 import type { TFunction } from "i18next";
 import { useCallback, useMemo } from "react";
 import { useOrg } from "@/components/org-context";

@@ -1,6 +1,6 @@
-import { joinDrafts, tooLongText, tooLongToSend } from "@agenteschat/client/lib/message-length";
-import { applyFormat, FORMAT_KINDS, type FormatKind } from "@agenteschat/ui/format";
 import { Canvas, Group, Path, Skia, vec } from "@shopify/react-native-skia";
+import { joinDrafts, tooLongText, tooLongToSend } from "@zemagent/client/lib/message-length";
+import { applyFormat, FORMAT_KINDS, type FormatKind } from "@zemagent/ui/format";
 import {
   memo,
   type ReactNode,

@@ -1,5 +1,5 @@
-import { Button, Icon, Kbd, modKey } from "@agenteschat/ui";
 import { useRouter } from "@tanstack/react-router";
+import { Button, Icon, Kbd, modKey } from "@zemagent/ui";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { AgoraButton } from "./Agora";

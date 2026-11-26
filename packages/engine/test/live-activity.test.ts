@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { createFakePushSender, type LiveActivityMessage, PushError } from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
+import { createFakePushSender, type LiveActivityMessage, PushError } from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
 import {
   addChannelMember,
   createAgent,
@@ -94,7 +94,7 @@ const register = (input: Partial<Parameters<typeof registerLiveActivityDevice>[2
     installId: "install-1",
     pushToStartToken: START,
     widgetsDir: WIDGETS,
-    appId: "chat.agentes.app",
+    appId: "br.com.datazam",
     sandbox: true,
     locale: "pt-BR",
     ...input,
@@ -318,14 +318,14 @@ describe("sending (job live-activity.refresh)", () => {
       attributesType: "LiveActivityAttributes",
       inputPushToken: true,
       priority: 10,
-      apns: { topic: "chat.agentes.app", sandbox: true },
+      apns: { topic: "br.com.datazam", sandbox: true },
     });
     expect(typeof start?.contentState.props).toBe("string");
     const started = propsOf(start);
     expect(started).toMatchObject({ v: 1, tone: "working", headline: "Dev", trailing: null, more: 0 });
     expect(start?.attributes).toEqual({ url: started.url });
     expect(started.url).toBe(
-      `agenteschat://island?org=${f.org.id}&channel=${f.general.id}&message=${run.triggerMessageId}`,
+      `zemagent://island?org=${f.org.id}&channel=${f.general.id}&message=${run.triggerMessageId}`,
     );
     expect(started.agents[0]?.face).toBe(`${WIDGETS}/faces/${f.agent.id}.png`);
     expect((await devices())[0]?.startedAt?.getTime()).toBe(now.getTime());

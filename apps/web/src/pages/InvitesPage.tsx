@@ -1,4 +1,5 @@
-import type { InvitationWithStatus, InviteLink, JoinRequest } from "@agenteschat/client";
+import { useSearch } from "@tanstack/react-router";
+import type { InvitationWithStatus, InviteLink, JoinRequest } from "@zemagent/client";
 import {
   useAllInvitations,
   useApproveJoinRequest,
@@ -13,13 +14,13 @@ import {
   useRoles,
   useTurnOffInviteLink,
   useWorkspaceLimits,
-} from "@agenteschat/client";
-import { errorCode } from "@agenteschat/client/lib/errors";
-import { formatShortDate, joinNames, relativeTime, timeLeft } from "@agenteschat/client/lib/format";
-import { approvalCargos, linkNeedsAttention } from "@agenteschat/client/lib/invite-start";
-import { approvalNews, JOIN_REASON_MAX, sendsEmail, waitsForRoom } from "@agenteschat/client/lib/join-requests";
-import { membersFull } from "@agenteschat/client/lib/limits";
-import { sortRoles } from "@agenteschat/client/lib/roles";
+} from "@zemagent/client";
+import { errorCode } from "@zemagent/client/lib/errors";
+import { formatShortDate, joinNames, relativeTime, timeLeft } from "@zemagent/client/lib/format";
+import { approvalCargos, linkNeedsAttention } from "@zemagent/client/lib/invite-start";
+import { approvalNews, JOIN_REASON_MAX, sendsEmail, waitsForRoom } from "@zemagent/client/lib/join-requests";
+import { membersFull } from "@zemagent/client/lib/limits";
+import { sortRoles } from "@zemagent/client/lib/roles";
 import {
   Alert,
   Avatar,
@@ -44,8 +45,7 @@ import {
   SwapLabel,
   Textarea,
   Toolbar,
-} from "@agenteschat/ui";
-import { useSearch } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePlanHold } from "@/components/ai/plan-hold";

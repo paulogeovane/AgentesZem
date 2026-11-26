@@ -1,14 +1,8 @@
-import {
-  threadWorkState,
-  threadWorkTone,
-  threadWorkWord,
-  workLine,
-  workTime,
-} from "@agenteschat/client/lib/agent-work";
-import { previewBody } from "@agenteschat/client/lib/message-body";
-import { agentFaceWord } from "@agenteschat/client/lib/presence";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import type { AgentColorName } from "@agenteschat/ui/agent/engine";
+import { threadWorkState, threadWorkTone, threadWorkWord, workLine, workTime } from "@zemagent/client/lib/agent-work";
+import { previewBody } from "@zemagent/client/lib/message-body";
+import { agentFaceWord } from "@zemagent/client/lib/presence";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
+import type { AgentColorName } from "@zemagent/ui/agent/engine";
 import type { TFunction } from "i18next";
 import { workTitle } from "../agents/work";
 import { agentIntro } from "../chat/intent";

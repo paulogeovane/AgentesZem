@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { initLiveDoc, LOCAL } from "@agenteschat/live";
-import type { Peer, PeerState } from "@agenteschat/live/awareness";
-import { editParagraphTexts, type RichDoc, readRich } from "@agenteschat/live/rich";
+import { initLiveDoc, LOCAL } from "@zemagent/live";
+import type { Peer, PeerState } from "@zemagent/live/awareness";
+import { editParagraphTexts, type RichDoc, readRich } from "@zemagent/live/rich";
 import {
   addElement,
   elementTextFragment,
@@ -11,7 +11,7 @@ import {
   SLIDE_LAYOUTS,
   slideIdsOf,
   updateElement,
-} from "@agenteschat/live/slides";
+} from "@zemagent/live/slides";
 import * as Y from "yjs";
 import {
   drawnParagraphs,

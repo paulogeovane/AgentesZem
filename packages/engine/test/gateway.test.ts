@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "bun:test";
-import { envPlatformCredentials, noPlatformCredentials } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
-import { costNanoUsd, maxCostNanoUsd, ProviderError, promptChars } from "@agenteschat/providers";
+import { envPlatformCredentials, noPlatformCredentials } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
+import { costNanoUsd, maxCostNanoUsd, ProviderError, promptChars } from "@zemagent/providers";
 import {
   agentBudgetState,
   agentSpendThisMonth,

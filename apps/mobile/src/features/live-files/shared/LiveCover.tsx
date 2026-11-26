@@ -1,7 +1,7 @@
-import { type ArtifactContent, type ArtifactLiveContent, isLiveFileKind } from "@agenteschat/client";
-import { type CanvasPreview, type NoteColor, strokePath } from "@agenteschat/live/canvas";
-import { blockText, type DocBlock, type DocumentPreview, markdownToBlocks } from "@agenteschat/live/document";
-import { richText } from "@agenteschat/live/rich";
+import { type ArtifactContent, type ArtifactLiveContent, isLiveFileKind } from "@zemagent/client";
+import { type CanvasPreview, type NoteColor, strokePath } from "@zemagent/live/canvas";
+import { blockText, type DocBlock, type DocumentPreview, markdownToBlocks } from "@zemagent/live/document";
+import { richText } from "@zemagent/live/rich";
 import {
   type ElementView,
   SLIDE_H,
@@ -12,8 +12,8 @@ import {
   type ThemeId,
   textLook,
   themeOf,
-} from "@agenteschat/live/slides";
-import type { SheetPreview } from "@agenteschat/live/spreadsheet";
+} from "@zemagent/live/slides";
+import type { SheetPreview } from "@zemagent/live/spreadsheet";
 import { Image } from "expo-image";
 import { memo } from "react";
 import { Text as RNText, StyleSheet, View } from "react-native";

@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   ApiError,
   keys,
@@ -7,11 +8,10 @@ import {
   useWikiTree,
   type WikiPage,
   type WikiPageSummary,
-} from "@agenteschat/client";
-import { type AudienceChoice, EVERYONE } from "@agenteschat/client/lib/who-sees";
-import { prefixLines, wikiQuery, wrapSelection } from "@agenteschat/client/lib/wiki";
-import { diffLines } from "@agenteschat/ui/diff";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { type AudienceChoice, EVERYONE } from "@zemagent/client/lib/who-sees";
+import { prefixLines, wikiQuery, wrapSelection } from "@zemagent/client/lib/wiki";
+import { diffLines } from "@zemagent/ui/diff";
 import { usePreventRemove } from "expo-router";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

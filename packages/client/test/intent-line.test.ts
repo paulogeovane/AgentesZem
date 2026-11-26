@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { ptBR } from "@agenteschat/i18n";
+import { ptBR } from "@zemagent/i18n";
 import i18next from "i18next";
 import { applyChannelEvent, emptyStreams } from "../src/index";
 import { barStep } from "../src/lib/work";

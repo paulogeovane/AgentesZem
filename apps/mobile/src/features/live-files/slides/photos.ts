@@ -1,4 +1,4 @@
-import { type LiveAsset, useUploadAsset } from "@agenteschat/client";
+import { type LiveAsset, useUploadAsset } from "@zemagent/client";
 import * as ImagePicker from "expo-image-picker";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";

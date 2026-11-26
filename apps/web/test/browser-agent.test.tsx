@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { AgentBrowserSettings, BrowserHandoff } from "@agenteschat/client";
-import { isBlankPage, openRefusalKey } from "@agenteschat/client/lib/sites";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { AgentBrowserSettings, BrowserHandoff } from "@zemagent/client";
+import { isBlankPage, openRefusalKey } from "@zemagent/client/lib/sites";
 import { agentSearch } from "@/lib/agent-edit";
 import { STORAGE_KEYS } from "@/lib/storage";
 import { ADA_ID, createFakeApi, fakeBrowserOf, fakeMachinesOf, ORG_ID, seedState } from "./fake-api";

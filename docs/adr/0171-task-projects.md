@@ -389,7 +389,7 @@ It now follows the same model. Nothing changes on the server and there is no mig
   the choices are the project category's channels I'm in, my channels with no category, and the current channel.
 - **Configurações › Agentes.** Every agent of the workspace, the right hand first. A tap opens its profile; a long
   press opens its DM.
-- **Shared code.** The pure rules the web kept in its components moved to `@agenteschat/client/lib/projects` (order,
+- **Shared code.** The pure rules the web kept in its components moved to `@zemagent/client/lib/projects` (order,
   the project of a channel, the shown project, unread per project, a team, items of a project, a free colour, the main
   channel's and a task channel's choices, and the create/update change). The web now imports them. A project's icon on
   the phone is the same grid (`projectIconRuns`) in the same tones (`projectIconTones`, now exported by

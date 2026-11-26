@@ -1,6 +1,6 @@
-import { useCodeFile } from "@agenteschat/client";
-import { codeLangOfPath, highlightCode } from "@agenteschat/client/lib/code";
-import { formatBytes } from "@agenteschat/client/lib/files";
+import { useCodeFile } from "@zemagent/client";
+import { codeLangOfPath, highlightCode } from "@zemagent/client/lib/code";
+import { formatBytes } from "@zemagent/client/lib/files";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";

@@ -1,11 +1,11 @@
-# documentation: https://agentes.chat
+# documentation: https://zemagent.invalid
 # slogan: Open-source, self-hosted Slack alternative where your team and AI agents work together.
 # category: communication
 # tags: chat,ai-agents,slack-alternative,self-hosted,llm,mcp
 # logo: svgs/agenteschat.svg
 # port: 3000
 #
-# agentes.chat on Coolify: the app and Postgres with pgvector, and nothing else.
+# ZemAgent on Coolify: the app and Postgres with pgvector, and nothing else.
 #
 # The metadata above is what a Coolify one-click template needs, so this file can be copied
 # into coollabsio/coolify as templates/compose/agenteschat.yaml (SELF_HOSTING.md and the

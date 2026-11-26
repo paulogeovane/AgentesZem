@@ -1,4 +1,5 @@
-import { type ImportItemResult, keys, type MigrationBundle } from "@agenteschat/client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { type ImportItemResult, keys, type MigrationBundle } from "@zemagent/client";
 import {
   Alert,
   Button,
@@ -11,8 +12,7 @@ import {
   Spinner,
   SwapLabel,
   Textarea,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { failedOffline } from "@/chat/offline";

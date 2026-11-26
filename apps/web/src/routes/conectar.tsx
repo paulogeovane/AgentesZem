@@ -1,5 +1,5 @@
-import { normalizeUserCode } from "@agenteschat/client/lib/machines";
 import { createFileRoute } from "@tanstack/react-router";
+import { normalizeUserCode } from "@zemagent/client/lib/machines";
 import { requireUser } from "@/app/guards";
 import { ConnectPage } from "@/pages/ConnectPage";
 

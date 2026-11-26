@@ -1,4 +1,4 @@
-import type { AgentColorName } from "@agenteschat/ui/agent/engine";
+import type { AgentColorName } from "@zemagent/ui/agent/engine";
 import { useMemo } from "react";
 import { View } from "react-native";
 import Animated, { type CSSKeyframesRule, css } from "react-native-reanimated";

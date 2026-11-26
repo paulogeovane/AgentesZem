@@ -1,5 +1,5 @@
-import type { ErrorReporter, PubSub, SearchIndexResolver } from "@agenteschat/adapters";
-import { and, type Database, desc, eq, gte, inArray, isNull, lt, schema, sql } from "@agenteschat/db";
+import type { ErrorReporter, PubSub, SearchIndexResolver } from "@zemagent/adapters";
+import { and, type Database, desc, eq, gte, inArray, isNull, lt, schema, sql } from "@zemagent/db";
 import { isConfidential } from "../confidential";
 import { cutText, cutTextEnd } from "../format";
 import type { ModelGateway } from "../gateway";

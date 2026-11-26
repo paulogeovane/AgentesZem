@@ -1,7 +1,7 @@
-import { type ArtifactDetail, type LivePresent, type LiveRoom, useLivePeers } from "@agenteschat/client";
-import { LOCAL } from "@agenteschat/live";
-import type { Peer } from "@agenteschat/live/awareness";
-import { richText } from "@agenteschat/live/rich";
+import { type ArtifactDetail, type LivePresent, type LiveRoom, useLivePeers } from "@zemagent/client";
+import { LOCAL } from "@zemagent/live";
+import type { Peer } from "@zemagent/live/awareness";
+import { richText } from "@zemagent/live/rich";
 import {
   addElement,
   arrange,
@@ -18,7 +18,7 @@ import {
   slideNotes,
   type ThemeId,
   updateElement,
-} from "@agenteschat/live/slides";
+} from "@zemagent/live/slides";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, useWindowDimensions, View } from "react-native";

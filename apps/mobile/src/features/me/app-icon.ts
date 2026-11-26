@@ -1,5 +1,5 @@
-import { type AppIconId, type MadeIconPose, type MadeIconSky, PHONE_APP_ICON } from "@agenteschat/client/lib/app-icons";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { type AppIconId, type MadeIconPose, type MadeIconSky, PHONE_APP_ICON } from "@zemagent/client/lib/app-icons";
 import { requireOptionalNativeModule } from "expo";
 import { Platform } from "react-native";
 import { iconOfNativeName, nativeIconName, type PhoneIcon, phoneIcons } from "./app-icon-names";

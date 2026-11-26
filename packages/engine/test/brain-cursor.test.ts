@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { CURSOR_PROTOCOL } from "@agenteschat/adapters";
-import { loginPerAgent } from "@agenteschat/providers/plans";
+import { CURSOR_PROTOCOL } from "@zemagent/adapters";
+import { loginPerAgent } from "@zemagent/providers/plans";
 import {
   brainModelOptions,
   brainOptions,

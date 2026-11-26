@@ -1,9 +1,10 @@
-import type { IssueProject, ThreadActor, ThreadInfo } from "@agenteschat/client";
-import { useChannels, useMissionList, useThreadList } from "@agenteschat/client";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { previewBody } from "@agenteschat/client/lib/message-body";
-import { can } from "@agenteschat/client/lib/permissions";
-import { threadStatus, threadTitle } from "@agenteschat/client/lib/threads";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { IssueProject, ThreadActor, ThreadInfo } from "@zemagent/client";
+import { useChannels, useMissionList, useThreadList } from "@zemagent/client";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { previewBody } from "@zemagent/client/lib/message-body";
+import { can } from "@zemagent/client/lib/permissions";
+import { threadStatus, threadTitle } from "@zemagent/client/lib/threads";
 import {
   AvatarStack,
   Button,
@@ -22,8 +23,7 @@ import {
   SearchField,
   Segmented,
   Toolbar,
-} from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar } from "@/components/AgentAvatar";

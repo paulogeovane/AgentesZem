@@ -1,7 +1,7 @@
-import { createTurnstileCheck, type HumanAction, type HumanCheck, type HumanCheckRefusal } from "@agenteschat/adapters";
-import { type Config, ConfigError } from "@agenteschat/config";
-import type { Database } from "@agenteschat/db";
-import { hostLook } from "@agenteschat/engine";
+import { createTurnstileCheck, type HumanAction, type HumanCheck, type HumanCheckRefusal } from "@zemagent/adapters";
+import { type Config, ConfigError } from "@zemagent/config";
+import type { Database } from "@zemagent/db";
+import { hostLook } from "@zemagent/engine";
 import type { Logger } from "../logger";
 import { requestIp, requestLimitIp } from "./client-ip";
 import { HUMAN_PASS_PREFIX, type HumanPasses } from "./human-pass";
@@ -10,7 +10,7 @@ import { HUMAN_PASS_PREFIX, type HumanPasses } from "./human-pass";
 export const HUMAN_CHECK_HEADER = "x-captcha-response";
 
 /**
- * agentes.chat Cloud's bot check (ADR 0075), only with both keys: without them nothing reaches Cloudflare. Tokens
+ * ZemAgent Cloud's bot check (ADR 0075), only with both keys: without them nothing reaches Cloudflare. Tokens
  * count when made on `PUBLIC_URL`'s host, and for the waiting lists also on `LANDING_URL`'s.
  */
 export function createHumanCheck(

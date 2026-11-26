@@ -1,4 +1,4 @@
-import { formatTimeLeft } from "@agenteschat/client/lib/actions";
+import { formatTimeLeft } from "@zemagent/client/lib/actions";
 import { usePreventRemove } from "expo-router";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

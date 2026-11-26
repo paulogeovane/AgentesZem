@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, setSystemTime, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { ActiveRun, ApiClient, LiveRun } from "@agenteschat/client";
+import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { ActiveRun, ApiClient, LiveRun } from "@zemagent/client";
 import {
   ApiError,
   applyChannelEvent,
@@ -12,9 +13,8 @@ import {
   QUIET_AFTER_MS,
   reconcileRuns,
   steerStore,
-} from "@agenteschat/client";
-import { elapsedParts } from "@agenteschat/client/lib/activity";
-import { act, cleanup, fireEvent, within } from "@testing-library/react";
+} from "@zemagent/client";
+import { elapsedParts } from "@zemagent/client/lib/activity";
 import { blockRowByRun, nextSlots, rowShows, SLOT_HOLD_MS, sameSlots, waitingLast } from "@/chat/run-slots";
 import { createStreamsStore, reconcileChannelRuns } from "@/realtime/context";
 import { ADA_ID, ATLAS_ID, createFakeApi, ENG_ID, ORG_ID, seedState } from "./fake-api";

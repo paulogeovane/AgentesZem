@@ -1,15 +1,9 @@
-import type { StorageConfig, StorageTestResult } from "@agenteschat/client";
-import {
-  useSaveStorage,
-  useStartMigration,
-  useStorage,
-  useStorageMigration,
-  useTestStorage,
-} from "@agenteschat/client";
-import { settingsFrozen } from "@agenteschat/client/lib/deletion";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { can } from "@agenteschat/client/lib/permissions";
-import { storageUsageLine } from "@agenteschat/client/lib/storage";
+import type { StorageConfig, StorageTestResult } from "@zemagent/client";
+import { useSaveStorage, useStartMigration, useStorage, useStorageMigration, useTestStorage } from "@zemagent/client";
+import { settingsFrozen } from "@zemagent/client/lib/deletion";
+import { errorText } from "@zemagent/client/lib/errors";
+import { can } from "@zemagent/client/lib/permissions";
+import { storageUsageLine } from "@zemagent/client/lib/storage";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput, View } from "react-native";

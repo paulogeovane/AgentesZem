@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { Agent, InvitationWithStatus, InviteLink, OrgRole } from "@agenteschat/client";
-import { ApiError, NetworkError } from "@agenteschat/client";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { Agent, InvitationWithStatus, InviteLink, OrgRole } from "@zemagent/client";
+import { ApiError, NetworkError } from "@zemagent/client";
 import { createI18n } from "@/i18n";
 import { undoWindow } from "@/pages/InvitesPage";
 import {

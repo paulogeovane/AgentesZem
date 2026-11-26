@@ -1,12 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { AgentBrain, Credential, MachineAccount, PlanUsage } from "@agenteschat/client";
-import { newAgentStart } from "@agenteschat/client/lib/agent-setup";
-import { accountTitle, ownSignInTitle } from "@agenteschat/client/lib/ai-accounts";
-import { setupPlanQuestion } from "@agenteschat/client/lib/audience";
-import { CURSOR_KEY_PLAN, geminiPersonal, planOf, planReplies, signInKey } from "@agenteschat/client/lib/plans";
-import { markOf } from "@agenteschat/ui/brand/marks";
+import type { AgentBrain, Credential, MachineAccount, PlanUsage } from "@zemagent/client";
+import { newAgentStart } from "@zemagent/client/lib/agent-setup";
+import { accountTitle, ownSignInTitle } from "@zemagent/client/lib/ai-accounts";
+import { setupPlanQuestion } from "@zemagent/client/lib/audience";
+import { CURSOR_KEY_PLAN, geminiPersonal, planOf, planReplies, signInKey } from "@zemagent/client/lib/plans";
+import { markOf } from "@zemagent/ui/brand/marks";
 import type { TFunction } from "i18next";
 import {
   accountInput,

@@ -1,3 +1,4 @@
+import { Canvas, Path, Rect, Skia } from "@shopify/react-native-skia";
 import type {
   BarsWidgetSpec,
   GoalWidgetSpec,
@@ -10,10 +11,10 @@ import type {
   WidgetSpec,
   WidgetStatus,
   WidgetWait,
-} from "@agenteschat/client";
-import { widgetCardStatus } from "@agenteschat/client";
-import type { ChartSpec } from "@agenteschat/client/lib/chart";
-import type { AgentColorName } from "@agenteschat/ui/agent/engine";
+} from "@zemagent/client";
+import { widgetCardStatus } from "@zemagent/client";
+import type { ChartSpec } from "@zemagent/client/lib/chart";
+import type { AgentColorName } from "@zemagent/ui/agent/engine";
 import {
   areaCells,
   CHART_CELL,
@@ -22,8 +23,7 @@ import {
   chartInk,
   lineTops,
   smoothPath,
-} from "@agenteschat/ui/sky/chart";
-import { Canvas, Path, Rect, Skia } from "@shopify/react-native-skia";
+} from "@zemagent/ui/sky/chart";
 import { type ComponentRef, memo, type ReactNode, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type LayoutChangeEvent, StyleSheet, View } from "react-native";

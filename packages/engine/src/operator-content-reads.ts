@@ -1,5 +1,5 @@
-import { maskSecretFields } from "@agenteschat/adapters";
-import { and, asc, type Database, eq, gt, inArray, isNull, type SQL, schema, sql } from "@agenteschat/db";
+import { maskSecretFields } from "@zemagent/adapters";
+import { and, asc, type Database, eq, gt, inArray, isNull, type SQL, schema, sql } from "@zemagent/db";
 import { z } from "zod";
 import { recordAudit } from "./audit";
 import { confidentialThreadSql } from "./confidential";

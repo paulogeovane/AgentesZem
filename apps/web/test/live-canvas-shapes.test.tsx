@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { addShape, canvasPreview, initLiveDoc, type ShapeView } from "@agenteschat/live";
 import { cleanup, render } from "@testing-library/react";
+import { addShape, canvasPreview, initLiveDoc, type ShapeView } from "@zemagent/live";
 import * as Y from "yjs";
 import { CanvasMini } from "@/components/live/canvas";
 import { isInk, strokeStyle } from "@/components/live/canvas/palette";

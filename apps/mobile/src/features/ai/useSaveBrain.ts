@@ -1,6 +1,6 @@
-import type { AgentBrain, AgentBrainInput, BrainScope } from "@agenteschat/client";
-import { keys, useApi } from "@agenteschat/client";
 import { useQueryClient } from "@tanstack/react-query";
+import type { AgentBrain, AgentBrainInput, BrainScope } from "@zemagent/client";
+import { keys, useApi } from "@zemagent/client";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";

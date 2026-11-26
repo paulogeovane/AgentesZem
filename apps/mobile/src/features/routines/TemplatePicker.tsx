@@ -1,11 +1,11 @@
-import { useCatalog, useConnections, useCustomServers } from "@agenteschat/client";
-import { connectedItems } from "@agenteschat/client/lib/connected";
+import { useCatalog, useConnections, useCustomServers } from "@zemagent/client";
+import { connectedItems } from "@zemagent/client/lib/connected";
 import {
   noAppWorks,
   type RoutineTemplateArea,
   type RoutineTemplateOption,
   routineTemplateOptions,
-} from "@agenteschat/client/lib/routine-templates";
+} from "@zemagent/client/lib/routine-templates";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

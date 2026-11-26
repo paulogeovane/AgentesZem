@@ -17,7 +17,7 @@ export const ARTIFACT_KINDS: ArtifactKind[] = [
   "file",
 ];
 
-/** Each kind's design system icon (names from `@agenteschat/ui`'s `IconName`). */
+/** Each kind's design system icon (names from `@zemagent/ui`'s `IconName`). */
 export const KIND_ICON = {
   document: "document",
   table: "table",

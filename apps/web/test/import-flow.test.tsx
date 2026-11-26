@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { domWindow, setupDom } from "@agenteschat/ui/testing/dom";
+import { domWindow, setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, relative } from "node:path";
-import type { ApiClient, ImportFileInput, ImportInput, ImportItemResult, ImportPlan } from "@agenteschat/client";
-import { ApiError } from "@agenteschat/client";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { ApiClient, ImportFileInput, ImportInput, ImportItemResult, ImportPlan } from "@zemagent/client";
+import { ApiError } from "@zemagent/client";
 import { fileSaver } from "@/components/artifacts/fileSaver";
 import { ImportFlow, useImportFlow } from "@/components/ImportFlow";
 import { EXPORT_PROMPT } from "@/lib/import";
@@ -195,7 +195,7 @@ describe("Configurações → Importar e exportar", () => {
     // Whoever shares the file needs to know what never goes in it: one line. The full list is on the help page.
     expect(card.querySelector(".imp-note")?.textContent).toBe("Nunca leva chaves, senhas, logins nem conversas.");
     const whatsIn = within(card).getByRole("link", { name: "O que vai no arquivo" });
-    expect(whatsIn.getAttribute("href")).toBe("https://agentes.chat/pt/docs/import#export");
+    expect(whatsIn.getAttribute("href")).toBe("https://zemagent.invalid/pt/docs/import#export");
     expect(whatsIn.className).toBe("ac-link ac-link--muted");
     expect([whatsIn.getAttribute("target"), whatsIn.getAttribute("rel")]).toEqual(["_blank", "noopener noreferrer"]);
     await click(within(card).getByRole("button", { name: "Baixar o arquivo" }));
@@ -233,7 +233,7 @@ describe("Configurações → Importar e exportar", () => {
         ["Hermes Agent", "/brands/hermes.svg"],
         ["OpenClaw", "/brands/openclaw.svg"],
         ["Paperclip", "/brands/paperclip.svg"],
-        ["agentes.chat", "/favicon.svg"],
+        ["ZemAgent", "/favicon.svg"],
         // It names many apps: no one maker's logo fits.
         ["Outro app", null],
       ]);
@@ -249,7 +249,7 @@ describe("Configurações → Importar e exportar", () => {
         ["Hermes Agent", "/brands/hermes-dark.svg"],
         ["OpenClaw", "/brands/openclaw.svg"],
         ["Paperclip", "/brands/paperclip-dark.svg"],
-        ["agentes.chat", "/favicon.svg"],
+        ["ZemAgent", "/favicon.svg"],
         ["Outro app", null],
       ]);
     } finally {
@@ -300,7 +300,7 @@ describe("Configurações → Importar e exportar", () => {
     expect(steps()).toEqual([
       "Na conversa com o seu bot, mande:",
       "Clique em Add it e depois em Authorize.",
-      "Entre com sua conta do agentes.chat na página que abrir e escolha Criar e editar agentes, rotinas e skills.",
+      "Entre com sua conta do ZemAgent na página que abrir e escolha Criar e editar agentes, rotinas e skills.",
       "Na conversa, digite @ e escolha agentes.",
       "Cole este pedido no app:",
     ]);
@@ -308,7 +308,7 @@ describe("Configurações → Importar e exportar", () => {
     expect([...sheet.querySelectorAll(".machine-command__code")].map((c) => c.textContent)).toEqual([
       `Add a custom MCP server called agentes at ${SERVER_URL}`,
     ]);
-    const prompt = `Use o servidor MCP do agentes.chat que você acabou de conectar (${SERVER_URL}) para trazer o que você tem para o agentes.chat. Primeiro chame import_summary para ver o que já existe lá e não duplicar nada. Depois, para cada agente, instrução, skill e rotina que você tem, crie o equivalente com create_agent, create_skill e create_routine, e guarde o que cada agente deve lembrar com add_memory.`;
+    const prompt = `Use o servidor MCP do ZemAgent que você acabou de conectar (${SERVER_URL}) para trazer o que você tem para o ZemAgent. Primeiro chame import_summary para ver o que já existe lá e não duplicar nada. Depois, para cada agente, instrução, skill e rotina que você tem, crie o equivalente com create_agent, create_skill e create_routine, e guarde o que cada agente deve lembrar com add_memory.`;
     expect((within(sheet).getByLabelText("Pedido para o seu app de IA") as HTMLTextAreaElement).value).toBe(prompt);
     await click(within(sheet).getByRole("button", { name: "Copiar o pedido" }), 2);
     expect(writes).toEqual([prompt]);
@@ -357,7 +357,7 @@ describe("Configurações → Importar e exportar", () => {
     expect(within(sheet).getByText(SERVER_URL)).toBeTruthy();
     expect(sheet.textContent).toContain("Não dá para adicionar pelo app do celular.");
     expect(sheet.textContent).toContain(
-      "Entre com sua conta do agentes.chat na página que abrir e escolha Criar e editar agentes, rotinas e skills.",
+      "Entre com sua conta do ZemAgent na página que abrir e escolha Criar e editar agentes, rotinas e skills.",
     );
   });
 
@@ -523,11 +523,11 @@ describe("Configurações → Importar e exportar", () => {
     }
   });
 
-  test("agentes.chat: where its file is, and with one other workspace on this server, a link to it", async () => {
+  test("ZemAgent: where its file is, and with one other workspace on this server, a link to it", async () => {
     const state = seedState();
     state.me?.organizations.push({ id: "org-north", name: "Estúdio Norte", role: "owner", showActivity: true });
     await go(state);
-    await click(button(/^agentes\.chat$/), 4);
+    await click(button(/^ZemAgent$/), 4);
     const sheet = sheetOf("Trazer de outro workspace");
     expect([...sheet.querySelectorAll(".imp-do .ac-mediarow__head")].map((b) => b.textContent)).toEqual([
       "Baixe o arquivo do outro workspace",
@@ -791,7 +791,7 @@ describe("Configurações → Importar e exportar", () => {
     expect((within(other).getByLabelText("Pedido de exportação") as HTMLTextAreaElement).value).toBe(EXPORT_PROMPT);
     // Where each app puts its file is on the help page, one link under the request.
     const where = within(other).getByRole("link", { name: "Onde cada app entrega" });
-    expect(where.getAttribute("href")).toBe("https://agentes.chat/pt/docs/import#other-apps");
+    expect(where.getAttribute("href")).toBe("https://zemagent.invalid/pt/docs/import#other-apps");
     expect(where.className).toBe("ac-link ac-link--muted");
     // What it gives back: a file to drop, or its answer to paste.
     expect(other.querySelector(".imp-drop")).toBeTruthy();
@@ -1138,7 +1138,7 @@ describe("Configurações → Importar e exportar", () => {
       await click(within(sheetOf("Trazer o time do OpenBot")).getByRole("button", { name: /^Com um comando/ }), 4);
       const sheet = sheetOf("Com um comando");
       const request = field(sheet, "Pedido para o assistente de código").value;
-      expect(request).toContain("Move my OpenBot agents to agentes.chat.");
+      expect(request).toContain("Move my OpenBot agents to ZemAgent.");
       expect(request).toContain("Ask me where to save the export file.");
       expect(request).toContain('/migrate.sh | sh -s -- --from openbot --out "<folder>" --json');
       expect(request).toContain("agentes-chat-import-openbot.zip");

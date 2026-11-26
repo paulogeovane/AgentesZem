@@ -1,4 +1,4 @@
-import { and, desc, type Executor, eq, inArray, isNull, schema } from "@agenteschat/db";
+import { and, desc, type Executor, eq, inArray, isNull, schema } from "@zemagent/db";
 
 const { issues, artifacts, messages, users, agents, confidentialThreads } = schema;
 

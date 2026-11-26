@@ -1,7 +1,7 @@
-import type { ImageFailure } from "@agenteschat/client";
-import { useArtifact } from "@agenteschat/client";
-import { arrowHeadPoints, type Point, routeArrow, type ShapeView, strokePath } from "@agenteschat/live/canvas";
-import { Button, Icon, PixelSpinner, Tip } from "@agenteschat/ui";
+import type { ImageFailure } from "@zemagent/client";
+import { useArtifact } from "@zemagent/client";
+import { arrowHeadPoints, type Point, routeArrow, type ShapeView, strokePath } from "@zemagent/live/canvas";
+import { Button, Icon, PixelSpinner, Tip } from "@zemagent/ui";
 import { type CSSProperties, memo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar, PersonAvatar } from "@/components/AgentAvatar";

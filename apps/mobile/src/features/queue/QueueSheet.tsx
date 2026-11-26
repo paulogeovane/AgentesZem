@@ -7,7 +7,7 @@ import {
   useDms,
   useMachineQueue,
   useMachines,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   durationText,
   nthText,
@@ -22,9 +22,9 @@ import {
   queueStatusText,
   queueView,
   queueWhereText,
-} from "@agenteschat/client/lib/computer-queue";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { devicePlanName } from "@agenteschat/client/lib/no-ai";
+} from "@zemagent/client/lib/computer-queue";
+import { errorText } from "@zemagent/client/lib/errors";
+import { devicePlanName } from "@zemagent/client/lib/no-ai";
 import { type ReactNode, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";

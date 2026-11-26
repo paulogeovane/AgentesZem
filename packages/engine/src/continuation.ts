@@ -1,6 +1,6 @@
-import { PERMISSION_TOOL, type PubSub } from "@agenteschat/adapters";
-import { and, type Database, eq, inArray, schema, sql } from "@agenteschat/db";
-import type { ModelMessage } from "@agenteschat/providers";
+import { PERMISSION_TOOL, type PubSub } from "@zemagent/adapters";
+import { and, type Database, eq, inArray, schema, sql } from "@zemagent/db";
+import type { ModelMessage } from "@zemagent/providers";
 import { type Agent, getAgentCached } from "./agents";
 import { answersOthers, audienceOf } from "./audience";
 import { accountablePerson, runAuthority } from "./authority";

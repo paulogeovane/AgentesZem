@@ -1,9 +1,9 @@
-import type { LiveKind } from "@agenteschat/client";
-import { useCreateLiveFile } from "@agenteschat/client";
-import { KIND_ICON } from "@agenteschat/client/lib/artifacts";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { Button, Menu, MenuItem, MenuSeparator } from "@agenteschat/ui";
 import { useNavigate } from "@tanstack/react-router";
+import type { LiveKind } from "@zemagent/client";
+import { useCreateLiveFile } from "@zemagent/client";
+import { KIND_ICON } from "@zemagent/client/lib/artifacts";
+import { errorText } from "@zemagent/client/lib/errors";
+import { Button, Menu, MenuItem, MenuSeparator } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { useToast } from "@/lib/toast";

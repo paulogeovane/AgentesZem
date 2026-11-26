@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { AgentGroup, Machine, Member, Message, OrgRole, TeamAgent } from "@agenteschat/client";
+import type { AgentGroup, Machine, Member, Message, OrgRole, TeamAgent } from "@zemagent/client";
 import type { TFunction } from "i18next";
 import { canEditMemories } from "../../src/features/agents/logic";
 import { mayStopRun } from "../../src/features/chat/logic";

@@ -1,6 +1,6 @@
-import { type ProblemReportPlace, useProblemReportPreview, useSendProblemReport } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { problemReportCopy, problemReportError, replyAddressOk } from "@agenteschat/client/lib/problem-report";
+import { type ProblemReportPlace, useProblemReportPreview, useSendProblemReport } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { problemReportCopy, problemReportError, replyAddressOk } from "@zemagent/client/lib/problem-report";
 import * as Clipboard from "expo-clipboard";
 import Constants from "expo-constants";
 import { useState } from "react";
@@ -24,7 +24,7 @@ export interface ReportProblemProps {
 
 /**
  * The phone's "Send a report" sheet: the same as the web's dialog. What's sent is shown in full (behind "See
- * everything that's sent") before the person sends it to the agentes.chat team, or copies it.
+ * everything that's sent") before the person sends it to the ZemAgent team, or copies it.
  */
 export function ReportProblemSheet({ onClose, ...props }: ReportProblemProps & { onClose: () => void }) {
   const { t, i18n } = useTranslation();

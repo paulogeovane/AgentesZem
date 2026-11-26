@@ -1,3 +1,4 @@
+import { Link, useNavigate } from "@tanstack/react-router";
 import {
   useCatalog,
   useConnections,
@@ -5,13 +6,12 @@ import {
   useDatabases,
   useMailAccounts,
   useMailProviders,
-} from "@agenteschat/client";
-import { connectedIds, connectedItems, personalAllowed } from "@agenteschat/client/lib/connected";
-import { choiceOf } from "@agenteschat/client/lib/mail";
-import { ownerScopeOf } from "@agenteschat/client/lib/owner-split";
-import { can } from "@agenteschat/client/lib/permissions";
-import { Icon, SearchField } from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client";
+import { connectedIds, connectedItems, personalAllowed } from "@zemagent/client/lib/connected";
+import { choiceOf } from "@zemagent/client/lib/mail";
+import { ownerScopeOf } from "@zemagent/client/lib/owner-split";
+import { can } from "@zemagent/client/lib/permissions";
+import { Icon, SearchField } from "@zemagent/ui";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ConnectFlow, type FlowState } from "@/components/ConnectFlow";
@@ -67,7 +67,7 @@ export function ConnectorStorePage({ service }: { service?: string }) {
     connected: connectedIds(items),
     onPick: (def) => {
       // Connected already: a server by address takes another account, a catalog connector a new sign-in. GitHub
-      // through the agentes.chat app alone has no sign-in: it offers the app on another account, or an account.
+      // through the ZemAgent app alone has no sign-in: it offers the app on another account, or an account.
       const item = items.find((i) => i.def?.id === def.id);
       setFlow(
         item && !item.viaGithubApp

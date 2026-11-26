@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { typingTopic } from "@agenteschat/adapters";
-import { eq, schema, sql } from "@agenteschat/db";
-import { ProviderError, systemText, textOf } from "@agenteschat/providers";
+import { typingTopic } from "@zemagent/adapters";
+import { eq, schema, sql } from "@zemagent/db";
+import { ProviderError, systemText, textOf } from "@zemagent/providers";
 import {
   buildRunContext,
   createAgent,

@@ -1,5 +1,5 @@
-import type { BlobStore, ByteRange } from "@agenteschat/adapters";
-import { NotFoundError } from "@agenteschat/engine";
+import type { BlobStore, ByteRange } from "@zemagent/adapters";
+import { NotFoundError } from "@zemagent/engine";
 
 /**
  * Bytes served in parts (`Range: bytes=a-b`), so a player starts at once and jumps anywhere without fetching the whole

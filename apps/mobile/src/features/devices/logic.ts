@@ -6,10 +6,10 @@ import type {
   DevicesList,
   MachineTool,
   PhoneDevice,
-} from "@agenteschat/client";
-import { offlineCauseText } from "@agenteschat/client/lib/devices";
-import { clockAt, firstName, namesText } from "@agenteschat/client/lib/format";
-import { computerKind, toolWords } from "@agenteschat/client/lib/machines";
+} from "@zemagent/client";
+import { offlineCauseText } from "@zemagent/client/lib/devices";
+import { clockAt, firstName, namesText } from "@zemagent/client/lib/format";
+import { computerKind, toolWords } from "@zemagent/client/lib/machines";
 import type { TFunction } from "i18next";
 import type { ComputerState, PortraitKind } from "@/computer/cells";
 import type { IconName } from "@/ui";

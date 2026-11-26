@@ -1,4 +1,4 @@
-import { and, type Executor, eq, schema, sql } from "@agenteschat/db";
+import { and, type Executor, eq, schema, sql } from "@zemagent/db";
 import { ValidationError } from "./errors";
 
 const { organizationMembers } = schema;

@@ -1,7 +1,3 @@
-import type { ApiClient, SocketFactory } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { shownWhole } from "@agenteschat/client/lib/message-length";
-import { domWindow } from "@agenteschat/ui/testing/dom";
 import {
   createMemoryHistory,
   createRootRouteWithContext,
@@ -11,6 +7,10 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { act, fireEvent, render, waitFor, within } from "@testing-library/react";
+import type { ApiClient, SocketFactory } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { shownWhole } from "@zemagent/client/lib/message-length";
+import { domWindow } from "@zemagent/ui/testing/dom";
 import { type ReactNode, StrictMode } from "react";
 import { AppProviders, type AppServices } from "@/app/providers";
 import { createQueryClient } from "@/app/query-client";

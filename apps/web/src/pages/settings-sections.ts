@@ -1,10 +1,10 @@
-import type { AuthConfig, OrgSummary } from "@agenteschat/client";
-import { selfHosted, showsAbout } from "@agenteschat/client/lib/about";
-import { can } from "@agenteschat/client/lib/permissions";
-import { personalSettingsShort } from "@agenteschat/client/lib/personal-view";
-import { settingsEntry, teamSettings } from "@agenteschat/client/lib/settings-nav";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import type { IconName } from "@agenteschat/ui";
+import type { AuthConfig, OrgSummary } from "@zemagent/client";
+import { selfHosted, showsAbout } from "@zemagent/client/lib/about";
+import { can } from "@zemagent/client/lib/permissions";
+import { personalSettingsShort } from "@zemagent/client/lib/personal-view";
+import { settingsEntry, teamSettings } from "@zemagent/client/lib/settings-nav";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import type { IconName } from "@zemagent/ui";
 
 // Apart from the settings page so the shell (⌘K, the sidebar) and the settings routes' guards can read
 // the sections without loading the page itself.
@@ -58,7 +58,7 @@ export const SETTINGS_SECTIONS: {
   { id: "general", icon: "settings", allowed: (o) => can(o, "configure") },
   // GIFs and stickers in chat (ADR 0091): who configures the workspace.
   { id: "media", icon: "sticker", allowed: (o) => can(o, "configure") },
-  // Voice messages (ADR 0100): who configures the workspace, on a self-hosted server only. agentes.chat Cloud runs its
+  // Voice messages (ADR 0100): who configures the workspace, on a self-hosted server only. ZemAgent Cloud runs its
   // own speech engine, so the section has nothing to offer there (product decision).
   { id: "voice", icon: "mic", allowed: (o, server) => selfHosted(server) && can(o, "configure") },
   { id: "members", icon: "members", allowed: () => true },
@@ -88,7 +88,7 @@ export const SETTINGS_SECTIONS: {
   // What agents did and people changed: only for who may see it (it shows everyone's work).
   { id: "audit", icon: "shield", allowed: (o) => can(o, "view_audit") },
   // AGPL-3.0's legal notices and the license's required attribution: for everyone on a self-hosted server, never
-  // hidden there; none on agentes.chat Cloud (`showsAbout`).
+  // hidden there; none on ZemAgent Cloud (`showsAbout`).
   { id: "about", icon: "info", allowed: (_o, server) => showsAbout(server) },
 ];
 

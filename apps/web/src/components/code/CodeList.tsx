@@ -1,8 +1,8 @@
-import { type CodeSession, useCodeSessions } from "@agenteschat/client";
-import { subagentsNow } from "@agenteschat/client/lib/cli-tools";
-import { subagentsTail } from "@agenteschat/client/lib/work";
-import { cx, Icon } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
+import { type CodeSession, useCodeSessions } from "@zemagent/client";
+import { subagentsNow } from "@zemagent/client/lib/cli-tools";
+import { subagentsTail } from "@zemagent/client/lib/work";
+import { cx, Icon } from "@zemagent/ui";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar, AgentSpinner } from "@/components/AgentAvatar";

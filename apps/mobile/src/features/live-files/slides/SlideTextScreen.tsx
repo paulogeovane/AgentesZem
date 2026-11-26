@@ -1,8 +1,8 @@
-import { type LiveRoom, useArtifact } from "@agenteschat/client";
-import { LOCAL } from "@agenteschat/live";
-import { readShapeById, shapeTextFragment, updateShape } from "@agenteschat/live/canvas";
-import { editParagraphTexts, type RichDoc } from "@agenteschat/live/rich";
-import { deckTheme, elementTextFragment, readSlide, updateElement } from "@agenteschat/live/slides";
+import { type LiveRoom, useArtifact } from "@zemagent/client";
+import { LOCAL } from "@zemagent/live";
+import { readShapeById, shapeTextFragment, updateShape } from "@zemagent/live/canvas";
+import { editParagraphTexts, type RichDoc } from "@zemagent/live/rich";
+import { deckTheme, elementTextFragment, readSlide, updateElement } from "@zemagent/live/slides";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";

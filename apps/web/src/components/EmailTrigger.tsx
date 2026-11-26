@@ -1,10 +1,10 @@
-import type { MailAccount, MailFolder, Routine, RoutineEmailFilter } from "@agenteschat/client";
-import { useAgentMail, useMailAccounts, useMailFolders } from "@agenteschat/client";
-import { upperFirst } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { mailboxReader, triggerChoices } from "@agenteschat/client/lib/routines";
-import { Field, Icon, Input, Select } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import type { MailAccount, MailFolder, Routine, RoutineEmailFilter } from "@zemagent/client";
+import { useAgentMail, useMailAccounts, useMailFolders } from "@zemagent/client";
+import { upperFirst } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { mailboxReader, triggerChoices } from "@zemagent/client/lib/routines";
+import { Field, Icon, Input, Select } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";

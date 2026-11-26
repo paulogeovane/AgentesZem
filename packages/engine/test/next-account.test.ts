@@ -1,6 +1,6 @@
 import { afterEach, expect, setSystemTime, test } from "bun:test";
-import { MACHINE_PROTOCOL_VERSION } from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
+import { MACHINE_PROTOCOL_VERSION } from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
 import {
   answerQuestion,
   type Brain,
@@ -73,7 +73,7 @@ const statusOf = (id: string, online = true): MachineStatus => ({
 async function world(over: Partial<typeof schema.agents.$inferInsert> = {}, options: Parameters<typeof setup>[0] = {}) {
   f = await setup(options);
   const fx = f;
-  const deps = { db: fx.db, pubsub: fx.pubsub, publicUrl: "https://agentes.chat" };
+  const deps = { db: fx.db, pubsub: fx.pubsub, publicUrl: "https://zemagent.invalid" };
   const { machineId } = await pairMachine(deps, fx.owner.id, fx.org.id, {
     name: "MacBook",
     hostname: "mac",

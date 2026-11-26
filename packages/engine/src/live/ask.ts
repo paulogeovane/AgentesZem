@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, eq, isNull, schema } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, eq, isNull, schema } from "@zemagent/db";
 import { type ArtifactDeps, liveFileAccess } from "../artifacts";
 import { openDm } from "../dms";
 import { NotFoundError, ValidationError } from "../errors";

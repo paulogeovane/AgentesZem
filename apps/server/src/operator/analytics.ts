@@ -1,5 +1,6 @@
-import { ACCOUNT_KINDS, PLAN_WINDOW_KINDS, PROVIDER_FAILURE_CAUSES } from "@agenteschat/adapters";
-import { schema } from "@agenteschat/db";
+import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+import { ACCOUNT_KINDS, PLAN_WINDOW_KINDS, PROVIDER_FAILURE_CAUSES } from "@zemagent/adapters";
+import { schema } from "@zemagent/db";
 import {
   AI_ACCOUNT_STATUSES,
   AI_ACCOUNT_WINDOWS_MAX,
@@ -29,8 +30,7 @@ import {
   SHORT_ASK_CHARS,
   WORK_ANALYTICS_HOURLY_DAYS,
   WORK_ANALYTICS_MAX_DAYS,
-} from "@agenteschat/engine";
-import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { errorResponse } from "../http/errors";
 import { iso, json, OrgParams } from "../routes/app/context";
 import type { OperatorDeps } from "./app";

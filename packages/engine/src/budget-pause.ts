@@ -1,6 +1,6 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { type Database, eq, schema } from "@agenteschat/db";
-import { serverText } from "@agenteschat/i18n";
+import type { PubSub } from "@zemagent/adapters";
+import { type Database, eq, schema } from "@zemagent/db";
+import { serverText } from "@zemagent/i18n";
 import { agentManagerIds } from "./audience";
 import { runChain } from "./authority";
 import { budgetPausedGroup } from "./budget-paused-rows";

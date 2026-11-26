@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, spyOn, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { legalDocument } from "@agenteschat/i18n/legal";
 import { cleanup } from "@testing-library/react";
+import { legalDocument } from "@zemagent/i18n/legal";
 import { LegalPage } from "@/pages/LegalPage";
 import { createFakeApi, seedState } from "./fake-api";
 import { renderApp, renderPage, screen } from "./render";
@@ -16,28 +16,31 @@ afterEach(() => {
 
 const signedOut = () => createFakeApi(seedState({ me: null }));
 const OWN = { termsUrl: "https://example.com/terms", privacyUrl: "https://example.com/privacy" };
-/** A server that isn't agentes.chat's, with these legal links of its own. */
+/** A server that isn't ZemAgent's, with these legal links of its own. */
 const ownServer = (authConfig: Partial<typeof OWN> = {}) =>
   createFakeApi(seedState({ me: null, instance: { cloud: false, url: "https://chat.example.com" }, authConfig }));
-/** agentes.chat Cloud, with the legal links its servers set by default: on another address than this browser's. */
+/** ZemAgent Cloud, with the legal links its servers set by default: on another address than this browser's. */
 const cloud = () =>
   createFakeApi(
     seedState({
       me: null,
-      authConfig: { termsUrl: "https://app.agentes.chat/terms", privacyUrl: "https://app.agentes.chat/privacy" },
+      authConfig: {
+        termsUrl: "https://app.zemagent.invalid/terms",
+        privacyUrl: "https://app.zemagent.invalid/privacy",
+      },
     }),
   );
 
 test("the tab reads a legal page's title while it shows, and what it read before once it's left", async () => {
-  document.title = "agentes.chat";
+  document.title = "ZemAgent";
   await renderPage(<LegalPage kind="terms" />, { api: signedOut() });
-  expect(document.title).toBe(`${legalDocument("terms", "en").title} · agentes.chat`);
+  expect(document.title).toBe(`${legalDocument("terms", "en").title} · ZemAgent`);
   cleanup();
-  expect(document.title).toBe("agentes.chat");
+  expect(document.title).toBe("ZemAgent");
 });
 
 describe("the Terms and the Privacy Policy", () => {
-  test("agentes.chat Cloud's, where the server says it is the Cloud, whatever the browser's address", async () => {
+  test("ZemAgent Cloud's, where the server says it is the Cloud, whatever the browser's address", async () => {
     expect(window.location.origin).toBe("http://localhost:3000");
     const replace = spyOn(window.location, "replace").mockImplementation(() => {});
     try {

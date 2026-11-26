@@ -1,14 +1,14 @@
-import type { AiStatus, AppNotification, Dashboard } from "@agenteschat/client";
-import { cacheNotification, keys, useApi } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate, useRouter } from "@tanstack/react-router";
+import type { AiStatus, AppNotification, Dashboard } from "@zemagent/client";
+import { cacheNotification, keys, useApi } from "@zemagent/client";
 import {
   homeTarget,
   type OpenTarget,
   opensConnectAi,
   opensOnComputer,
   openTarget,
-} from "@agenteschat/client/lib/notifications";
-import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate, useRouter } from "@tanstack/react-router";
+} from "@zemagent/client/lib/notifications";
 import { useCallback, useContext, useEffect, useRef } from "react";
 import { requestBrowserCard } from "@/components/browser/open";
 import { useOpenComputer } from "@/components/computer/open";

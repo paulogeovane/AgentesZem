@@ -4,11 +4,11 @@ import {
   useChannels,
   useIssueProjectAction,
   useIssueProjects,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { PROJECT_COLORS, PROJECT_NAME_MAX } from "@agenteschat/client/lib/issue-projects";
-import { can } from "@agenteschat/client/lib/permissions";
-import { freeProjectColor, mainChannelChoices, projectChange } from "@agenteschat/client/lib/projects";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { PROJECT_COLORS, PROJECT_NAME_MAX } from "@zemagent/client/lib/issue-projects";
+import { can } from "@zemagent/client/lib/permissions";
+import { freeProjectColor, mainChannelChoices, projectChange } from "@zemagent/client/lib/projects";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";

@@ -1,6 +1,6 @@
-import { and, type Database, eq, inArray, schema } from "@agenteschat/db";
-import { type LiveOrigin, SYSTEM } from "@agenteschat/live";
-import type { PeerState } from "@agenteschat/live/awareness";
+import { and, type Database, eq, inArray, schema } from "@zemagent/db";
+import { type LiveOrigin, SYSTEM } from "@zemagent/live";
+import type { PeerState } from "@zemagent/live/awareness";
 import {
   blocksMarkdown,
   type DocBlock,
@@ -13,8 +13,8 @@ import {
   replaceBlocks,
   replaceText,
   rewriteDocument,
-} from "@agenteschat/live/document";
-import type { ToolImage } from "@agenteschat/providers";
+} from "@zemagent/live/document";
+import type { ToolImage } from "@zemagent/providers";
 import * as Y from "yjs";
 import { type ArtifactActor, requireLiveFile } from "../artifacts";
 import { ValidationError } from "../errors";

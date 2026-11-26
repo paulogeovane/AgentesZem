@@ -1,5 +1,5 @@
-import type { ConnectorDef } from "@agenteschat/client";
-import { brandLook } from "@agenteschat/client/lib/brand-look";
+import type { ConnectorDef } from "@zemagent/client";
+import { brandLook } from "@zemagent/client/lib/brand-look";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import { PressScale, SideScroll, Text, useTheme } from "@/ui";
 import { useSurface } from "../shared/parts";

@@ -1,4 +1,4 @@
-import type { OrgPlanUsage, PlanAccountUsage } from "@agenteschat/client";
+import type { OrgPlanUsage, PlanAccountUsage } from "@zemagent/client";
 import {
   useAiAccounts,
   useApi,
@@ -8,10 +8,10 @@ import {
   useUpdateSettings,
   useUsageReport,
   useWorkspaceUsesApi,
-} from "@agenteschat/client";
-import { composioUsageText, showsComposioUsage } from "@agenteschat/client/lib/composio";
-import { formatPercent, formatShortDate, formatTokensShort, formatUsd } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client";
+import { composioUsageText, showsComposioUsage } from "@zemagent/client/lib/composio";
+import { formatPercent, formatShortDate, formatTokensShort, formatUsd } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   accountName,
   accountOwner,
@@ -19,10 +19,10 @@ import {
   loginsText,
   planMeterText,
   servesText,
-} from "@agenteschat/client/lib/plan-usage";
-import { planName } from "@agenteschat/client/lib/plans";
-import { parseAmount } from "@agenteschat/client/lib/text";
-import { PLAN_ALMOST, PLAN_TONE, planLevel, planLine } from "@agenteschat/ui/plan-state";
+} from "@zemagent/client/lib/plan-usage";
+import { planName } from "@zemagent/client/lib/plans";
+import { parseAmount } from "@zemagent/client/lib/text";
+import { PLAN_ALMOST, PLAN_TONE, planLevel, planLine } from "@zemagent/ui/plan-state";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, Pressable, RefreshControl, StyleSheet, TextInput, View } from "react-native";

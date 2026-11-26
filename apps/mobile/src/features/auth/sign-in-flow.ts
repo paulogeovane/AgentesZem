@@ -1,4 +1,4 @@
-import type { SignInOptions } from "@agenteschat/client";
+import type { SignInOptions } from "@zemagent/client";
 import { useRef, useSyncExternalStore } from "react";
 
 /*

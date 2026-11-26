@@ -1,5 +1,5 @@
-import type { ChatStyle, ChatTextSize } from "@agenteschat/client/lib/chat-look";
-import { type AgentColor, Avatar, cx, Message, MessageLookContext, MessageText } from "@agenteschat/ui";
+import type { ChatStyle, ChatTextSize } from "@zemagent/client/lib/chat-look";
+import { type AgentColor, Avatar, cx, Message, MessageLookContext, MessageText } from "@zemagent/ui";
 import { type ReactNode, useContext } from "react";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useOrg } from "@/components/org-context";

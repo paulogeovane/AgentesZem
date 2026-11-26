@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { type Database, eq, rowsOf, schema, sql } from "@agenteschat/db";
-import { createTestDatabase } from "@agenteschat/db/testing";
+import { type Database, eq, rowsOf, schema, sql } from "@zemagent/db";
+import { createTestDatabase } from "@zemagent/db/testing";
 import { RUN_STATE_KEYS, runState } from "../src/run-state";
 
 let db: Database;

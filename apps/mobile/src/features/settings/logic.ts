@@ -11,17 +11,17 @@ import type {
   Skill,
   StorageConfig,
   StoragePlatform,
-} from "@agenteschat/client";
-import { type AccessResource, resourcesOf } from "@agenteschat/client/lib/access-levels";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { type NoComputer, noComputerChoice, type SetupView, setupPending } from "@agenteschat/client/lib/computer";
-import { clockAt, formatInt, formatPercent, relativeTime } from "@agenteschat/client/lib/format";
-import { folderName, hostDescKey, isPaused } from "@agenteschat/client/lib/machines";
-import { can } from "@agenteschat/client/lib/permissions";
-import { type ModeSwitchLine, personalSettingsHost, personalSettingsNav } from "@agenteschat/client/lib/personal-view";
-import { zoneDisplayName } from "@agenteschat/client/lib/routines";
-import { skillWaitingChip } from "@agenteschat/client/lib/skills";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { type AccessResource, resourcesOf } from "@zemagent/client/lib/access-levels";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { type NoComputer, noComputerChoice, type SetupView, setupPending } from "@zemagent/client/lib/computer";
+import { clockAt, formatInt, formatPercent, relativeTime } from "@zemagent/client/lib/format";
+import { folderName, hostDescKey, isPaused } from "@zemagent/client/lib/machines";
+import { can } from "@zemagent/client/lib/permissions";
+import { type ModeSwitchLine, personalSettingsHost, personalSettingsNav } from "@zemagent/client/lib/personal-view";
+import { zoneDisplayName } from "@zemagent/client/lib/routines";
+import { skillWaitingChip } from "@zemagent/client/lib/skills";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import type { TFunction } from "i18next";
 import type { IconName } from "@/ui";
 

@@ -1,7 +1,7 @@
-import type { Issue } from "@agenteschat/client";
-import { useIssue, useIssueAction } from "@agenteschat/client";
-import { canDeleteIssue, deleteIssueText } from "@agenteschat/client/lib/issues";
-import { Button, Dialog, DialogFooter } from "@agenteschat/ui";
+import type { Issue } from "@zemagent/client";
+import { useIssue, useIssueAction } from "@zemagent/client";
+import { canDeleteIssue, deleteIssueText } from "@zemagent/client/lib/issues";
+import { Button, Dialog, DialogFooter } from "@zemagent/ui";
 import { createContext, type ReactNode, useCallback, useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useActors } from "@/components/actors";

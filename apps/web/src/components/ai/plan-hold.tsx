@@ -1,9 +1,9 @@
-import { useAuthConfig, useComputerSetup } from "@agenteschat/client";
-import type { BillingHold } from "@agenteschat/client/lib/billing";
-import { computerEdition } from "@agenteschat/client/lib/computer";
-import { planHoldOf } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { SettingNote } from "@agenteschat/ui";
+import { useAuthConfig, useComputerSetup } from "@zemagent/client";
+import type { BillingHold } from "@zemagent/client/lib/billing";
+import { computerEdition } from "@zemagent/client/lib/computer";
+import { planHoldOf } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { SettingNote } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { BillingLinkButton } from "@/components/BillingLinkButton";
 import { useOrg } from "@/components/org-context";
@@ -18,7 +18,7 @@ export function usePlanHold() {
 }
 
 /**
- * A plan a workspace with no agentes.chat plan in force can't use, in place of its steps: why, and the way to that
+ * A plan a workspace with no ZemAgent plan in force can't use, in place of its steps: why, and the way to that
  * plan for whoever pays (anyone else reads who can). A hold stops the Model Gateway for keys too, so no key is offered
  * as a way around it.
  */

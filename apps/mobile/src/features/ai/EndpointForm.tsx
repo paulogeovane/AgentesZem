@@ -1,4 +1,5 @@
-import { type Credential, type EndpointCheck, keys, useApi } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { type Credential, type EndpointCheck, keys, useApi } from "@zemagent/client";
 import {
   CHECK_VIEW,
   CUSTOM_PROVIDER,
@@ -17,8 +18,7 @@ import {
   withListedModels,
   withoutModel,
   withTypedModel,
-} from "@agenteschat/client/lib/endpoints";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/endpoints";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput, View } from "react-native";

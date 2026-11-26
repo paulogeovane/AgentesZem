@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, spyOn, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { ApiError, type Issue, type IssueWork } from "@agenteschat/client";
-import { toYmd } from "@agenteschat/client/lib/format";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { ApiError, type Issue, type IssueWork } from "@zemagent/client";
+import { toYmd } from "@zemagent/client/lib/format";
 import { mondayOf } from "@/pages/CalendarPage";
 import { splitCriteria } from "@/pages/IssuesPage";
 import { pinClockInDescribe } from "./clock";

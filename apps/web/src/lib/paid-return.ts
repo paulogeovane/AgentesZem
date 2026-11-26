@@ -1,5 +1,5 @@
-import { isPaidReturn } from "@agenteschat/client/lib/billing";
 import { useSearch } from "@tanstack/react-router";
+import { isPaidReturn } from "@zemagent/client/lib/billing";
 import { useEffect } from "react";
 import { STORAGE_KEYS, sessionStore } from "@/lib/storage";
 

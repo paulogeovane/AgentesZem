@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { orgTopic } from "@agenteschat/adapters";
-import { and, eq, schema, sql } from "@agenteschat/db";
-import { type ModelRequest, ProviderError, systemText, textOf } from "@agenteschat/providers";
-import type { FakeReply } from "@agenteschat/providers/testing";
+import { orgTopic } from "@zemagent/adapters";
+import { and, eq, schema, sql } from "@zemagent/db";
+import { type ModelRequest, ProviderError, systemText, textOf } from "@zemagent/providers";
+import type { FakeReply } from "@zemagent/providers/testing";
 import {
   agentStatuses,
   askAgentToImplement,

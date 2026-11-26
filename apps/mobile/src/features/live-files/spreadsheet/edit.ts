@@ -1,4 +1,4 @@
-import { LOCAL } from "@agenteschat/live";
+import { LOCAL } from "@zemagent/live";
 import {
   colName,
   type FormulaProblem,
@@ -6,7 +6,7 @@ import {
   SheetError,
   type SheetLocale,
   setInput,
-} from "@agenteschat/live/spreadsheet";
+} from "@zemagent/live/spreadsheet";
 import type * as Y from "yjs";
 import type { GridBox } from "./grid-view";
 

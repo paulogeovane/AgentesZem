@@ -1,8 +1,8 @@
 import { mkdirSync, realpathSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { GROK_ACCOUNT_HOMES } from "@agenteschat/adapters/command-policy";
-import { type KnownLabel, scrubLogLine } from "@agenteschat/adapters/error-scrub";
+import { GROK_ACCOUNT_HOMES } from "@zemagent/adapters/command-policy";
+import { type KnownLabel, scrubLogLine } from "@zemagent/adapters/error-scrub";
 import {
   cgroupCounters,
   diskFigures,
@@ -11,7 +11,7 @@ import {
   machineSize,
   sampleLoad,
   TrafficWindow,
-} from "@agenteschat/adapters/host-stats";
+} from "@zemagent/adapters/host-stats";
 import {
   type AccountKind,
   type AgentScope,
@@ -35,8 +35,8 @@ import {
   type RunnerToolchains,
   type RunnerTools,
   TASK_LIMIT_BOUNDS,
-} from "@agenteschat/adapters/machine-protocol";
-import { redactCommon } from "@agenteschat/adapters/redact";
+} from "@zemagent/adapters/machine-protocol";
+import { redactCommon } from "@zemagent/adapters/redact";
 import {
   type ActivityEntry,
   type ActivitySaid,
@@ -48,7 +48,7 @@ import {
   type ControlJob,
   type ControlReplies,
   type ControlStatus,
-} from "@agenteschat/adapters/runner-control";
+} from "@zemagent/adapters/runner-control";
 import {
   AccessRequests,
   addFolder,
@@ -779,10 +779,7 @@ export class RunnerDaemon implements RequestObserver {
   async openBrowser(agent: AgentScope, installing: () => void): Promise<void> {
     const session = this.session;
     if (!session) {
-      throw new RunnerError(
-        "internal",
-        "This computer isn't connected to agentes.chat right now. Try again in a minute.",
-      );
+      throw new RunnerError("internal", "This computer isn't connected to ZemAgent right now. Try again in a minute.");
     }
     const { tools } = this.access();
     if (tools.browser !== true || tools.desktop !== true) {
@@ -2830,7 +2827,7 @@ export class RunnerDaemon implements RequestObserver {
       const byName = (typeof req.byName === "string" ? req.byName : "").slice(0, 80);
       this.emit({ kind: "access.allowed", tool, byName });
       this.opts.print?.(
-        `${byName || "Its owner"} turned on ${tool} from agentes.chat. To turn it off: agentes-runner tools disable ${tool}`,
+        `${byName || "Its owner"} turned on ${tool} from ZemAgent. To turn it off: agentes-runner tools disable ${tool}`,
       );
     }
     return { access: this.access() };

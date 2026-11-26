@@ -1,4 +1,4 @@
-import { type Executor, eq, schema } from "@agenteschat/db";
+import { type Executor, eq, schema } from "@zemagent/db";
 import { caches } from "./cache";
 import { enqueue } from "./outbox";
 

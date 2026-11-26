@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { createMemoryRateLimiter } from "@agenteschat/adapters";
-import { eq, schema, sql } from "@agenteschat/db";
+import { createMemoryRateLimiter } from "@zemagent/adapters";
+import { eq, schema, sql } from "@zemagent/db";
 import {
   acceptInvitation,
   approveJoinRequest,

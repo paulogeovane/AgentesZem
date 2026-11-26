@@ -1,5 +1,5 @@
-import { useMuteChannel } from "@agenteschat/client";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
+import { useMuteChannel } from "@zemagent/client";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl } from "react-native";

@@ -1,5 +1,5 @@
-import { fullResync, listenResumedTopic, type PubSub } from "@agenteschat/adapters";
-import { inTransaction } from "@agenteschat/db";
+import { fullResync, listenResumedTopic, type PubSub } from "@zemagent/adapters";
+import { inTransaction } from "@zemagent/db";
 
 /**
  * Per-process caches for data read on every run but rarely changed (agent

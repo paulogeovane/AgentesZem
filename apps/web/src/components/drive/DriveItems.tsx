@@ -1,10 +1,10 @@
-import type { Artifact, ArtifactKind } from "@agenteschat/client";
-import { isLiveFileKind } from "@agenteschat/client";
-import { KIND_ICON } from "@agenteschat/client/lib/artifacts";
-import type { DriveDrag } from "@agenteschat/client/lib/drive";
-import { fileIcon } from "@agenteschat/client/lib/files";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { Checkbox, cx, Icon, type IconName } from "@agenteschat/ui";
+import type { Artifact, ArtifactKind } from "@zemagent/client";
+import { isLiveFileKind } from "@zemagent/client";
+import { KIND_ICON } from "@zemagent/client/lib/artifacts";
+import type { DriveDrag } from "@zemagent/client/lib/drive";
+import { fileIcon } from "@zemagent/client/lib/files";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { Checkbox, cx, Icon, type IconName } from "@zemagent/ui";
 import type { MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar } from "@/components/AgentAvatar";

@@ -1,5 +1,5 @@
-import type { AgentAudience } from "@agenteschat/client";
-import type { Level, LevelState } from "@agenteschat/client/lib/access-levels";
+import type { AgentAudience } from "@zemagent/client";
+import type { Level, LevelState } from "@zemagent/client/lib/access-levels";
 import {
   type AgentSection,
   type AgentTab,
@@ -9,13 +9,13 @@ import {
   sameBrain,
   sameEditors,
   sameList,
-} from "@agenteschat/client/lib/agent-edit";
-import type { EditorsValue } from "@agenteschat/client/lib/audience";
-import { handleAfterRename } from "@agenteschat/client/lib/new-agent";
-import { type RepoChoice, sameRepoChoice } from "@agenteschat/client/lib/repos";
-import type { AgentAppearance } from "@agenteschat/ui";
+} from "@zemagent/client/lib/agent-edit";
+import type { EditorsValue } from "@zemagent/client/lib/audience";
+import { handleAfterRename } from "@zemagent/client/lib/new-agent";
+import { type RepoChoice, sameRepoChoice } from "@zemagent/client/lib/repos";
+import type { AgentAppearance } from "@zemagent/ui";
 
-export * from "@agenteschat/client/lib/agent-edit";
+export * from "@zemagent/client/lib/agent-edit";
 
 /*
  * The agent page: one draft over

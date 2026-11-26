@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { and, eq, schema } from "@agenteschat/db";
+import { and, eq, schema } from "@zemagent/db";
 import {
   type ArtifactActor,
   type ArtifactDeps,

@@ -1,4 +1,4 @@
-package chat.agentes.appicon
+package br.com.datazam.appicon
 
 import android.content.ComponentName
 import android.content.Context

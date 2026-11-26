@@ -1,5 +1,5 @@
-import type { BlobStoreResolver } from "@agenteschat/adapters";
-import { and, type Database, eq, isNotNull, isNull, lte, notInArray, rowsOf, schema, sql } from "@agenteschat/db";
+import type { BlobStoreResolver } from "@zemagent/adapters";
+import { and, type Database, eq, isNotNull, isNull, lte, notInArray, rowsOf, schema, sql } from "@zemagent/db";
 import { type AgentDeletionDeps, eraseAgent } from "./agent-deletion";
 import { recordAudit } from "./audit";
 import { invalidateOrg } from "./cache";

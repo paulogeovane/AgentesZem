@@ -1,10 +1,10 @@
 import { afterEach, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { BrowserFrame } from "@agenteschat/client";
 import { act, cleanup, render } from "@testing-library/react";
+import type { BrowserFrame } from "@zemagent/client";
 import { createRef, StrictMode } from "react";
 import { LivePicture } from "@/components/browser/LivePicture";
 

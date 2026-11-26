@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, setSystemTime, spyOn, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
+import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import {
   type ActiveRun,
   type ApiClient,
@@ -10,9 +11,8 @@ import {
   PICTURE_IDLE_MS,
   PICTURE_WORKING_MS,
   pictureRefreshMs,
-} from "@agenteschat/client";
-import { pictureWhen } from "@agenteschat/client/lib/agent-computer";
-import { act, cleanup, fireEvent, within } from "@testing-library/react";
+} from "@zemagent/client";
+import { pictureWhen } from "@zemagent/client/lib/agent-computer";
 import { DM_SIDE_NARROW_QUERY, DM_SIDE_WIDE_QUERY } from "@/hooks/useMembersColumn";
 import { STORAGE_KEYS } from "@/lib/storage";
 import {

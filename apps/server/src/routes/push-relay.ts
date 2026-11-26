@@ -1,5 +1,5 @@
-import { PushError, type PushSender, type RateLimiter, retryInSeconds } from "@agenteschat/adapters";
-import type { Database } from "@agenteschat/db";
+import { PushError, type PushSender, type RateLimiter, retryInSeconds } from "@zemagent/adapters";
+import type { Database } from "@zemagent/db";
 import {
   authenticateRelayInstance,
   type RelayInstance,
@@ -8,7 +8,7 @@ import {
   relayLiveActivities,
   relaySend,
   ValidationError,
-} from "@agenteschat/engine";
+} from "@zemagent/engine";
 import { type Context, Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { requestLimitIp } from "../http/client-ip";

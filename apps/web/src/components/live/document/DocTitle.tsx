@@ -1,5 +1,5 @@
-import { useRenameLiveFile } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
+import { useRenameLiveFile } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useToast } from "@/lib/toast";

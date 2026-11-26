@@ -1,10 +1,10 @@
-import { useWaitingOnMe } from "@agenteschat/client";
-import { mentionsReader } from "@agenteschat/client/lib/everyone";
-import { isMediaAfterReply } from "@agenteschat/client/lib/media";
-import { answerIds, shownWhole } from "@agenteschat/client/lib/message-length";
-import { lastPostedId } from "@agenteschat/client/lib/timeline";
-import { waitingAway, waitingNotification } from "@agenteschat/client/lib/waiting";
 import type { LegendListRef } from "@legendapp/list/react-native";
+import { useWaitingOnMe } from "@zemagent/client";
+import { mentionsReader } from "@zemagent/client/lib/everyone";
+import { isMediaAfterReply } from "@zemagent/client/lib/media";
+import { answerIds, shownWhole } from "@zemagent/client/lib/message-length";
+import { lastPostedId } from "@zemagent/client/lib/timeline";
+import { waitingAway, waitingNotification } from "@zemagent/client/lib/waiting";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { useReanimatedKeyboardAnimation } from "react-native-keyboard-controller";
 import { useSharedValue } from "react-native-reanimated";

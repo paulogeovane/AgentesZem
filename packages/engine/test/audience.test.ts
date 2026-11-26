@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { BRAIN_PROTOCOL, createFakeEmailSender, userTopic } from "@agenteschat/adapters";
-import { and, eq, rowsOf, schema, sql } from "@agenteschat/db";
+import { BRAIN_PROTOCOL, createFakeEmailSender, userTopic } from "@zemagent/adapters";
+import { and, eq, rowsOf, schema, sql } from "@zemagent/db";
 import {
   acceptInvitation,
   addChannelMember,

@@ -1,5 +1,5 @@
-import type { StepState } from "@agenteschat/client/lib/devices";
-import { Icon, PixelSpinner } from "@agenteschat/ui";
+import type { StepState } from "@zemagent/client/lib/devices";
+import { Icon, PixelSpinner } from "@zemagent/ui";
 import type { ReactNode } from "react";
 import "./devices.css";
 

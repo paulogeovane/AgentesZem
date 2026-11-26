@@ -1,6 +1,6 @@
-import type { Agent } from "@agenteschat/client";
-import { formatInt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+import type { Agent } from "@zemagent/client";
+import { formatInt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   type ArrowRoute,
   CANVAS_SHAPE_KINDS,
@@ -8,8 +8,8 @@ import {
   NOTE_COLORS,
   type NoteColor,
   type ShapeView,
-} from "@agenteschat/live/canvas";
-import { Button, type ButtonProps, Icon, type IconName, Menu, MenuItem, MenuSeparator, Popover } from "@agenteschat/ui";
+} from "@zemagent/live/canvas";
+import { Button, type ButtonProps, Icon, type IconName, Menu, MenuItem, MenuSeparator, Popover } from "@zemagent/ui";
 import { type CSSProperties, type KeyboardEvent, type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Size } from "./camera";

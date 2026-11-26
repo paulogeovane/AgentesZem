@@ -1,5 +1,5 @@
-import { isRoleTab, type RoleTab } from "@agenteschat/client/lib/roles";
 import { createFileRoute } from "@tanstack/react-router";
+import { isRoleTab, type RoleTab } from "@zemagent/client/lib/roles";
 import { Main } from "@/components/Main";
 import { SettingsPage } from "@/pages/SettingsPage";
 

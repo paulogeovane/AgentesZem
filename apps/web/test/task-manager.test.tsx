@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
+import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import type {
   AiAccounts,
   CanceledReturn,
@@ -18,11 +19,10 @@ import type {
   TaskSteps,
   TaskWait,
   WorkingRun,
-} from "@agenteschat/client";
-import { keys, TASK_MANAGER_POLL_MS } from "@agenteschat/client";
-import { formatTime } from "@agenteschat/client/lib/format";
-import { usageWhenShort } from "@agenteschat/client/lib/plan-usage";
-import { act, cleanup, fireEvent, within } from "@testing-library/react";
+} from "@zemagent/client";
+import { keys, TASK_MANAGER_POLL_MS } from "@zemagent/client";
+import { formatTime } from "@zemagent/client/lib/format";
+import { usageWhenShort } from "@zemagent/client/lib/plan-usage";
 import {
   ADA_ID,
   ATLAS_ID,

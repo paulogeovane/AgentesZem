@@ -6,9 +6,9 @@ import {
   type PubSub,
   type RateLimiter,
   type Unsubscribe,
-} from "@agenteschat/adapters";
-import type { Config } from "@agenteschat/config";
-import { and, type Database, eq, inArray, schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import type { Config } from "@zemagent/config";
+import { and, type Database, eq, inArray, schema } from "@zemagent/db";
 import {
   type ArtifactDeps,
   closesWorkspace,
@@ -20,9 +20,9 @@ import {
   NotFoundError,
   type OrgEvent,
   readRefusal,
-} from "@agenteschat/engine";
-import { LIVE_LIMITS } from "@agenteschat/live";
-import { isLivePing, LIVE_CLOSE, LIVE_PONG, LIVE_PONG_UNSAVED, type LiveMode } from "@agenteschat/live/protocol";
+} from "@zemagent/engine";
+import { LIVE_LIMITS } from "@zemagent/live";
+import { isLivePing, LIVE_CLOSE, LIVE_PONG, LIVE_PONG_UNSAVED, type LiveMode } from "@zemagent/live/protocol";
 import type { Auth } from "../auth";
 import type { Logger } from "../logger";
 import { allowedOrigins } from "../routes/app/context";

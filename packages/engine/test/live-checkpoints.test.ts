@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, setSystemTime, test } from "bun:test";
-import { and, asc, eq, schema } from "@agenteschat/db";
-import { agentOrigin, SYSTEM } from "@agenteschat/live";
+import { and, asc, eq, schema } from "@zemagent/db";
+import { agentOrigin, SYSTEM } from "@zemagent/live";
 import * as Y from "yjs";
 import {
   compactLiveDoc,

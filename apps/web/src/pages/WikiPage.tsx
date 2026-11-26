@@ -1,8 +1,10 @@
-import type { WikiPageSummary } from "@agenteschat/client";
-import { keys, useWikiPage, useWikiReads, useWikiTrash, useWikiTree } from "@agenteschat/client";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isImportedPage, outlineOf, type WikiFolder, wikiSlug, wikiTree } from "@agenteschat/client/lib/wiki";
+import { useQueryClient } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { WikiPageSummary } from "@zemagent/client";
+import { keys, useWikiPage, useWikiReads, useWikiTrash, useWikiTree } from "@zemagent/client";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
+import { isImportedPage, outlineOf, type WikiFolder, wikiSlug, wikiTree } from "@zemagent/client/lib/wiki";
 import {
   Button,
   Checkbox,
@@ -14,9 +16,7 @@ import {
   MenuItem,
   PageHeader,
   SearchField,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { Fragment, type ReactNode, useEffect, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";

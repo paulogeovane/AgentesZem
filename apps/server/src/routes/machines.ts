@@ -1,5 +1,6 @@
 import { isIP } from "node:net";
-import { CLI_INSTALL_CAUSES, CLI_INSTALL_STATES, INSTALLABLE_CLIS, limitIp } from "@agenteschat/adapters";
+import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+import { CLI_INSTALL_CAUSES, CLI_INSTALL_STATES, INSTALLABLE_CLIS, limitIp } from "@zemagent/adapters";
 import {
   ARTIFACT_LIMITS,
   allowMachineTool,
@@ -39,8 +40,7 @@ import {
   syncHostComputer,
   UUID,
   ValidationError,
-} from "@agenteschat/engine";
-import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { installScript, withoutTrailingSlashes } from "../../runner/install-script";
 import { requestIp, requestLimitIp } from "../http/client-ip";
 import { apiError, domainErrorResponse, errorResponse } from "../http/errors";

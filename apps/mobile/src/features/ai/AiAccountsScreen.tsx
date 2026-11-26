@@ -1,4 +1,5 @@
-import type { AccountOrderGroup, AiAccounts as AiAccountsView, Credential } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import type { AccountOrderGroup, AiAccounts as AiAccountsView, Credential } from "@zemagent/client";
 import {
   keys,
   useAccountOrder,
@@ -11,7 +12,7 @@ import {
   usePlatformKey,
   useSettings,
   useUpdateSettings,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   accountSub,
   accountTitle,
@@ -30,19 +31,18 @@ import {
   ownSignInTitle,
   signInNote,
   unnamedAccount,
-} from "@agenteschat/client/lib/ai-accounts";
-import { computerNameOf } from "@agenteschat/client/lib/computer";
-import { errorText, keyRefusal } from "@agenteschat/client/lib/errors";
-import { joinNames, relativeTime } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { agentAi, aiStateOf, planOfAccount } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { settingsSectionNameKey, settingsSectionTextKey } from "@agenteschat/client/lib/personal-view";
-import { planOf } from "@agenteschat/client/lib/plans";
-import { keyCopiesLine, keyName, keyNamedAfterProvider, keySource, shownKeys } from "@agenteschat/client/lib/providers";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/ai-accounts";
+import { computerNameOf } from "@zemagent/client/lib/computer";
+import { errorText, keyRefusal } from "@zemagent/client/lib/errors";
+import { joinNames, relativeTime } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { agentAi, aiStateOf, planOfAccount } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { settingsSectionNameKey, settingsSectionTextKey } from "@zemagent/client/lib/personal-view";
+import { planOf } from "@zemagent/client/lib/plans";
+import { keyCopiesLine, keyName, keyNamedAfterProvider, keySource, shownKeys } from "@zemagent/client/lib/providers";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, RefreshControl, ScrollView, StyleSheet, View } from "react-native";

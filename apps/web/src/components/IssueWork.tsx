@@ -1,14 +1,14 @@
-import { type Message, useIssue } from "@agenteschat/client";
-import { formatTime } from "@agenteschat/client/lib/format";
+import { Link } from "@tanstack/react-router";
+import { type Message, useIssue } from "@zemagent/client";
+import { formatTime } from "@zemagent/client/lib/format";
 import {
   type HandedTask,
   handedTasksOf,
   type IssueWorkRef,
   issueTakenOf,
   STATUS_ICON,
-} from "@agenteschat/client/lib/issues";
-import { Chip, EventPill, Icon } from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/client/lib/issues";
+import { Chip, EventPill, Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useChannelActions } from "@/components/channel-actions";

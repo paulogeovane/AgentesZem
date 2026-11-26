@@ -1,4 +1,4 @@
-import { accentSky, isAccentHex } from "@agenteschat/tokens/accent";
+import { accentSky, isAccentHex } from "@zemagent/tokens/accent";
 import { DEFAULT_SKY, type SkyPair } from "../agent/engine.js";
 
 /**

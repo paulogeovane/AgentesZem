@@ -146,25 +146,25 @@ describe("the agent's screen", () => {
   });
 
   test("socket addresses: ws or wss on the page's host; no keyboard layout, in either mode", () => {
-    const base = { protocol: "https:", host: "agentes.chat" };
+    const base = { protocol: "https:", host: "zemagent.invalid" };
     expect(desktopSocketUrl(base, { orgId: "o1", agentId: "a1", mode: "watch" })).toBe(
-      "wss://agentes.chat/api/desktop?orgId=o1&agentId=a1&mode=watch",
+      "wss://zemagent.invalid/api/desktop?orgId=o1&agentId=a1&mode=watch",
     );
     expect(desktopSocketUrl("http://localhost:5173/x", { orgId: "o 1", agentId: "a1", mode: "control" })).toBe(
       "ws://localhost:5173/api/desktop?orgId=o%201&agentId=a1&mode=control",
     );
     // One that takes its mode changing in place says so.
     expect(desktopSocketUrl(base, { orgId: "o1", agentId: "a1", mode: "watch", switches: true })).toBe(
-      "wss://agentes.chat/api/desktop?orgId=o1&agentId=a1&switch=1&mode=watch",
+      "wss://zemagent.invalid/api/desktop?orgId=o1&agentId=a1&switch=1&mode=watch",
     );
     // A browser card's view only watches, and never changes mode.
     const card = { orgId: "o1", agentId: "a1", mode: "control", switches: true, preview: true } as const;
     expect(desktopSocketUrl(base, card)).toBe(
-      "wss://agentes.chat/api/desktop?orgId=o1&agentId=a1&preview=1&mode=watch",
+      "wss://zemagent.invalid/api/desktop?orgId=o1&agentId=a1&preview=1&mode=watch",
     );
     // The right hand's shared place is asked for by name; the viewer's own needs none.
     expect(desktopSocketUrl(base, { orgId: "o1", agentId: "a1", mode: "watch", seat: SHARED_SEAT })).toBe(
-      "wss://agentes.chat/api/desktop?orgId=o1&agentId=a1&seat=shared&mode=watch",
+      "wss://zemagent.invalid/api/desktop?orgId=o1&agentId=a1&seat=shared&mode=watch",
     );
   });
 
@@ -206,12 +206,12 @@ describe("a terminal on the agent's computer", () => {
   });
 
   test("its socket's address: its size, and a code session's id to start in its worktree (ADR 0215)", () => {
-    const base = { protocol: "https:", host: "agentes.chat" };
+    const base = { protocol: "https:", host: "zemagent.invalid" };
     expect(terminalSocketUrl(base, { orgId: "o1", agentId: "a1", cols: 80, rows: 24 })).toBe(
-      "wss://agentes.chat/api/terminal?orgId=o1&agentId=a1&cols=80&rows=24",
+      "wss://zemagent.invalid/api/terminal?orgId=o1&agentId=a1&cols=80&rows=24",
     );
     expect(terminalSocketUrl(base, { orgId: "o1", agentId: "a1", cols: 80, rows: 24, session: "s1" })).toBe(
-      "wss://agentes.chat/api/terminal?orgId=o1&agentId=a1&cols=80&rows=24&session=s1",
+      "wss://zemagent.invalid/api/terminal?orgId=o1&agentId=a1&cols=80&rows=24&session=s1",
     );
     expect(terminalSocketUrl("http://localhost:5173/x", { orgId: "o1", agentId: "a1", cols: 80, rows: 24 })).toBe(
       "ws://localhost:5173/api/terminal?orgId=o1&agentId=a1&cols=80&rows=24",

@@ -112,7 +112,7 @@ export const MISSED_MESSAGE_GRACE_MS = 3000;
 const HEARD_LIMIT = 500;
 const OPEN = 1;
 
-/** Where the server is: the page's location (web) or the server's origin, e.g. "https://app.agentes.chat" (phone app). */
+/** Where the server is: the page's location (web) or the server's origin, e.g. "https://app.zemagent.invalid" (phone app). */
 export type SocketBase = string | { protocol: string; host: string };
 
 /** A WebSocket address on the server: `path` with `params` as its query. */
@@ -136,7 +136,7 @@ export function framesUrl(url: string, ticket: string) {
   return `${m ? m[1] : ""}${BROWSER_FRAMES_PATH}?ticket=${encodeURIComponent(ticket)}`;
 }
 
-/** "https://app.agentes.chat/x" → { protocol: "https:", host: "app.agentes.chat" } (no `URL`: React Native's is partial). */
+/** "https://app.zemagent.invalid/x" → { protocol: "https:", host: "app.zemagent.invalid" } (no `URL`: React Native's is partial). */
 function originOf(base: string): { protocol: string; host: string } {
   const m = /^([a-z][a-z0-9+.-]*:)\/\/([^/?#]+)/i.exec(base.trim());
   if (!m) throw new Error(`socketUrl: not an absolute URL: ${base}`);

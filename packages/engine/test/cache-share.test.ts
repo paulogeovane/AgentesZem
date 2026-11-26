@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "bun:test";
-import { createMemoryPubSub, listenResumedTopic } from "@agenteschat/adapters";
+import { createMemoryPubSub, listenResumedTopic } from "@zemagent/adapters";
 import { CACHE_TOPIC, caches, enableCaches, STALE_SPREAD_MS, shareCacheInvalidations } from "../src";
 
 afterEach(() => enableCaches(false));

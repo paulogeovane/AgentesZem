@@ -1,10 +1,10 @@
-import { ApiError, keys, useApi, useMe, useSettings } from "@agenteschat/client";
-import { emailChangeRefusal, errorCode, errorText, REAUTH_SIGN_IN } from "@agenteschat/client/lib/errors";
-import { CODE_LENGTH, typedCode } from "@agenteschat/client/lib/join-requests";
-import { browserTimezone, zoneDisplayName } from "@agenteschat/client/lib/routines";
-import { isEmail } from "@agenteschat/client/lib/text";
-import { filterZones, type ZoneOption, zoneOptions } from "@agenteschat/ui/timezones";
 import { useQueryClient } from "@tanstack/react-query";
+import { ApiError, keys, useApi, useMe, useSettings } from "@zemagent/client";
+import { emailChangeRefusal, errorCode, errorText, REAUTH_SIGN_IN } from "@zemagent/client/lib/errors";
+import { CODE_LENGTH, typedCode } from "@zemagent/client/lib/join-requests";
+import { browserTimezone, zoneDisplayName } from "@zemagent/client/lib/routines";
+import { isEmail } from "@zemagent/client/lib/text";
+import { filterZones, type ZoneOption, zoneOptions } from "@zemagent/ui/timezones";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FlatList, StyleSheet, TextInput, type TextInputInstance, View } from "react-native";

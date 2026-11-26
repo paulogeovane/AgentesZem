@@ -1,15 +1,15 @@
-import { ApiError, useApproval, useChannels, useDecideApproval } from "@agenteschat/client";
-import { aheadPhase } from "@agenteschat/client/lib/approval-kind";
-import { approvalEffects } from "@agenteschat/client/lib/approval-review";
+import { ApiError, useApproval, useChannels, useDecideApproval } from "@zemagent/client";
+import { aheadPhase } from "@zemagent/client/lib/approval-kind";
+import { approvalEffects } from "@zemagent/client/lib/approval-review";
 import {
   aheadEndLine,
   alwaysRoutineName,
   approvalDetail,
   approvalWaitsFor,
   requesterDecidesLine,
-} from "@agenteschat/client/lib/approval-words";
-import { nextLabel } from "@agenteschat/client/lib/format";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/approval-words";
+import { nextLabel } from "@zemagent/client/lib/format";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, View } from "react-native";

@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+import { Link, useMatchRoute, useNavigate } from "@tanstack/react-router";
 import {
   type Me,
   meQuery,
@@ -10,9 +12,9 @@ import {
   usePlanMove,
   useRestoreAccount,
   useRestoreWorkspace,
-} from "@agenteschat/client";
-import { billingHoldOf } from "@agenteschat/client/lib/billing";
-import { computerEdition } from "@agenteschat/client/lib/computer";
+} from "@zemagent/client";
+import { billingHoldOf } from "@zemagent/client/lib/billing";
+import { computerEdition } from "@zemagent/client/lib/computer";
 import {
   accountDeletingText,
   accountOutOfReach,
@@ -23,17 +25,15 @@ import {
   workspaceLabel,
   workspaceNotes,
   workspaceOpens,
-} from "@agenteschat/client/lib/deletion";
-import { errorText, holdText, sessionEnded, supportLineOf, suspendedText } from "@agenteschat/client/lib/errors";
-import { stepPermissions } from "@agenteschat/client/lib/home";
-import { planHoldOf } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isRightHand, leadsWithPlan, rightHandOf } from "@agenteschat/client/lib/right-hand";
-import type { FirstRunPowers } from "@agenteschat/client/lib/setup-checklist";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { Button, cx, Icon, InfoHint, Spinner } from "@agenteschat/ui";
-import { useQuery } from "@tanstack/react-query";
-import { Link, useMatchRoute, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/deletion";
+import { errorText, holdText, sessionEnded, supportLineOf, suspendedText } from "@zemagent/client/lib/errors";
+import { stepPermissions } from "@zemagent/client/lib/home";
+import { planHoldOf } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { isRightHand, leadsWithPlan, rightHandOf } from "@zemagent/client/lib/right-hand";
+import type { FirstRunPowers } from "@zemagent/client/lib/setup-checklist";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { Button, cx, Icon, InfoHint, Spinner } from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
@@ -268,7 +268,7 @@ export function ClosedScreen({
     <AuthShell languages={false}>
       <div className="auth__form">
         <header className="auth__ask">
-          <AgentAvatar name="agentes.chat" size="lg" />
+          <AgentAvatar name="ZemAgent" size="lg" />
           <div className="auth__bubble">
             <h1 className="auth__title">{title}</h1>
             <p className="auth__lead">

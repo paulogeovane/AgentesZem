@@ -1,8 +1,8 @@
-import type { IssueProject, WikiPageSummary } from "@agenteschat/client";
-import { useIssueProjects, useWikiAction } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { itemsOfProject, projectOfNew } from "@agenteschat/client/lib/projects";
-import { Button, ColorDot, Icon, Menu, MenuRadioGroup } from "@agenteschat/ui";
+import type { IssueProject, WikiPageSummary } from "@zemagent/client";
+import { useIssueProjects, useWikiAction } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { itemsOfProject, projectOfNew } from "@zemagent/client/lib/projects";
+import { Button, ColorDot, Icon, Menu, MenuRadioGroup } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

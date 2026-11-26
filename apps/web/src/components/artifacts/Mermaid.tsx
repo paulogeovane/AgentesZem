@@ -1,4 +1,4 @@
-import { BoundedMap, Button } from "@agenteschat/ui";
+import { BoundedMap, Button } from "@zemagent/ui";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CodeBlock } from "@/components/CodeBlock";

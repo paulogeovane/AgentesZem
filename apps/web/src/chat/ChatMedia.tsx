@@ -1,6 +1,6 @@
-import type { MessageMedia } from "@agenteschat/client";
-import { gifLabel, gifMediaUrl, stickerLabel } from "@agenteschat/client/lib/media";
-import { AgentSticker, ChatGif } from "@agenteschat/ui";
+import type { MessageMedia } from "@zemagent/client";
+import { gifLabel, gifMediaUrl, stickerLabel } from "@zemagent/client/lib/media";
+import { AgentSticker, ChatGif } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { useDirectory } from "@/hooks/useDirectory";

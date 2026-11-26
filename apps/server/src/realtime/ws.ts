@@ -13,10 +13,10 @@ import {
   STREAM_LIMITS,
   type Unsubscribe,
   userTopic,
-} from "@agenteschat/adapters";
-import { retryAfterReason } from "@agenteschat/client/lib/backoff";
-import type { Config } from "@agenteschat/config";
-import { and, type Database, eq, inArray, isNotNull, isNull, or, schema, sql } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { retryAfterReason } from "@zemagent/client/lib/backoff";
+import type { Config } from "@zemagent/config";
+import { and, type Database, eq, inArray, isNotNull, isNull, or, schema, sql } from "@zemagent/db";
 import {
   activityAudience,
   adminChannelSql,
@@ -41,7 +41,7 @@ import {
   requireProfileWatcher,
   taskReaderSql,
   touchLastSeen,
-} from "@agenteschat/engine";
+} from "@zemagent/engine";
 import type { Auth, SessionUser } from "../auth";
 import { busyResponse, MAX_SOCKETS_PER_PERSON, retryAfterSeconds } from "../load-shed";
 import type { Logger } from "../logger";

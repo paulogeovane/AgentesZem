@@ -1,4 +1,4 @@
-import { VideoPlayer } from "@agenteschat/ui";
+import { VideoPlayer } from "@zemagent/ui";
 import { type PointerEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useVideoLabels } from "@/components/artifacts/FileView";

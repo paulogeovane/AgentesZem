@@ -1,9 +1,9 @@
-import { instanceQuery } from "@agenteschat/client";
 import { useQuery } from "@tanstack/react-query";
+import { instanceQuery } from "@zemagent/client";
 import { useApi } from "@/api/context";
 
 /** The Android app's page on Google Play, open to everyone: the app signs in to any server. */
-const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=chat.agentes.app";
+const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=br.com.datazam";
 
 /** The iPhone app's public beta on TestFlight. */
 const TESTFLIGHT = "https://testflight.apple.com/join/f5QtGMkg";
@@ -18,7 +18,7 @@ export interface PhoneStore {
 
 /**
  * Where to get the phone apps from this server, iPhone first. Google Play is offered everywhere; the iPhone beta only
- * on agentes.chat's own servers (`Instance.cloud`), whose accounts are the ones it is open to.
+ * on ZemAgent's own servers (`Instance.cloud`), whose accounts are the ones it is open to.
  */
 export function phoneStores(cloud: boolean): PhoneStore[] {
   return [

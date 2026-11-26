@@ -1,4 +1,4 @@
-import type { InvitationPreview } from "@agenteschat/client";
+import type { InvitationPreview } from "@zemagent/client";
 import { useRef, useSyncExternalStore } from "react";
 import type { Asked } from "./invite-steps";
 

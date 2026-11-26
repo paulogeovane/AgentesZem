@@ -8,7 +8,7 @@ import {
   MAX_A1_ROWS,
   type SheetData,
   type WorkbookData,
-} from "@agenteschat/live";
+} from "@zemagent/live";
 import { sheetColor, sheetColorFrom, themeColors } from "./colors";
 import { shiftA1, stripFunctionPrefixes } from "./formulas";
 import { OFFICE_LIMITS, officeTooLarge, officeUnreadable } from "./limits";

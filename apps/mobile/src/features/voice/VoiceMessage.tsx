@@ -1,6 +1,6 @@
-import type { Message } from "@agenteschat/client";
-import { voiceAudioGone, voiceAudioUrl, voiceClock, voiceExpired, voiceOf } from "@agenteschat/client/lib/voice";
 import { Skia } from "@shopify/react-native-skia";
+import type { Message } from "@zemagent/client";
+import { voiceAudioGone, voiceAudioUrl, voiceClock, voiceExpired, voiceOf } from "@zemagent/client/lib/voice";
 import { memo, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { schema } from "@agenteschat/db";
-import { systemText, textOf } from "@agenteschat/providers";
+import { schema } from "@zemagent/db";
+import { systemText, textOf } from "@zemagent/providers";
 import { closeWorlds, type World, world } from "./autonomy/harness";
 import { assertInvariants } from "./autonomy/invariants";
 

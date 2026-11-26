@@ -1,6 +1,6 @@
-import { useWikiBulk, useWikiTrash, type WikiBulkTarget } from "@agenteschat/client";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
+import { useWikiBulk, useWikiTrash, type WikiBulkTarget } from "@zemagent/client";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, RefreshControl, StyleSheet, View } from "react-native";

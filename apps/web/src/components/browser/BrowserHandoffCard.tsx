@@ -1,4 +1,5 @@
-import type { BrowserHandoff } from "@agenteschat/client";
+import { useQuery } from "@tanstack/react-query";
+import type { BrowserHandoff } from "@zemagent/client";
 import {
   drivesOnDesktop,
   HANDOFF_OVER,
@@ -11,12 +12,11 @@ import {
   useApi,
   useBrowserHandoffMutations,
   useDesktopStatus,
-} from "@agenteschat/client";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { formatTime } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { Button, Icon } from "@agenteschat/ui";
-import { useQuery } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { formatTime } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { Button, Icon } from "@zemagent/ui";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDirectory } from "@/hooks/useDirectory";

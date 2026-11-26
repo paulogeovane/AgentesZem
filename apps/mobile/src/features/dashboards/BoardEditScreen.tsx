@@ -1,4 +1,4 @@
-import { type Dashboard, useDashboard, useUpdateDashboard } from "@agenteschat/client";
+import { type Dashboard, useDashboard, useUpdateDashboard } from "@zemagent/client";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GroupedHeader, useToast } from "@/ui";

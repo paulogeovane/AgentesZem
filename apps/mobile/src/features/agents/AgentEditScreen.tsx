@@ -1,4 +1,4 @@
-import { useUpdateAgent } from "@agenteschat/client";
+import { useUpdateAgent } from "@zemagent/client";
 import {
   agentsReach,
   audienceModeKey,
@@ -9,12 +9,12 @@ import {
   modeOf,
   offersConsultable,
   reachShortKey,
-} from "@agenteschat/client/lib/audience";
-import { engineOfBrain } from "@agenteschat/client/lib/brain";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { cleanHandle, handleAfterRename, handleProblemText, takenHandles } from "@agenteschat/client/lib/new-agent";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
+} from "@zemagent/client/lib/audience";
+import { engineOfBrain } from "@zemagent/client/lib/brain";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { cleanHandle, handleAfterRename, handleProblemText, takenHandles } from "@zemagent/client/lib/new-agent";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput, View } from "react-native";

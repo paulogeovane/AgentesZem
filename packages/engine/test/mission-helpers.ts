@@ -1,4 +1,4 @@
-import { MACHINE_PROTOCOL_VERSION, type ServerFrame } from "@agenteschat/adapters";
+import { MACHINE_PROTOCOL_VERSION, type ServerFrame } from "@zemagent/adapters";
 import {
   type Brain,
   type BrainTurn,
@@ -124,7 +124,7 @@ export function missionComputerBrain() {
 }
 
 export async function pairedMachine(f: Fixture) {
-  const deps = { db: f.db, pubsub: f.pubsub, publicUrl: "https://agentes.chat" };
+  const deps = { db: f.db, pubsub: f.pubsub, publicUrl: "https://zemagent.invalid" };
   const paired = await pairMachine(deps, f.owner.id, f.org.id, { name: "MacBook", ...RUNNER, exec: true });
   await grantScopes(f.db, f.org.id, f.agent.id, SANDBOX);
   await setAgentComputerTarget(deps, f.owner.id, f.org.id, f.agent.id, paired.machineId);

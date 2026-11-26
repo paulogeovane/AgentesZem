@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   type ConnectIntent,
   type Credential,
@@ -6,9 +7,9 @@ import {
   useAiStatus,
   useApi,
   useModels,
-} from "@agenteschat/client";
-import { errorText, keyRefusal } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+} from "@zemagent/client";
+import { errorText, keyRefusal } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   aiStateOf,
   choiceOfIntent,
@@ -16,23 +17,22 @@ import {
   noAiLockedLine,
   PLAN_CHOICES,
   planTitle,
-} from "@agenteschat/client/lib/no-ai";
-import { can, makesAgents } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client/lib/no-ai";
+import { can, makesAgents } from "@zemagent/client/lib/permissions";
 import {
   keyLooksValid,
   type ProviderId,
   providerGuess,
   providerLabel,
   providerOf,
-} from "@agenteschat/client/lib/providers";
+} from "@zemagent/client/lib/providers";
 import {
   isRightHand,
   rightHandOnKey,
   type SavedKey,
   settleSavedKey,
   thinksWithLine,
-} from "@agenteschat/client/lib/right-hand";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/right-hand";
 import { useLocalSearchParams } from "expo-router";
 import type { TFunction } from "i18next";
 import { useEffect, useRef, useState } from "react";

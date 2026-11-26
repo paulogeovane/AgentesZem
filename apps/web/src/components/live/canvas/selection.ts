@@ -1,4 +1,4 @@
-import type { ShapeType, ShapeView } from "@agenteschat/live/canvas";
+import type { ShapeType, ShapeView } from "@zemagent/live/canvas";
 import type { TFunction } from "i18next";
 import type { LiveSelection } from "../editor";
 

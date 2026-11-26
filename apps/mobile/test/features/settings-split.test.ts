@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { OrgSummary } from "@agenteschat/client";
+import type { OrgSummary } from "@zemagent/client";
 import { SETTINGS_SECTIONS, visibleSections } from "../../src/features/settings/logic";
 import {
   ACCOUNT_PAGE,

@@ -1,6 +1,6 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, type Database, type Executor, eq, gte, inArray, rowsOf, schema, sql } from "@agenteschat/db";
-import { nanoUsdToUsd } from "@agenteschat/providers";
+import type { PubSub } from "@zemagent/adapters";
+import { and, type Database, type Executor, eq, gte, inArray, rowsOf, schema, sql } from "@zemagent/db";
+import { nanoUsdToUsd } from "@zemagent/providers";
 import { recordAudit } from "./audit";
 import { caches } from "./cache";
 import { ConflictError, ForbiddenError, PersonLimitError, ValidationError } from "./errors";

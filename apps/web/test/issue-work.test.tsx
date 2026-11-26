@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { Message } from "@agenteschat/client";
 import { cleanup } from "@testing-library/react";
+import type { Message } from "@zemagent/client";
 import { IssueTakenLine, IssueWorkCard } from "@/components/IssueWork";
 import { ADA_ID, createFakeApi, ENG_ID, ORG_ID, seedState } from "./fake-api";
 import { renderPage, settle } from "./render";

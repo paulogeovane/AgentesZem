@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { schema } from "@agenteschat/db";
+import { schema } from "@zemagent/db";
 import { insertMessage, liveProcesses, recordProcessVitals, runClaimWaits } from "../src";
 import { type Fixture, setup } from "./fixtures";
 

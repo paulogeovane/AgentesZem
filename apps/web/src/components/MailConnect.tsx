@@ -1,4 +1,5 @@
-import type { Agent, MailAccount, MailConnectError, MailPolicy, MailProviders } from "@agenteschat/client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { Agent, MailAccount, MailConnectError, MailPolicy, MailProviders } from "@zemagent/client";
 import {
   keys,
   useAgentMail,
@@ -6,11 +7,11 @@ import {
   useMailAction,
   useMailProviders,
   useMailSuggestedAddresses,
-} from "@agenteschat/client";
-import { LEVELS, type Level } from "@agenteschat/client/lib/access-levels";
-import { canTalk, managesAgent } from "@agenteschat/client/lib/audience";
-import { errorText, knownErrorText } from "@agenteschat/client/lib/errors";
-import { relativeTime } from "@agenteschat/client/lib/format";
+} from "@zemagent/client";
+import { LEVELS, type Level } from "@zemagent/client/lib/access-levels";
+import { canTalk, managesAgent } from "@zemagent/client/lib/audience";
+import { errorText, knownErrorText } from "@zemagent/client/lib/errors";
+import { relativeTime } from "@zemagent/client/lib/format";
 import {
   CUSTOM_PRESET,
   choiceOf,
@@ -32,7 +33,7 @@ import {
   onlyForOwner,
   setMailLevel,
   splitEmails,
-} from "@agenteschat/client/lib/mail";
+} from "@zemagent/client/lib/mail";
 import {
   Alert,
   Button,
@@ -49,8 +50,7 @@ import {
   Segmented,
   Select,
   useUnsavedInDialog,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

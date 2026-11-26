@@ -1,4 +1,4 @@
-import { isRichColor, isRichHref, RICH_MAX_LEVEL, type RichAlign, type RichList } from "@agenteschat/live/rich";
+import { isRichColor, isRichHref, RICH_MAX_LEVEL, type RichAlign, type RichList } from "@zemagent/live/rich";
 import { baseKeymap, toggleMark } from "prosemirror-commands";
 import { InputRule, inputRules } from "prosemirror-inputrules";
 import { keymap } from "prosemirror-keymap";

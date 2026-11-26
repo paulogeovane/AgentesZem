@@ -4,7 +4,7 @@ import {
   type PubSub,
   TASK_OUTPUT_PROTOCOL,
   TASKS_PROTOCOL,
-} from "@agenteschat/adapters";
+} from "@zemagent/adapters";
 import {
   and,
   asc,
@@ -18,7 +18,7 @@ import {
   rowsOf,
   schema,
   sql,
-} from "@agenteschat/db";
+} from "@zemagent/db";
 import { getAgent, getAgentCached } from "./agents";
 import type { ArtifactDeps } from "./artifacts";
 import { audienceSql, managesAgent, managesAgentSql, ownsAgentSql } from "./audience";

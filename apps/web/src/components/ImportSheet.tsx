@@ -1,6 +1,8 @@
-import { useApps, useMe } from "@agenteschat/client";
-import { aiAppImport } from "@agenteschat/client/lib/apps";
-import { errorText } from "@agenteschat/client/lib/errors";
+import { useMutation } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import { useApps, useMe } from "@zemagent/client";
+import { aiAppImport } from "@zemagent/client/lib/apps";
+import { errorText } from "@zemagent/client/lib/errors";
 import {
   type ComputerCard,
   type ComputerOs,
@@ -10,8 +12,8 @@ import {
   migrateCommand,
   migrateFile,
   migratePrompt,
-} from "@agenteschat/client/lib/import/computer";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client/lib/import/computer";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   AffixInput,
   Alert,
@@ -29,9 +31,7 @@ import {
   Spinner,
   SwapLabel,
   Textarea,
-} from "@agenteschat/ui";
-import { useMutation } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
@@ -844,7 +844,7 @@ function PathList({
   );
 }
 
-/** Another agentes.chat workspace: where its file is downloaded (one click away when it's on this server), then the file. */
+/** Another ZemAgent workspace: where its file is downloaded (one click away when it's on this server), then the file. */
 function WorkspaceAsk({ flow, orgId }: { flow: ImportFlowState; orgId: string }) {
   const { t } = useTranslation();
   const orgs = useMe().data?.organizations ?? [];

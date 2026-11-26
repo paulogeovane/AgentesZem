@@ -1,5 +1,5 @@
-import type { PlanUsage } from "@agenteschat/client";
-import { planModelUsage } from "@agenteschat/client/lib/plan-usage";
+import type { PlanUsage } from "@zemagent/client";
+import { planModelUsage } from "@zemagent/client/lib/plan-usage";
 import { useTranslation } from "react-i18next";
 import "./plan-models.css";
 

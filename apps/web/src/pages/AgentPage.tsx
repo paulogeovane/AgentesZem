@@ -1,4 +1,6 @@
-import type { Agent, AgentAudience, AgentDetail, AgentInput, AgentSkill } from "@agenteschat/client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useBlocker, useNavigate } from "@tanstack/react-router";
+import type { Agent, AgentAudience, AgentDetail, AgentInput, AgentSkill } from "@zemagent/client";
 import {
   keys,
   useAgentAccess,
@@ -12,10 +14,10 @@ import {
   useRuns,
   useSettings,
   useUpdateAgent,
-} from "@agenteschat/client";
-import { type Level, levelsOf, resourcesOf } from "@agenteschat/client/lib/access-levels";
-import { groupOf, NO_GROUP } from "@agenteschat/client/lib/agent-groups";
-import { ownerPatchOf, ownerValueOf, ownsAgentAs, roleOfOwnerValue } from "@agenteschat/client/lib/agent-owner";
+} from "@zemagent/client";
+import { type Level, levelsOf, resourcesOf } from "@zemagent/client/lib/access-levels";
+import { groupOf, NO_GROUP } from "@zemagent/client/lib/agent-groups";
+import { ownerPatchOf, ownerValueOf, ownsAgentAs, roleOfOwnerValue } from "@zemagent/client/lib/agent-owner";
 import {
   audienceOf,
   audiencePatch,
@@ -26,19 +28,19 @@ import {
   editsAgent,
   managesAgent,
   seesDetails,
-} from "@agenteschat/client/lib/audience";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { overLimitText, tooLongToSend } from "@agenteschat/client/lib/message-length";
-import { edit, optimistic, without } from "@agenteschat/client/lib/optimistic";
-import { can } from "@agenteschat/client/lib/permissions";
-import { pendingOnAgent } from "@agenteschat/client/lib/proposals";
-import { isAuto } from "@agenteschat/client/lib/providers";
-import { type RepoChoice, repoChoiceOf, repoListOf, reposText } from "@agenteschat/client/lib/repos";
-import { isRightHand, tellsNameStory } from "@agenteschat/client/lib/right-hand";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/audience";
+import { errorText } from "@zemagent/client/lib/errors";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { joinNames } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { overLimitText, tooLongToSend } from "@zemagent/client/lib/message-length";
+import { edit, optimistic, without } from "@zemagent/client/lib/optimistic";
+import { can } from "@zemagent/client/lib/permissions";
+import { pendingOnAgent } from "@zemagent/client/lib/proposals";
+import { isAuto } from "@zemagent/client/lib/providers";
+import { type RepoChoice, repoChoiceOf, repoListOf, reposText } from "@zemagent/client/lib/repos";
+import { isRightHand, tellsNameStory } from "@zemagent/client/lib/right-hand";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   Button,
   colorKey,
@@ -54,9 +56,7 @@ import {
   PageHeader,
   TabPanel,
   Tabs,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useBlocker, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

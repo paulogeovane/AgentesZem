@@ -1,5 +1,5 @@
-import type { ApiClient } from "@agenteschat/client";
-import { newClientId } from "@agenteschat/client";
+import type { ApiClient } from "@zemagent/client";
+import { newClientId } from "@zemagent/client";
 import { addPushToStartTokenListener, widgetsDirectory } from "expo-widgets";
 import { useEffect } from "react";
 import { AppState } from "react-native";

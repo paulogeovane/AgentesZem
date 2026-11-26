@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { SheetData } from "@agenteschat/live";
+import type { SheetData } from "@zemagent/live";
 import {
   odsFormula,
   officeFormatOf,

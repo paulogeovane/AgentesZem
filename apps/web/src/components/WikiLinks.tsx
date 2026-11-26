@@ -1,9 +1,9 @@
-import type { WikiPageSummary } from "@agenteschat/client";
-import { useWikiPage, useWikiTree } from "@agenteschat/client";
-import { readsAsPageTitle } from "@agenteschat/client/lib/markdown";
-import { resolveWikiLink, splitSection } from "@agenteschat/client/lib/wiki";
-import { movesByKeys, Popover, useHoverCard } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
+import type { WikiPageSummary } from "@zemagent/client";
+import { useWikiPage, useWikiTree } from "@zemagent/client";
+import { readsAsPageTitle } from "@zemagent/client/lib/markdown";
+import { resolveWikiLink, splitSection } from "@zemagent/client/lib/wiki";
+import { movesByKeys, Popover, useHoverCard } from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

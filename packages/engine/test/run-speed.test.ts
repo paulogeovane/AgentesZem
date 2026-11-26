@@ -1,6 +1,6 @@
 import { afterEach, expect, setDefaultTimeout, test } from "bun:test";
-import { schema } from "@agenteschat/db";
-import { type ModelRequest, systemText, textOf } from "@agenteschat/providers";
+import { schema } from "@zemagent/db";
+import { type ModelRequest, systemText, textOf } from "@zemagent/providers";
 import {
   createLlmJudge,
   drainOutbox,

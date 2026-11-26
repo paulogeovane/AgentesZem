@@ -1,5 +1,5 @@
-import type { Artifact, LiveRoom, LiveSelection } from "@agenteschat/client";
-import type { Peer } from "@agenteschat/live/awareness";
+import type { Artifact, LiveRoom, LiveSelection } from "@zemagent/client";
+import type { Peer } from "@zemagent/live/awareness";
 
 /**
  * The selection as words and as data (the client's type, `meta.liveRef.selection`): the words go over the file's

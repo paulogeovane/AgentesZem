@@ -1,4 +1,5 @@
-import type { LiveKind, LiveRoomError, LiveSelection } from "@agenteschat/client";
+import { useNavigate } from "@tanstack/react-router";
+import type { LiveKind, LiveRoomError, LiveSelection } from "@zemagent/client";
 import {
   ApiError,
   isLiveFileKind,
@@ -8,11 +9,11 @@ import {
   useLivePeers,
   useRestoreLiveVersion,
   useSaveLiveVersion,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { mediaKindOfArtifact } from "@agenteschat/client/lib/files";
-import { clockHour, dayLabel, formatTime } from "@agenteschat/client/lib/format";
-import type { Peer } from "@agenteschat/live/awareness";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { mediaKindOfArtifact } from "@zemagent/client/lib/files";
+import { clockHour, dayLabel, formatTime } from "@zemagent/client/lib/format";
+import type { Peer } from "@zemagent/live/awareness";
 import {
   Button,
   cx,
@@ -25,8 +26,7 @@ import {
   SkeletonGroup,
   typingInField,
   useMatchMedia,
-} from "@agenteschat/ui";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ComponentType, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDeleteArtifact } from "@/components/artifacts/ArtifactActions";

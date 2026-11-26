@@ -1,3 +1,5 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import type {
   Actor,
   Issue,
@@ -7,7 +9,7 @@ import type {
   IssuePriority,
   IssueStatus,
   IssuesView,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   keys,
   useIssue,
@@ -18,10 +20,10 @@ import {
   useIssuesView,
   useSetIssuesView,
   useTaskUnread,
-} from "@agenteschat/client";
-import { dueLabel, dueTone, joinNames, namesText, stoppedLine } from "@agenteschat/client/lib/format";
-import { githubLinkLabel } from "@agenteschat/client/lib/github-link";
-import { NO_PROJECT, projectOfFilter } from "@agenteschat/client/lib/issue-projects";
+} from "@zemagent/client";
+import { dueLabel, dueTone, joinNames, namesText, stoppedLine } from "@zemagent/client/lib/format";
+import { githubLinkLabel } from "@zemagent/client/lib/github-link";
+import { NO_PROJECT, projectOfFilter } from "@zemagent/client/lib/issue-projects";
 import {
   clampColumnWidth,
   ISSUE_COLUMN_WIDTHS,
@@ -32,9 +34,9 @@ import {
   PRIORITY_ORDER,
   sortIssues,
   withColumnWidth,
-} from "@agenteschat/client/lib/issues-view";
-import { can } from "@agenteschat/client/lib/permissions";
-import { shownSteps } from "@agenteschat/client/lib/work";
+} from "@zemagent/client/lib/issues-view";
+import { can } from "@zemagent/client/lib/permissions";
+import { shownSteps } from "@zemagent/client/lib/work";
 import {
   AvatarStack,
   Button,
@@ -58,9 +60,7 @@ import {
   SearchField,
   Toolbar,
   WorkSweep,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,

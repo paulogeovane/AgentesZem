@@ -1,6 +1,6 @@
-import { type Agent, useAgentAccess } from "@agenteschat/client";
-import { levelOf, resourcesOf } from "@agenteschat/client/lib/access-levels";
-import { canTalk } from "@agenteschat/client/lib/audience";
+import { type Agent, useAgentAccess } from "@zemagent/client";
+import { levelOf, resourcesOf } from "@zemagent/client/lib/access-levels";
+import { canTalk } from "@zemagent/client/lib/audience";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";

@@ -1,4 +1,4 @@
-import { and, asc, type Database, eq, inArray, isNull, schema } from "@agenteschat/db";
+import { and, asc, type Database, eq, inArray, isNull, schema } from "@zemagent/db";
 import { type CredentialSummary, defaultCredentials, isDefaultOf, listCredentials } from "../credentials";
 import {
   type AccountOrderGroup,

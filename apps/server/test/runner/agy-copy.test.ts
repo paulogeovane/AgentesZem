@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { ANTIGRAVITY_NEON_CLI, cliVersionAtLeast } from "@agenteschat/providers/plans";
+import { ANTIGRAVITY_NEON_CLI, cliVersionAtLeast } from "@zemagent/providers/plans";
 import { AGY_PIN, AgyCopy, type AgyCopyOptions, agyPlatform } from "../../runner/agy-copy";
 import { pickedAgy, resolveCommand, setAgyPick } from "../../runner/executors";
 import { removeDirs, tempDir } from "./helpers";

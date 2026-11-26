@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { eq, migrationsFolder, schema, sql } from "@agenteschat/db";
-import type { ModelRequest } from "@agenteschat/providers";
-import { systemText } from "@agenteschat/providers";
+import { eq, migrationsFolder, schema, sql } from "@zemagent/db";
+import type { ModelRequest } from "@zemagent/providers";
+import { systemText } from "@zemagent/providers";
 import {
   addChannelMember,
   consolidateItem,

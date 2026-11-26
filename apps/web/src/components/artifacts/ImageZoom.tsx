@@ -1,4 +1,4 @@
-import { formatPercent } from "@agenteschat/client/lib/format";
+import { formatPercent } from "@zemagent/client/lib/format";
 import {
   clampPan,
   clickZoom,
@@ -15,8 +15,8 @@ import {
   ZOOM_MAX,
   type ZoomView,
   zoomAt,
-} from "@agenteschat/client/lib/zoom";
-import { Button, Spinner } from "@agenteschat/ui";
+} from "@zemagent/client/lib/zoom";
+import { Button, Spinner } from "@zemagent/ui";
 import {
   type ReactNode,
   type PointerEvent as ReactPointerEvent,

@@ -1,8 +1,8 @@
-import { invitationStateQuery, keys, useApi, useAuthConfig, useMe } from "@agenteschat/client";
-import { knownErrorText } from "@agenteschat/client/lib/errors";
-import { formatShortDate } from "@agenteschat/client/lib/format";
-import { sendsEmail } from "@agenteschat/client/lib/join-requests";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { invitationStateQuery, keys, useApi, useAuthConfig, useMe } from "@zemagent/client";
+import { knownErrorText } from "@zemagent/client/lib/errors";
+import { formatShortDate } from "@zemagent/client/lib/format";
+import { sendsEmail } from "@zemagent/client/lib/join-requests";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { firstName } from "@/features/shared/logic";

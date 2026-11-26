@@ -3,8 +3,8 @@
  * for the name being typed, the signature line with the current argument, where a reference can be pointed at with
  * the mouse or the arrows, and the colors references take (the same on the text and on the grid).
  */
-import { PEER_COLORS } from "@agenteschat/live";
-import type { FunctionHelp, SheetLocale } from "@agenteschat/live/spreadsheet";
+import { PEER_COLORS } from "@zemagent/live";
+import type { FunctionHelp, SheetLocale } from "@zemagent/live/spreadsheet";
 
 export interface FnOption {
   /** As the reader types it ("SOMA"). */

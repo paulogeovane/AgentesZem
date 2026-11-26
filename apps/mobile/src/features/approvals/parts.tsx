@@ -5,21 +5,21 @@ import {
   useCatalog,
   useCustomServers,
   useDecideApproval,
-} from "@agenteschat/client";
-import { aheadPhase } from "@agenteschat/client/lib/approval-kind";
-import { approvalOriginShort, approvalOriginWords } from "@agenteschat/client/lib/approval-origin";
-import { approvalEffects } from "@agenteschat/client/lib/approval-review";
+} from "@zemagent/client";
+import { aheadPhase } from "@zemagent/client/lib/approval-kind";
+import { approvalOriginShort, approvalOriginWords } from "@zemagent/client/lib/approval-origin";
+import { approvalEffects } from "@zemagent/client/lib/approval-review";
 import {
   alwaysRoutineName,
   approvalDoing,
   approvalLetter,
   approvalLetterTo,
   approvalTitle,
-} from "@agenteschat/client/lib/approval-words";
-import { fromServer, itemName } from "@agenteschat/client/lib/connected";
-import { nextLabel } from "@agenteschat/client/lib/format";
-import { connectorName } from "@agenteschat/client/lib/scopes";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/approval-words";
+import { fromServer, itemName } from "@zemagent/client/lib/connected";
+import { nextLabel } from "@zemagent/client/lib/format";
+import { connectorName } from "@zemagent/client/lib/scopes";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import type { TFunction } from "i18next";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";

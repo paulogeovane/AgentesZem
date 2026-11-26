@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { defaultDatabasePolicy } from "@agenteschat/client/lib/databases";
 import { cleanup, within } from "@testing-library/react";
+import { defaultDatabasePolicy } from "@zemagent/client/lib/databases";
 import { backToList, connectedNames, openConnection } from "./catalog";
 import { ADA_ID, createFakeApi, fakeDatabasesOf, fakeMailOf, ORG_ID, seedState } from "./fake-api";
 import { MAIL_PROVIDERS } from "./fakes/mail";

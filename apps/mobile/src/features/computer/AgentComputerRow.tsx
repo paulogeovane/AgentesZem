@@ -5,11 +5,11 @@ import {
   useBrowserHandoffActions,
   useComputerSetup,
   useDesktopPicture,
-} from "@agenteschat/client";
-import { entryKind, entryLine, entryPortrait, entryState, pictureWhen } from "@agenteschat/client/lib/agent-computer";
-import { computerName } from "@agenteschat/client/lib/computer";
-import type { Seat } from "@agenteschat/client/lib/seat";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { entryKind, entryLine, entryPortrait, entryState, pictureWhen } from "@zemagent/client/lib/agent-computer";
+import { computerName } from "@zemagent/client/lib/computer";
+import type { Seat } from "@zemagent/client/lib/seat";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { Image } from "expo-image";
 import { useIsFocused } from "expo-router";
 import { useMemo } from "react";

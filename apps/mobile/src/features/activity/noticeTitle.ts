@@ -1,9 +1,9 @@
-import type { AppNotification } from "@agenteschat/client";
-import { appCreatedLine } from "@agenteschat/client/lib/apps";
-import { formatUsd } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { restrictionOf, workspaceHeadline } from "@agenteschat/client/lib/notifications";
-import { teamWatchLine } from "@agenteschat/client/lib/team-watch";
+import type { AppNotification } from "@zemagent/client";
+import { appCreatedLine } from "@zemagent/client/lib/apps";
+import { formatUsd } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { restrictionOf, workspaceHeadline } from "@zemagent/client/lib/notifications";
+import { teamWatchLine } from "@zemagent/client/lib/team-watch";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";
 import { useRowDirectory } from "../chat/row-data";
@@ -17,14 +17,14 @@ const NAMES = "⁣names⁣";
 
 /**
  * Who did what, as Atividade and the island (ADR 0071 §9) say it: the sentence's pieces around the names (drawn
- * bold between them), the names, and the whole sentence (for VoiceOver). With a restriction on agentes.chat Cloud
+ * bold between them), the names, and the whole sentence (for VoiceOver). With a restriction on ZemAgent Cloud
  * or several agents' failures of one cause, what goes under it too.
  */
 export function useNoticeTitle(n: AppNotification) {
   const { t, i18n } = useTranslation();
   // The app's one directory (`WorkspaceRowData`, above every screen and the island): no reads of its own per row.
   const dir = useRowDirectory();
-  // A restriction on agentes.chat Cloud: its whole line under the headline, and a held agent's name heads it.
+  // A restriction on ZemAgent Cloud: its whole line under the headline, and a held agent's name heads it.
   const restriction = restrictionOf(n);
   const held = restriction?.code === "agent.paused";
   const who = whoOf(n.actors, (a) => dir.nameOf({ type: a.type === "agent" ? "agent" : "person", id: a.id }));

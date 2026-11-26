@@ -23,9 +23,9 @@ import {
   SHARED_GEMINI_PROTOCOL,
   SHARED_GROK_PROTOCOL,
   sealSecret,
-} from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
-import { runMigration } from "@agenteschat/db/testing";
+} from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
+import { runMigration } from "@zemagent/db/testing";
 import {
   accountLoginStatus,
   beginAccountLogin,

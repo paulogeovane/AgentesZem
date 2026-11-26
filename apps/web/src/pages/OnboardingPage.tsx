@@ -1,4 +1,6 @@
-import type { Agent } from "@agenteschat/client";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import type { Agent } from "@zemagent/client";
 import {
   ApiError,
   keys,
@@ -8,26 +10,20 @@ import {
   useAiStatus,
   useAuthConfig,
   type WorkspaceMode,
-} from "@agenteschat/client";
-import { billingHoldOf } from "@agenteschat/client/lib/billing";
-import { accountOutOfReach } from "@agenteschat/client/lib/deletion";
-import { errorCode, errorText } from "@agenteschat/client/lib/errors";
-import { firstName, joinNames } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { settingUp } from "@agenteschat/client/lib/guards";
-import { sendsEmail } from "@agenteschat/client/lib/join-requests";
-import { type AiChoice, planLabel, teamThinks } from "@agenteschat/client/lib/no-ai";
-import {
-  landingOf,
-  type OnboardingStepId,
-  type RailStep,
-  railState,
-  stepIndex,
-} from "@agenteschat/client/lib/onboarding";
-import { finishOnboarding, isRightHand, RIGHT_HAND_DEFAULT } from "@agenteschat/client/lib/right-hand";
-import { browserTimezone, timezoneName } from "@agenteschat/client/lib/routines";
-import { aboutOf, type BusinessType } from "@agenteschat/client/lib/team-plan";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { billingHoldOf } from "@zemagent/client/lib/billing";
+import { accountOutOfReach } from "@zemagent/client/lib/deletion";
+import { errorCode, errorText } from "@zemagent/client/lib/errors";
+import { firstName, joinNames } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { settingUp } from "@zemagent/client/lib/guards";
+import { sendsEmail } from "@zemagent/client/lib/join-requests";
+import { type AiChoice, planLabel, teamThinks } from "@zemagent/client/lib/no-ai";
+import { landingOf, type OnboardingStepId, type RailStep, railState, stepIndex } from "@zemagent/client/lib/onboarding";
+import { finishOnboarding, isRightHand, RIGHT_HAND_DEFAULT } from "@zemagent/client/lib/right-hand";
+import { browserTimezone, timezoneName } from "@zemagent/client/lib/routines";
+import { aboutOf, type BusinessType } from "@zemagent/client/lib/team-plan";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   AgentSticker,
   Avatar,
@@ -42,9 +38,7 @@ import {
   MenuItem,
   SettingNote,
   setGaze,
-} from "@agenteschat/ui";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
@@ -358,7 +352,7 @@ export function OnboardingPage() {
     markPlan.mutate(orgId);
   });
 
-  // On agentes.chat Cloud, while sign-up is by invitation, only accounts early access allowed make workspaces (ADR 0078).
+  // On ZemAgent Cloud, while sign-up is by invitation, only accounts early access allowed make workspaces (ADR 0078).
   const inviteOnly = me.data?.user.canCreateWorkspace === false && orgId === null;
   const emails = sendsEmail(authConfig);
   const email = me.data?.user.email ?? "";
@@ -1125,7 +1119,7 @@ export function OnboardingPage() {
   );
 }
 
-/** The two answers to "What will you use agentes.chat for?" (ADR 0159), in this order. */
+/** The two answers to "What will you use ZemAgent for?" (ADR 0159), in this order. */
 
 /**
  * The AI step and its stage inside the workspace's context and Connect an AI (ADR 0160), which the onboarding has

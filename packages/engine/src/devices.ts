@@ -12,8 +12,8 @@ import {
   STREAM_CLOSE,
   STREAM_LIMITS,
   TASK_LIMIT_PROTOCOL,
-} from "@agenteschat/adapters";
-import { and, type Database, type Executor, eq, gt, inArray, isNull, lt, schema, sql } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, type Database, type Executor, eq, gt, inArray, isNull, lt, schema, sql } from "@zemagent/db";
 import { AUDIENCE_MODES, type AudienceMode } from "./audience";
 import { recordAudit } from "./audit";
 import { ForbiddenError, NotFoundError, ValidationError } from "./errors";

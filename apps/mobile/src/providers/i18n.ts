@@ -1,6 +1,6 @@
-import type { LocaleState } from "@agenteschat/client/lib/locale-sync";
-import { type AppLocale, isAppLocale, LOCALE_CODES } from "@agenteschat/i18n/locale";
-import { fillPluralGaps, type LocaleStrings } from "@agenteschat/i18n/plurals";
+import type { LocaleState } from "@zemagent/client/lib/locale-sync";
+import { type AppLocale, isAppLocale, LOCALE_CODES } from "@zemagent/i18n/locale";
+import { fillPluralGaps, type LocaleStrings } from "@zemagent/i18n/plurals";
 import { getLocales } from "expo-localization";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
@@ -13,20 +13,20 @@ import { readValueSync, writeValue } from "@/lib/storage";
  * first `require`, so the phone starts with its own language parsed (and English only when a key needs it).
  */
 const SHARED: Record<AppLocale, () => LocaleStrings> = {
-  en: () => require("@agenteschat/i18n/en").en,
-  "pt-BR": () => require("@agenteschat/i18n/pt-BR").ptBR,
-  es: () => require("@agenteschat/i18n/locales/es.json"),
-  fr: () => require("@agenteschat/i18n/locales/fr.json"),
-  de: () => require("@agenteschat/i18n/locales/de.json"),
-  it: () => require("@agenteschat/i18n/locales/it.json"),
-  nl: () => require("@agenteschat/i18n/locales/nl.json"),
-  ja: () => require("@agenteschat/i18n/locales/ja.json"),
-  ko: () => require("@agenteschat/i18n/locales/ko.json"),
-  "zh-Hans": () => require("@agenteschat/i18n/locales/zh-Hans.json"),
-  id: () => require("@agenteschat/i18n/locales/id.json"),
-  tr: () => require("@agenteschat/i18n/locales/tr.json"),
-  pl: () => require("@agenteschat/i18n/locales/pl.json"),
-  ru: () => require("@agenteschat/i18n/locales/ru.json"),
+  en: () => require("@zemagent/i18n/en").en,
+  "pt-BR": () => require("@zemagent/i18n/pt-BR").ptBR,
+  es: () => require("@zemagent/i18n/locales/es.json"),
+  fr: () => require("@zemagent/i18n/locales/fr.json"),
+  de: () => require("@zemagent/i18n/locales/de.json"),
+  it: () => require("@zemagent/i18n/locales/it.json"),
+  nl: () => require("@zemagent/i18n/locales/nl.json"),
+  ja: () => require("@zemagent/i18n/locales/ja.json"),
+  ko: () => require("@zemagent/i18n/locales/ko.json"),
+  "zh-Hans": () => require("@zemagent/i18n/locales/zh-Hans.json"),
+  id: () => require("@zemagent/i18n/locales/id.json"),
+  tr: () => require("@zemagent/i18n/locales/tr.json"),
+  pl: () => require("@zemagent/i18n/locales/pl.json"),
+  ru: () => require("@zemagent/i18n/locales/ru.json"),
 };
 
 const bundle = (code: AppLocale) =>

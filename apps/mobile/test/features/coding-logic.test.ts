@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { CodeSession } from "@agenteschat/client";
+import type { CodeSession } from "@zemagent/client";
 import {
   folderEntries,
   isLocalRepo,

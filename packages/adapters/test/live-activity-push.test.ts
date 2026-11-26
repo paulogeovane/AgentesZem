@@ -19,7 +19,7 @@ import { createRelayPushSender, type RelayCredentials } from "../src/push-relay"
 
 /** Live Activity pushes (ADR 0210): Apple's request, the APNs sender, the phones' sender, the push relay's client. */
 
-const APP = "chat.agentes.app";
+const APP = "br.com.datazam";
 const RELAY_URL = "https://relay.example/api/push-relay/v1";
 const NOW = 1_800_000_000_000;
 
@@ -54,7 +54,7 @@ const start = (n: number): LiveActivityMessage => ({
   staleDate: NOW / 1000 + 600,
   alert: { title: "Iris", body: "Programando · #geral" },
   attributesType: "LiveActivityAttributes",
-  attributes: { url: "agenteschat://island?org=o&channel=c" },
+  attributes: { url: "zemagent://island?org=o&channel=c" },
   inputPushToken: true,
   priority: 10,
   apns: { topic: APP, sandbox: true },
@@ -87,7 +87,7 @@ describe("Live Activity request to APNs", () => {
   test("Apple's liveactivity push type on the app's Live Activity topic, the props a JSON string", () => {
     const { headers, body } = apnsLiveActivityRequest(update(1), APP, NOW);
     expect(headers).toEqual({
-      "apns-topic": "chat.agentes.app.push-type.liveactivity",
+      "apns-topic": "br.com.datazam.push-type.liveactivity",
       "apns-push-type": "liveactivity",
       "apns-priority": "5",
       "apns-expiration": String(NOW / 1000 + 3600),
@@ -116,7 +116,7 @@ describe("Live Activity request to APNs", () => {
         "stale-date": NOW / 1000 + 600,
         alert: { title: "Iris", body: "Programando · #geral" },
         "attributes-type": "LiveActivityAttributes",
-        attributes: { url: "agenteschat://island?org=o&channel=c" },
+        attributes: { url: "zemagent://island?org=o&channel=c" },
         "input-push-token": 1,
       },
     });

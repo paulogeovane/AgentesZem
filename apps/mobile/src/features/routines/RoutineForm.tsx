@@ -10,28 +10,23 @@ import {
   useRoutines,
   useRuleDescribe,
   useRuleParse,
-} from "@agenteschat/client";
-import { createsRoutinesFor } from "@agenteschat/client/lib/audience";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { upperFirst } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { splitAddresses } from "@agenteschat/client/lib/mail";
-import { routineReachWarnings } from "@agenteschat/client/lib/reach";
-import {
-  blankLeft,
-  ownWords,
-  type RoutineTemplateOption,
-  templateRule,
-} from "@agenteschat/client/lib/routine-templates";
-import { busyOnComputer, eventWebhook, runsPerDay } from "@agenteschat/client/lib/routine-view";
+} from "@zemagent/client";
+import { createsRoutinesFor } from "@zemagent/client/lib/audience";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { upperFirst } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { splitAddresses } from "@zemagent/client/lib/mail";
+import { routineReachWarnings } from "@zemagent/client/lib/reach";
+import { blankLeft, ownWords, type RoutineTemplateOption, templateRule } from "@zemagent/client/lib/routine-templates";
+import { busyOnComputer, eventWebhook, runsPerDay } from "@zemagent/client/lib/routine-view";
 import {
   connectionReader,
   mailboxReader,
   timezoneName,
   triggerChoices,
   zoneDisplayName,
-} from "@agenteschat/client/lib/routines";
-import { WEEKDAYS } from "@agenteschat/ui/recurrence";
+} from "@zemagent/client/lib/routines";
+import { WEEKDAYS } from "@zemagent/ui/recurrence";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Pressable, StyleSheet, TextInput, View } from "react-native";

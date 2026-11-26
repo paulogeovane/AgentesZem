@@ -1,3 +1,4 @@
+import { createRoute, z } from "@hono/zod-openapi";
 import {
   APPROVAL_REASON_MAX,
   COVER_MODES,
@@ -16,8 +17,7 @@ import {
   setMyCover,
   setRightHandApprovals,
   undoRightHandDecision,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import {
   type AppDeps,
   body,

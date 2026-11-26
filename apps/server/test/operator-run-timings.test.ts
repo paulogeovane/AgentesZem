@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { rowsOf, schema, sql } from "@agenteschat/db";
-import { conditionWords, issuedBy } from "@agenteschat/db/testing";
-import { operatorRunTimings, recordRunBrain } from "@agenteschat/engine";
+import { rowsOf, schema, sql } from "@zemagent/db";
+import { conditionWords, issuedBy } from "@zemagent/db/testing";
+import { operatorRunTimings, recordRunBrain } from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { createOperatorApp } from "../src/operator/app";
 import { createTestServer, type TestServer } from "./harness";

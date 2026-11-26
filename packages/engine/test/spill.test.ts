@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { MACHINE_PROTOCOL_VERSION } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+import { MACHINE_PROTOCOL_VERSION } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import {
   type Brain,
   type BrainEvent,

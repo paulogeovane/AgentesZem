@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
-import { createFakeErrorReporter, createMemoryRateLimiter } from "@agenteschat/adapters";
-import { testConfig } from "@agenteschat/config";
-import { and, asc, type Database, desc, eq, schema } from "@agenteschat/db";
+import { createFakeErrorReporter, createMemoryRateLimiter } from "@zemagent/adapters";
+import { testConfig } from "@zemagent/config";
+import { and, asc, type Database, desc, eq, schema } from "@zemagent/db";
 import {
   addRunStep,
   CONFIDENTIAL_STUB,
@@ -13,7 +13,7 @@ import {
   REVEAL_UNTOLD_PER_DAY,
   routineRoomKey,
   setRestrictionNotices,
-} from "@agenteschat/engine";
+} from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { createOperatorApp, type OperatorDeps } from "../src/operator/app";
 import { poison } from "./canary";
@@ -1113,9 +1113,9 @@ test("the record first: an event with the reason, an audit entry with what was r
   expect(written).not.toContain("approval requests");
   expect(written).not.toContain(messages.dm);
 
-  // On agentes.chat's own servers the entry says so, for the apps to name who read it.
+  // On ZemAgent's own servers the entry says so, for the apps to name who read it.
   await forget();
-  setRestrictionNotices("https://app.agentes.chat");
+  setRestrictionNotices("https://app.zemagent.invalid");
   try {
     expect(await outcome(ask("message", messages.asked, "text", { requestId: requests.owner }))).toBe(200);
   } finally {
@@ -1543,9 +1543,9 @@ test("the disclosure writes one entry with the period and the count, and nothing
   expect((await everyAuditLine()).length).toBe(before + 1);
   expect(await db.select().from(schema.operatorEvents)).toEqual([]);
 
-  // On agentes.chat's own servers the entry says so, for the apps to name who read.
+  // On ZemAgent's own servers the entry says so, for the apps to name who read.
   await undisclose();
-  setRestrictionNotices("https://app.agentes.chat");
+  setRestrictionNotices("https://app.zemagent.invalid");
   try {
     expect(await disclosed(period)).toBe(200);
   } finally {

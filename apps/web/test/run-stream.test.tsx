@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, setSystemTime, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { Message } from "@agenteschat/client";
-import { applyChannelEvent, emptyStreams, runsInChannel, type StreamsState } from "@agenteschat/client";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { Message } from "@zemagent/client";
+import { applyChannelEvent, emptyStreams, runsInChannel, type StreamsState } from "@zemagent/client";
 import { ADA_ID, createFakeApi, ENG_ID, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
 

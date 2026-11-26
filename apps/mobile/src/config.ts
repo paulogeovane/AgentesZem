@@ -1,7 +1,7 @@
-import { SELF_HOSTED_SERVER } from "@agenteschat/client/lib/server";
+import { SELF_HOSTED_SERVER } from "@zemagent/client/lib/server";
 import Constants from "expo-constants";
 
-/** Removes trailing slashes: "https://app.agentes.chat/" → "https://app.agentes.chat". */
+/** Removes trailing slashes: "https://app.zemagent.invalid/" → "https://app.zemagent.invalid". */
 export const trimBase = (url: string) => url.replace(/\/+$/, "");
 
 const extra = (Constants.expoConfig?.extra ?? {}) as { apiUrl?: string; variant?: string };
@@ -16,7 +16,7 @@ export const API_URL = trimBase(extra.apiUrl ?? process.env.EXPO_PUBLIC_API_URL 
 export const APP_VARIANT = extra.variant ?? "production";
 
 /** The deep-link scheme (app.config.ts `scheme`). */
-export const SCHEME = "agenteschat";
+export const SCHEME = "zemagent";
 
 /** Prefix for everything the app keeps in SecureStore (keys allow only letters, digits, ".", "-" and "_"). */
-export const STORAGE_PREFIX = "agenteschat";
+export const STORAGE_PREFIX = "zemagent";

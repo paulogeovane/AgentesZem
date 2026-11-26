@@ -1,9 +1,9 @@
-import { type Message, useAiAccounts, useStopReason } from "@agenteschat/client";
-import { managesAgent, seesDetails } from "@agenteschat/client/lib/audience";
-import { mayPickModel } from "@agenteschat/client/lib/brain-picker";
-import { type StoppedNotice, stopLine, stopperOf } from "@agenteschat/client/lib/notices";
-import { modelStandInKey } from "@agenteschat/client/lib/plan-usage";
-import { planOf } from "@agenteschat/client/lib/plans";
+import { type Message, useAiAccounts, useStopReason } from "@zemagent/client";
+import { managesAgent, seesDetails } from "@zemagent/client/lib/audience";
+import { mayPickModel } from "@zemagent/client/lib/brain-picker";
+import { type StoppedNotice, stopLine, stopperOf } from "@zemagent/client/lib/notices";
+import { modelStandInKey } from "@zemagent/client/lib/plan-usage";
+import { planOf } from "@zemagent/client/lib/plans";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

@@ -7,9 +7,9 @@ import {
   useMembers,
   useRoles,
   useTeam,
-} from "@agenteschat/client";
-import { can } from "@agenteschat/client/lib/permissions";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
+} from "@zemagent/client";
+import { can } from "@zemagent/client/lib/permissions";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
 import {
   type ChartNode,
   chartByPerson,
@@ -17,7 +17,7 @@ import {
   noSectorsCopy,
   sectorSupervisor,
   supervisorOf,
-} from "@agenteschat/client/lib/team-views";
+} from "@zemagent/client/lib/team-views";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, StyleSheet, useWindowDimensions, View } from "react-native";

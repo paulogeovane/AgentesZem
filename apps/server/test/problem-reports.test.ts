@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { problemReportSchema } from "@agenteschat/engine";
+import { problemReportSchema } from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { browser, createTestServer, joinByInvitation, seedOrg, signUp, type TestServer } from "./harness";
 
@@ -9,7 +9,7 @@ afterEach(async () => {
   t = undefined;
 });
 
-/** A receiver that answers like agentes.chat's, and keeps what it got. */
+/** A receiver that answers like ZemAgent's, and keeps what it got. */
 function receiver(answer: (n: number) => Response = () => Response.json({ id: "R-7K3QXM" }, { status: 201 })) {
   const calls: { url: string; body: Record<string, unknown> }[] = [];
   const http = (async (url: string | URL | Request, init?: RequestInit) => {
@@ -77,7 +77,7 @@ describe("problem reports", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ id: "R-7K3QXM" });
     expect(calls).toHaveLength(1);
-    expect(calls[0]?.url).toBe("https://telemetry.agentes.chat/v1/problem-report");
+    expect(calls[0]?.url).toBe("https://telemetry.zemagent.invalid/v1/problem-report");
     const sent = calls[0]?.body as Record<string, unknown>;
     expect({ ...sent, note: undefined, replyTo: undefined }).toEqual({
       ...report,
@@ -134,8 +134,8 @@ describe("problem reports", () => {
     expect(((await res.json()) as { error: { code: string } }).error.code).toBe("off");
   });
 
-  test("on agentes.chat itself it isn't there", async () => {
-    const origin = "https://agentes.chat";
+  test("on ZemAgent itself it isn't there", async () => {
+    const origin = "https://zemagent.invalid";
     t = await createTestServer({ env: { ALLOW_SIGNUP: "true", PUBLIC_URL: origin } });
     const first = browser(t);
     await first("/api/auth/sign-up/email", {

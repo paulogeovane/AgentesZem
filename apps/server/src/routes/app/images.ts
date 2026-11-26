@@ -1,3 +1,4 @@
+import { createRoute, z } from "@hono/zod-openapi";
 import {
   can,
   createLiveImages,
@@ -5,9 +6,8 @@ import {
   type LiveImages,
   requireActiveMembership,
   requirePermission,
-} from "@agenteschat/engine";
-import { IMAGE_ASPECTS } from "@agenteschat/providers/images";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
+import { IMAGE_ASPECTS } from "@zemagent/providers/images";
 import { apiError, errorResponse } from "../../http/errors";
 import { type AppDeps, createAppRouter, errors, json, OrgParams, requireSession, security } from "./context";
 

@@ -1,6 +1,6 @@
-import type { schema } from "@agenteschat/db";
-import { AUDIT_PAGE_MAX, listAudit } from "@agenteschat/engine";
 import { createRoute, z } from "@hono/zod-openapi";
+import type { schema } from "@zemagent/db";
+import { AUDIT_PAGE_MAX, listAudit } from "@zemagent/engine";
 import { type AppDeps, createAppRouter, errors, json, OrgParams, requireSession, security } from "./context";
 
 const tags = ["Audit"];

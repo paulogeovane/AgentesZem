@@ -1,8 +1,8 @@
-import { LOCKED_BRAIN_PROTOCOL } from "@agenteschat/adapters";
-import { and, type Database, type Executor, eq, inArray, isNull, type SQL, schema, sql } from "@agenteschat/db";
-import { serverText } from "@agenteschat/i18n";
-import { appLocale } from "@agenteschat/i18n/locale";
-import { AUTO_MODEL } from "@agenteschat/providers";
+import { LOCKED_BRAIN_PROTOCOL } from "@zemagent/adapters";
+import { and, type Database, type Executor, eq, inArray, isNull, type SQL, schema, sql } from "@zemagent/db";
+import { serverText } from "@zemagent/i18n";
+import { appLocale } from "@zemagent/i18n/locale";
+import { AUTO_MODEL } from "@zemagent/providers";
 import type { Agent } from "./agents";
 import { accountOrderSql } from "./ai-accounts/chain";
 import { accountServesSql } from "./ai-accounts/serves";
@@ -531,7 +531,7 @@ async function keyLabel(db: Executor, agent: Pick<Agent, "orgId" | "credentialId
       ),
     )
     .limit(1);
-  const { PROVIDERS, isKnownProvider } = await import("@agenteschat/providers");
+  const { PROVIDERS, isKnownProvider } = await import("@zemagent/providers");
   return key?.label ?? (isKnownProvider(provider) ? PROVIDERS[provider].label : "Claude");
 }
 

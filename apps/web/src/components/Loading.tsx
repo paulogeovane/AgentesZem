@@ -1,4 +1,4 @@
-import { errorCode, errorText, isGone, knownErrorText } from "@agenteschat/client/lib/errors";
+import { errorCode, errorText, isGone, knownErrorText } from "@zemagent/client/lib/errors";
 import {
   Button,
   EmptyState,
@@ -8,7 +8,7 @@ import {
   SkeletonGroup,
   SkeletonList,
   useDelayed,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 

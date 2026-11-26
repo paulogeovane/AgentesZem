@@ -1,6 +1,6 @@
-import { can } from "@agenteschat/client/lib/permissions";
-import { type AgentAppearance, Button } from "@agenteschat/ui";
 import { useNavigate } from "@tanstack/react-router";
+import { can } from "@zemagent/client/lib/permissions";
+import { type AgentAppearance, Button } from "@zemagent/ui";
 import { createContext, type ReactNode, Suspense, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

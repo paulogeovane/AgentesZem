@@ -6,10 +6,10 @@ import {
   useIssueProjects,
   useIssues,
   useUnreadTasks,
-} from "@agenteschat/client";
-import { dueLabel } from "@agenteschat/client/lib/format";
-import { liveProjectFilter, NO_PROJECT, projectFilterOf } from "@agenteschat/client/lib/issue-projects";
-import { assigneeNames } from "@agenteschat/client/lib/issues";
+} from "@zemagent/client";
+import { dueLabel } from "@zemagent/client/lib/format";
+import { liveProjectFilter, NO_PROJECT, projectFilterOf } from "@zemagent/client/lib/issue-projects";
+import { assigneeNames } from "@zemagent/client/lib/issues";
 import { useLocalSearchParams } from "expo-router";
 import { Fragment, memo, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

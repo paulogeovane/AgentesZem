@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
-import { desc, eq, schema } from "@agenteschat/db";
-import { enableOperatorEvents, SURFACE_PREFIX, setSurface, sha256, surfaceFromConfig } from "@agenteschat/engine";
+import { desc, eq, schema } from "@zemagent/db";
+import { enableOperatorEvents, SURFACE_PREFIX, setSurface, sha256, surfaceFromConfig } from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { operatorFetch } from "../src/operator/app";
 import { type Browser, browser, createTestServer, signUp, type TestServer } from "./harness";

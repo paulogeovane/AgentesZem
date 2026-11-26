@@ -1,5 +1,5 @@
-import type { LiveSelection, Message, ResolvedMark } from "@agenteschat/client";
-import { isPinnedSelection, messageLiveRef, resolvedOf } from "@agenteschat/client";
+import type { LiveSelection, Message, ResolvedMark } from "@zemagent/client";
+import { isPinnedSelection, messageLiveRef, resolvedOf } from "@zemagent/client";
 
 /*
  * Comments on a picture, a video or a PDF (ADR 0208), as the file's page draws them: each is a message of the file's

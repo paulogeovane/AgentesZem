@@ -1,4 +1,4 @@
-import { Icon } from "@agenteschat/ui";
+import { Icon } from "@zemagent/ui";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MessageBody } from "@/chat/MessageBody";

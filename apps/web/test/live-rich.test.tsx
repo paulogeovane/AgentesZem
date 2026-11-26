@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { LOCAL, REMOTE } from "@agenteschat/live";
-import { type RichDoc, readRich, writeRich } from "@agenteschat/live/rich";
 import { act, cleanup, render, waitFor } from "@testing-library/react";
+import { LOCAL, REMOTE } from "@zemagent/live";
+import { type RichDoc, readRich, writeRich } from "@zemagent/live/rich";
 import { TextSelection } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 import { createRef } from "react";

@@ -1,4 +1,4 @@
-import { type BrandLook, brandRandom } from "@agenteschat/client/lib/brand-look";
+import { type BrandLook, brandRandom } from "@zemagent/client/lib/brand-look";
 import { useEffect, useRef } from "react";
 
 type Rgb = [number, number, number];

@@ -1,6 +1,6 @@
-import type { Wallpaper, WallpaperHue } from "@agenteschat/client/lib/wallpaper";
-import { cx, drawnKey, useDarkTheme } from "@agenteschat/ui";
-import { WALLPAPER_PAGE } from "@agenteschat/ui/sky/wallpaper";
+import type { Wallpaper, WallpaperHue } from "@zemagent/client/lib/wallpaper";
+import { cx, drawnKey, useDarkTheme } from "@zemagent/ui";
+import { WALLPAPER_PAGE } from "@zemagent/ui/sky/wallpaper";
 import { useLayoutEffect, useRef, useState } from "react";
 import { paintWallpaper } from "@/lib/wallpaper-paint";
 import "./chat-wallpaper.css";

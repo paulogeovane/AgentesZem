@@ -1,9 +1,9 @@
-import type { Message, TeamCheck } from "@agenteschat/client";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { targetKind, teamChecksOf } from "@agenteschat/client/lib/team-checks";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Icon, type IconName } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import type { Message, TeamCheck } from "@zemagent/client";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { targetKind, teamChecksOf } from "@zemagent/client/lib/team-checks";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
+import { Icon, type IconName } from "@zemagent/ui";
 import { Trans, useTranslation } from "react-i18next";
 import { useOrg } from "./org-context";
 import "./agent-actions.css";

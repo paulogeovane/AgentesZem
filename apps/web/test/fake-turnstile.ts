@@ -1,4 +1,4 @@
-import { domWindow } from "@agenteschat/ui/testing/dom";
+import { domWindow } from "@zemagent/ui/testing/dom";
 
 const SCRIPT = 'script[src^="https://challenges.cloudflare.com/"]';
 

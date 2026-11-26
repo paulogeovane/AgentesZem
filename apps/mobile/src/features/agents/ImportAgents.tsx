@@ -1,7 +1,7 @@
-import { useApps, useMe } from "@agenteschat/client";
-import { aiAppImport } from "@agenteschat/client/lib/apps";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { stripCodeTags } from "@agenteschat/client/lib/format";
+import { useApps, useMe } from "@zemagent/client";
+import { aiAppImport } from "@zemagent/client/lib/apps";
+import { errorText } from "@zemagent/client/lib/errors";
+import { stripCodeTags } from "@zemagent/client/lib/format";
 import {
   bundleOrigin,
   cardName,
@@ -15,9 +15,9 @@ import {
   mcpClient,
   retryable,
   todoLine,
-} from "@agenteschat/client/lib/import/flow";
-import { EXPORT_PROMPT } from "@agenteschat/client/lib/import/index";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client/lib/import/flow";
+import { EXPORT_PROMPT } from "@zemagent/client/lib/import/index";
+import { can } from "@zemagent/client/lib/permissions";
 import * as Clipboard from "expo-clipboard";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";

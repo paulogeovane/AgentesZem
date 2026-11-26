@@ -1,5 +1,6 @@
-import { diskSpace } from "@agenteschat/adapters/host-stats";
-import type { Config } from "@agenteschat/config";
+import { createRoute, z } from "@hono/zod-openapi";
+import { diskSpace } from "@zemagent/adapters/host-stats";
+import type { Config } from "@zemagent/config";
 import {
   getMigration,
   getStorage,
@@ -9,8 +10,7 @@ import {
   startMigration,
   storedBytes,
   testStorage,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { installMode } from "../../telemetry";
 import { type AppDeps, body, createAppRouter, errors, json, OrgParams, requireSession, security } from "./context";
 

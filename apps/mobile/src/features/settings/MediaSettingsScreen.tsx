@@ -1,9 +1,9 @@
-import type { Agent, AgentMediaLevel, GifRating, OrgSettings } from "@agenteschat/client";
-import { useAgents, useSettings, useUpdateAgent, useUpdateSettings } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { settingsFrozen } from "@agenteschat/client/lib/deletion";
-import { shownMediaSettings } from "@agenteschat/client/lib/media";
-import { can } from "@agenteschat/client/lib/permissions";
+import type { Agent, AgentMediaLevel, GifRating, OrgSettings } from "@zemagent/client";
+import { useAgents, useSettings, useUpdateAgent, useUpdateSettings } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { settingsFrozen } from "@zemagent/client/lib/deletion";
+import { shownMediaSettings } from "@zemagent/client/lib/media";
+import { can } from "@zemagent/client/lib/permissions";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { useOrg } from "@/providers/org";

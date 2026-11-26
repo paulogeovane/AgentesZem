@@ -1,5 +1,5 @@
-import type { AiChoiceState } from "@agenteschat/client";
-import { useAiChoice } from "@agenteschat/client";
+import type { AiChoiceState } from "@zemagent/client";
+import { useAiChoice } from "@zemagent/client";
 import {
   type AiChoice,
   type AiChoiceRow,
@@ -7,13 +7,13 @@ import {
   accountShortName,
   aiChoiceOf,
   reasonText,
-} from "@agenteschat/client/lib/ai-choice";
-import { type EffortLevel, effortOf } from "@agenteschat/client/lib/brain-advanced";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { firstName } from "@agenteschat/client/lib/format";
-import { planMeterText } from "@agenteschat/client/lib/plan-usage";
-import { planModelById, planName } from "@agenteschat/client/lib/plans";
-import { AUTO, isAuto, providerLabel } from "@agenteschat/client/lib/providers";
+} from "@zemagent/client/lib/ai-choice";
+import { type EffortLevel, effortOf } from "@zemagent/client/lib/brain-advanced";
+import { errorText } from "@zemagent/client/lib/errors";
+import { firstName } from "@zemagent/client/lib/format";
+import { planMeterText } from "@zemagent/client/lib/plan-usage";
+import { planModelById, planName } from "@zemagent/client/lib/plans";
+import { AUTO, isAuto, providerLabel } from "@zemagent/client/lib/providers";
 import {
   cx,
   Field,
@@ -25,7 +25,7 @@ import {
   SearchSelect,
   Select,
   type SelectOption,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";

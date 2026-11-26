@@ -1,6 +1,6 @@
-import { SLIDE_H, SLIDE_W, type SlideTheme, shapeFill, textLook, themeOf } from "@agenteschat/live";
-import type { ElementView, SlideChart, SlideTable, SlideView, ThemeId } from "@agenteschat/live/slides";
-import { cx, Icon } from "@agenteschat/ui";
+import { SLIDE_H, SLIDE_W, type SlideTheme, shapeFill, textLook, themeOf } from "@zemagent/live";
+import type { ElementView, SlideChart, SlideTable, SlideView, ThemeId } from "@zemagent/live/slides";
+import { cx, Icon } from "@zemagent/ui";
 import { type CSSProperties, createContext, memo, type ReactNode, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { ChartAccent, ChartView } from "@/components/ChartBlock";

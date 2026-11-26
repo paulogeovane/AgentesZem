@@ -1,10 +1,10 @@
-import type { ArtifactFileContent, OfficePreview as OfficePreviewData } from "@agenteschat/client";
-import { ApiError, isLiveFileKind, useOfficePreview, useOpenAs } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { type OfficePreviewKind, previewKind } from "@agenteschat/client/lib/files";
-import { can } from "@agenteschat/client/lib/permissions";
-import { Button, cx, EmptyState, Icon, type IconName, Skeleton, SkeletonGroup } from "@agenteschat/ui";
 import { useNavigate } from "@tanstack/react-router";
+import type { ArtifactFileContent, OfficePreview as OfficePreviewData } from "@zemagent/client";
+import { ApiError, isLiveFileKind, useOfficePreview, useOpenAs } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { type OfficePreviewKind, previewKind } from "@zemagent/client/lib/files";
+import { can } from "@zemagent/client/lib/permissions";
+import { Button, cx, EmptyState, Icon, type IconName, Skeleton, SkeletonGroup } from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { HtmlFrame } from "@/components/artifacts/HtmlFrame";

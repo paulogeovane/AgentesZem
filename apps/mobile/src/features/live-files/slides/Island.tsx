@@ -1,4 +1,4 @@
-import type { PeerUser } from "@agenteschat/live/awareness";
+import type { PeerUser } from "@zemagent/live/awareness";
 import { StyleSheet, View } from "react-native";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { Button, besideFold, motion, Text, useFoldRoom, useReducedMotion } from "@/ui";

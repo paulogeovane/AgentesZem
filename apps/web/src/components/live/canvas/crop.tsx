@@ -1,4 +1,4 @@
-import type { Box, ShapeView } from "@agenteschat/live/canvas";
+import type { Box, ShapeView } from "@zemagent/live/canvas";
 import { type CSSProperties, type PointerEvent, useRef } from "react";
 import { boxToScreen, type Camera } from "./camera";
 import { dragCrop, fullImageBox, HANDLES, type Handle } from "./edit-math";

@@ -1,4 +1,5 @@
-import type { PlanAccountInfo, PlanUsage } from "@agenteschat/client";
+import { Canvas, createPicture, Picture, Skia } from "@shopify/react-native-skia";
+import type { PlanAccountInfo, PlanUsage } from "@zemagent/client";
 import {
   accountName,
   accountWhose,
@@ -6,9 +7,9 @@ import {
   type MeterWindow,
   planMeterText,
   planModelUsage,
-} from "@agenteschat/client/lib/plan-usage";
-import { planName } from "@agenteschat/client/lib/plans";
-import { mixHex } from "@agenteschat/ui/agent/engine";
+} from "@zemagent/client/lib/plan-usage";
+import { planName } from "@zemagent/client/lib/plans";
+import { mixHex } from "@zemagent/ui/agent/engine";
 import {
   PLAN_ALMOST,
   PLAN_TONE,
@@ -19,8 +20,7 @@ import {
   planWindows,
   renewals,
   windowAmount,
-} from "@agenteschat/ui/plan-state";
-import { Canvas, createPicture, Picture, Skia } from "@shopify/react-native-skia";
+} from "@zemagent/ui/plan-state";
 import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
@@ -30,7 +30,7 @@ import { useColors } from "../shared/hooks";
 /*
  * The usage views' pieces (ADR 0063), as the web draws them (`PlanMeter`, `UsageDays`, `PlanUsage.tsx`): a plan's
  * windows as bars, an account's head, a month day by day. The words come from the shared
- * `@agenteschat/client/lib/plan-usage`.
+ * `@zemagent/client/lib/plan-usage`.
  */
 
 type MeterUsage = { windows: readonly MeterWindow[]; limited?: boolean; at: string };

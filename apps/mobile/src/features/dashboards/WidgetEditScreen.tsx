@@ -1,5 +1,5 @@
-import { useUpdateWidget, useWidget, type WidgetDetail } from "@agenteschat/client";
-import { WIDGET_LIMITS } from "@agenteschat/ui/widgets/spec";
+import { useUpdateWidget, useWidget, type WidgetDetail } from "@zemagent/client";
+import { WIDGET_LIMITS } from "@zemagent/ui/widgets/spec";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GroupedFooter, GroupedHeader, GroupedList, GroupedRow, useToast } from "@/ui";

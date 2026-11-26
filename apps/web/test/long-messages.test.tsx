@@ -1,11 +1,11 @@
 import { afterAll, afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { ApiError, keys, type Message } from "@agenteschat/client";
-import { LONG_MESSAGE, MAX_MESSAGE_LENGTH } from "@agenteschat/client/lib/message-length";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { ApiError, keys, type Message } from "@zemagent/client";
+import { LONG_MESSAGE, MAX_MESSAGE_LENGTH } from "@zemagent/client/lib/message-length";
 import {
   ADA_ID,
   comfortable,

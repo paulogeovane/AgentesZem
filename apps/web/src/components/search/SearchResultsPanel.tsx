@@ -1,26 +1,16 @@
-import type { SearchHit } from "@agenteschat/client";
-import { useChannelCategories, useChannels } from "@agenteschat/client";
-import { clockAt } from "@agenteschat/client/lib/format";
-import { hitText } from "@agenteschat/client/lib/media";
+import { useNavigate } from "@tanstack/react-router";
+import type { SearchHit } from "@zemagent/client";
+import { useChannelCategories, useChannels } from "@zemagent/client";
+import { clockAt } from "@zemagent/client/lib/format";
+import { hitText } from "@zemagent/client/lib/media";
 import {
   groupHitsByPlace,
   markTerms,
   SEARCH_SORTS,
   searchChipLabel,
   searchTerms,
-} from "@agenteschat/client/lib/search-filters";
-import {
-  Button,
-  CountChip,
-  EmptyState,
-  Icon,
-  Menu,
-  MenuRadioGroup,
-  Message,
-  MessageText,
-  Select,
-} from "@agenteschat/ui";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/search-filters";
+import { Button, CountChip, EmptyState, Icon, Menu, MenuRadioGroup, Message, MessageText, Select } from "@zemagent/ui";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar } from "@/components/AgentAvatar";

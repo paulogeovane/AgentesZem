@@ -1,4 +1,4 @@
-import type { OrgSummary } from "@agenteschat/client";
+import type { OrgSummary } from "@zemagent/client";
 import {
   useAgents,
   useAuthConfig,
@@ -7,13 +7,13 @@ import {
   useHostComputerOn,
   useMachines,
   useSetComputerTarget,
-} from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { type NoComputer, setupView } from "@agenteschat/client/lib/computer";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { computerState, machineTitle } from "@agenteschat/client/lib/machines";
-import { can } from "@agenteschat/client/lib/permissions";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { type NoComputer, setupView } from "@zemagent/client/lib/computer";
+import { errorText } from "@zemagent/client/lib/errors";
+import { computerState, machineTitle } from "@zemagent/client/lib/machines";
+import { can } from "@zemagent/client/lib/permissions";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import type { TFunction } from "i18next";
 import { Trans, useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native";

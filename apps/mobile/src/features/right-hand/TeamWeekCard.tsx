@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   keys,
   type Message,
@@ -11,11 +12,11 @@ import {
   useModelLabel,
   useTeamWeekPrefs,
   useWaitingOnMe,
-} from "@agenteschat/client";
-import { clockAt, formatUsd, joinNames } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { teamWeekOn, teamWeekWhen } from "@agenteschat/client/lib/right-hand-prefs";
+} from "@zemagent/client";
+import { clockAt, formatUsd, joinNames } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { teamWeekOn, teamWeekWhen } from "@zemagent/client/lib/right-hand-prefs";
 import {
   markedAtFirst,
   opensPlace,
@@ -35,8 +36,7 @@ import {
   teamWeekRowState,
   teamWeekRowText,
   teamWeekTitleKey,
-} from "@agenteschat/client/lib/team-week";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/team-week";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";

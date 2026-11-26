@@ -1,4 +1,4 @@
-import { getTableColumns, schema, sql } from "@agenteschat/db";
+import { getTableColumns, schema, sql } from "@zemagent/db";
 
 /**
  * The transcript's keys the `agent_runs_state` trigger copies to `agent_runs.state` on every write of the transcript

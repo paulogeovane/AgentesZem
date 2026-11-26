@@ -1,3 +1,4 @@
+import { Canvas, createPicture, Picture, type SkPicture } from "@shopify/react-native-skia";
 import {
   bodyTones,
   drawAccessory,
@@ -6,9 +7,8 @@ import {
   drawSleep,
   type Expression,
   EYE_COLOR,
-} from "@agenteschat/ui/agent/engine";
-import { avatarSkyCell, avatarSkyCells, avatarSkyTones } from "@agenteschat/ui/sky/avatar";
-import { Canvas, createPicture, Picture, type SkPicture } from "@shopify/react-native-skia";
+} from "@zemagent/ui/agent/engine";
+import { avatarSkyCell, avatarSkyCells, avatarSkyTones } from "@zemagent/ui/sky/avatar";
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
@@ -98,7 +98,7 @@ export function agentFrame(
   return compile(rec.commands);
 }
 
-/** The tile's sky (`@agenteschat/ui/sky/avatar`): a Bayer dither from the top tone to the bottom one. */
+/** The tile's sky (`@zemagent/ui/sky/avatar`): a Bayer dither from the top tone to the bottom one. */
 function drawSky(rec: RecordingContext, color: AgentLookInput["color"], size: number, dark: boolean) {
   const [top, bottom] = avatarSkyTones(color, dark);
   const n = avatarSkyCells(size * 2);
@@ -224,7 +224,7 @@ function AgentAvatarView({
 }
 
 /**
- * An agent, drawn by the shared engine (`@agenteschat/ui/agent/engine`) on a Skia canvas: never any
+ * An agent, drawn by the shared engine (`@zemagent/ui/agent/engine`) on a Skia canvas: never any
  * other way. Living agents share one ~25 fps clock; with reduced motion, `live={false}`, an off-screen
  * screen or the app in the background they hold a still frame.
  */

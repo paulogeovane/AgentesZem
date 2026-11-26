@@ -1,11 +1,11 @@
-import type { AgentLineChange, TeamAgent } from "@agenteschat/client";
-import { useSetAgentLines, useTeam } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
-import { mayReportTo, mayUndoLines, reportsOf, supervisorOf } from "@agenteschat/client/lib/team-views";
-import { Field, Icon, MenuRadioGroup, Select } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import type { AgentLineChange, TeamAgent } from "@zemagent/client";
+import { useSetAgentLines, useTeam } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { errorText } from "@zemagent/client/lib/errors";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
+import { mayReportTo, mayUndoLines, reportsOf, supervisorOf } from "@zemagent/client/lib/team-views";
+import { Field, Icon, MenuRadioGroup, Select } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useOrg } from "@/components/org-context";

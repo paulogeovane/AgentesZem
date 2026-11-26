@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
+import { eq, schema } from "@zemagent/db";
 import * as Y from "yjs";
 import { appendChanges, liveDocMeta, readSince, updateInserts, writeCompacted } from "../src/live/store";
 import { type Fixture, setup } from "./fixtures";

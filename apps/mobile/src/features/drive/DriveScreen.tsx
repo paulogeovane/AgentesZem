@@ -1,7 +1,7 @@
-import { type Artifact, isLiveFileKind, LIVE_PRESENCE_BATCH, useArtifacts, useLivePresence } from "@agenteschat/client";
-import { folderChildren, folderTrail } from "@agenteschat/client/lib/drive";
-import { NO_PROJECT } from "@agenteschat/client/lib/issue-projects";
-import { can } from "@agenteschat/client/lib/permissions";
+import { type Artifact, isLiveFileKind, LIVE_PRESENCE_BATCH, useArtifacts, useLivePresence } from "@zemagent/client";
+import { folderChildren, folderTrail } from "@zemagent/client/lib/drive";
+import { NO_PROJECT } from "@zemagent/client/lib/issue-projects";
+import { can } from "@zemagent/client/lib/permissions";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, StyleSheet, View } from "react-native";

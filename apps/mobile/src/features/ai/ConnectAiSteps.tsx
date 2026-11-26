@@ -1,4 +1,5 @@
-import type { BrainScope, Credential, Edition, Machine, MachineAccount, MachineAccountKind } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import type { BrainScope, Credential, Edition, Machine, MachineAccount, MachineAccountKind } from "@zemagent/client";
 import {
   keys,
   useAgentBrain,
@@ -11,7 +12,7 @@ import {
   useCredentials,
   useMachines,
   useModels,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   accountInLine,
   accountTitle,
@@ -22,12 +23,12 @@ import {
   signInPlan,
   unnamedAccount,
   withSub,
-} from "@agenteschat/client/lib/ai-accounts";
-import { computerEdition, computerName, managedNamed, setupView } from "@agenteschat/client/lib/computer";
-import { CUSTOM_PROVIDER } from "@agenteschat/client/lib/endpoints";
-import { errorText, holdText, keyRefusal } from "@agenteschat/client/lib/errors";
-import { firstName, joinNames } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+} from "@zemagent/client/lib/ai-accounts";
+import { computerEdition, computerName, managedNamed, setupView } from "@zemagent/client/lib/computer";
+import { CUSTOM_PROVIDER } from "@zemagent/client/lib/endpoints";
+import { errorText, holdText, keyRefusal } from "@zemagent/client/lib/errors";
+import { firstName, joinNames } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   brainTool,
   CLI_GIT_MISSING,
@@ -36,7 +37,7 @@ import {
   cliOneClick,
   GIT_FOR_WINDOWS_URL,
   installableCli,
-} from "@agenteschat/client/lib/machines";
+} from "@zemagent/client/lib/machines";
 import {
   type AiChoice,
   behindComputer,
@@ -59,9 +60,9 @@ import {
   planMark,
   planOfAccount,
   planPickText,
-} from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { geminiPersonal, isPlanId, planOf, providerFitsChoice, signInProviderOf } from "@agenteschat/client/lib/plans";
+} from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { geminiPersonal, isPlanId, planOf, providerFitsChoice, signInProviderOf } from "@zemagent/client/lib/plans";
 import {
   keyLooksValid,
   keyName,
@@ -71,10 +72,9 @@ import {
   providerLabel,
   providerOf,
   providersForKey,
-} from "@agenteschat/client/lib/providers";
-import { agentOnKey, rightHandOnKey, savedKeyLine, thinksWithLine } from "@agenteschat/client/lib/right-hand";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/providers";
+import { agentOnKey, rightHandOnKey, savedKeyLine, thinksWithLine } from "@zemagent/client/lib/right-hand";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { Fragment, type ReactNode, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";

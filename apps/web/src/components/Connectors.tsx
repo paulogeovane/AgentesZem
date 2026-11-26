@@ -1,4 +1,6 @@
-import type { Agent, DatabaseConnection, MailAccount } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import type { Agent, DatabaseConnection, MailAccount } from "@zemagent/client";
 import {
   keys,
   useAgents,
@@ -17,9 +19,9 @@ import {
   useRenameConnection,
   useServerDatabases,
   useTakeConnectionOffAgent,
-} from "@agenteschat/client";
-import { levelIn } from "@agenteschat/client/lib/access-levels";
-import { composioUsageText, nearComposioLimit } from "@agenteschat/client/lib/composio";
+} from "@zemagent/client";
+import { levelIn } from "@zemagent/client/lib/access-levels";
+import { composioUsageText, nearComposioLimit } from "@zemagent/client/lib/composio";
 import {
   type ConnectedItem,
   connectedIds,
@@ -30,16 +32,16 @@ import {
   outcomeText,
   personalAllowed,
   reconnectAddsText,
-} from "@agenteschat/client/lib/connected";
-import { sameServer } from "@agenteschat/client/lib/custom-tools";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { appAccountsText, githubDisconnectNote, missingEventsText } from "@agenteschat/client/lib/github-app";
-import { choiceOf, mailboxName, newestAccount } from "@agenteschat/client/lib/mail";
-import { ownerScopeOf } from "@agenteschat/client/lib/owner-split";
-import { can } from "@agenteschat/client/lib/permissions";
-import { connectorBrand } from "@agenteschat/client/lib/scopes";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/connected";
+import { sameServer } from "@zemagent/client/lib/custom-tools";
+import { errorText } from "@zemagent/client/lib/errors";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { appAccountsText, githubDisconnectNote, missingEventsText } from "@zemagent/client/lib/github-app";
+import { choiceOf, mailboxName, newestAccount } from "@zemagent/client/lib/mail";
+import { ownerScopeOf } from "@zemagent/client/lib/owner-split";
+import { can } from "@zemagent/client/lib/permissions";
+import { connectorBrand } from "@zemagent/client/lib/scopes";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   AvatarStack,
   Button,
@@ -55,9 +57,7 @@ import {
   Locked,
   Menu,
   MenuItem,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
@@ -541,7 +541,7 @@ export function ConnectorsSection({
       disconnect: () => setRemovingDb(db),
     };
   };
-  // This server's GitHub app (its owner's, never on agentes.chat Cloud): to create while missing, then its own page.
+  // This server's GitHub app (its owner's, never on ZemAgent Cloud): to create while missing, then its own page.
   const fromServerApp = (setup: NonNullable<typeof serverApp>): Linked => {
     const name = t("githubApp.server.title");
     const events = missingEventsText(t, setup);
@@ -975,7 +975,7 @@ function DisconnectDialog({
   const { disconnect: customDisconnect } = useCustomServerAction(org.id);
   const pending = catalogDisconnect.isPending || customDisconnect.isPending;
   const name = item ? itemName(t, item) : "";
-  // GitHub and the agentes.chat app: the app alone is uninstalled with it, an account goes and the app stays.
+  // GitHub and the ZemAgent app: the app alone is uninstalled with it, an account goes and the app stays.
   const installations = useGitHubApp(org.id, item?.def?.id === "github").data?.installations ?? [];
   const githubNote = item ? githubDisconnectNote(t, item, installations) : null;
   return (

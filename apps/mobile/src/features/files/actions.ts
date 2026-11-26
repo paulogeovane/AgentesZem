@@ -1,5 +1,5 @@
-import { type ArtifactDetail, useApi } from "@agenteschat/client";
-import { relativeDay } from "@agenteschat/client/lib/format";
+import { type ArtifactDetail, useApi } from "@zemagent/client";
+import { relativeDay } from "@zemagent/client/lib/format";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Linking } from "react-native";

@@ -1,6 +1,6 @@
-import { useAgentGroups, useChannels, useTeam } from "@agenteschat/client";
-import { makesAgents } from "@agenteschat/client/lib/permissions";
-import { EmptyState } from "@agenteschat/ui";
+import { useAgentGroups, useChannels, useTeam } from "@zemagent/client";
+import { makesAgents } from "@zemagent/client/lib/permissions";
+import { EmptyState } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { ErrorState, LoadingCards } from "@/components/Loading";
 import { CreateAgentButton } from "@/components/new-agent/new-agent-context";

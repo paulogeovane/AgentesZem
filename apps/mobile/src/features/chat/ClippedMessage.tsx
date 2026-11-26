@@ -1,4 +1,4 @@
-import { clippedHeight, LONG_MESSAGE, shownWhole } from "@agenteschat/client/lib/message-length";
+import { clippedHeight, LONG_MESSAGE, shownWhole } from "@zemagent/client/lib/message-length";
 import { File, Paths } from "expo-file-system";
 import { LinearGradient } from "expo-linear-gradient";
 import { type ComponentRef, createContext, type ReactNode, useContext, useEffect, useRef, useState } from "react";

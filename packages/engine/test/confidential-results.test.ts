@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { INLINE, SAFE_URL } from "@agenteschat/ui/markdown";
+import { eq, schema } from "@zemagent/db";
+import { INLINE, SAFE_URL } from "@zemagent/ui/markdown";
 import {
   addRunStep,
   buildRunContext,

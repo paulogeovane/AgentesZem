@@ -1,8 +1,8 @@
-import type { OrgSettings, WorkspaceMode } from "@agenteschat/client";
-import { useUpdateSettings } from "@agenteschat/client";
-import { can } from "@agenteschat/client/lib/permissions";
-import { modeSwitchLines } from "@agenteschat/client/lib/personal-view";
-import { Button, Dialog, DialogBody, DialogFooter, Field, Input, Locked, OptionList } from "@agenteschat/ui";
+import type { OrgSettings, WorkspaceMode } from "@zemagent/client";
+import { useUpdateSettings } from "@zemagent/client";
+import { can } from "@zemagent/client/lib/permissions";
+import { modeSwitchLines } from "@zemagent/client/lib/personal-view";
+import { Button, Dialog, DialogBody, DialogFooter, Field, Input, Locked, OptionList } from "@zemagent/ui";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DeletionLine } from "@/components/DeleteWorkspace";

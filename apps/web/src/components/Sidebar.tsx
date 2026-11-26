@@ -1,3 +1,5 @@
+import { useMutation } from "@tanstack/react-query";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import type {
   Agent,
   AgentGroup,
@@ -10,7 +12,7 @@ import type {
   Member,
   SidebarSection as SectionKey,
   SidebarItem,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   agentStateIn,
   agentWorkingIn,
@@ -40,10 +42,10 @@ import {
   useSkills,
   useTasksUnread,
   useUnreadThreads,
-} from "@agenteschat/client";
-import { agentSections, groupOf } from "@agenteschat/client/lib/agent-groups";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { WORK_TICK_MS, workLine } from "@agenteschat/client/lib/agent-work";
+} from "@zemagent/client";
+import { agentSections, groupOf } from "@zemagent/client/lib/agent-groups";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { WORK_TICK_MS, workLine } from "@zemagent/client/lib/agent-work";
 import {
   audienceChip,
   audienceNames,
@@ -53,27 +55,27 @@ import {
   listsAllAgents,
   managesAgent,
   opensDm,
-} from "@agenteschat/client/lib/audience";
-import { workspaceNotes } from "@agenteschat/client/lib/deletion";
-import { ErrorBoundary } from "@agenteschat/client/lib/error-boundary";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { formatTime, upperFirst } from "@agenteschat/client/lib/format";
-import { waitingAgents } from "@agenteschat/client/lib/outages";
-import { can, makesAgents, managesChannel } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client/lib/audience";
+import { workspaceNotes } from "@zemagent/client/lib/deletion";
+import { ErrorBoundary } from "@zemagent/client/lib/error-boundary";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatTime, upperFirst } from "@zemagent/client/lib/format";
+import { waitingAgents } from "@zemagent/client/lib/outages";
+import { can, makesAgents, managesChannel } from "@zemagent/client/lib/permissions";
 import {
   AVAILABILITIES,
   agentFaceWord,
   isOutOfOffice,
   presenceOfAvailability,
   statusEndNote,
-} from "@agenteschat/client/lib/presence";
-import { recentDms } from "@agenteschat/client/lib/recent";
-import { isRightHand, rightHandSeenKey } from "@agenteschat/client/lib/right-hand";
-import { SERVER_PLACE_ICON } from "@agenteschat/client/lib/server";
-import { inSidebarList, offeredTools, sidebarItemOrder, sidebarPlace } from "@agenteschat/client/lib/sidebar-items";
-import { AGENT_SORTS, sortAgents, splitPinned } from "@agenteschat/client/lib/sidebar-view";
-import { badgeCount, looksUnread } from "@agenteschat/client/lib/unread";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/presence";
+import { recentDms } from "@zemagent/client/lib/recent";
+import { isRightHand, rightHandSeenKey } from "@zemagent/client/lib/right-hand";
+import { SERVER_PLACE_ICON } from "@zemagent/client/lib/server";
+import { inSidebarList, offeredTools, sidebarItemOrder, sidebarPlace } from "@zemagent/client/lib/sidebar-items";
+import { AGENT_SORTS, sortAgents, splitPinned } from "@zemagent/client/lib/sidebar-view";
+import { badgeCount, looksUnread } from "@zemagent/client/lib/unread";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   type AgentColor,
   Avatar,
@@ -108,9 +110,7 @@ import {
   SkeletonGroup,
   selectionSkyUrl,
   Tip,
-} from "@agenteschat/ui";
-import { useMutation } from "@tanstack/react-query";
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import {
   type CSSProperties,
@@ -374,7 +374,7 @@ export function Sidebar() {
     .flatMap((s) => (s.work ? [`${s.agentId}:${s.work.state}`] : []))
     .sort()
     .join();
-  // The tab's title: "(3) agentes.chat", what the sidebar's numbers add up to (agents it doesn't list left out).
+  // The tab's title: "(3) ZemAgent", what the sidebar's numbers add up to (agents it doesn't list left out).
   const hiddenAgents = useMemo(() => hiddenAgentIds(org, dir.agents), [org, dir.agents]);
   useUnreadTitle(orgId, hiddenAgents);
   const dms = useDms(orgId);
@@ -2460,7 +2460,7 @@ function useWorkspaceLook() {
 /**
  * Your workspaces in the account menu of a personal workspace (ADR 0159): the workspace menu's list, then New
  * workspace when the person may make one. In the desktop app (ADR 0154) by server, then Add workspace; New workspace
- * (it makes one here) sits under this server's workspaces only on a server of one's own, since on agentes.chat Add
+ * (it makes one here) sits under this server's workspaces only on a server of one's own, since on ZemAgent Add
  * workspace makes one (`offersNewWorkspace`). Mounted only while the menu is open: the counts load then. No role beside
  * each: one person's own workspaces.
  */

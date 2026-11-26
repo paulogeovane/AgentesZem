@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { resources } from "@agenteschat/i18n";
+import { resources } from "@zemagent/i18n";
 import i18next, { type TFunction } from "i18next";
 import { type BrowserCardLine, browserCardLine, hostAndPath, screenT, titleKind } from "../src/lib/browser-card";
 import { agentGrammar } from "../src/lib/grammar";

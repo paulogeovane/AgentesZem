@@ -1,9 +1,9 @@
-import { keys } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { matchesName } from "@agenteschat/client/lib/text";
-import { Button, Dialog, DialogBody, DialogFooter, Field, Icon, Input, Locked } from "@agenteschat/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { keys } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { matchesName } from "@zemagent/client/lib/text";
+import { Button, Dialog, DialogBody, DialogFooter, Field, Icon, Input, Locked } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

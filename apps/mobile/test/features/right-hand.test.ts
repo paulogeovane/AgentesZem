@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import type { DirectMessage } from "@agenteschat/client";
-import { canTalk } from "@agenteschat/client/lib/audience";
+import type { DirectMessage } from "@zemagent/client";
+import { canTalk } from "@zemagent/client/lib/audience";
 import {
   firstVisitOf,
   introCards,
@@ -12,8 +12,8 @@ import {
   tellsNameStory,
   welcomeOpen,
   welcomesMember,
-} from "@agenteschat/client/lib/right-hand";
-import { STICKER_STILL_T, WAVE_SECONDS } from "@agenteschat/ui/agent/stickers";
+} from "@zemagent/client/lib/right-hand";
+import { STICKER_STILL_T, WAVE_SECONDS } from "@zemagent/ui/agent/stickers";
 import { stickerFrame } from "../../src/agent/sticker";
 import {
   agentStarters,

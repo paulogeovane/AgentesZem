@@ -1,7 +1,7 @@
-import { keys, useApi } from "@agenteschat/client";
-import { voiceClock } from "@agenteschat/client/lib/voice";
-import { gradientOf, mixHex } from "@agenteschat/ui/agent/engine";
 import { useQuery } from "@tanstack/react-query";
+import { keys, useApi } from "@zemagent/client";
+import { voiceClock } from "@zemagent/client/lib/voice";
+import { gradientOf, mixHex } from "@zemagent/ui/agent/engine";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View, type ViewStyle } from "react-native";
 import { GestureDetector, useExclusiveGestures, usePanGesture, useTapGesture } from "react-native-gesture-handler";

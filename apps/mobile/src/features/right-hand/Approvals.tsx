@@ -1,6 +1,6 @@
-import type { RightHandApprovals, RightHandApprovalsInput } from "@agenteschat/client";
-import { useRightHandApprovals, useSetRightHandApprovals } from "@agenteschat/client";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
+import type { RightHandApprovals, RightHandApprovalsInput } from "@zemagent/client";
+import { useRightHandApprovals, useSetRightHandApprovals } from "@zemagent/client";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native";

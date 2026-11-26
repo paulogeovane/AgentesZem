@@ -10,11 +10,11 @@ import {
 } from "../src/app-links";
 
 test("iOS: the app's pages open the app once team and bundle ids are set, the ones it lacks excluded first", () => {
-  expect(appleAppSiteAssociation({ APPLE_TEAM_ID: undefined, APPLE_APP_BUNDLE_ID: "chat.agentes.app" })).toBeNull();
+  expect(appleAppSiteAssociation({ APPLE_TEAM_ID: undefined, APPLE_APP_BUNDLE_ID: "br.com.datazam" })).toBeNull();
   expect(appleAppSiteAssociation({ APPLE_TEAM_ID: "ABCDE12345", APPLE_APP_BUNDLE_ID: " " })).toBeNull();
   const aasa = appleAppSiteAssociation({
     APPLE_TEAM_ID: "ABCDE12345",
-    APPLE_APP_BUNDLE_ID: "chat.agentes.app, chat.agentes.app.preview",
+    APPLE_APP_BUNDLE_ID: "br.com.datazam, br.com.datazam.preview",
   });
   const details = aasa?.applinks.details[0];
   expect(details?.appIDs).toEqual(["ABCDE12345.chat.agentes.app", "ABCDE12345.chat.agentes.app.preview"]);
@@ -35,21 +35,21 @@ test("iOS: the app's pages open the app once team and bundle ids are set, the on
 });
 
 test("Android: every package with every signing fingerprint, upper-cased; nothing without them", () => {
-  expect(androidAssetLinks({ ANDROID_APP_PACKAGE: "chat.agentes.app", ANDROID_APP_CERT_SHA256: " " })).toBeNull();
+  expect(androidAssetLinks({ ANDROID_APP_PACKAGE: "br.com.datazam", ANDROID_APP_CERT_SHA256: " " })).toBeNull();
   expect(androidAssetLinks({ ANDROID_APP_PACKAGE: undefined, ANDROID_APP_CERT_SHA256: "AA:BB" })).toBeNull();
   const target = (name: string) => ({
     relation: ["delegate_permission/common.handle_all_urls"],
     target: { namespace: "android_app", package_name: name, sha256_cert_fingerprints: ["AA:BB", "CC:DD"] },
   });
-  expect(
-    androidAssetLinks({ ANDROID_APP_PACKAGE: "chat.agentes.app", ANDROID_APP_CERT_SHA256: "aa:bb, CC:DD" }),
-  ).toEqual([target("chat.agentes.app")]);
+  expect(androidAssetLinks({ ANDROID_APP_PACKAGE: "br.com.datazam", ANDROID_APP_CERT_SHA256: "aa:bb, CC:DD" })).toEqual(
+    [target("br.com.datazam")],
+  );
   expect(
     androidAssetLinks({
-      ANDROID_APP_PACKAGE: "chat.agentes.app,chat.agentes.app.preview",
+      ANDROID_APP_PACKAGE: "br.com.datazam,br.com.datazam.preview",
       ANDROID_APP_CERT_SHA256: "aa:bb,CC:DD",
     }),
-  ).toEqual([target("chat.agentes.app"), target("chat.agentes.app.preview")]);
+  ).toEqual([target("br.com.datazam"), target("br.com.datazam.preview")]);
 });
 
 test("a comma-separated list, trimmed, without empty entries", () => {
@@ -60,8 +60,8 @@ test("a comma-separated list, trimmed, without empty entries", () => {
 test("served as JSON with no redirect, Apple's at /.well-known/ and at the root; 404 when not configured", async () => {
   const configured = {
     APPLE_TEAM_ID: "ABCDE12345",
-    APPLE_APP_BUNDLE_ID: "chat.agentes.app",
-    ANDROID_APP_PACKAGE: "chat.agentes.app",
+    APPLE_APP_BUNDLE_ID: "br.com.datazam",
+    ANDROID_APP_PACKAGE: "br.com.datazam",
     ANDROID_APP_CERT_SHA256: "AA:BB",
   } as Parameters<typeof registerAppLinks>[1];
   const app = new OpenAPIHono();

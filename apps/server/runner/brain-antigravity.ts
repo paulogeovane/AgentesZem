@@ -3,10 +3,10 @@ import type { EventEmitter } from "node:events";
 import { mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import { createInterface } from "node:readline";
-import type { CommandProfile } from "@agenteschat/adapters/command-policy";
-import type { AgentScope, BrainEffort } from "@agenteschat/adapters/machine-protocol";
-import { isAccountId } from "@agenteschat/adapters/machine-protocol";
-import { ANTIGRAVITY_LEVEL } from "@agenteschat/providers/plans";
+import type { CommandProfile } from "@zemagent/adapters/command-policy";
+import type { AgentScope, BrainEffort } from "@zemagent/adapters/machine-protocol";
+import { isAccountId } from "@zemagent/adapters/machine-protocol";
+import { ANTIGRAVITY_LEVEL } from "@zemagent/providers/plans";
 import {
   ACCOUNT_MISSING_MESSAGE,
   ACCOUNT_SIGNED_OUT,

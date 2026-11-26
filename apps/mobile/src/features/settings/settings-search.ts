@@ -1,6 +1,6 @@
-import type { OrgSummary } from "@agenteschat/client";
-import { settingsSectionNameKey } from "@agenteschat/client/lib/personal-view";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+import type { OrgSummary } from "@zemagent/client";
+import { settingsSectionNameKey } from "@zemagent/client/lib/personal-view";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import type { IconName } from "@/ui";
 import { fold } from "../search/logic";
 import {

@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "bun:test";
-import type { Executor } from "@agenteschat/db";
+import type { Executor } from "@zemagent/db";
 import { forgetKnownZones, knownZoneNames } from "../src";
 
 afterEach(forgetKnownZones);

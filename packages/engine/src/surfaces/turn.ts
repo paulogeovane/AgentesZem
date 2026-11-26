@@ -1,4 +1,4 @@
-import { and, desc, type Executor, eq, schema } from "@agenteschat/db";
+import { and, desc, type Executor, eq, schema } from "@zemagent/db";
 import { ASK_CHOICES_TOOL, SHOW_BLOCK_TOOL, START_POLL_TOOL } from "../blocks";
 import { actionLevel, nameWords } from "../connectors/classify";
 import { MAX_HANDOFF_LINKS } from "../stretch";
@@ -148,5 +148,5 @@ export async function surfaceRefusal(
     .from(schema.users)
     .where(eq(schema.users.id, turn.userId));
   const who = person?.name ?? "the person";
-  return `This can't be done from ${surface.name}: tell ${who} in one line to do it in the agentes.chat app. Don't try another way.`;
+  return `This can't be done from ${surface.name}: tell ${who} in one line to do it in the ZemAgent app. Don't try another way.`;
 }

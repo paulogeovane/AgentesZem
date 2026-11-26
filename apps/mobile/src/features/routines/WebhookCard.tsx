@@ -6,11 +6,11 @@ import {
   useRoutineAction,
   useRoutineHook,
   useRoutineHookAction,
-} from "@agenteschat/client";
-import { formatBytes } from "@agenteschat/client/lib/files";
-import { whenAt } from "@agenteschat/client/lib/format";
-import { runMessageLink } from "@agenteschat/client/lib/routine-view";
-import { GROUP_BY_EXAMPLE, hookCurl, isRefusedHookCall } from "@agenteschat/client/lib/routines";
+} from "@zemagent/client";
+import { formatBytes } from "@zemagent/client/lib/files";
+import { whenAt } from "@zemagent/client/lib/format";
+import { runMessageLink } from "@zemagent/client/lib/routine-view";
+import { GROUP_BY_EXAMPLE, hookCurl, isRefusedHookCall } from "@zemagent/client/lib/routines";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput, View } from "react-native";

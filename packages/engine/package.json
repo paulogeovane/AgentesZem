@@ -1,5 +1,5 @@
 {
-  "name": "@agenteschat/engine",
+  "name": "@zemagent/engine",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,13 +12,13 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@agenteschat/adapters": "workspace:*",
-    "@agenteschat/db": "workspace:*",
-    "@agenteschat/i18n": "workspace:*",
-    "@agenteschat/live": "workspace:*",
-    "@agenteschat/providers": "workspace:*",
-    "@agenteschat/tokens": "workspace:*",
-    "@agenteschat/ui": "workspace:*",
+    "@zemagent/adapters": "workspace:*",
+    "@zemagent/db": "workspace:*",
+    "@zemagent/i18n": "workspace:*",
+    "@zemagent/live": "workspace:*",
+    "@zemagent/providers": "workspace:*",
+    "@zemagent/tokens": "workspace:*",
+    "@zemagent/ui": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.32.1",
     "@modelcontextprotocol/server": "2.3.1",
     "@resvg/resvg-wasm": "2.6.2",

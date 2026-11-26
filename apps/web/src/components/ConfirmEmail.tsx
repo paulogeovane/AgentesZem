@@ -1,7 +1,7 @@
-import { meQuery } from "@agenteschat/client";
-import { webmailOf } from "@agenteschat/client/lib/text";
-import { Button, Icon } from "@agenteschat/ui";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { meQuery } from "@zemagent/client";
+import { webmailOf } from "@zemagent/client/lib/text";
+import { Button, Icon } from "@zemagent/ui";
 import { Suspense, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

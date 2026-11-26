@@ -1,6 +1,6 @@
 import { lstatSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { isSecretFile } from "@agenteschat/tokens/names";
+import { isSecretFile } from "@zemagent/tokens/names";
 import type { ZipSource } from "./zip";
 
 /**

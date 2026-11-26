@@ -11,7 +11,7 @@ export type AuthResult =
       status: number;
       message: string;
       code?: string;
-      /** A blocked account on agentes.chat Cloud: the block's kind, with `cloud` (`restrictionLine`). */
+      /** A blocked account on ZemAgent Cloud: the block's kind, with `cloud` (`restrictionLine`). */
       kind?: string;
       cloud?: boolean;
       /** Seconds until a limit lets the call through again, where the refusal says (`TOO_MANY_PASSWORD_TRIES`). */

@@ -1,12 +1,12 @@
-import type { Wallpaper, WallpaperHue } from "@agenteschat/client/lib/wallpaper";
-import { rgbOf } from "@agenteschat/ui/agent/engine";
+import type { Wallpaper, WallpaperHue } from "@zemagent/client/lib/wallpaper";
+import { rgbOf } from "@zemagent/ui/agent/engine";
 import {
   WALLPAPER_GLINTS,
   WALLPAPER_STARS,
   wallpaperGlintTone,
   wallpaperSkyIndex,
   wallpaperSkyTones,
-} from "@agenteschat/ui/sky/wallpaper";
+} from "@zemagent/ui/sky/wallpaper";
 
 /**
  * A conversation's background on the phone, the parts with no React Native in them (`ChatWallpaper` draws them with

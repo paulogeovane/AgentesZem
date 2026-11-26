@@ -1,4 +1,4 @@
-import { and, type Database, eq, gt, lt, schema } from "@agenteschat/db";
+import { and, type Database, eq, gt, lt, schema } from "@zemagent/db";
 
 /**
  * Who is online in an organization. In memory for one process (`createMemoryPresence`, the built-in database's), in

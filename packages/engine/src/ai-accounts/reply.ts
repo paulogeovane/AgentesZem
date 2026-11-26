@@ -1,4 +1,4 @@
-import { and, type Executor, eq, type SQL, schema, sql } from "@agenteschat/db";
+import { and, type Executor, eq, type SQL, schema, sql } from "@zemagent/db";
 import type { Agent } from "../agents";
 import { runAuthorityById } from "../authority";
 import type { AgentRun } from "../runs";

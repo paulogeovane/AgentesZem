@@ -1,8 +1,8 @@
-import type { Agent } from "@agenteschat/client";
-import { formatPercent } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import type { ArrowRoute, CanvasShapeKind, DrawTool } from "@agenteschat/live/canvas";
-import { Button, Icon, type IconName, Kbd, Menu, MenuItem, useScrollSides } from "@agenteschat/ui";
+import type { Agent } from "@zemagent/client";
+import { formatPercent } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import type { ArrowRoute, CanvasShapeKind, DrawTool } from "@zemagent/live/canvas";
+import { Button, Icon, type IconName, Kbd, Menu, MenuItem, useScrollSides } from "@zemagent/ui";
 import { type CSSProperties, type KeyboardEvent, type ReactNode, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

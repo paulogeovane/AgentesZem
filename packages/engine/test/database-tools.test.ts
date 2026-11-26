@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { createFakeDatabaseDriver, DatabaseError } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+import { createFakeDatabaseDriver, DatabaseError } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import {
   createDatabaseConnection,
   DATABASES_SQL,

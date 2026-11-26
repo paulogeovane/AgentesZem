@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { fakeImagePng } from "@agenteschat/providers/testing";
+import { eq, schema } from "@zemagent/db";
+import { fakeImagePng } from "@zemagent/providers/testing";
 import {
   absorbToolData,
   BUILTIN_TOOLS,

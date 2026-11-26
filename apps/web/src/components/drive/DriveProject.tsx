@@ -1,5 +1,5 @@
-import { useDriveArrange } from "@agenteschat/client";
-import { Button, Dialog, DialogBody, DialogFooter, Field, Locked, Select } from "@agenteschat/ui";
+import { useDriveArrange } from "@zemagent/client";
+import { Button, Dialog, DialogBody, DialogFooter, Field, Locked, Select } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

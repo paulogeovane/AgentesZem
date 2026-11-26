@@ -1,4 +1,4 @@
-import { useComputerSetup, useMachines, useMe } from "@agenteschat/client";
+import { useComputerSetup, useMachines, useMe } from "@zemagent/client";
 import {
   etaLine,
   promisesEmail,
@@ -12,8 +12,8 @@ import {
   statusRestatesChip,
   useEtaNow,
   WORKSPACE_COMPUTER_KIND,
-} from "@agenteschat/client/lib/computer";
-import { modeKey, workspaceModeOf } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/computer";
+import { modeKey, workspaceModeOf } from "@zemagent/client/lib/workspace-mode";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { ComputerIcon, ComputerPortrait } from "@/computer/ComputerPortrait";

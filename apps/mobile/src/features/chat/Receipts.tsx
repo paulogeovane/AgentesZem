@@ -1,5 +1,5 @@
-import { type AgentAction, type Message, useApi } from "@agenteschat/client";
-import { actionCardOf } from "@agenteschat/client/lib/action-cards";
+import { type AgentAction, type Message, useApi } from "@zemagent/client";
+import { actionCardOf } from "@zemagent/client/lib/action-cards";
 import {
   hookToCopy,
   type ReceiptRow,
@@ -7,9 +7,9 @@ import {
   receiptPieces,
   receiptRows,
   receiptUnder,
-} from "@agenteschat/client/lib/actions";
-import { managesRoutinesOf } from "@agenteschat/client/lib/audience";
-import { handedTasksOf } from "@agenteschat/client/lib/issues";
+} from "@zemagent/client/lib/actions";
+import { managesRoutinesOf } from "@zemagent/client/lib/audience";
+import { handedTasksOf } from "@zemagent/client/lib/issues";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type GestureResponderEvent, Pressable, StyleSheet, View } from "react-native";

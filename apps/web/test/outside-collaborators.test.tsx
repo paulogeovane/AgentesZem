@@ -1,10 +1,10 @@
 import { afterEach, expect, setSystemTime, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { JoinRequest, Member, WorkspaceLimits } from "@agenteschat/client";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { JoinRequest, Member, WorkspaceLimits } from "@zemagent/client";
 import { createFakeApi, ORG_ID, seedState } from "./fake-api";
 import { notification } from "./fakes/notifications";
 import { renderApp, screen, settle } from "./render";

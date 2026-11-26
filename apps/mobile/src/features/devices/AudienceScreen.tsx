@@ -1,8 +1,8 @@
-import type { DeviceAudience } from "@agenteschat/client";
-import { useRoles } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { firstName } from "@agenteschat/client/lib/format";
-import { isEveryone, sortRoles } from "@agenteschat/client/lib/roles";
+import type { DeviceAudience } from "@zemagent/client";
+import { useRoles } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { firstName } from "@zemagent/client/lib/format";
+import { isEveryone, sortRoles } from "@zemagent/client/lib/roles";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";

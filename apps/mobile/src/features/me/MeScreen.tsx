@@ -1,9 +1,9 @@
-import { useApi, useArchivedChannels, useAuthConfig, useIssues, useMe, useOverview } from "@agenteschat/client";
-import { showsAbout } from "@agenteschat/client/lib/about";
-import { PHONE_APP_ICON } from "@agenteschat/client/lib/app-icons";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { isAppLocale, localeInfo } from "@agenteschat/i18n/locale";
 import { useMutation } from "@tanstack/react-query";
+import { useApi, useArchivedChannels, useAuthConfig, useIssues, useMe, useOverview } from "@zemagent/client";
+import { showsAbout } from "@zemagent/client/lib/about";
+import { PHONE_APP_ICON } from "@zemagent/client/lib/app-icons";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
+import { isAppLocale, localeInfo } from "@zemagent/i18n/locale";
 import Constants from "expo-constants";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import { type ReactNode, useEffect, useState } from "react";

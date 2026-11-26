@@ -1,8 +1,8 @@
-import { isMediaKind, MESSAGES_PAGE, useAiStatus, useApi } from "@agenteschat/client";
-import { workIsOver } from "@agenteschat/client/lib/long-work";
-import { pinsIn } from "@agenteschat/client/lib/pins";
-import { CodeConversation } from "@agenteschat/client/lib/work-context";
 import type { LegendListRef } from "@legendapp/list/react-native";
+import { isMediaKind, MESSAGES_PAGE, useAiStatus, useApi } from "@zemagent/client";
+import { workIsOver } from "@zemagent/client/lib/long-work";
+import { pinsIn } from "@zemagent/client/lib/pins";
+import { CodeConversation } from "@zemagent/client/lib/work-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { HeaderHeightContext } from "expo-router/react-navigation";
 import { type ComponentRef, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";

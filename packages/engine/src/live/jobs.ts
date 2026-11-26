@@ -1,5 +1,5 @@
-import { liveTopic, type PubSub } from "@agenteschat/adapters";
-import { and, type Executor, eq, isNull, schema } from "@agenteschat/db";
+import { liveTopic, type PubSub } from "@zemagent/adapters";
+import { and, type Executor, eq, isNull, schema } from "@zemagent/db";
 import * as Y from "yjs";
 import { type ArtifactAuthor, type ArtifactDeps, isLiveArtifactKind, touchLiveArtifact } from "../artifacts";
 import { enqueue, type JobHandlers, type OutboxJob } from "../outbox";

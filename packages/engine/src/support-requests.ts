@@ -1,17 +1,4 @@
-import {
-  and,
-  type Database,
-  desc,
-  type Executor,
-  eq,
-  gt,
-  inArray,
-  isNotNull,
-  lt,
-  or,
-  schema,
-  sql,
-} from "@agenteschat/db";
+import { and, type Database, desc, type Executor, eq, gt, inArray, isNotNull, lt, or, schema, sql } from "@zemagent/db";
 import { decodeCursor } from "./cursor";
 import { recordOperatorEvent } from "./operator-events";
 import { listedOf, ms, olderThan, orgExists, type PageQuery, pageOf, UuidCursor, uuidOf } from "./operator-paging";

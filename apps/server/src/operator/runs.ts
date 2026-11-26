@@ -1,5 +1,6 @@
-import { PLAN_WINDOW_KINDS } from "@agenteschat/adapters";
-import { schema } from "@agenteschat/db";
+import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+import { PLAN_WINDOW_KINDS } from "@zemagent/adapters";
+import { schema } from "@zemagent/db";
 import {
   BILLING_HOLDS,
   NO_AI_CARD_REASONS,
@@ -37,8 +38,7 @@ import {
   RUN_CLAIMS_MAX,
   STOPPED_BY,
   SYSTEM_STOP_REASONS,
-} from "@agenteschat/engine";
-import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { apiError, errorResponse } from "../http/errors";
 import { iso, json, OrgParams } from "../routes/app/context";
 import type { OperatorDeps } from "./app";

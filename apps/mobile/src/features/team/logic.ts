@@ -1,6 +1,6 @@
-import type { AgentGroup, Channel, Member, OrgRole, TeamAgent } from "@agenteschat/client";
-import { agentSections } from "@agenteschat/client/lib/agent-groups";
-import { type ChartNode, chartByPerson, mapColumns } from "@agenteschat/client/lib/team-views";
+import type { AgentGroup, Channel, Member, OrgRole, TeamAgent } from "@zemagent/client";
+import { agentSections } from "@zemagent/client/lib/agent-groups";
+import { type ChartNode, chartByPerson, mapColumns } from "@zemagent/client/lib/team-views";
 
 export type TeamView = "list" | "chart" | "map";
 

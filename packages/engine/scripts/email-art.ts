@@ -12,7 +12,7 @@
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { crc32, deflateSync } from "node:zlib";
-import { type Ctx2D, drawAccessory, drawAgent } from "@agenteschat/ui/agent/engine";
+import { type Ctx2D, drawAccessory, drawAgent } from "@zemagent/ui/agent/engine";
 import {
   COMPUTER_ART,
   COMPUTER_GRID,
@@ -21,7 +21,7 @@ import {
   type ComputerState,
   drawComputer,
   type PortraitKind,
-} from "@agenteschat/ui/computer/portrait";
+} from "@zemagent/ui/computer/portrait";
 import { COMPUTER, HANDSET, WHOLE, WHOLE_LOOKS, wholeFile } from "../src/email/layout";
 
 /** A box in canvas pixels, its corners' radii [top-left, top-right, bottom-right, bottom-left]. */

@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "bun:test";
-import { schema } from "@agenteschat/db";
+import { schema } from "@zemagent/db";
 import { listCodeSessions } from "../src";
 import { type Fixture, setup } from "./fixtures";
 

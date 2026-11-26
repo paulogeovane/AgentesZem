@@ -1,8 +1,9 @@
-import type { IssueProject } from "@agenteschat/client";
-import { useChannelCategories, useIssueProjectAction, usePlaceChannelCategory } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { can } from "@agenteschat/client/lib/permissions";
-import { badgeCount } from "@agenteschat/client/lib/unread";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
+import type { IssueProject } from "@zemagent/client";
+import { useChannelCategories, useIssueProjectAction, usePlaceChannelCategory } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { can } from "@zemagent/client/lib/permissions";
+import { badgeCount } from "@zemagent/client/lib/unread";
 import {
   type AgentColor,
   Button,
@@ -16,8 +17,7 @@ import {
   ProjectIcon,
   Tip,
   typingInField,
-} from "@agenteschat/ui";
-import { useNavigate, useRouterState } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import {
   type CSSProperties,
   type DragEvent,

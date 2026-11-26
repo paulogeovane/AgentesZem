@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { zip } from "@agenteschat/engine";
-import { SYSTEM } from "@agenteschat/live";
+import { zip } from "@zemagent/engine";
+import { SYSTEM } from "@zemagent/live";
 import * as Y from "yjs";
 import { apiBodyMax } from "../src/http/body-limit";
 import { readsOffice } from "../src/routes/app/live-engine";

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { MACHINE_PROTOCOL_VERSION, SHARED_COMPUTER_PROTOCOL } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
-import { systemText } from "@agenteschat/providers";
+import { MACHINE_PROTOCOL_VERSION, SHARED_COMPUTER_PROTOCOL } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
+import { systemText } from "@zemagent/providers";
 import {
   type AgentRun,
   addChannelMember,
@@ -329,7 +329,7 @@ describe("# This turn", () => {
     const parts = [
       `[ana]: (replying to bia: "o deploy")\n@dev olha isso\n\nlong paste`,
       `[ana]: @dev olha isso\n\nlong paste\n(attached files: "log.txt" (artifact 1); open each with read_artifact before you answer about it; if one is unreadable to you, give the reason and way out the tool gave)`,
-      `[ana]: @dev olha isso\n\nlong paste\n(sent by ana through Phone, an app connected to agentes.chat; the reply is read there)`,
+      `[ana]: @dev olha isso\n\nlong paste\n(sent by ana through Phone, an app connected to ZemAgent; the reply is read there)`,
     ];
     for (const part of parts) {
       const content = `[bia]: bom dia\n\n(current message) ${part}`;

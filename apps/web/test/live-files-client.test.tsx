@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import {
   type ApiClient,
   applyLiveEvent,
@@ -15,9 +16,8 @@ import {
   useLiveRoom,
   useLiveSelector,
   useSaveLiveVersion,
-} from "@agenteschat/client";
-import { readShapes } from "@agenteschat/live";
-import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
+} from "@zemagent/client";
+import { readShapes } from "@zemagent/live";
 import type { ReactNode } from "react";
 import type * as Y from "yjs";
 import { AppProviders } from "@/app/providers";

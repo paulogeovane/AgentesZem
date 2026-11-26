@@ -1,4 +1,4 @@
-import { and, type Database, type Executor, eq, inArray, isNull, or, type SQL, schema, sql } from "@agenteschat/db";
+import { and, type Database, type Executor, eq, inArray, isNull, or, type SQL, schema, sql } from "@zemagent/db";
 import { getAgent } from "../agents";
 import { managesAgent, ownsAgent } from "../audience";
 import { recordAudit } from "../audit";

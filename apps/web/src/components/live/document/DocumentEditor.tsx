@@ -1,10 +1,10 @@
-import type { Artifact, LiveSelection } from "@agenteschat/client";
-import { useApi } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { type PeerUser, readPeerState } from "@agenteschat/live/awareness";
-import { DOC_BODY } from "@agenteschat/live/document";
-import { Button } from "@agenteschat/ui";
+import type { Artifact, LiveSelection } from "@zemagent/client";
+import { useApi } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { type PeerUser, readPeerState } from "@zemagent/live/awareness";
+import { DOC_BODY } from "@zemagent/live/document";
+import { Button } from "@zemagent/ui";
 import { deleteSelection } from "prosemirror-commands";
 import { type Command, EditorState, NodeSelection, Selection, TextSelection } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";

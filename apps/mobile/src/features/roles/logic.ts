@@ -7,12 +7,12 @@ import type {
   OrgRoles,
   Person,
   RowHolders,
-} from "@agenteschat/client";
-import { hasAgentOwner } from "@agenteschat/client/lib/agent-owner";
-import { audienceAdmits, audienceOf, audiencePatch, modeOf } from "@agenteschat/client/lib/audience";
-import { accessInput, accessOf } from "@agenteschat/client/lib/channel-access";
-import { namesText } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client";
+import { hasAgentOwner } from "@zemagent/client/lib/agent-owner";
+import { audienceAdmits, audienceOf, audiencePatch, modeOf } from "@zemagent/client/lib/audience";
+import { accessInput, accessOf } from "@zemagent/client/lib/channel-access";
+import { namesText } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   areaRows,
   COMPUTER_KEYS,
@@ -27,8 +27,8 @@ import {
   rowState,
   sortRoles,
   withRow,
-} from "@agenteschat/client/lib/roles";
-import { matchesWords } from "@agenteschat/ui/search";
+} from "@zemagent/client/lib/roles";
+import { matchesWords } from "@zemagent/ui/search";
 import type { TFunction } from "i18next";
 
 /*

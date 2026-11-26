@@ -1,4 +1,4 @@
-import { and, type Database, type Executor, eq, inArray, isNull, rowsOf, schema, sql } from "@agenteschat/db";
+import { and, type Database, type Executor, eq, inArray, isNull, rowsOf, schema, sql } from "@zemagent/db";
 import { quietNoticeSql } from "./notices";
 import { admitTaskAgents } from "./task-access";
 

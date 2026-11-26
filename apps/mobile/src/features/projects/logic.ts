@@ -1,5 +1,5 @@
-import type { Channel, IssueProject } from "@agenteschat/client";
-import { inProject, projectChoiceKey } from "@agenteschat/client/lib/projects";
+import type { Channel, IssueProject } from "@zemagent/client";
+import { inProject, projectChoiceKey } from "@zemagent/client/lib/projects";
 import type { ConversationRow } from "../chats/logic";
 
 /*

@@ -1,5 +1,6 @@
-import { type LiveRoom, useLivePeers } from "@agenteschat/client";
-import { LOCAL } from "@agenteschat/live";
+import { Canvas, DashPathEffect, Fill, Group, Path, RoundedRect, Shader, Skia } from "@shopify/react-native-skia";
+import { type LiveRoom, useLivePeers } from "@zemagent/client";
+import { LOCAL } from "@zemagent/live";
 import {
   arrowHeadPoints,
   moveShapes,
@@ -9,8 +10,7 @@ import {
   type ShapeView,
   shapeBounds,
   union,
-} from "@agenteschat/live/canvas";
-import { Canvas, DashPathEffect, Fill, Group, Path, RoundedRect, Shader, Skia } from "@shopify/react-native-skia";
+} from "@zemagent/live/canvas";
 import {
   type Ref,
   useCallback,

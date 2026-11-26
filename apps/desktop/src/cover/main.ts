@@ -8,11 +8,11 @@
  * expected. A server out of reach offers another one.
  */
 
-import { CLOUD_SERVER, isTailnet, serverHost } from "@agenteschat/client/lib/server";
-import { drawAgent, idlePose } from "@agenteschat/ui/agent/engine";
-import { startSky } from "@agenteschat/ui/sky/engine";
-import { SKY_TONES } from "@agenteschat/ui/sky/math";
 import { invoke } from "@tauri-apps/api/core";
+import { CLOUD_SERVER, isTailnet, serverHost } from "@zemagent/client/lib/server";
+import { drawAgent, idlePose } from "@zemagent/ui/agent/engine";
+import { startSky } from "@zemagent/ui/sky/engine";
+import { SKY_TONES } from "@zemagent/ui/sky/math";
 import "@fontsource-variable/onest/index.css";
 import "../fonts.css";
 import "./cover.css";
@@ -173,7 +173,7 @@ const w = window as { __coverShown?: () => void; __coverFade?: () => void };
 w.__coverShown = shown;
 w.__coverFade = fade;
 
-/** The server the main window opens (servers.json, through Rust); agentes.chat before one is chosen. */
+/** The server the main window opens (servers.json, through Rust); ZemAgent before one is chosen. */
 const currentServer = () =>
   invoke<string | null>("cover_server").then(
     (s) => s ?? SITE_URL,
@@ -254,7 +254,7 @@ async function otherServer(status: LocalServerStatus | null): Promise<string | n
   if (!list) return null;
   return list.servers.find((s) => s !== list.current && !(status && isHereServer(status, s))) ?? null;
 }
-const serverName = (server: string) => (server === CLOUD_SERVER ? "agentes.chat" : serverHost(server));
+const serverName = (server: string) => (server === CLOUD_SERVER ? "ZemAgent" : serverHost(server));
 const openServer = (server: string) => void invoke("server_choose", { server }).catch(() => {});
 
 /** "Use only on this Mac": reach off, said while it takes and when it didn't work. */

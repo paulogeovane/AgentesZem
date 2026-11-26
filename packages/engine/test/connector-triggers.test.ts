@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { createMemoryRateLimiter } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+import { createMemoryRateLimiter } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import {
   type ConnectorTriggerDeps,
   createdId,

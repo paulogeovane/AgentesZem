@@ -1,5 +1,5 @@
-import { type Seat, screenId } from "@agenteschat/client/lib/seat";
-import { SeatContext } from "@agenteschat/client/lib/seat-context";
+import { type Seat, screenId } from "@zemagent/client/lib/seat";
+import { SeatContext } from "@zemagent/client/lib/seat-context";
 import { type ReactNode, Suspense, useCallback, useMemo, useState } from "react";
 import { useOrg } from "@/components/org-context";
 import { useDirectory } from "@/hooks/useDirectory";

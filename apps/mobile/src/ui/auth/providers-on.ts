@@ -1,4 +1,4 @@
-import type { SignInProvider } from "@agenteschat/client";
+import type { SignInProvider } from "@zemagent/client";
 
 const ORDER: SignInProvider[] = ["apple", "google", "github"];
 

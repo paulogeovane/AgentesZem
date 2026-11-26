@@ -1,5 +1,5 @@
-import { useChannels, useDms, useSetChatPrefs, useSetConversationWallpaper } from "@agenteschat/client";
-import { chatLookOf, textSizeOf } from "@agenteschat/client/lib/chat-look";
+import { useChannels, useDms, useSetChatPrefs, useSetConversationWallpaper } from "@zemagent/client";
+import { chatLookOf, textSizeOf } from "@zemagent/client/lib/chat-look";
 import {
   conversationWallpaperOf,
   defaultWallpaperOf,
@@ -11,10 +11,10 @@ import {
   type Wallpaper,
   type WallpaperHue,
   wallpaperHueOf,
-} from "@agenteschat/client/lib/wallpaper";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import type { AgentColorName } from "@agenteschat/ui/agent/engine";
-import { WALLPAPER_LIFT, WALLPAPER_PAGE } from "@agenteschat/ui/sky/wallpaper";
+} from "@zemagent/client/lib/wallpaper";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import type { AgentColorName } from "@zemagent/ui/agent/engine";
+import { WALLPAPER_LIFT, WALLPAPER_PAGE } from "@zemagent/ui/sky/wallpaper";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, useWindowDimensions, View } from "react-native";

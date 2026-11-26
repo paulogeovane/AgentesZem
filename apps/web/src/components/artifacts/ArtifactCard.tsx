@@ -1,6 +1,7 @@
-import type { Artifact, ArtifactContent, ArtifactFileContent, ArtifactRef } from "@agenteschat/client";
-import { isLiveFileKind, useArtifact } from "@agenteschat/client";
-import { documentStart, KIND_ICON, parseDelimited, patchCounts } from "@agenteschat/client/lib/artifacts";
+import { useNavigate } from "@tanstack/react-router";
+import type { Artifact, ArtifactContent, ArtifactFileContent, ArtifactRef } from "@zemagent/client";
+import { isLiveFileKind, useArtifact } from "@zemagent/client";
+import { documentStart, KIND_ICON, parseDelimited, patchCounts } from "@zemagent/client/lib/artifacts";
 import {
   extensionOf,
   fileIcon,
@@ -10,9 +11,8 @@ import {
   pictureRatio,
   previewKind,
   previewKindOfName,
-} from "@agenteschat/client/lib/files";
-import { Button, Icon, type IconName, Menu, Tip } from "@agenteschat/ui";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/files";
+import { Button, Icon, type IconName, Menu, Tip } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, type Database, eq, isNotNull, isNull, schema, sql } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, type Database, eq, isNotNull, isNull, schema, sql } from "@zemagent/db";
 import { type MachineRow, machineOnline, publishMachineUpdated, shownStandby, TASK_OFFLINE_GRACE_MS } from "./machines";
 import { recordWakeWanted } from "./operator-events";
 import { enqueue } from "./outbox";

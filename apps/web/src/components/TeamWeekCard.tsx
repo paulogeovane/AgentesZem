@@ -1,4 +1,6 @@
-import type { Message, Proposal } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import type { Message, Proposal } from "@zemagent/client";
 import {
   keys,
   useActOnTeamWeek,
@@ -11,12 +13,12 @@ import {
   useSetTeamWeekPrefs,
   useTeamWeekPrefs,
   useWaitingOnMe,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { clockAt, formatUsd, joinNames } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isRightHand, RIGHT_HAND_DEFAULT } from "@agenteschat/client/lib/right-hand";
-import { type TeamWeekPeriod, teamWeekOn, teamWeekWhen } from "@agenteschat/client/lib/right-hand-prefs";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { clockAt, formatUsd, joinNames } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
+import { isRightHand, RIGHT_HAND_DEFAULT } from "@zemagent/client/lib/right-hand";
+import { type TeamWeekPeriod, teamWeekOn, teamWeekWhen } from "@zemagent/client/lib/right-hand-prefs";
 import {
   markedAtFirst,
   opensPlace,
@@ -36,10 +38,8 @@ import {
   teamWeekRowState,
   teamWeekRowText,
   teamWeekTitleKey,
-} from "@agenteschat/client/lib/team-week";
-import { Button, Checkbox, Icon, type IconName, Popover } from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/team-week";
+import { Button, Checkbox, Icon, type IconName, Popover } from "@zemagent/ui";
 import { type ReactNode, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

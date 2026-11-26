@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   keys,
   type Memory,
@@ -18,25 +19,24 @@ import {
   useRemoveApprovalRule,
   useTakeConnectionOffAgent,
   useUsage,
-} from "@agenteschat/client";
-import { approvalRuleServer, approvalRuleWords, approvalTitle } from "@agenteschat/client/lib/approval-words";
-import { canTalk, editsAgent, managesAgent, seesDetails } from "@agenteschat/client/lib/audience";
-import { brainLine } from "@agenteschat/client/lib/brain";
-import { effortLevel } from "@agenteschat/client/lib/brain-advanced";
-import { personalOfText } from "@agenteschat/client/lib/connected";
-import { modelUnpriced } from "@agenteschat/client/lib/endpoints";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { formatPercent, lowerFirst, timeLeft } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { agentPlan, aiStateOf, planLabel, planOfAccount } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { planMeterText, usageShown } from "@agenteschat/client/lib/plan-usage";
-import { memoryLine } from "@agenteschat/client/lib/proposals";
-import { apiModelName, autoMakerOf, isAuto } from "@agenteschat/client/lib/providers";
-import { isRightHand, tellsNameStory } from "@agenteschat/client/lib/right-hand";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { planLine } from "@agenteschat/ui/plan-state";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { approvalRuleServer, approvalRuleWords, approvalTitle } from "@zemagent/client/lib/approval-words";
+import { canTalk, editsAgent, managesAgent, seesDetails } from "@zemagent/client/lib/audience";
+import { brainLine } from "@zemagent/client/lib/brain";
+import { effortLevel } from "@zemagent/client/lib/brain-advanced";
+import { personalOfText } from "@zemagent/client/lib/connected";
+import { modelUnpriced } from "@zemagent/client/lib/endpoints";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { formatPercent, lowerFirst, timeLeft } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { agentPlan, aiStateOf, planLabel, planOfAccount } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { planMeterText, usageShown } from "@zemagent/client/lib/plan-usage";
+import { memoryLine } from "@zemagent/client/lib/proposals";
+import { apiModelName, autoMakerOf, isAuto } from "@zemagent/client/lib/providers";
+import { isRightHand, tellsNameStory } from "@zemagent/client/lib/right-hand";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { planLine } from "@zemagent/ui/plan-state";
 import { Children, Fragment, isValidElement, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Pressable, StyleSheet, View } from "react-native";

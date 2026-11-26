@@ -1,4 +1,4 @@
-import { fromBase64, toBase64 } from "@agenteschat/live";
+import { fromBase64, toBase64 } from "@zemagent/live";
 import { Directory, File, Paths } from "expo-file-system";
 import { perServer } from "@/lib/server";
 

@@ -12,9 +12,9 @@ import {
   machineProfiles,
   pointerInView,
   pointerShare,
-} from "@agenteschat/client";
-import { hostAndPath } from "@agenteschat/client/lib/browser-card";
-import { siteName } from "@agenteschat/client/lib/sites";
+} from "@zemagent/client";
+import { hostAndPath } from "@zemagent/client/lib/browser-card";
+import { siteName } from "@zemagent/client/lib/sites";
 import { sortWaiting, waitingCardOf } from "../../src/features/activity/logic";
 import {
   browserGranted,
@@ -259,8 +259,8 @@ describe("where a browser request opens", () => {
   });
 
   test("the deep links and the inbox item", () => {
-    expect(hrefFromUrl("agenteschat://handoff/h1")).toBe("/handoff/h1");
-    expect(hrefFromUrl("agenteschat://chat/c1?handoff=h1")).toBe("/chat/c1?handoff=h1");
+    expect(hrefFromUrl("zemagent://handoff/h1")).toBe("/handoff/h1");
+    expect(hrefFromUrl("zemagent://chat/c1?handoff=h1")).toBe("/chat/c1?handoff=h1");
     expect(handoffHref("h1", "c1", "c1")).toBe("/chat/c1?handoff=h1");
     const n = notification({
       id: "n1",

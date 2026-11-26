@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { eq, schema, sql } from "@agenteschat/db";
+import { eq, schema, sql } from "@zemagent/db";
 import {
   type ArtifactActor,
   addChannelMember,

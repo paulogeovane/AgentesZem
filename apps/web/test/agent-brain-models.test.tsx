@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, setSystemTime, test } from "bun:test";
-import type { Agent, AgentBrain, AgentBrainInput, MachineAccount } from "@agenteschat/client";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import type { Agent, AgentBrain, AgentBrainInput, MachineAccount } from "@zemagent/client";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 

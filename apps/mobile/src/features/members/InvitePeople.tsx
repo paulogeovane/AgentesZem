@@ -11,10 +11,10 @@ import {
   useMakeInviteLink,
   usePeople,
   useWorkspaceLimits,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { formatShortDate } from "@agenteschat/client/lib/format";
-import { useHeldWhile } from "@agenteschat/client/lib/hold";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatShortDate } from "@zemagent/client/lib/format";
+import { useHeldWhile } from "@zemagent/client/lib/hold";
 import {
   INVITE_LINK_DEFAULTS,
   INVITE_LINK_TTL,
@@ -24,14 +24,14 @@ import {
   plainLink,
   type RefusedPick,
   sameChoices,
-} from "@agenteschat/client/lib/invite-start";
-import { sendsEmail } from "@agenteschat/client/lib/join-requests";
-import { membersFull } from "@agenteschat/client/lib/limits";
-import { overLimitText } from "@agenteschat/client/lib/message-length";
-import { aiStateOf, onlyOwnerReplies } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { playSound } from "@agenteschat/client/lib/sounds";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/invite-start";
+import { sendsEmail } from "@zemagent/client/lib/join-requests";
+import { membersFull } from "@zemagent/client/lib/limits";
+import { overLimitText } from "@zemagent/client/lib/message-length";
+import { aiStateOf, onlyOwnerReplies } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { playSound } from "@zemagent/client/lib/sounds";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { useLocalSearchParams, usePreventRemove } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

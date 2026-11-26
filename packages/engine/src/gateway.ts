@@ -1,5 +1,5 @@
-import type { ErrorReporter, KeyWrapper, PlatformCredentials, PubSub, SearchKind } from "@agenteschat/adapters";
-import { and, type Database, desc, type Executor, eq, isNull, lt, rowsOf, schema, sql } from "@agenteschat/db";
+import type { ErrorReporter, KeyWrapper, PlatformCredentials, PubSub, SearchKind } from "@zemagent/adapters";
+import { and, type Database, desc, type Executor, eq, isNull, lt, rowsOf, schema, sql } from "@zemagent/db";
 import {
   costNanoUsd,
   customModelOf,
@@ -48,7 +48,7 @@ import {
   promptChars,
   type SystemPrompt,
   type ToolSpec,
-} from "@agenteschat/providers";
+} from "@zemagent/providers";
 import { type Agent, getAgent } from "./agents";
 import { agentOwnerIds } from "./audience";
 import { caches } from "./cache";

@@ -1,4 +1,4 @@
-import { Icon } from "@agenteschat/ui";
+import { Icon } from "@zemagent/ui";
 import { type KeyboardEvent, type Ref, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type ColoredSpan, FormulaInput } from "./FormulaInput";

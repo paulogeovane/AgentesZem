@@ -1,7 +1,7 @@
-import { useUpdateAgent } from "@agenteschat/client";
-import { followsWorkspace, shownApprovalsLevel } from "@agenteschat/client/lib/approvals-level";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { Card } from "@agenteschat/ui";
+import { useUpdateAgent } from "@zemagent/client";
+import { followsWorkspace, shownApprovalsLevel } from "@zemagent/client/lib/approvals-level";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { Card } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApprovalsLevelDialog } from "@/components/ApprovalsLevelDialog";

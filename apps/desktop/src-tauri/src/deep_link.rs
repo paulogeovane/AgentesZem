@@ -1,9 +1,9 @@
-//! `agenteschat://` links (the setup's end, a QR code's link, a teammate's): the welcome window shows them,
+//! `zemagent://` links (the setup's end, a QR code's link, a teammate's): the welcome window shows them,
 //! with the server in large type, and nothing changes before the person confirms there. Rust keeps only the
 //! newest link until the window takes it (`link_take`), and passes nothing it didn't check is one of ours.
-//! A connector's sign-in that the browser hands back (`agenteschat://desktop/connectors/oauth`) goes to the
+//! A connector's sign-in that the browser hands back (`zemagent://desktop/connectors/oauth`) goes to the
 //! main window instead, which finishes it with its own session.
-//! A pair link (`agenteschat://pair?server=&link=`, the web's "Open the agentes.chat app") goes there too, rebuilt from
+//! A pair link (`zemagent://pair?server=&link=`, the web's "Open the ZemAgent app") goes there too, rebuilt from
 //! its two checked fields: the window asks the server who made the link (`pair_link_info`) and pairs this computer
 //! only after the person confirms there, and then the link's maker still lets it in on the web (ADR 0066 §3 as amended).
 //! On macOS a link reaches the running app as an event; on Windows and Linux as a second launch, which the
@@ -18,7 +18,7 @@ use serde_json::Value;
 use tauri::{AppHandle, Emitter, Manager, Url};
 use tauri_plugin_deep_link::DeepLinkExt;
 
-pub const SCHEME: &str = "agenteschat";
+pub const SCHEME: &str = "zemagent";
 /// A connect link is short (a server and a token or a claim); anything longer isn't one.
 const MAX_LINK: usize = 2048;
 /// A connect link's code: 8 of these, shown as `ABCD-EFGH` (packages/engine machine-device.ts `USER_CODE_ALPHABET`).
@@ -74,7 +74,7 @@ fn link_code(raw: &str) -> Option<String> {
     (bare.len() == 8 && bare.chars().all(|c| CODE_ALPHABET.contains(c))).then_some(bare)
 }
 
-/// `agenteschat://pair?server=<origin>&link=<code>`: a server the app may open (https, or http on loopback) and a
+/// `zemagent://pair?server=<origin>&link=<code>`: a server the app may open (https, or http on loopback) and a
 /// connect link's code. Other fields are ignored; None when it isn't one.
 pub fn pair_link(url: &Url) -> Option<PairLink> {
     if url.scheme() != SCHEME || url.host_str() != Some("pair") || !matches!(url.path(), "" | "/") {
@@ -88,7 +88,7 @@ pub fn pair_link(url: &Url) -> Option<PairLink> {
 
 /// The link the welcome window takes: only its checked fields.
 fn pair_url(pair: &PairLink) -> String {
-    let mut url = Url::parse("agenteschat://pair").expect("a fixed URL");
+    let mut url = Url::parse("zemagent://pair").expect("a fixed URL");
     url.query_pairs_mut().append_pair("server", &pair.server).append_pair("link", &pair.code);
     url.to_string()
 }
@@ -139,7 +139,7 @@ pub fn setup(app: &AppHandle) {
 
 /// A second launch carrying a link (Windows, Linux): the link is handled, the main window stays as it is.
 pub fn in_args(args: &[String]) -> bool {
-    args.iter().any(|a| a.starts_with("agenteschat:"))
+    args.iter().any(|a| a.starts_with("zemagent:"))
 }
 
 #[tauri::command]
@@ -226,45 +226,45 @@ mod tests {
 
     #[test]
     fn only_our_links() {
-        let ok: Url = "agenteschat://connect?server=https%3A%2F%2Fagentes.tail1234.ts.net".parse().unwrap();
+        let ok: Url = "zemagent://connect?server=https%3A%2F%2Fagentes.tail1234.ts.net".parse().unwrap();
         assert!(accept(&ok));
-        assert!(!accept(&"https://app.agentes.chat/connect".parse().unwrap()));
-        let long: Url = format!("agenteschat://connect?server=x&pad={}", "a".repeat(MAX_LINK)).parse().unwrap();
+        assert!(!accept(&"https://app.zemagent.invalid/connect".parse().unwrap()));
+        let long: Url = format!("zemagent://connect?server=x&pad={}", "a".repeat(MAX_LINK)).parse().unwrap();
         assert!(!accept(&long));
-        assert!(in_args(&["/usr/bin/agentes".into(), "agenteschat://connect?server=x".into()]));
+        assert!(in_args(&["/usr/bin/agentes".into(), "zemagent://connect?server=x".into()]));
         assert!(!in_args(&["/usr/bin/agentes".into(), "--autostart".into()]));
     }
 
     #[test]
     fn pair_links() {
         let pair = |u: &str| pair_link(&u.parse().unwrap());
-        let ok = Some(PairLink { server: "https://app.agentes.chat".into(), code: "ABCDEFGH".into() });
-        assert_eq!(pair("agenteschat://pair?server=https%3A%2F%2Fapp.agentes.chat&link=ABCD-EFGH"), ok);
-        assert_eq!(pair("agenteschat://pair/?link=abcdefgh&server=https://app.agentes.chat/&utm=x"), ok);
+        let ok = Some(PairLink { server: "https://app.zemagent.invalid".into(), code: "ABCDEFGH".into() });
+        assert_eq!(pair("zemagent://pair?server=https%3A%2F%2Fapp.zemagent.invalid&link=ABCD-EFGH"), ok);
+        assert_eq!(pair("zemagent://pair/?link=abcdefgh&server=https://app.zemagent.invalid/&utm=x"), ok);
         assert_eq!(
-            pair("agenteschat://pair?server=http%3A%2F%2F127.0.0.1%3A4310&link=ABCD-EFGH").map(|p| p.server),
+            pair("zemagent://pair?server=http%3A%2F%2F127.0.0.1%3A4310&link=ABCD-EFGH").map(|p| p.server),
             Some("http://127.0.0.1:4310".into())
         );
         for bad in [
-            "agenteschat://pair?server=http%3A%2F%2Fagentes.example.com&link=ABCD-EFGH",
-            "agenteschat://pair?server=https%3A%2F%2Fu%3Ap%40agentes.example.com&link=ABCD-EFGH",
-            "agenteschat://pair?server=agentes.example.com&link=ABCD-EFGH",
-            "agenteschat://pair?server=https%3A%2F%2Fapp.agentes.chat&link=ABCD-EFG",
-            "agenteschat://pair?server=https%3A%2F%2Fapp.agentes.chat&link=ABCD-EFGHJ",
-            "agenteschat://pair?server=https%3A%2F%2Fapp.agentes.chat&link=ABC-DEFGH",
-            "agenteschat://pair?server=https%3A%2F%2Fapp.agentes.chat&link=ABCD-EFG1",
-            "agenteschat://pair?server=https%3A%2F%2Fapp.agentes.chat&link=ABCD-ÉFGH",
-            "agenteschat://pair?server=https%3A%2F%2Fapp.agentes.chat",
-            "agenteschat://pair?link=ABCD-EFGH",
-            "agenteschat://pair/x?server=https%3A%2F%2Fapp.agentes.chat&link=ABCD-EFGH",
-            "agenteschat://connect?server=https%3A%2F%2Fapp.agentes.chat&link=ABCD-EFGH",
+            "zemagent://pair?server=http%3A%2F%2Fagentes.example.com&link=ABCD-EFGH",
+            "zemagent://pair?server=https%3A%2F%2Fu%3Ap%40agentes.example.com&link=ABCD-EFGH",
+            "zemagent://pair?server=agentes.example.com&link=ABCD-EFGH",
+            "zemagent://pair?server=https%3A%2F%2Fapp.zemagent.invalid&link=ABCD-EFG",
+            "zemagent://pair?server=https%3A%2F%2Fapp.zemagent.invalid&link=ABCD-EFGHJ",
+            "zemagent://pair?server=https%3A%2F%2Fapp.zemagent.invalid&link=ABC-DEFGH",
+            "zemagent://pair?server=https%3A%2F%2Fapp.zemagent.invalid&link=ABCD-EFG1",
+            "zemagent://pair?server=https%3A%2F%2Fapp.zemagent.invalid&link=ABCD-ÉFGH",
+            "zemagent://pair?server=https%3A%2F%2Fapp.zemagent.invalid",
+            "zemagent://pair?link=ABCD-EFGH",
+            "zemagent://pair/x?server=https%3A%2F%2Fapp.zemagent.invalid&link=ABCD-EFGH",
+            "zemagent://connect?server=https%3A%2F%2Fapp.zemagent.invalid&link=ABCD-EFGH",
         ] {
             assert_eq!(pair(bad), None, "{bad}");
         }
         // The window gets only the two fields, as the server stores the code.
         assert_eq!(
-            pair_url(&PairLink { server: "https://app.agentes.chat".into(), code: "ABCDEFGH".into() }),
-            "agenteschat://pair?server=https%3A%2F%2Fapp.agentes.chat&link=ABCDEFGH"
+            pair_url(&PairLink { server: "https://app.zemagent.invalid".into(), code: "ABCDEFGH".into() }),
+            "zemagent://pair?server=https%3A%2F%2Fapp.zemagent.invalid&link=ABCDEFGH"
         );
     }
 
@@ -290,21 +290,21 @@ mod tests {
 
     #[test]
     fn a_connector_s_sign_in_goes_to_the_site_open_now() {
-        let site: Url = "https://app.agentes.chat".parse().unwrap();
-        let back: Url = "agenteschat://desktop/connectors/oauth?org=o1&state=s1&code=c%202&other=x".parse().unwrap();
+        let site: Url = "https://app.zemagent.invalid".parse().unwrap();
+        let back: Url = "zemagent://desktop/connectors/oauth?org=o1&state=s1&code=c%202&other=x".parse().unwrap();
         assert_eq!(
             connector_page(&back, &site).unwrap().as_str(),
-            "https://app.agentes.chat/desktop/connector?org=o1&state=s1&code=c+2"
+            "https://app.zemagent.invalid/desktop/connector?org=o1&state=s1&code=c+2"
         );
-        let refused: Url = "agenteschat://desktop/connectors/oauth?org=o1&error=access_denied".parse().unwrap();
+        let refused: Url = "zemagent://desktop/connectors/oauth?org=o1&error=access_denied".parse().unwrap();
         assert_eq!(
             connector_page(&refused, &site).unwrap().as_str(),
-            "https://app.agentes.chat/desktop/connector?org=o1&error=access_denied"
+            "https://app.zemagent.invalid/desktop/connector?org=o1&error=access_denied"
         );
         // A server of the person's own, on its own port; the phone app's link and a connect link aren't this.
         let own: Url = "http://127.0.0.1:4310/".parse().unwrap();
         assert!(connector_page(&back, &own).unwrap().as_str().starts_with("http://127.0.0.1:4310/desktop/connector?"));
-        assert!(connector_page(&"agenteschat://connectors/oauth?state=s&code=c".parse().unwrap(), &site).is_none());
-        assert!(connector_page(&"agenteschat://connect?server=x".parse().unwrap(), &site).is_none());
+        assert!(connector_page(&"zemagent://connectors/oauth?state=s&code=c".parse().unwrap(), &site).is_none());
+        assert!(connector_page(&"zemagent://connect?server=x".parse().unwrap(), &site).is_none());
     }
 }

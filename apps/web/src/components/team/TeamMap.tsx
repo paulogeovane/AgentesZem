@@ -1,18 +1,12 @@
-import type { Routine, Team, TeamAgent } from "@agenteschat/client";
-import { useAgentGroups, useApprovals, useProposeChannelMove, useRoutines } from "@agenteschat/client";
-import { ownerValueOf, ownsAgentAs, roleOfOwnerValue } from "@agenteschat/client/lib/agent-owner";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { errorText } from "@agenteschat/client/lib/errors";
-import {
-  mapColumns,
-  mayReportTo,
-  sharedSupervisor,
-  supervisorOf,
-  supervisors,
-} from "@agenteschat/client/lib/team-views";
-import { excerpt } from "@agenteschat/client/lib/text";
-import { Button, EmptyState, HintLine, Icon, RoleMark } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
+import type { Routine, Team, TeamAgent } from "@zemagent/client";
+import { useAgentGroups, useApprovals, useProposeChannelMove, useRoutines } from "@zemagent/client";
+import { ownerValueOf, ownsAgentAs, roleOfOwnerValue } from "@zemagent/client/lib/agent-owner";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { errorText } from "@zemagent/client/lib/errors";
+import { mapColumns, mayReportTo, sharedSupervisor, supervisorOf, supervisors } from "@zemagent/client/lib/team-views";
+import { excerpt } from "@zemagent/client/lib/text";
+import { Button, EmptyState, HintLine, Icon, RoleMark } from "@zemagent/ui";
 import { type DragEvent, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar, PersonAvatar } from "@/components/AgentAvatar";

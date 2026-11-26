@@ -1,11 +1,11 @@
 import { afterEach, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { AgentAction, Message, Proposal } from "@agenteschat/client";
-import type { TeamWeekCard } from "@agenteschat/client/lib/team-week";
 import { act, cleanup, fireEvent, screen, within } from "@testing-library/react";
+import type { AgentAction, Message, Proposal } from "@zemagent/client";
+import type { TeamWeekCard } from "@zemagent/client/lib/team-week";
 import {
   ADA_ID,
   ATLAS_ID,

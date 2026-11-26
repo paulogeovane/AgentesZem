@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
-import { eq, schema } from "@agenteschat/db";
-import { deleteAccount } from "@agenteschat/engine";
+import { eq, schema } from "@zemagent/db";
+import { deleteAccount } from "@zemagent/engine";
 import { type Browser, browser, createTestServer, joinByInvitation, signUp, type TestServer } from "./harness";
 
 /**

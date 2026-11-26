@@ -1,4 +1,5 @@
-import type { Agent, AgentAudience } from "@agenteschat/client";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { Agent, AgentAudience } from "@zemagent/client";
 import {
   useAiAccounts,
   useAllAgents,
@@ -16,9 +17,9 @@ import {
   useRoles,
   useSettings,
   useSkills,
-} from "@agenteschat/client";
-import { LEVELS, type Level, saveLevels, sharedLevel } from "@agenteschat/client/lib/access-levels";
-import { ownerPatchOf, roleOfOwnerValue } from "@agenteschat/client/lib/agent-owner";
+} from "@zemagent/client";
+import { LEVELS, type Level, saveLevels, sharedLevel } from "@zemagent/client/lib/access-levels";
+import { ownerPatchOf, roleOfOwnerValue } from "@zemagent/client/lib/agent-owner";
 import {
   autonomyName,
   autonomyWords,
@@ -26,9 +27,9 @@ import {
   type NewAgentStart,
   newAgentStart,
   newAgentStartText,
-} from "@agenteschat/client/lib/agent-setup";
-import { accountInLine } from "@agenteschat/client/lib/ai-accounts";
-import { thinksWith } from "@agenteschat/client/lib/brain";
+} from "@zemagent/client/lib/agent-setup";
+import { accountInLine } from "@zemagent/client/lib/ai-accounts";
+import { thinksWith } from "@zemagent/client/lib/brain";
 import {
   type BrainPickOption,
   brainPickInput,
@@ -37,19 +38,19 @@ import {
   needsOwnSignIn,
   newPlanAccountOption,
   planAccountOption,
-} from "@agenteschat/client/lib/brain-picker";
-import { type ConnectedItem, itemName, personalAllowed } from "@agenteschat/client/lib/connected";
-import { errorText as failureText } from "@agenteschat/client/lib/errors";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { choiceOf, defaultPolicy, MAIL_ACTIONS, toMailLevel } from "@agenteschat/client/lib/mail";
-import { type PlanChoice as AiPlan, planOfKind } from "@agenteschat/client/lib/no-ai";
-import { addsAgentsTo, can } from "@agenteschat/client/lib/permissions";
-import { keeperKey } from "@agenteschat/client/lib/personal-view";
-import { AUTO, apiProviderOf, isAuto, modelChoices, usableModels } from "@agenteschat/client/lib/providers";
-import { scopeText } from "@agenteschat/client/lib/scopes";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/brain-picker";
+import { type ConnectedItem, itemName, personalAllowed } from "@zemagent/client/lib/connected";
+import { errorText as failureText } from "@zemagent/client/lib/errors";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { joinNames } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { choiceOf, defaultPolicy, MAIL_ACTIONS, toMailLevel } from "@zemagent/client/lib/mail";
+import { type PlanChoice as AiPlan, planOfKind } from "@zemagent/client/lib/no-ai";
+import { addsAgentsTo, can } from "@zemagent/client/lib/permissions";
+import { keeperKey } from "@zemagent/client/lib/personal-view";
+import { AUTO, apiProviderOf, isAuto, modelChoices, usableModels } from "@zemagent/client/lib/providers";
+import { scopeText } from "@zemagent/client/lib/scopes";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   AffixInput,
   type AgentAppearance,
@@ -78,8 +79,7 @@ import {
   SettingRow,
   Switch,
   Textarea,
-} from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

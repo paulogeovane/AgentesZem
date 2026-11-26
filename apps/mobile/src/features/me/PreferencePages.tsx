@@ -9,9 +9,9 @@ import {
   useSetNoticePref,
   useSetShowActivity,
   useSetStart,
-} from "@agenteschat/client";
-import { type AppLocale, readyLocales } from "@agenteschat/i18n/locale";
-import type { SoundStyle } from "@agenteschat/ui/sfx";
+} from "@zemagent/client";
+import { type AppLocale, readyLocales } from "@zemagent/i18n/locale";
+import type { SoundStyle } from "@zemagent/ui/sfx";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";

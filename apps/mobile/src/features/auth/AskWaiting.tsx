@@ -1,7 +1,7 @@
-import { invitationQuery, keys, useApi } from "@agenteschat/client";
-import { ANSWER_POLL_MS } from "@agenteschat/client/lib/join-requests";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { invitationQuery, keys, useApi } from "@zemagent/client";
+import { ANSWER_POLL_MS } from "@zemagent/client/lib/join-requests";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import { useIsFocused } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

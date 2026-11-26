@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import type { ModelRequest } from "@agenteschat/providers";
+import { eq, schema } from "@zemagent/db";
+import type { ModelRequest } from "@zemagent/providers";
 import {
   addChannelMember,
   approverIds,

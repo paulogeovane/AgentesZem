@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, type Database, eq, inArray, isNull, schema, sql } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, type Database, eq, inArray, isNull, schema, sql } from "@zemagent/db";
 import { getAgent } from "./agents";
 import { managesAgent, ownsAgent, REACH_COLUMNS } from "./audience";
 import { recordAudit } from "./audit";

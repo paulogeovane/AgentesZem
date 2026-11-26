@@ -1,8 +1,8 @@
-import type { ArtifactContent, ArtifactLiveContent, LivePresent, PresenceSummary } from "@agenteschat/client";
-import { useApi, useLivePresence } from "@agenteschat/client";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { colName } from "@agenteschat/live";
-import { type SlidesPreview, THEMES } from "@agenteschat/live/slides";
+import type { ArtifactContent, ArtifactLiveContent, LivePresent, PresenceSummary } from "@zemagent/client";
+import { useApi, useLivePresence } from "@zemagent/client";
+import { joinNames } from "@zemagent/client/lib/format";
+import { colName } from "@zemagent/live";
+import { type SlidesPreview, THEMES } from "@zemagent/live/slides";
 import {
   booleanFromText,
   booleanText,
@@ -11,8 +11,8 @@ import {
   type SheetLocale,
   type SheetPreview,
   sheetLocale,
-} from "@agenteschat/live/spreadsheet";
-import { AvatarStack, cx } from "@agenteschat/ui";
+} from "@zemagent/live/spreadsheet";
+import { AvatarStack, cx } from "@zemagent/ui";
 import { type CSSProperties, createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

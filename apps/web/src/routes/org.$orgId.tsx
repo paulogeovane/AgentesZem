@@ -1,7 +1,7 @@
-import { useMe } from "@agenteschat/client";
-import { membershipIn, settingUp } from "@agenteschat/client/lib/guards";
-import { can } from "@agenteschat/client/lib/permissions";
 import { createFileRoute, Outlet, redirect, useNavigate, useRouterState } from "@tanstack/react-router";
+import { useMe } from "@zemagent/client";
+import { membershipIn, settingUp } from "@zemagent/client/lib/guards";
+import { can } from "@zemagent/client/lib/permissions";
 import { useEffect, useRef } from "react";
 import { requireUserIn } from "@/app/guards";
 import { usePageTextSize } from "@/chat/look";

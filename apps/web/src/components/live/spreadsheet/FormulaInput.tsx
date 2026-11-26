@@ -1,4 +1,4 @@
-import { cx } from "@agenteschat/ui";
+import { cx } from "@zemagent/ui";
 import {
   type CSSProperties,
   forwardRef,

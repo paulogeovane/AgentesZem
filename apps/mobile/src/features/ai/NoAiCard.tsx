@@ -1,7 +1,7 @@
-import { type Message, useAiStatus, useApi, useMessages, useThreadMessages } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import type { BillingHold } from "@agenteschat/client/lib/billing";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+import { type Message, useAiStatus, useApi, useMessages, useThreadMessages } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import type { BillingHold } from "@zemagent/client/lib/billing";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   aiStateOf,
   keptCardState,
@@ -16,10 +16,10 @@ import {
   type StandIn,
   signInAgainPlan,
   standInKey,
-} from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { paysHere } from "@/lib/store";

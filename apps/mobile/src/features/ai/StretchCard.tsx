@@ -1,8 +1,8 @@
-import { type Message, useApi } from "@agenteschat/client";
-import { mayContinueStretch, stretchCardOf, stretchCardText } from "@agenteschat/client/lib/action-cards";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { clockAt } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
+import { type Message, useApi } from "@zemagent/client";
+import { mayContinueStretch, stretchCardOf, stretchCardText } from "@zemagent/client/lib/action-cards";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { clockAt } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";

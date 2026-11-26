@@ -1,11 +1,12 @@
-import type { Agent, Memory, MemoryKind } from "@agenteschat/client";
-import { useMemory, useMemoryAction, useProposals } from "@agenteschat/client";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { daysBetween, relativeTime } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { memoryLine } from "@agenteschat/client/lib/proposals";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+import { Link } from "@tanstack/react-router";
+import type { Agent, Memory, MemoryKind } from "@zemagent/client";
+import { useMemory, useMemoryAction, useProposals } from "@zemagent/client";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { daysBetween, relativeTime } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { memoryLine } from "@zemagent/client/lib/proposals";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   Button,
   Chip,
@@ -23,8 +24,7 @@ import {
   Tabs,
   Textarea,
   Toolbar,
-} from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

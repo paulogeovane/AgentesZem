@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   keys,
   type SurfaceLink,
@@ -8,9 +9,9 @@ import {
   useMintSurfaceCode,
   useRemoveSurfaceLink,
   useSurfaceLinks,
-} from "@agenteschat/client";
-import { errorCode, errorText } from "@agenteschat/client/lib/errors";
-import { rightHandName } from "@agenteschat/client/lib/right-hand";
+} from "@zemagent/client";
+import { errorCode, errorText } from "@zemagent/client/lib/errors";
+import { rightHandName } from "@zemagent/client/lib/right-hand";
 import {
   codeDeadline,
   LINK_POLL_MS,
@@ -18,8 +19,7 @@ import {
   type SurfaceRow,
   surfaceMarkUrl,
   surfaceRowOf,
-} from "@agenteschat/client/lib/surface-links";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/surface-links";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Linking, StyleSheet, View } from "react-native";

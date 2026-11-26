@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { CustomServer, CustomTool } from "@agenteschat/client";
-import type { AccessResource } from "@agenteschat/client/lib/access-levels";
-import type { ConnectedItem } from "@agenteschat/client/lib/connected";
+import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { CustomServer, CustomTool } from "@zemagent/client";
+import type { AccessResource } from "@zemagent/client/lib/access-levels";
+import type { ConnectedItem } from "@zemagent/client/lib/connected";
 import {
   matchTool,
   partsOf,
@@ -13,8 +14,7 @@ import {
   reviewToolsOf,
   subjectLabel,
   toolName,
-} from "@agenteschat/client/lib/tool-review";
-import { act, cleanup, fireEvent, within } from "@testing-library/react";
+} from "@zemagent/client/lib/tool-review";
 import type { TFunction } from "i18next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

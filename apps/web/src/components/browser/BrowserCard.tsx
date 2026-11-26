@@ -9,7 +9,7 @@ import type {
   Machine,
   PageTarget,
   ScreenKind,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   browserFrameDataUrl,
   browserSiteUrl,
@@ -43,15 +43,15 @@ import {
   useBrowserStuck,
   useMachines,
   wheelEvent,
-} from "@agenteschat/client";
-import { browserCardLine, hostAndPath, titleKind } from "@agenteschat/client/lib/browser-card";
-import { formatTime, lowerFirst } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { browserNoAnswerMessage, browserOffMessage, profileRefusalLine } from "@agenteschat/client/lib/machines";
-import { MAX_MESSAGE_LENGTH } from "@agenteschat/client/lib/message-length";
-import { can as canDo } from "@agenteschat/client/lib/permissions";
-import { useSeat } from "@agenteschat/client/lib/seat-context";
-import { isBlankPage, siteName } from "@agenteschat/client/lib/sites";
+} from "@zemagent/client";
+import { browserCardLine, hostAndPath, titleKind } from "@zemagent/client/lib/browser-card";
+import { formatTime, lowerFirst } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { browserNoAnswerMessage, browserOffMessage, profileRefusalLine } from "@zemagent/client/lib/machines";
+import { MAX_MESSAGE_LENGTH } from "@zemagent/client/lib/message-length";
+import { can as canDo } from "@zemagent/client/lib/permissions";
+import { useSeat } from "@zemagent/client/lib/seat-context";
+import { isBlankPage, siteName } from "@zemagent/client/lib/sites";
 import {
   agentGradient,
   Button,
@@ -68,7 +68,7 @@ import {
   SkyStrip,
   shortcut,
   Textarea,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import {
   type CSSProperties,
@@ -113,7 +113,7 @@ import { ScreenLine, ScreenPanelContext } from "./screen-panel";
 import "./browser.css";
 
 // The card's title, shared with the phone.
-export { titleKind } from "@agenteschat/client/lib/browser-card";
+export { titleKind } from "@zemagent/client/lib/browser-card";
 // The computer dialog takes it from here too.
 export { Cover } from "./Cover";
 

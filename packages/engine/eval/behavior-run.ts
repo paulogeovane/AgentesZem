@@ -10,16 +10,10 @@ import {
   createMemoryPubSub,
   createPostgresSearchResolver,
   noPlatformCredentials,
-} from "@agenteschat/adapters";
-import { and, asc, eq, gt, gte, inArray, schema, sql } from "@agenteschat/db";
-import { createTestDatabase } from "@agenteschat/db/testing";
-import {
-  type ContentBlock,
-  costNanoUsd,
-  type ModelProvider,
-  type ModelRequest,
-  systemText,
-} from "@agenteschat/providers";
+} from "@zemagent/adapters";
+import { and, asc, eq, gt, gte, inArray, schema, sql } from "@zemagent/db";
+import { createTestDatabase } from "@zemagent/db/testing";
+import { type ContentBlock, costNanoUsd, type ModelProvider, type ModelRequest, systemText } from "@zemagent/providers";
 import { ptBR } from "../../i18n/src/pt-BR";
 import {
   addChannelMember,
@@ -1262,7 +1256,7 @@ export async function judge(c: BehaviorCase, run: CaseRun, options: JudgeOptions
     {
       model: judgeModel,
       system:
-        "You grade how an AI agent behaved in a team chat (agentes.chat), where agents have tools and are expected to investigate before answering. Grade each criterion strictly against the transcript: pass only if the reply clearly meets it. When a criterion does not apply to this case (e.g. nothing needed asking), it passes. Give a one-sentence reason quoting the reply when useful.",
+        "You grade how an AI agent behaved in a team chat (ZemAgent), where agents have tools and are expected to investigate before answering. Grade each criterion strictly against the transcript: pass only if the reply clearly meets it. When a criterion does not apply to this case (e.g. nothing needed asking), it passes. Give a one-sentence reason quoting the reply when useful.",
       messages: [{ role: "user", content: prompt.join("\n\n") }],
       maxTokens: 1500,
       outputSchema: {

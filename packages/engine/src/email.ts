@@ -1,23 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { EmailError, type EmailSender, type PubSub } from "@agenteschat/adapters";
-import {
-  and,
-  asc,
-  type Database,
-  type Executor,
-  eq,
-  inArray,
-  isNotNull,
-  isNull,
-  lt,
-  schema,
-  sql,
-} from "@agenteschat/db";
-import { formatMoneyUsd } from "@agenteschat/i18n/format";
-import { appLocale, localeInfo } from "@agenteschat/i18n/locale";
-import { deepMerge } from "@agenteschat/i18n/tree";
-import { nanoUsdToUsd } from "@agenteschat/providers";
+import { EmailError, type EmailSender, type PubSub } from "@zemagent/adapters";
+import { and, asc, type Database, type Executor, eq, inArray, isNotNull, isNull, lt, schema, sql } from "@zemagent/db";
+import { formatMoneyUsd } from "@zemagent/i18n/format";
+import { appLocale, localeInfo } from "@zemagent/i18n/locale";
+import { deepMerge } from "@zemagent/i18n/tree";
+import { nanoUsdToUsd } from "@zemagent/providers";
 import { z } from "zod";
 import type { AccountAudienceMode } from "./ai-accounts/serves";
 import { notifiedIds } from "./approvals";
@@ -59,9 +47,9 @@ const { users, organizations, organizationInvitations, agents, approvals, channe
  * The sender's name when `EMAIL_FROM` is unset: the name on the logo and in the subjects. The self-host setup
  * writes the same into a new server's `.env` (`senderAt` in packages/setup/src/lib.ts).
  */
-const SENDER_NAME = "agentes.chat";
+const SENDER_NAME = "ZemAgent";
 
-/** The sender when `EMAIL_FROM` is unset, at this server's host (`loadConfig` sets the Cloud's: ping@agentes.chat). */
+/** The sender when `EMAIL_FROM` is unset, at this server's host (`loadConfig` sets the Cloud's: ping@zemagent.invalid). */
 export const defaultEmailFrom = (publicUrl: string) => `${SENDER_NAME} <ping@${new URL(publicUrl).hostname}>`;
 
 /** A stored or chosen language as an email locale: any registry language ("pt-PT" reads pt-BR), else English. */
@@ -560,7 +548,7 @@ function withoutQuery(url: string): string {
 
 /**
  * One email's content: our words in the subject, preheader, headline and buttons; what people typed or
- * agents wrote only in the body, made inert. `sender`: the self-hosted server's host, or null on agentes.chat.
+ * agents wrote only in the body, made inert. `sender`: the self-hosted server's host, or null on ZemAgent.
  */
 function docOf(t: EmailTemplate, sender: string | null): EmailDoc {
   const lang = emailLocale(t.locale);

@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, arrayOverlaps, type Database, eq, inArray, isNotNull, isNull, ne, schema } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, arrayOverlaps, type Database, eq, inArray, isNotNull, isNull, ne, schema } from "@zemagent/db";
 import { publishChannelEvent } from "./events";
 
 const { contextItems, messages } = schema;

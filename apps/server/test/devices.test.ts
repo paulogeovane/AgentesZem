@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "bun:test";
-import { MACHINE_PROTOCOL_VERSION, type ServerFrame } from "@agenteschat/adapters/machine-protocol";
-import { eq, schema } from "@agenteschat/db";
-import { syncMachinePhones } from "@agenteschat/engine";
+import { MACHINE_PROTOCOL_VERSION, type ServerFrame } from "@zemagent/adapters/machine-protocol";
+import { eq, schema } from "@zemagent/db";
+import { syncMachinePhones } from "@zemagent/engine";
 import { browser, createTestServer, joinByInvitation, pairComputer, seedOrg, signUp, type TestServer } from "./harness";
 
 let t: TestServer;

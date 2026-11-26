@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { eq, rowsOf, schema, sql } from "@agenteschat/db";
-import { conditionWords, issuedBy } from "@agenteschat/db/testing";
-import { summedCostNanoUsd } from "@agenteschat/providers";
+import { eq, rowsOf, schema, sql } from "@zemagent/db";
+import { conditionWords, issuedBy } from "@zemagent/db/testing";
+import { summedCostNanoUsd } from "@zemagent/providers";
 import {
   createAgent,
   createOrganization,

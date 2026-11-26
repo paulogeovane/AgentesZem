@@ -1,7 +1,7 @@
 import { afterEach, expect, setDefaultTimeout, test } from "bun:test";
-import { schema } from "@agenteschat/db";
-import type { ModelRequest } from "@agenteschat/providers";
-import { systemText } from "@agenteschat/providers";
+import { schema } from "@zemagent/db";
+import type { ModelRequest } from "@zemagent/providers";
+import { systemText } from "@zemagent/providers";
 import {
   addChannelMember,
   answerQuestion,

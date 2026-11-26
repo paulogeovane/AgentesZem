@@ -1,6 +1,6 @@
-import { type DesktopViewState, keys } from "@agenteschat/client";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
 import { useQueryClient } from "@tanstack/react-query";
+import { type DesktopViewState, keys } from "@zemagent/client";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import { type Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type LayoutChangeEvent, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";

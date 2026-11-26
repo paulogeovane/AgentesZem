@@ -1,5 +1,5 @@
-import { and, type Executor, eq, notInArray, type SQL, schema, sql } from "@agenteschat/db";
-import { PROVIDERS, type ProviderCause, ProviderError, providerCause } from "@agenteschat/providers";
+import { and, type Executor, eq, notInArray, type SQL, schema, sql } from "@zemagent/db";
+import { PROVIDERS, type ProviderCause, ProviderError, providerCause } from "@zemagent/providers";
 import { wakeLineOfRun } from "./approval-order";
 import { BRAIN_NAMES, type ComputerBrainKind, planName, SYSTEM_REFUSED } from "./brains/types";
 import { kickSignInLine } from "./computer-queue";

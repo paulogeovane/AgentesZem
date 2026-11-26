@@ -1,4 +1,4 @@
-import { seenList } from "@agenteschat/client/lib/seen-list";
+import { seenList } from "@zemagent/client/lib/seen-list";
 import * as SecureStore from "expo-secure-store";
 import { STORAGE_PREFIX } from "@/config";
 
@@ -54,7 +54,7 @@ export const STORED = {
   liveActivityOff: "live-activity-off",
   /** This install's id for the Live Activity's registration (`POST /api/app/push/live-activity`). */
   liveActivityInstall: "live-activity-install",
-  /** How many times our notifications sheet opened by itself (@agenteschat/client/lib/push-offer). */
+  /** How many times our notifications sheet opened by itself (@zemagent/client/lib/push-offer). */
   pushOffers: "push-offers",
   /** The wiki pages last opened on this phone, per workspace (JSON: org id → slugs, newest first). */
   wikiRecent: "wiki-recent",

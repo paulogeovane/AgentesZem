@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { CLAUDE_SHARED_PROTOCOL, channelTopic } from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
-import type { ModelRequest } from "@agenteschat/providers";
+import { CLAUDE_SHARED_PROTOCOL, channelTopic } from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
+import type { ModelRequest } from "@zemagent/providers";
 import {
   addChannelMember,
   agentsByHandle,

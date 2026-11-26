@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
-import { countQueries, eq, schema, sql } from "@agenteschat/db";
-import { runMigration } from "@agenteschat/db/testing";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { countQueries, eq, schema, sql } from "@zemagent/db";
+import { runMigration } from "@zemagent/db/testing";
 import { z } from "zod";
 import {
   acceptCustomSuggestion,
@@ -558,7 +558,7 @@ describe("custom MCP servers", () => {
     const input = { serverUrl, apiKey: "fake_intercom_key", label: "Intercom" };
     const cloud = depsOf(f, {
       connect: mcp.connect,
-      publicUrl: "https://agentes.chat",
+      publicUrl: "https://zemagent.invalid",
       resolveHost: async () => ["93.184.216.34"],
     });
     await expect(connectCustomServer(cloud, f.owner.id, f.org.id, input)).rejects.toMatchObject({
@@ -1042,7 +1042,7 @@ describe("custom MCP servers", () => {
     // The registered client is reused for the next server of the same issuer.
     await connectCustomServer(deps, f.owner.id, f.org.id, { serverUrl: SERVER });
     expect(auth.seen.registrations).toBe(1);
-    expect(auth.seen.names).toEqual(["agentes.chat"]);
+    expect(auth.seen.names).toEqual(["ZemAgent"]);
     expect(auth.seen.authMethods).toEqual(["none"]);
     // The token is about to expire: refreshed at the issuer's token endpoint.
     const headers = await connectionHeaders(deps, connection);
@@ -1252,7 +1252,7 @@ describe("custom MCP servers", () => {
     const started = await connectCustomServer(deps, f.owner.id, f.org.id, { serverUrl: SERVER });
     if (started.status !== "oauth") throw new Error(`expected oauth, got ${started.status}`);
     expect(new URL(started.authorizeUrl).searchParams.get("client_id")).toBe("calendly-client");
-    expect(auth.seen.names).toEqual(["agentes.chat", "agentes chat"]);
+    expect(auth.seen.names).toEqual(["ZemAgent"]);
   });
 
   test("OAuth that only lets in apps it approved says so in its own words, not 'no OAuth' (an outage doesn't); a key still connects", async () => {
@@ -1320,7 +1320,7 @@ describe("custom MCP servers", () => {
       const started = await connectCustomServer(deps, f.owner.id, f.org.id, { serverUrl: SERVER });
       expect(started).toEqual({ status: "needs_key", reason: "not_approved", ...(detail ? { detail } : {}) });
       // Nothing about the name: asked once.
-      expect(auth.seen.names).toEqual(["agentes.chat"]);
+      expect(auth.seen.names).toEqual(["ZemAgent"]);
     }
     // An outage at registration isn't a refusal: just a key, never "only apps it approved".
     const outages = [
@@ -1335,7 +1335,7 @@ describe("custom MCP servers", () => {
       expect(await connectCustomServer(deps, f.owner.id, f.org.id, { serverUrl: SERVER })).toEqual({
         status: "needs_key",
       });
-      expect(auth.seen.names).toEqual(["agentes.chat"]);
+      expect(auth.seen.names).toEqual(["ZemAgent"]);
     }
     // No registration offered (an app registered with it, as HubSpot asks): not approved either.
     const closed = depsOf(f, { connect: mcp.connect, http: oauthServer({ registration: false }).http });

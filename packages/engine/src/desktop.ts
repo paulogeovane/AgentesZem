@@ -9,8 +9,8 @@ import {
   type StreamRequest,
   TERMINAL_CWD_PROTOCOL,
   TERMINAL_KEEP_PROTOCOL,
-} from "@agenteschat/adapters";
-import { and, type Database, eq, gt, inArray, isNull, schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, type Database, eq, gt, inArray, isNull, schema } from "@zemagent/db";
 import { recordAudit } from "./audit";
 import {
   agentUsesScreen,

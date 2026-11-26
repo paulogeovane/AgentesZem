@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
-import type { BlobStore } from "@agenteschat/adapters";
-import { count, type Database, eq, schema, sql } from "@agenteschat/db";
-import { isAccentHex } from "@agenteschat/tokens/accent";
+import type { BlobStore } from "@zemagent/adapters";
+import { count, type Database, eq, schema, sql } from "@zemagent/db";
+import { isAccentHex } from "@zemagent/tokens/accent";
 import { readImage } from "./avatars";
 import { caches } from "./cache";
 import { ConflictError, ValidationError } from "./errors";

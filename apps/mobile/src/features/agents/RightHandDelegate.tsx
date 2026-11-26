@@ -1,7 +1,7 @@
-import type { CardDelegate } from "@agenteschat/client";
-import { useUndoRightHand } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { can } from "@agenteschat/client/lib/permissions";
+import type { CardDelegate } from "@zemagent/client";
+import { useUndoRightHand } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { can } from "@zemagent/client/lib/permissions";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";

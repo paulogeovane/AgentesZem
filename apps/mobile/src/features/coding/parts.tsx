@@ -1,4 +1,4 @@
-import type { CodeChangeStatus } from "@agenteschat/client";
+import type { CodeChangeStatus } from "@zemagent/client";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, Text, View } from "react-native";
 import { fonts, useTheme } from "@/ui";

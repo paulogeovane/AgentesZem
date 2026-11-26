@@ -1,7 +1,7 @@
 import { afterAll, afterEach, describe, expect, setDefaultTimeout, spyOn, test } from "bun:test";
-import { MACHINE_PROTOCOL_VERSION, type RealtimeEvent } from "@agenteschat/adapters";
-import { eq, schema, sql } from "@agenteschat/db";
-import { type ModelRequest, systemText, textOf } from "@agenteschat/providers";
+import { MACHINE_PROTOCOL_VERSION, type RealtimeEvent } from "@zemagent/adapters";
+import { eq, schema, sql } from "@zemagent/db";
+import { type ModelRequest, systemText, textOf } from "@zemagent/providers";
 import {
   ANSWER_NUDGE,
   type Brain,

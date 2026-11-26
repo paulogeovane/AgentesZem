@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from "node:crypto";
-import { type PubSub, type RateLimiter, retryInSeconds } from "@agenteschat/adapters";
-import { and, asc, type Database, desc, type Executor, eq, gt, lte, or, type SQL, schema, sql } from "@agenteschat/db";
+import { type PubSub, type RateLimiter, retryInSeconds } from "@zemagent/adapters";
+import { and, asc, type Database, desc, type Executor, eq, gt, lte, or, type SQL, schema, sql } from "@zemagent/db";
 import { CODE_ALPHABET, newConfirmationCode } from "../codes";
 import { sha256 } from "../crypto";
 import { emailAssistant, emailLocale, queueEmail } from "../email";

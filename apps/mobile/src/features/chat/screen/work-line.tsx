@@ -1,6 +1,6 @@
-import { type LiveConsult, type RunConsultation, typingIn } from "@agenteschat/client";
-import { consultDetails, lineStep } from "@agenteschat/client/lib/activity";
-import { handoffAsk } from "@agenteschat/client/lib/agent-work";
+import { type LiveConsult, type RunConsultation, typingIn } from "@zemagent/client";
+import { consultDetails, lineStep } from "@zemagent/client/lib/activity";
+import { handoffAsk } from "@zemagent/client/lib/agent-work";
 import { type ComponentProps, createContext, memo, useContext, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { usePresenceOf } from "../../status/hooks";

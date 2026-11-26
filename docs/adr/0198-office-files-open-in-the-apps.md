@@ -7,7 +7,7 @@
   `.md` and PDF)
 - Code: engine `packages/engine/src/office/*` (`readXlsx`, `writeXlsx`, `readCsv`, `readXls`, `readPptx`,
   `writePptx`, `docxToHtml`, `slidesPdf`), routes in `apps/server/src/routes/app/live.ts` (`…/preview`,
-  `…/open-as`, export formats), the readers' shared shapes `WorkbookData` and `DeckData` in `@agenteschat/live`
+  `…/open-as`, export formats), the readers' shared shapes `WorkbookData` and `DeckData` in `@zemagent/live`
 
 ## Context
 

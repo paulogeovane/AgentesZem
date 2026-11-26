@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { sameEditors } from "@agenteschat/client/lib/agent-edit";
-import { editorsOf, editorsPatch, editorsSummary, editorsValueOf } from "@agenteschat/client/lib/audience";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+import { sameEditors } from "@zemagent/client/lib/agent-edit";
+import { editorsOf, editorsPatch, editorsSummary, editorsValueOf } from "@zemagent/client/lib/audience";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import { pushedByDefault } from "../main-stack";
 import { agent, translator } from "./fixtures";
 

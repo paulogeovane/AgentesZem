@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
 import { existsSync, readdirSync } from "node:fs";
-import { POSTGRES_MARK } from "@agenteschat/client/lib/databases";
-import { PROVIDER_MARKS } from "@agenteschat/ui/brand/marks";
 import { cleanup, render } from "@testing-library/react";
+import { POSTGRES_MARK } from "@zemagent/client/lib/databases";
+import { PROVIDER_MARKS } from "@zemagent/ui/brand/marks";
 import { createElement } from "react";
 import { I18nextProvider } from "react-i18next";
 import { ConnectorIcon } from "@/components/ConnectorIcon";

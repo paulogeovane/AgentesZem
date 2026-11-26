@@ -1,6 +1,6 @@
-import { referralsLinkSecret } from "@agenteschat/config";
-import { mintReferralsLink } from "@agenteschat/engine";
 import { createRoute, z } from "@hono/zod-openapi";
+import { referralsLinkSecret } from "@zemagent/config";
+import { mintReferralsLink } from "@zemagent/engine";
 import { apiError, errorResponse } from "../../http/errors";
 import { type AppDeps, body, createAppRouter, errors, json, requireSession, security } from "./context";
 

@@ -1,9 +1,9 @@
-import { type Message, usePinMessage } from "@agenteschat/client";
-import { messagePath } from "@agenteschat/client/lib/message-links";
-import { can } from "@agenteschat/client/lib/permissions";
-import { listedText } from "@agenteschat/client/lib/voice";
-import { Button, EmojiPickerPopover, Menu } from "@agenteschat/ui";
-import { chartBlocksOf, chartBlockToWidgetSpec } from "@agenteschat/ui/widgets/spec";
+import { type Message, usePinMessage } from "@zemagent/client";
+import { messagePath } from "@zemagent/client/lib/message-links";
+import { can } from "@zemagent/client/lib/permissions";
+import { listedText } from "@zemagent/client/lib/voice";
+import { Button, EmojiPickerPopover, Menu } from "@zemagent/ui";
+import { chartBlocksOf, chartBlockToWidgetSpec } from "@zemagent/ui/widgets/spec";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChannelActions } from "@/components/channel-actions";

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { type SetupRowFacts, setupRow, setupSteps } from "@agenteschat/client/lib/setup-checklist";
+import { type SetupRowFacts, setupRow, setupSteps } from "@zemagent/client/lib/setup-checklist";
 import { setupStepsInSight } from "../../src/features/agents/setup/steps";
 import { pushedByDefault } from "../main-stack";
 import { chatScreenSource } from "./chat-screen-source";

@@ -1,5 +1,5 @@
-import { type Hold, useAgentHolds, useStopHold } from "@agenteschat/client";
-import { holdLine } from "@agenteschat/client/lib/holds";
+import { type Hold, useAgentHolds, useStopHold } from "@zemagent/client";
+import { holdLine } from "@zemagent/client/lib/holds";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";

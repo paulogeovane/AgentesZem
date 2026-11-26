@@ -1,8 +1,8 @@
-import { type ArtifactKind, useArtifact } from "@agenteschat/client";
-import { KIND_ICON } from "@agenteschat/client/lib/artifacts";
-import { fileIcon } from "@agenteschat/client/lib/files";
-import { type FileLink, filePath } from "@agenteschat/client/lib/message-links";
-import { Icon } from "@agenteschat/ui";
+import { type ArtifactKind, useArtifact } from "@zemagent/client";
+import { KIND_ICON } from "@zemagent/client/lib/artifacts";
+import { fileIcon } from "@zemagent/client/lib/files";
+import { type FileLink, filePath } from "@zemagent/client/lib/message-links";
+import { Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useMaybeArtifactViewer } from "@/components/artifacts/viewer-context";
 import { useOrg } from "@/components/org-context";

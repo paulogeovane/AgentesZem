@@ -1,6 +1,6 @@
 import { afterEach, expect, spyOn, test } from "bun:test";
-import type { MachineRequest, ServerFrame } from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
+import type { MachineRequest, ServerFrame } from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
 import {
   authorizeStream,
   cancelHandoff,

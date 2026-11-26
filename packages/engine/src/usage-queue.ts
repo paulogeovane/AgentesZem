@@ -1,6 +1,6 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, type Database, desc, eq, gt, gte, inArray, ne, schema, sql } from "@agenteschat/db";
-import { planCheckedAt } from "@agenteschat/ui/plan-state";
+import type { PubSub } from "@zemagent/adapters";
+import { and, type Database, desc, eq, gt, gte, inArray, ne, schema, sql } from "@zemagent/db";
+import { planCheckedAt } from "@zemagent/ui/plan-state";
 import { managesAgent, ownsAgent, REACH_COLUMNS } from "./audience";
 import { cancelRun, mayStopRun, runRequester } from "./cancel";
 import { writtenSince } from "./catch-up";

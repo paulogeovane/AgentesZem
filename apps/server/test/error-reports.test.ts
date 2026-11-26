@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { createFakeErrorReporter } from "@agenteschat/adapters";
-import { schema, sql } from "@agenteschat/db";
-import { createTestDatabase } from "@agenteschat/db/testing";
-import { createOutboxPump, enqueue, NotFoundError } from "@agenteschat/engine";
-import type { AgentesModule, ModuleContext } from "@agenteschat/modules";
+import { createFakeErrorReporter } from "@zemagent/adapters";
+import { schema, sql } from "@zemagent/db";
+import { createTestDatabase } from "@zemagent/db/testing";
+import { createOutboxPump, enqueue, NotFoundError } from "@zemagent/engine";
+import type { AgentesModule, ModuleContext } from "@zemagent/modules";
 import { validator } from "hono/validator";
 import { createApp } from "../src/app";
 import { createLogger } from "../src/logger";

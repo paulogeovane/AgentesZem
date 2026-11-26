@@ -6,17 +6,17 @@ import {
   type RunConsultation,
   useConsultations,
   useSteerState,
-} from "@agenteschat/client";
-import { conversationWaits } from "@agenteschat/client/lib/computer-queue";
+} from "@zemagent/client";
+import { conversationWaits } from "@zemagent/client/lib/computer-queue";
 import {
   asExchanges,
   consultBlocksNearEnd,
   consultNoticeFolds,
   consultsForLine,
-} from "@agenteschat/client/lib/consult-group";
-import { taskConversationOf } from "@agenteschat/client/lib/issues";
-import { supersededBrainNotices } from "@agenteschat/client/lib/machine-outages";
-import { stopsMovedOn } from "@agenteschat/client/lib/work";
+} from "@zemagent/client/lib/consult-group";
+import { taskConversationOf } from "@zemagent/client/lib/issues";
+import { supersededBrainNotices } from "@zemagent/client/lib/machine-outages";
+import { stopsMovedOn } from "@zemagent/client/lib/work";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { useTranslation } from "react-i18next";
 import { markRowId, receiptMessageId } from "../agent-receipts";

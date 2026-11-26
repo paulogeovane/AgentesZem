@@ -5,8 +5,8 @@ import {
   useWikiFolderAudience,
   useWikiPage,
   type WikiFolderAudience,
-} from "@agenteschat/client";
-import { isEveryone, sortRoles } from "@agenteschat/client/lib/roles";
+} from "@zemagent/client";
+import { isEveryone, sortRoles } from "@zemagent/client/lib/roles";
 import {
   OPEN_WIKI_ACCESS,
   type WikiAccess,
@@ -17,7 +17,7 @@ import {
   wikiAccessOf,
   wikiBaseLevels,
   wikiRowCap,
-} from "@agenteschat/client/lib/wiki";
+} from "@zemagent/client/lib/wiki";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

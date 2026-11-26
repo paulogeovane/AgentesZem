@@ -1,6 +1,6 @@
-import type { BrowserTrailKind } from "@agenteschat/client";
-import { type AgentColorName, gradientOf } from "@agenteschat/ui/agent/engine";
 import { Canvas, createPicture, PaintStyle, Picture, Skia, type SkPaint } from "@shopify/react-native-skia";
+import type { BrowserTrailKind } from "@zemagent/client";
+import { type AgentColorName, gradientOf } from "@zemagent/ui/agent/engine";
 import { memo, useMemo } from "react";
 import { View } from "react-native";
 import { useTheme } from "@/ui/theme";

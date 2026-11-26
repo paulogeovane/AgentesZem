@@ -1,6 +1,6 @@
-import { meQuery } from "@agenteschat/client";
-import { earlyAccessToken, safeRedirect } from "@agenteschat/client/lib/guards";
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { meQuery } from "@zemagent/client";
+import { earlyAccessToken, safeRedirect } from "@zemagent/client/lib/guards";
 import { AuthPage } from "@/pages/AuthPage";
 
 /**

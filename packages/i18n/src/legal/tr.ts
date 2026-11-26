@@ -5,7 +5,7 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
   terms: {
     title: "Kullanım Koşulları",
     summary:
-      "agentes.chat'in kullanımına ilişkin sözleşme: çalışma alanınız, ajanlarınız ve her bir tarafın neden sorumlu olduğu.",
+      "ZemAgent'in kullanımına ilişkin sözleşme: çalışma alanınız, ajanlarınız ve her bir tarafın neden sorumlu olduğu.",
     courtesy:
       "Bu metin bir nezaket çevirisidir. İngilizce sürümden farklılık göstermesi hâlinde İngilizce sürüm esas alınır.",
     updated: "2026-11-20",
@@ -14,7 +14,7 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
         id: "agreement",
         heading: "1. Sözleşme",
         blocks: [
-          'İşbu Kullanım Koşulları ("Koşullar"), agentes.chat ticari adıyla faaliyet gösteren Delaware eyaleti limited şirketi AGENTESCHAT, LLC ("agentes.chat", "biz") ile bir hesap veya çalışma alanı oluşturan gerçek ya da tüzel kişi ("siz") arasında bağlayıcı bir sözleşmedir. Bir hesap oluşturarak, bir çalışma alanına katılarak veya agentes.chat\'i web üzerinde, Mac uygulamasında ya da telefon uygulamasında ("Hizmet") başka herhangi bir şekilde kullanarak işbu Koşulları ve Gizlilik Politikamızı kabul etmiş olursunuz. Hizmeti bir şirket veya başka bir kuruluş adına kullanıyorsanız, o kuruluşu bağlamaya yetkili olduğunuzu beyan etmiş olursunuz.',
+          'İşbu Kullanım Koşulları ("Koşullar"), ZemAgent ticari adıyla faaliyet gösteren Delaware eyaleti limited şirketi AGENTESCHAT, LLC ("ZemAgent", "biz") ile bir hesap veya çalışma alanı oluşturan gerçek ya da tüzel kişi ("siz") arasında bağlayıcı bir sözleşmedir. Bir hesap oluşturarak, bir çalışma alanına katılarak veya ZemAgent\'i web üzerinde, Mac uygulamasında ya da telefon uygulamasında ("Hizmet") başka herhangi bir şekilde kullanarak işbu Koşulları ve Gizlilik Politikamızı kabul etmiş olursunuz. Hizmeti bir şirket veya başka bir kuruluş adına kullanıyorsanız, o kuruluşu bağlamaya yetkili olduğunuzu beyan etmiş olursunuz.',
           "Hizmeti kullanabilmek için en az 18 yaşında olmanız ve sözleşme yapma ehliyetine sahip olmanız gerekir.",
         ],
       },
@@ -30,7 +30,7 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
         id: "accounts",
         heading: "3. Hesaplar ve çalışma alanları",
         blocks: [
-          "Hesap bilgilerinizin doğruluğundan, kimlik bilgilerinizin güvenliğinden ve hesabınız altında gerçekleştirilen tüm faaliyetlerden siz sorumlusunuz. Bir çalışma alanının sahipleri ve yöneticileri, çalışma alanına kimin katılacağına, hangi rollere sahip olacaklarına, hangi ajanların bulunacağına ve bu ajanların neler yapabileceğine karar verir. İşbu Koşullar'da bir çalışma alanının bir şeye sahip olduğu, bir şeye karar verdiği veya bir şeyden sorumlu olduğu belirtildiğinde, bununla çalışma alanını oluşturan ya da adına oluşturulan gerçek veya tüzel kişinin, sahipleri ve yöneticileri aracılığıyla hareket etmesi kastedilir. Bir hesabın, bir anahtarın veya bağlı bir bilgisayarın ele geçirildiğini düşünüyorsanız, derhâl security@agentes.chat adresinden bizi bilgilendirin.",
+          "Hesap bilgilerinizin doğruluğundan, kimlik bilgilerinizin güvenliğinden ve hesabınız altında gerçekleştirilen tüm faaliyetlerden siz sorumlusunuz. Bir çalışma alanının sahipleri ve yöneticileri, çalışma alanına kimin katılacağına, hangi rollere sahip olacaklarına, hangi ajanların bulunacağına ve bu ajanların neler yapabileceğine karar verir. İşbu Koşullar'da bir çalışma alanının bir şeye sahip olduğu, bir şeye karar verdiği veya bir şeyden sorumlu olduğu belirtildiğinde, bununla çalışma alanını oluşturan ya da adına oluşturulan gerçek veya tüzel kişinin, sahipleri ve yöneticileri aracılığıyla hareket etmesi kastedilir. Bir hesabın, bir anahtarın veya bağlı bir bilgisayarın ele geçirildiğini düşünüyorsanız, derhâl security@zemagent.invalid adresinden bizi bilgilendirin.",
         ],
       },
       {
@@ -89,14 +89,14 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
         id: "data-protection",
         heading: "9. Verilerin korunması",
         blocks: [
-          "Çalışma Alanı İçeriğinizdeki kişisel verilere GDPR, UK GDPR veya LGPD uygulandığı hâllerde, taraflardan her biri ilgili mevzuat kapsamındaki yükümlülüklerine uyar. Avrupa Komisyonu'nun Standart Sözleşme Hükümlerini ve LGPD'ye ilişkin eşdeğer hükümleri içeren bir Veri İşleme Eki (DPA) mevcuttur ve imzalandığında işbu Koşulların ayrılmaz bir parçası olur. Bunu legal@agentes.chat adresinden talep edebilirsiniz. Güncel alt işleyen listesi Gizlilik Politikasında yer alır. Çalışma alanınızın bir üyesinin bize gönderdiği bir destek talebi, çalışma alanınızın bize, talebin ilgili olduğu şeyi okumamız yönünde verdiği talimattır.",
+          "Çalışma Alanı İçeriğinizdeki kişisel verilere GDPR, UK GDPR veya LGPD uygulandığı hâllerde, taraflardan her biri ilgili mevzuat kapsamındaki yükümlülüklerine uyar. Avrupa Komisyonu'nun Standart Sözleşme Hükümlerini ve LGPD'ye ilişkin eşdeğer hükümleri içeren bir Veri İşleme Eki (DPA) mevcuttur ve imzalandığında işbu Koşulların ayrılmaz bir parçası olur. Bunu legal@zemagent.invalid adresinden talep edebilirsiniz. Güncel alt işleyen listesi Gizlilik Politikasında yer alır. Çalışma alanınızın bir üyesinin bize gönderdiği bir destek talebi, çalışma alanınızın bize, talebin ilgili olduğu şeyi okumamız yönünde verdiği talimattır.",
         ],
       },
       {
         id: "fees",
         heading: "10. Planlar, ödemeler ve adil kullanım",
         blocks: [
-          "Her çalışma alanı kendi agentes.chat planının ücretini öder. Aşağıdaki kurallar tüm planlar için geçerlidir:",
+          "Her çalışma alanı kendi ZemAgent planının ücretini öder. Aşağıdaki kurallar tüm planlar için geçerlidir:",
           {
             list: [
               "**Satıcı.** Tüm satın almalar, Delaware'de kurulmuş bir ABD şirketi olan AGENTESCHAT, LLC'den yapılır ve bu şirket tarafından faturalandırılır.",
@@ -116,7 +116,7 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
         id: "ip",
         heading: "11. Fikri mülkiyet ve geri bildirim",
         blocks: [
-          "Çalışma Alanı İçeriğiniz hariç olmak üzere, yazılımı, tasarımı ve agentes.chat adı ile markaları dahil olmak üzere Hizmet üzerindeki tüm hak, mülkiyet ve menfaatler bize ve lisans verenlerimize aittir. Bize göndermeyi tercih ettiğiniz geri bildirimler, size karşı herhangi bir yükümlülük doğmaksızın kullanılabilir.",
+          "Çalışma Alanı İçeriğiniz hariç olmak üzere, yazılımı, tasarımı ve ZemAgent adı ile markaları dahil olmak üzere Hizmet üzerindeki tüm hak, mülkiyet ve menfaatler bize ve lisans verenlerimize aittir. Bize göndermeyi tercih ettiğiniz geri bildirimler, size karşı herhangi bir yükümlülük doğmaksızın kullanılabilir.",
         ],
       },
       {
@@ -165,7 +165,7 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
         id: "contact",
         heading: "18. İletişim",
         blocks: [
-          "AGENTESCHAT, LLC, agentes.chat ticari adıyla faaliyet gösterir. Bildirimler: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · legal@agentes.chat · Hizmetle ilgili yardım: support@agentes.chat · Diğer tüm konular: hello@agentes.chat",
+          "AGENTESCHAT, LLC, ZemAgent ticari adıyla faaliyet gösterir. Bildirimler: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · legal@zemagent.invalid · Hizmetle ilgili yardım: support@zemagent.invalid · Diğer tüm konular: hello@zemagent.invalid",
         ],
       },
     ],
@@ -182,7 +182,7 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
         id: "overview",
         heading: "1. Genel bakış",
         blocks: [
-          'agentes.chat ticari adıyla faaliyet gösteren Delaware eyaleti limited şirketi AGENTESCHAT, LLC ("agentes.chat", "biz"), insanların ve yapay zekâ ajanlarının birlikte çalıştığı, web üzerinde, Mac uygulaması olarak ve telefon uygulaması olarak sunulan bir çalışma alanı olan agentes.chat\'i ("Hizmet") işletir. Bu politika üç rolü birbirinden ayırır:',
+          'ZemAgent ticari adıyla faaliyet gösteren Delaware eyaleti limited şirketi AGENTESCHAT, LLC ("ZemAgent", "biz"), insanların ve yapay zekâ ajanlarının birlikte çalıştığı, web üzerinde, Mac uygulaması olarak ve telefon uygulaması olarak sunulan bir çalışma alanı olan ZemAgent\'i ("Hizmet") işletir. Bu politika üç rolü birbirinden ayırır:',
           {
             list: [
               "Kişilerin bir hesap oluşturmak ve kullanmak için bize verdiği bilgiler olan **hesap verileri** bakımından veri sorumlusu biziz.",
@@ -201,11 +201,11 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
               "**Hesap verileri:** ad, e-posta adresi, parola özeti (hash), profil fotoğrafı, dil ve saat dilimi. Google, Apple veya GitHub ile oturum açarsanız, ilgili sağlayıcıdan adınızı, e-posta adresinizi ve hesap tanımlayıcınızı alırız. Parolanızı asla almayız.",
               "**Çalışma alanı verileri:** çalışma alanının adı, üyeleri, rolleri ve davetleri.",
               "**Destek talepleri:** yardım istediğinizde bize gönderdikleriniz: sözleriniz, bildirdiğiniz şey ve onda ne yazdığı, bulunduğunuz ekran ve eklediğiniz her türlü resim veya video.",
-              "**Faturalandırma verileri:** agentes.chat planı olan bir çalışma alanı için, ödemeyi yapan kişinin adı, e-posta adresi, fatura adresi ve vergi kimlik numarası, plan ve planın faturaları ile ödemeleri. Ödemeler, kart bilgilerini işleyen Stripe tarafından gerçekleştirilir: kart bilgileri bize asla ulaşmaz.",
+              "**Faturalandırma verileri:** ZemAgent planı olan bir çalışma alanı için, ödemeyi yapan kişinin adı, e-posta adresi, fatura adresi ve vergi kimlik numarası, plan ve planın faturaları ile ödemeleri. Ödemeler, kart bilgilerini işleyen Stripe tarafından gerçekleştirilir: kart bilgileri bize asla ulaşmaz.",
               "**Kullanım ve kayıt (log) verileri:** IP adresleri, tarayıcı ve cihaz, oturumlar, güvenlik olayları, API istekleri ve bütçeleri uygulamak ve kullanımı göstermek için sakladığımız her model çağrısının kaydı (ait olduğu çalışma alanı ve ajanla birlikte model, token ve maliyet). Bir şey bozulduğunda, düzeltmek amacıyla hatayı mesaj içeriği olmaksızın kaydederiz. Ayrıca ekibimizin veya ekibimiz için çalışan bir yapay zekâ asistanının, 6. Bölümde açıklanan araçlarla veya konsolla Çalışma Alanı İçeriğini her okuyuşunun bir kaydını tutarız: kimin veya neyin okuduğu, hangi öğe, ne zaman ve neden, içeriğin kendisi ise asla.",
               "**Cihazlar:** telefon uygulaması için, oturum açtığınız her cihazın anlık bildirim (push) token'ı. Bağlı bilgisayarlar ve Mac uygulaması için bilgisayarın adı, işletim sistemi ve uygulama sürümü.",
-              "**Bekleme listesi:** agentes.chat üzerinde bize verdiğiniz e-posta adresi ve dil ile bu adresi doğrulayıp doğrulamadığınız.",
-              "**Site analitiği:** agentes.chat üzerinde (çalışma alanı değil, herkese açık site), Himetrica ile toplanan, görüntülenen sayfalar, yönlendiren site, cihaz türü ve IP adresinden türetilen yaklaşık konum.",
+              "**Bekleme listesi:** ZemAgent üzerinde bize verdiğiniz e-posta adresi ve dil ile bu adresi doğrulayıp doğrulamadığınız.",
+              "**Site analitiği:** ZemAgent üzerinde (çalışma alanı değil, herkese açık site), Himetrica ile toplanan, görüntülenen sayfalar, yönlendiren site, cihaz türü ve IP adresinden türetilen yaklaşık konum.",
             ],
           },
         ],
@@ -243,7 +243,7 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
               "**Bağlayıcılar.** Çalışma alanı bir hizmeti (GitHub, Google, Linear, Sentry, bir e-posta gelen kutusu veya herhangi bir MCP sunucusu gibi) bağladığında, erişim token'larını şifrelenmiş olarak saklarız ve o hizmette yalnızca çalışma alanının her ajana verdiği kapsamlar dahilinde okuma veya yazma yaparız. Bağlı hizmet bu verileri kendi koşulları çerçevesinde işler. Gmail ve Outlook gelen kutularına ve Google Drive, Google Calendar, Google Sheets, Google Docs, Slack, Microsoft Teams, OneDrive, HubSpot, Salesforce, Zendesk, Asana, Figma, Intercom, Dropbox, Square, Instagram, Facebook, LinkedIn, YouTube, Pinterest, Reddit ve WhatsApp'a yapılan bağlantılar, ajanların orada okuduklarını ve yazdıklarını işleyen Composio üzerinden gerçekleşir.",
               "**Veritabanları.** Veritabanı bağlantıları salt okunurdur. Kimlik bilgileri şifrelenmiş olarak saklanır ve her sorgu çalıştırılmadan önce denetlenir.",
               "**Bağlı bilgisayarlar.** Biri bir bilgisayar bağladığında, ajanlar o bilgisayarda belirlenen klasörler ve izinler dahilinde orada komut çalıştırabilir ve bir tarayıcı kullanabilir. Bir ajanın tarayıcısının canlı görüntüsü ağ sağlayıcımızdan ve sunucularımızın belleğinden geçer ve kaydedilmez. Ekibin ajanın ne yaptığını görebilmesi için ajanın attığı adımların bir özeti (ziyaret edilen adresler ve işlemler gibi) ajanın çalışmasıyla birlikte saklanır.",
-              "**Çalışma alanının bilgisayarı.** agentes.chat Cloud'da bir çalışma alanının ajanları, o çalışma alanı için Avrupa Birliği'nde veya Amerika Birleşik Devletleri'nde, kendi sunucularımızda ya da bir barındırma hizmeti sağlayıcısının sunucularında işlettiğimiz bir bilgisayar üzerinde çalışır. Her ajanın tarayıcısının, yapay zekâ araçlarının ve diğer programlarının orada gönderdiği ve aldığı veri miktarını günlük olarak ölçeriz. Ajanların oradaki tarayıcılarının ve programlarının trafiği, bir proxy sağlayıcısından kiraladığımız adresler üzerinden çıkar ve bu trafiği o sağlayıcı taşır. Bilgisayar, Kullanım Koşullarında açıklandığı şekilde, çalışma alanının agentes.chat planı sona erdikten sonra silinir.",
+              "**Çalışma alanının bilgisayarı.** ZemAgent Cloud'da bir çalışma alanının ajanları, o çalışma alanı için Avrupa Birliği'nde veya Amerika Birleşik Devletleri'nde, kendi sunucularımızda ya da bir barındırma hizmeti sağlayıcısının sunucularında işlettiğimiz bir bilgisayar üzerinde çalışır. Her ajanın tarayıcısının, yapay zekâ araçlarının ve diğer programlarının orada gönderdiği ve aldığı veri miktarını günlük olarak ölçeriz. Ajanların oradaki tarayıcılarının ve programlarının trafiği, bir proxy sağlayıcısından kiraladığımız adresler üzerinden çıkar ve bu trafiği o sağlayıcı taşır. Bilgisayar, Kullanım Koşullarında açıklandığı şekilde, çalışma alanının ZemAgent planı sona erdikten sonra silinir.",
               "**Destek, arızalar ve güvenlik.** Bir destek talebini, bir arızayı veya şüphelenilen kötüye kullanımı incelediğimizde (6. Bölüm), ekibimiz için çalışan bir yapay zekâ asistanı söz konusu öğeyi okuyabilir. Bu öğe daha sonra asistanın model sağlayıcısına, Claude'un geliştiricisine gönderilir ve bu sağlayıcı öğeyi, onunla aramızdaki ticari sözleşme kapsamında, Amerika Birleşik Devletleri'nde ve bir isteği başka ülkelere yönlendirdiğinde o ülkelerde işler: öğeyi eğitim için kullanamaz ve kendi kötüye kullanım denetimlerinin işaretledikleri hariç onu 30 gün içinde siler, işaretlenenleri ise iki yıla kadar saklayabilir. Ekibimizdeki bir kişi öğeyi kendisinin kullandığı bir yapay zekâ aracıyla okuduğunda, öğe o araç üzerinden aynı sağlayıcıya gider.",
               "**Depolama, e-posta ve bildirimler.** Yüklenen dosyalar ve yedekler depolama sağlayıcılarımızda tutulur. Bir mesajı alıntılayan e-postalar ve telefon bildirimleri e-posta sağlayıcımızdan ve Apple ile Google'dan geçer. Bize gönderdiğiniz bir destek talebi, eklediklerinizle birlikte ekibimize e-postayla ulaşır.",
               "**Kötüye kullanım denetimleri.** TypeSafe'te çalışan otomatik bir değerlendirici, ajanların yaptıklarından bir örneklemi okur. Yalnızca onun kararını saklarız.",
@@ -257,7 +257,7 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
       },
       {
         id: "staff-access",
-        heading: "6. agentes.chat çalışanlarının Çalışma Alanı İçeriğini görebildiği durumlar",
+        heading: "6. ZemAgent çalışanlarının Çalışma Alanı İçeriğini görebildiği durumlar",
         blocks: [
           "Çalışma alanlarına göz atmayız. Çalışma alanınızın 4. ve 5. Bölümlerde açıklanan şekilde çalıştırılması dışında, ekibimiz ve ekibimiz için çalışan yapay zekâ asistanları Çalışma Alanı İçeriğini yalnızca şu durumlarda okur:",
           {
@@ -269,7 +269,7 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
             ],
           },
           "Sizin talebiniz üzerine ve bir arızayı gidermek için çalışma alanının talimatları doğrultusunda hareket ederiz. Güven ve güvenlik amacıyla, Hizmeti ve başka kişileri güvende tutmaya yönelik meşru menfaatimize (GDPR'nin 6(1)(f) maddesi ve LGPD'nin 7(IX) maddesi) ve kanunun gerektirdiği hâllerde bu yasal yükümlülüğe dayanırız. 11. ve 12. Bölümlerde açıklandığı şekilde itiraz edebilirsiniz.",
-          "Ekibimiz ve onun için çalışan yapay zekâ asistanları, her seferinde tek bir öğe veren araçlarla okur. Bu araçlarla yapılan her okuma, bu nedenlerden biriyle yapılır ve gerçekleşmeden önce kaydedilir: kimin veya neyin okuduğu, hangi öğe, ne zaman ve neden. agentes.chat'i yöneten kişiler bu kayıtları her sabah alır. Çalışma alanınızın yazdıklarının, bu araçlarla sizin talebiniz üzerine veya bir arızayı gidermek için yapılan bir okuması, çalışma alanınızın denetim kayıtlarında da görünür: öğe, bu nedenlerden hangisi olduğu ve bir talep söz konusuysa kimin talebi olduğu (bir doğrudan mesaj için yalnızca bir okumanın gerçekleştiği ve kimin talebi üzerine gerçekleştiği). Onlarla güven ve güvenlik amacıyla yapılan bir okuma, kanun bunu söylememizi yasaklamadıkça, inceleme sona erdiğinde ve en geç okumadan yedi gün sonra oraya not edilir. Bu araçlar, 3. Bölümde açıklanan hesap ve kullanım kayıtlarından bir ad veya bir hatanın metnini verdiğinde, bu okuma yalnızca bizim tarafımızda kaydedilir. Ekibimizdeki bir kişi ayrıca, operatör konsolumuzda ve kaydedilen bir nedenle, kötüye kullanım denetimlerimizin bir çalışma alanında değerlendirdiklerini açabilir. Bu okuma bizim tarafımızda kaydedilir.",
+          "Ekibimiz ve onun için çalışan yapay zekâ asistanları, her seferinde tek bir öğe veren araçlarla okur. Bu araçlarla yapılan her okuma, bu nedenlerden biriyle yapılır ve gerçekleşmeden önce kaydedilir: kimin veya neyin okuduğu, hangi öğe, ne zaman ve neden. ZemAgent'i yöneten kişiler bu kayıtları her sabah alır. Çalışma alanınızın yazdıklarının, bu araçlarla sizin talebiniz üzerine veya bir arızayı gidermek için yapılan bir okuması, çalışma alanınızın denetim kayıtlarında da görünür: öğe, bu nedenlerden hangisi olduğu ve bir talep söz konusuysa kimin talebi olduğu (bir doğrudan mesaj için yalnızca bir okumanın gerçekleştiği ve kimin talebi üzerine gerçekleştiği). Onlarla güven ve güvenlik amacıyla yapılan bir okuma, kanun bunu söylememizi yasaklamadıkça, inceleme sona erdiğinde ve en geç okumadan yedi gün sonra oraya not edilir. Bu araçlar, 3. Bölümde açıklanan hesap ve kullanım kayıtlarından bir ad veya bir hatanın metnini verdiğinde, bu okuma yalnızca bizim tarafımızda kaydedilir. Ekibimizdeki bir kişi ayrıca, operatör konsolumuzda ve kaydedilen bir nedenle, kötüye kullanım denetimlerimizin bir çalışma alanında değerlendirdiklerini açabilir. Bu okuma bizim tarafımızda kaydedilir.",
           "Altyapımızı işleten kişiler ve onu işletirken kullandıkları araçlar, Çalışma Alanı İçeriğini saklayan sunuculara ve veritabanlarına erişebilir. Bu erişimi yalnızca Hizmetin çalışmasını sürdürmek, örneğin yedekleri geri yüklemek için ya da yasal bir yükümlülüğü yerine getirmek için kullanırlar. Bu yolların hiçbiri profil, reklam veya eğitim verisi oluşturmak için kullanılmaz.",
         ],
       },
@@ -280,7 +280,7 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
           {
             list: [
               "**Hesap verileri:** hesap var olduğu sürece. Hesabınızı uygulama içinden sildiğinizde, kanunen saklamamız gereken kayıtlar hariç, her yerde oturumu derhâl kapatılır, bundan önce geri yüklemediğiniz sürece 7 gün sonra kaldırılır ve ardından 30 gün içinde yedeklerimizden çıkar. Tek üyesi olduğunuz her çalışma alanı aynı anda kapanır ve içeriği aşağıda açıklandığı şekilde 7 gün sonra silinir. Bulunduğunuz çalışma alanları, her biri var olduğu sürece adınızı ve e-posta adresinizi denetim kayıtlarında tutar.",
-              "**Çalışma Alanı İçeriği:** çalışma alanı var olduğu sürece, çalışma alanı belirli içerikleri sildiğinde ise daha erken. Bir çalışma alanının agentes.chat planı sona erdiğinde, içeriği 90 gün boyunca erişilebilir kalır ve ardından silinir. Bir sahip bir çalışma alanını sildiğinde, çalışma alanı herkes için derhâl kapanır ve içeriği, bir sahip bu süreden önce geri yüklemedikçe 7 gün sonra silinir. Bundan sonraki 30 gün içinde de, kanunen veya kötüye kullanım kaydı olarak (aşağıya bakınız) saklamamız gereken içerik hariç ve destek veya bir inceleme için okuduğumuz, aşağıda kendi satırına tabi olan alıntılar hariç, yedeklerimizden çıkar.",
+              "**Çalışma Alanı İçeriği:** çalışma alanı var olduğu sürece, çalışma alanı belirli içerikleri sildiğinde ise daha erken. Bir çalışma alanının ZemAgent planı sona erdiğinde, içeriği 90 gün boyunca erişilebilir kalır ve ardından silinir. Bir sahip bir çalışma alanını sildiğinde, çalışma alanı herkes için derhâl kapanır ve içeriği, bir sahip bu süreden önce geri yüklemedikçe 7 gün sonra silinir. Bundan sonraki 30 gün içinde de, kanunen veya kötüye kullanım kaydı olarak (aşağıya bakınız) saklamamız gereken içerik hariç ve destek veya bir inceleme için okuduğumuz, aşağıda kendi satırına tabi olan alıntılar hariç, yedeklerimizden çıkar.",
               "**Kayıtlar (loglar):** istek ve güvenlik kayıtları 90 güne kadar. Model kullanım kayıtları (token ve maliyet), bütçeler ve kullanım raporları bunlara dayandığından, çalışma alanı var olduğu sürece.",
               "**Destek talepleri:** yardım isterken bize gönderdikleriniz, 90 gün boyunca. Talebin içinde geldiği e-posta, ekibimizin posta kutusunda 90 gün boyunca kalır. Resimler ve videolar 30 gün boyunca (o e-postanın içindeki kopya sayılmaksızın).",
               "**Destek ve incelemeler:** bir destek talebini yanıtlamak veya bir arızayı ya da şüphelenilen kötüye kullanımı incelemek için okuduklarımız ve bunların çalışma ileti dizimizdeki her kopyası, bir kötüye kullanım kaydı olmadıkça (aşağıya bakınız), çalışma alanı daha erken silse bile, okumamızdan sonra 90 güne kadar. Bir vakaya ilişkin vardığımız ve içerikten hiçbir şey barındırmayan sonuç, vakanın kaydıyla birlikte kalır. 6. Bölümde açıklanan araçlarla yapılan her okumaya ilişkin kaydımız (kim, ne zaman, hangi öğe ve neden, içerik asla) bir yıl boyunca.",
@@ -317,8 +317,8 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
               "**Yapay zekâ modelleri (Claude):** Claude'u geliştiren Anthropic, bunları destek, arızalar ve güvenlik için yapay zekâ asistanları ile ekibimizin kullandığı yapay zekâ araçları için sağlar. Ticari sözleşmemiz uyarınca, asistanların ona gönderdiklerini eğitim için kullanamaz. Konum: Amerika Birleşik Devletleri ve bir isteği başka ülkelere yönlendirdiğinde o ülkeler.",
             ],
           },
-          "Çalışma alanınızın kendi anahtarı, planı veya hesabıyla bağladığı model sağlayıcıları ve hizmetler, onlarla yaptığınız kendi sözleşmeniz kapsamında çalışır ve bu listede yer almaz. Bu listeyi güncel tutarız ve alt işleyen değişikliklerini, imzalanmış bir DPA'sı bulunan müşterilere değişiklik yürürlüğe girmeden önce bildiririz. Ağ sağlayıcımızın ve barındırma ile depolama sağlayıcılarımızın adlarını da içeren tam şirket listesi, Veri İşleme Eki (13. Bölüm) ile birlikte, talep üzerine legal@agentes.chat adresinden edinilebilir.",
-          "**Uluslararası aktarımlar.** Veriler, Hizmeti sunmak amacıyla, çalışma alanı veya hesap var olduğu sürece sürekli olarak aktarılır. Hesap verileri ve kendi adımıza okuduklarımız (6. Bölüm) bakımından veri sorumlusu AGENTESCHAT, LLC'dir (privacy@agentes.chat). Çalışma Alanı İçeriğinin geri kalanı bakımından veri sorumlusu çalışma alanıdır ve biz onun veri işleyeniyiz. Verileri, yukarıda listelenen alt işleyenlerle ve bu politikada adı geçen sağlayıcılarla, her biriyle orada belirtilen amaç için paylaşırız. GDPR veya UK GDPR'ye tabi kişisel veriler üçüncü bir ülkeye aktarıldığında, Avrupa Komisyonu'nun Standart Sözleşme Hükümlerine ve Birleşik Krallık Ekine dayanırız. LGPD'ye tabi veriler için, Brezilya'nın veri koruma makamının onayladığı standart sözleşme hükümleri (ANPD'nin 19/2024 sayılı Kararı) Veri İşleme Ekimizde yer alır. Her çalışma alanı bu eki talep edebilir (13. Bölüm). Ek, bu hükümlerin tümünü ve güvenlik önlemlerini içerir. Haklarınız ve bunları nasıl kullanacağınız, ANPD'ye başvurma hakkı dahil, 11. ve 12. Bölümlerde yer alır.",
+          "Çalışma alanınızın kendi anahtarı, planı veya hesabıyla bağladığı model sağlayıcıları ve hizmetler, onlarla yaptığınız kendi sözleşmeniz kapsamında çalışır ve bu listede yer almaz. Bu listeyi güncel tutarız ve alt işleyen değişikliklerini, imzalanmış bir DPA'sı bulunan müşterilere değişiklik yürürlüğe girmeden önce bildiririz. Ağ sağlayıcımızın ve barındırma ile depolama sağlayıcılarımızın adlarını da içeren tam şirket listesi, Veri İşleme Eki (13. Bölüm) ile birlikte, talep üzerine legal@zemagent.invalid adresinden edinilebilir.",
+          "**Uluslararası aktarımlar.** Veriler, Hizmeti sunmak amacıyla, çalışma alanı veya hesap var olduğu sürece sürekli olarak aktarılır. Hesap verileri ve kendi adımıza okuduklarımız (6. Bölüm) bakımından veri sorumlusu AGENTESCHAT, LLC'dir (privacy@zemagent.invalid). Çalışma Alanı İçeriğinin geri kalanı bakımından veri sorumlusu çalışma alanıdır ve biz onun veri işleyeniyiz. Verileri, yukarıda listelenen alt işleyenlerle ve bu politikada adı geçen sağlayıcılarla, her biriyle orada belirtilen amaç için paylaşırız. GDPR veya UK GDPR'ye tabi kişisel veriler üçüncü bir ülkeye aktarıldığında, Avrupa Komisyonu'nun Standart Sözleşme Hükümlerine ve Birleşik Krallık Ekine dayanırız. LGPD'ye tabi veriler için, Brezilya'nın veri koruma makamının onayladığı standart sözleşme hükümleri (ANPD'nin 19/2024 sayılı Kararı) Veri İşleme Ekimizde yer alır. Her çalışma alanı bu eki talep edebilir (13. Bölüm). Ek, bu hükümlerin tümünü ve güvenlik önlemlerini içerir. Haklarınız ve bunları nasıl kullanacağınız, ANPD'ye başvurma hakkı dahil, 11. ve 12. Bölümlerde yer alır.",
         ],
       },
       {
@@ -339,29 +339,29 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
         id: "lgpd",
         heading: "12. LGPD kapsamındaki haklarınız",
         blocks: [
-          "Brezilya'da bulunuyorsanız, Lei Geral de Proteção de Dados size buna karşılık gelen hakları tanır: işlemenin teyidi, erişim, düzeltme, anonimleştirme, engelleme veya silme, taşınabilirlik, paylaşıma ilişkin bilgi ve rızanın geri alınması. Talepler 11. Bölümdeki kanallarla iletilir ve ANPD'ye başvurabilirsiniz. privacy@agentes.chat adresinden ulaşılabilen gizlilik ekibimiz irtibat noktamız (encarregado) olarak görev yapar.",
+          "Brezilya'da bulunuyorsanız, Lei Geral de Proteção de Dados size buna karşılık gelen hakları tanır: işlemenin teyidi, erişim, düzeltme, anonimleştirme, engelleme veya silme, taşınabilirlik, paylaşıma ilişkin bilgi ve rızanın geri alınması. Talepler 11. Bölümdeki kanallarla iletilir ve ANPD'ye başvurabilirsiniz. privacy@zemagent.invalid adresinden ulaşılabilen gizlilik ekibimiz irtibat noktamız (encarregado) olarak görev yapar.",
         ],
       },
       {
         id: "dpa",
         heading: "13. Veri İşleme Eki",
         blocks: [
-          "Standart Sözleşme Hükümleri ve LGPD işleme hükümleri dahil olmak üzere, Çalışma Alanı İçeriğini işlememizi kapsayan bir DPA her çalışma alanının kullanımına açıktır. Bunu legal@agentes.chat adresinden talep edebilirsiniz.",
+          "Standart Sözleşme Hükümleri ve LGPD işleme hükümleri dahil olmak üzere, Çalışma Alanı İçeriğini işlememizi kapsayan bir DPA her çalışma alanının kullanımına açıktır. Bunu legal@zemagent.invalid adresinden talep edebilirsiniz.",
         ],
       },
       {
         id: "cookies",
         heading: "14. Çerezler ve yerel depolama",
         blocks: [
-          "Çalışma alanı yalnızca oturumunuzu açık tutmak, formları korumak ve tema ile dil gibi tercihleri hatırlamak için gerekli çerezleri ve yerel depolamayı kullanır. Herkese açık site agentes.chat seçtiğiniz dili hatırlar ve Himetrica analitiğini (2. Bölüm) kullanır. Reklam veya siteler arası izleme çerezleri kullanmayız.",
-          "**Referans çerezi:** agentes.chat'e bir referans bağlantısı açtığınızda, faturalandırma hizmetimiz, abone olursanız bağlantıyı gönderen kişiye sayılması için referansı tarayıcınızda tek bir çerezde 60 gün saklar. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de bu çerezi yalnızca siz agentes.chat üzerinde onay verdikten sonra yerleştiririz. Bu cihazdaki referansı unutmak için https://agentes.chat/tr/privacy?forget-referral#cookies adresini açın.",
+          "Çalışma alanı yalnızca oturumunuzu açık tutmak, formları korumak ve tema ile dil gibi tercihleri hatırlamak için gerekli çerezleri ve yerel depolamayı kullanır. Herkese açık site ZemAgent seçtiğiniz dili hatırlar ve Himetrica analitiğini (2. Bölüm) kullanır. Reklam veya siteler arası izleme çerezleri kullanmayız.",
+          "**Referans çerezi:** ZemAgent'e bir referans bağlantısı açtığınızda, faturalandırma hizmetimiz, abone olursanız bağlantıyı gönderen kişiye sayılması için referansı tarayıcınızda tek bir çerezde 60 gün saklar. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de bu çerezi yalnızca siz ZemAgent üzerinde onay verdikten sonra yerleştiririz. Bu cihazdaki referansı unutmak için https://zemagent.invalid/tr/privacy?forget-referral#cookies adresini açın.",
         ],
       },
       {
         id: "children",
         heading: "15. Çocuklar",
         blocks: [
-          "Hizmet yetişkinlere yönelik bir çalışma aracıdır. 18 yaşın altındaki kişilere yönelik değildir ve onların kişisel verilerini bilerek toplamayız. Bir reşit olmayanın bize kişisel veri verdiğini düşünüyorsanız, privacy@agentes.chat adresine yazın. Söz konusu verileri sileriz.",
+          "Hizmet yetişkinlere yönelik bir çalışma aracıdır. 18 yaşın altındaki kişilere yönelik değildir ve onların kişisel verilerini bilerek toplamayız. Bir reşit olmayanın bize kişisel veri verdiğini düşünüyorsanız, privacy@zemagent.invalid adresine yazın. Söz konusu verileri sileriz.",
         ],
       },
       {
@@ -375,7 +375,7 @@ export const legalTr: Partial<Record<LegalKind, LegalDocument>> = {
         id: "contact",
         heading: "17. İletişim",
         blocks: [
-          "AGENTESCHAT, LLC, agentes.chat ticari adıyla faaliyet gösterir. Bildirimler: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@agentes.chat. AB, Birleşik Krallık ve Brezilya'ya ilişkin veri koruma soruları da aynı adresten gizlilik ekibimize ulaşır. Hizmetle ilgili yardım için support@agentes.chat adresine yazın. Diğer tüm konular için hello@agentes.chat adresine yazın.",
+          "AGENTESCHAT, LLC, ZemAgent ticari adıyla faaliyet gösterir. Bildirimler: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@zemagent.invalid. AB, Birleşik Krallık ve Brezilya'ya ilişkin veri koruma soruları da aynı adresten gizlilik ekibimize ulaşır. Hizmetle ilgili yardım için support@zemagent.invalid adresine yazın. Diğer tüm konular için hello@zemagent.invalid adresine yazın.",
         ],
       },
     ],

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { type AgentScope, DESKTOP_SIZE } from "@agenteschat/adapters/machine-protocol";
+import { type AgentScope, DESKTOP_SIZE } from "@zemagent/adapters/machine-protocol";
 import MARK_BASE64 from "./assets/desktop-mark.png.b64" with { type: "text" };
 import WALLPAPER_BASE64 from "./assets/desktop-wallpaper.png.b64" with { type: "text" };
 import KEEPER_SOURCE from "./desktop-keeper.py" with { type: "text" };
@@ -9,7 +9,7 @@ import { shQuote } from "./install-script";
 import { xmlEscape, xmlUnescape } from "./xml";
 
 /**
- * The agents' desktops' own look (ADR 0058 §15): the agentes.chat wallpaper and a dock floating at the bottom
+ * The agents' desktops' own look (ADR 0058 §15): the ZemAgent wallpaper and a dock floating at the bottom
  * center (the mark, which opens the apps menu, then Browser, Files and Terminal), one workspace, no top panel and
  * no desktop icons, Orchis's light theme where it is installed.
  *
@@ -436,7 +436,7 @@ const keeperAutostart = (home: string) =>
   [
     "[Desktop Entry]",
     "Type=Application",
-    "Name=agentes.chat",
+    "Name=ZemAgent",
     "Comment=Lists the windows open on this desktop, to open them again after its computer restarted or moved",
     `Exec=python3 -I ${execArg(`${home}/${KEEPER_FILE}`)} ${execArg(`${home}/${KEEPER_SETTINGS}`)}`,
     "NoDisplay=true",

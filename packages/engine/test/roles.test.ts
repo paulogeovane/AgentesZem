@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { orgTopic } from "@agenteschat/adapters";
-import { and, eq, schema, sql } from "@agenteschat/db";
+import { orgTopic } from "@zemagent/adapters";
+import { and, eq, schema, sql } from "@zemagent/db";
 import {
   AREA_PERMISSIONS,
   acceptInvitation,

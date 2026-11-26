@@ -1,12 +1,12 @@
-import { SELF_HOSTED_SERVER } from "@agenteschat/client/lib/server";
+import { SELF_HOSTED_SERVER } from "@zemagent/client/lib/server";
 
 /**
- * The "new version" check (ADR 0036 §9): `GET https://app.agentes.chat/api/desktop/latest?target=…&arch=…`
+ * The "new version" check (ADR 0036 §9): `GET https://app.zemagent.invalid/api/desktop/latest?target=…&arch=…`
  * at start and every 6 hours. A newer version shows the notes and "Update and reopen" (the Tauri
  * updater, `update_install`); the download link and the manual steps are the fallback.
  */
 
-/** Where the app's own updates come from, whichever server it opens: this installation's server, not agentes.chat. */
+/** Where the app's own updates come from, whichever server it opens: this installation's server, not ZemAgent. */
 export const SITE_URL = SELF_HOSTED_SERVER;
 export const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
 

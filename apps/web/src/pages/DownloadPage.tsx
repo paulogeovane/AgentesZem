@@ -1,8 +1,8 @@
-import { useDesktopLatest } from "@agenteschat/client";
-import { formatBytes } from "@agenteschat/client/lib/files";
-import { downloadHref } from "@agenteschat/client/lib/machines";
-import { Button, Icon, Logo, ProviderLogo, Segmented } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import { useDesktopLatest } from "@zemagent/client";
+import { formatBytes } from "@zemagent/client/lib/files";
+import { downloadHref } from "@zemagent/client/lib/machines";
+import { Button, Icon, Logo, ProviderLogo, Segmented } from "@zemagent/ui";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useBuildName } from "@/components/devices/parts";

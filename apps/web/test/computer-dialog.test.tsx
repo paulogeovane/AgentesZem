@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, mock, setSystemTime, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
+import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import type {
   Agent,
   AgentBrowserSettings,
@@ -12,11 +13,10 @@ import type {
   DesktopStatus,
   Machine,
   SocketFactory,
-} from "@agenteschat/client";
-import { ApiError, keys } from "@agenteschat/client";
-import { SHARED_SEAT } from "@agenteschat/client/lib/seat";
-import { SeatContext } from "@agenteschat/client/lib/seat-context";
-import { act, cleanup, fireEvent, within } from "@testing-library/react";
+} from "@zemagent/client";
+import { ApiError, keys } from "@zemagent/client";
+import { SHARED_SEAT } from "@zemagent/client/lib/seat";
+import { SeatContext } from "@zemagent/client/lib/seat-context";
 import { ComputerDialog } from "@/components/computer/ComputerDialog";
 import { useChannelRealtime } from "@/realtime/context";
 import { ADA_ID, createFakeApi, ENG_ID, fakeBrowserOf, fakeMachinesOf, ORG_ID, seedState } from "./fake-api";
@@ -690,7 +690,7 @@ describe("the computer dialog, self-host", () => {
     });
     expect(box().textContent).toContain("O navegador da Ada está desligado no Mac mini");
     expect(box().textContent).toContain(
-      "Quem conectou o computador liga aqui ou no app do agentes.chat nele: Preferências → Ferramentas.",
+      "Quem conectou o computador liga aqui ou no app do ZemAgent nele: Preferências → Ferramentas.",
     );
     expect(box().textContent).not.toContain("A tela da Ada não pode ser mostrada agora");
   });

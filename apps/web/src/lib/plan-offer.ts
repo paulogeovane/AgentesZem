@@ -1,6 +1,6 @@
-import { useAuthConfig } from "@agenteschat/client";
-import { planOfferOf } from "@agenteschat/client/lib/billing";
 import { useQuery } from "@tanstack/react-query";
+import { useAuthConfig } from "@zemagent/client";
+import { planOfferOf } from "@zemagent/client/lib/billing";
 
 /** How long the plan list may take: past it the onboarding names no plan rather than wait. */
 const PLANS_WAIT_MS = 4000;

@@ -1,8 +1,8 @@
-import { useSetOrgAccent } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { can } from "@agenteschat/client/lib/permissions";
-import { type AccentTokens, accentPalette, Button, ColorPicker, DEFAULT_ACCENT, Popover } from "@agenteschat/ui";
-import { AGENT_GRADIENTS } from "@agenteschat/ui/agent/engine";
+import { useSetOrgAccent } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { can } from "@zemagent/client/lib/permissions";
+import { type AccentTokens, accentPalette, Button, ColorPicker, DEFAULT_ACCENT, Popover } from "@zemagent/ui";
+import { AGENT_GRADIENTS } from "@zemagent/ui/agent/engine";
 import { type CSSProperties, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

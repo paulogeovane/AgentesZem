@@ -6,7 +6,7 @@ import {
   type ProviderFailureCause,
   type PubSub,
   saysDiskFull,
-} from "@agenteschat/adapters";
+} from "@zemagent/adapters";
 import {
   and,
   count,
@@ -23,7 +23,7 @@ import {
   type SQL,
   schema,
   sql,
-} from "@agenteschat/db";
+} from "@zemagent/db";
 import {
   agentOutputTokens,
   type ContentBlock,
@@ -37,9 +37,9 @@ import {
   type SystemBlock,
   type ToolImage,
   textOf,
-} from "@agenteschat/providers";
-import { autoPlanModel, droppedPlanModel, ownLimitsModel, planModel, planOf } from "@agenteschat/providers/plans";
-import { PLAN_NOTICE, PLAN_PAUSE } from "@agenteschat/ui/plan-state";
+} from "@zemagent/providers";
+import { autoPlanModel, droppedPlanModel, ownLimitsModel, planModel, planOf } from "@zemagent/providers/plans";
+import { PLAN_NOTICE, PLAN_PAUSE } from "@zemagent/ui/plan-state";
 import { pendingConnectors } from "./access";
 import { linkRunActions, publishMessageActions } from "./agent-actions";
 import { withTimeout } from "./agent-media";

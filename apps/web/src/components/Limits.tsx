@@ -1,17 +1,11 @@
-import { keys, useAuthConfig, useWorkspaceLimits } from "@agenteschat/client";
-import { errorCode, errorText } from "@agenteschat/client/lib/errors";
-import { formatBytes } from "@agenteschat/client/lib/files";
-import {
-  membersFull,
-  membersFullText,
-  membersFullWho,
-  STORAGE_NEAR,
-  storageLevel,
-} from "@agenteschat/client/lib/limits";
-import { can } from "@agenteschat/client/lib/permissions";
-import { Meter, SettingNote, SettingRow } from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import { keys, useAuthConfig, useWorkspaceLimits } from "@zemagent/client";
+import { errorCode, errorText } from "@zemagent/client/lib/errors";
+import { formatBytes } from "@zemagent/client/lib/files";
+import { membersFull, membersFullText, membersFullWho, STORAGE_NEAR, storageLevel } from "@zemagent/client/lib/limits";
+import { can } from "@zemagent/client/lib/permissions";
+import { Meter, SettingNote, SettingRow } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { BillingLinkButton, useOpenBilling } from "@/components/BillingLinkButton";
 import { useOrg } from "@/components/org-context";

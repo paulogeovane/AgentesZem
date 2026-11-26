@@ -1,4 +1,4 @@
-import type { DatabaseRows } from "@agenteschat/adapters";
+import type { DatabaseRows } from "@zemagent/adapters";
 import { cutText } from "../format";
 import { neutralizeUntrusted } from "../untrusted";
 

@@ -1,4 +1,5 @@
-import type { FormerAgent } from "@agenteschat/client";
+import { Link } from "@tanstack/react-router";
+import type { FormerAgent } from "@zemagent/client";
 import {
   useAgentGroups,
   useAiStatus,
@@ -7,13 +8,12 @@ import {
   useProjectTeams,
   useTeam,
   useUnarchiveAgent,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { makesAgents } from "@agenteschat/client/lib/permissions";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { Button, Card, ColorDot, EmptyState, Icon, PageHeader, Segmented } from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { makesAgents } from "@zemagent/client/lib/permissions";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { Button, Card, ColorDot, EmptyState, Icon, PageHeader, Segmented } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

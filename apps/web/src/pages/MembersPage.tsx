@@ -1,4 +1,6 @@
-import type { MySuggestion, OrgRole, Person, RoleMailLoss } from "@agenteschat/client";
+import { useMutation } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import type { MySuggestion, OrgRole, Person, RoleMailLoss } from "@zemagent/client";
 import {
   useAuthConfig,
   useCancelSuggestion,
@@ -7,15 +9,15 @@ import {
   useRoles,
   useSetMemberRoles,
   useSuggestPerson,
-} from "@agenteschat/client";
-import { errorCode, errorText } from "@agenteschat/client/lib/errors";
-import { formatMonth, formatPercent, formatShortDate, namesText, relativeTime } from "@agenteschat/client/lib/format";
-import { JOIN_NOTE_MAX, sendsEmail } from "@agenteschat/client/lib/join-requests";
-import { can, makesAgents } from "@agenteschat/client/lib/permissions";
-import { settingsSectionNameKey } from "@agenteschat/client/lib/personal-view";
-import { grants, rolesOf } from "@agenteschat/client/lib/roles";
-import { isEmail } from "@agenteschat/client/lib/text";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { errorCode, errorText } from "@zemagent/client/lib/errors";
+import { formatMonth, formatPercent, formatShortDate, namesText, relativeTime } from "@zemagent/client/lib/format";
+import { JOIN_NOTE_MAX, sendsEmail } from "@zemagent/client/lib/join-requests";
+import { can, makesAgents } from "@zemagent/client/lib/permissions";
+import { settingsSectionNameKey } from "@zemagent/client/lib/personal-view";
+import { grants, rolesOf } from "@zemagent/client/lib/roles";
+import { isEmail } from "@zemagent/client/lib/text";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   Alert,
   Avatar,
@@ -44,9 +46,7 @@ import {
   planAttention,
   SwapLabel,
   Textarea,
-} from "@agenteschat/ui";
-import { useMutation } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

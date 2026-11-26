@@ -1,4 +1,4 @@
-import type { CodeChangeStatus, CodeSession } from "@agenteschat/client";
+import type { CodeChangeStatus, CodeSession } from "@zemagent/client";
 import { chatHref } from "../links/logic";
 
 /*

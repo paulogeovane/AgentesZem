@@ -1,10 +1,10 @@
-import type { AgentGroup, TeamAgent } from "@agenteschat/client";
-import { useAiStatus, useChannels } from "@agenteschat/client";
-import { groupOf } from "@agenteschat/client/lib/agent-groups";
-import { aiStateOf } from "@agenteschat/client/lib/no-ai";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
-import { noSectorsCopy } from "@agenteschat/client/lib/team-views";
-import { Button, EmptyState, Icon, PixelSpinner, RoleMark, spriteTone } from "@agenteschat/ui";
+import type { AgentGroup, TeamAgent } from "@zemagent/client";
+import { useAiStatus, useChannels } from "@zemagent/client";
+import { groupOf } from "@zemagent/client/lib/agent-groups";
+import { aiStateOf } from "@zemagent/client/lib/no-ai";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
+import { noSectorsCopy } from "@zemagent/client/lib/team-views";
+import { Button, EmptyState, Icon, PixelSpinner, RoleMark, spriteTone } from "@zemagent/ui";
 import { type CSSProperties, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { NoAiChip } from "@/components/NoAi";

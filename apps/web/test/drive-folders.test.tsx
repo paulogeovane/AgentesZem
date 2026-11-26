@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
+import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import {
   DRIVE_DRAG_TYPE,
   folderAndInside,
   folderOutline,
   folderTrail,
   parseDriveDrag,
-} from "@agenteschat/client/lib/drive";
-import { act, cleanup, fireEvent, within } from "@testing-library/react";
+} from "@zemagent/client/lib/drive";
 import { createFakeApi, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
 

@@ -1,11 +1,11 @@
 import { afterEach, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { Dialog } from "@agenteschat/ui";
 import type { RouterHistory } from "@tanstack/react-router";
 import { act, cleanup, render } from "@testing-library/react";
+import { Dialog } from "@zemagent/ui";
 import { type ReactNode, useState } from "react";
 import { SidePanel } from "@/components/SidePanel";
 import { holdBackForOverlays } from "@/hooks/useBackCloses";

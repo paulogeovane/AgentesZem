@@ -1,13 +1,7 @@
-import type {
-  Artifact,
-  ArtifactContent,
-  ArtifactFilters,
-  ArtifactKind,
-  ArtifactLiveContent,
-} from "@agenteschat/client";
-import { documentPreview, parsePatch } from "@agenteschat/client/lib/artifacts";
-import { fileIcon, previewKind } from "@agenteschat/client/lib/files";
-import { daysBetween } from "@agenteschat/client/lib/format";
+import type { Artifact, ArtifactContent, ArtifactFilters, ArtifactKind, ArtifactLiveContent } from "@zemagent/client";
+import { documentPreview, parsePatch } from "@zemagent/client/lib/artifacts";
+import { fileIcon, previewKind } from "@zemagent/client/lib/files";
+import { daysBetween } from "@zemagent/client/lib/format";
 
 /**
  * The Drive on the phone: the type chips, the sections by day

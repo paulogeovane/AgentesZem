@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, setSystemTime, spyOn, test } from "bun:test";
-import { domWindow, setupDom } from "@agenteschat/ui/testing/dom";
+import { domWindow, setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { ComputerSetup, Machine } from "@agenteschat/client";
-import { en, ptBR } from "@agenteschat/i18n";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { ComputerSetup, Machine } from "@zemagent/client";
+import { en, ptBR } from "@zemagent/i18n";
 import { ADA_ID, createFakeApi, ENG_ID, fakeMachinesOf, ORG_ID, seedState } from "./fake-api";
 import { hintOf, shownText } from "./hint";
 import { renderApp, screen, settle } from "./render";
@@ -400,7 +400,7 @@ describe("Configurações → Computadores: the workspace's own computer", () =>
     expect(document.body.textContent).not.toContain("plano de IA");
     const about = screen().getByRole("link", { name: "Sobre este computador" });
     const url = new URL(about.getAttribute("href") ?? "");
-    expect(url.href).toBe("https://agentes.chat/pt/docs/workspace-computer");
+    expect(url.href).toBe("https://zemagent.invalid/pt/docs/workspace-computer");
     expect(about.className).toBe("ac-link ac-link--muted");
     expect(about.getAttribute("rel")).toBe("noopener noreferrer");
     const links = [...document.querySelectorAll("main a, .settings__body a")];
@@ -597,18 +597,18 @@ describe("a computer connected in system mode (each agent its own user)", () => 
     expect(system).not.toContain("/root/agentes");
     expect(system).toContain("Liberar é no próprio computador, no Terminal dele, como administrador:");
     expect(system).toContain("sudo agentes-runner folders allow <pasta> --agent <agente>");
-    expect(system).not.toContain("app do agentes.chat");
+    expect(system).not.toContain("app do ZemAgent");
 
     // One user for every agent: the folder it was connected from is theirs, and the Terminal needs no sudo.
     const single = await page(laptop.id);
     expect(single).toContain("Pasta: /home/ana/agentes");
     expect(single).toContain("Liberar é no próprio computador, no Terminal dele:");
     expect(single).not.toContain("sudo");
-    expect(single).not.toContain("app do agentes.chat");
+    expect(single).not.toContain("app do ZemAgent");
 
     // A Mac keeps the app first, the terminal as the way without it.
     const onMac = await page(mac.id);
-    expect(onMac).toContain("abra o app do agentes.chat nele (Preferências → Pastas).");
+    expect(onMac).toContain("abra o app do ZemAgent nele (Preferências → Pastas).");
     expect(onMac).toContain("Sem o app? No terminal do computador:");
   });
 });

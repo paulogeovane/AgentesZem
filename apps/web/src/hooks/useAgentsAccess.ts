@@ -1,6 +1,6 @@
-import type { Agent, AgentAccess } from "@agenteschat/client";
-import { keys } from "@agenteschat/client";
 import { useQueries } from "@tanstack/react-query";
+import type { Agent, AgentAccess } from "@zemagent/client";
+import { keys } from "@zemagent/client";
 import { useApi } from "@/api/context";
 import { useOrg } from "@/components/org-context";
 

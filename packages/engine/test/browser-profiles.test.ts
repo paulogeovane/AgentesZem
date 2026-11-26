@@ -1,11 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import {
-  ACCESS_ALLOW_PROTOCOL,
-  BROWSER_PROFILE_PROTOCOL,
-  channelTopic,
-  type MachineRequest,
-} from "@agenteschat/adapters";
-import { and, eq, schema, sql } from "@agenteschat/db";
+import { ACCESS_ALLOW_PROTOCOL, BROWSER_PROFILE_PROTOCOL, channelTopic, type MachineRequest } from "@zemagent/adapters";
+import { and, eq, schema, sql } from "@zemagent/db";
 import {
   absorbBrowserCall,
   absorbToolData,
@@ -474,7 +469,7 @@ test("Fazer login the computer refuses opens nothing: the browser off there says
   const p = await b.profile([b.bia.id]);
   let refusal: MachineRequestError | Error | null = new MachineRequestError(
     "not_allowed",
-    "Browser is turned off on this computer (its owner can turn it on from agentes.chat)",
+    "Browser is turned off on this computer (its owner can turn it on from ZemAgent)",
   );
   const hub: MachineCaller = {
     status: b.hub.status,

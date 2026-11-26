@@ -1,6 +1,6 @@
-import { type Actor, type IssueColumn, useIssueColumns, useIssueProjects } from "@agenteschat/client";
-import { NO_PROJECT, pickableProjects, projectFilterRows } from "@agenteschat/client/lib/issue-projects";
-import { audienceOfKind } from "@agenteschat/client/lib/who-sees";
+import { type Actor, type IssueColumn, useIssueColumns, useIssueProjects } from "@zemagent/client";
+import { NO_PROJECT, pickableProjects, projectFilterRows } from "@zemagent/client/lib/issue-projects";
+import { audienceOfKind } from "@zemagent/client/lib/who-sees";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

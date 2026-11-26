@@ -1,8 +1,9 @@
-import type { Routine } from "@agenteschat/client";
-import { useAgentDetail, useAgentSkills, useRoutines, useUsage } from "@agenteschat/client";
-import { audienceSummary, editorsMode, editorsOf, editorsSummary, modeOf } from "@agenteschat/client/lib/audience";
-import { formatMonth, formatPercent, formatUsd, whenAt } from "@agenteschat/client/lib/format";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
+import { Link } from "@tanstack/react-router";
+import type { Routine } from "@zemagent/client";
+import { useAgentDetail, useAgentSkills, useRoutines, useUsage } from "@zemagent/client";
+import { audienceSummary, editorsMode, editorsOf, editorsSummary, modeOf } from "@zemagent/client/lib/audience";
+import { formatMonth, formatPercent, formatUsd, whenAt } from "@zemagent/client/lib/format";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
 import {
   Avatar,
   Button,
@@ -16,8 +17,7 @@ import {
   PlanMeter,
   RoleMark,
   Switch,
-} from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ResourceIcon, resourceName, useConnectedById } from "@/components/AccessLevels";

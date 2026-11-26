@@ -1,3 +1,4 @@
+import { type QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ApiError,
   type Channel,
@@ -24,15 +25,14 @@ import {
   useThreadInfo,
   useThreadMutation,
   useToggleReaction,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { textOrMedia } from "@agenteschat/client/lib/media";
-import { messagePath } from "@agenteschat/client/lib/message-links";
-import { summaryParts } from "@agenteschat/client/lib/missions";
-import { listedText } from "@agenteschat/client/lib/voice";
-import { conversationWallpaperOf } from "@agenteschat/client/lib/wallpaper";
-import { chartBlocksOf } from "@agenteschat/ui/widgets/spec";
-import { type QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { textOrMedia } from "@zemagent/client/lib/media";
+import { messagePath } from "@zemagent/client/lib/message-links";
+import { summaryParts } from "@zemagent/client/lib/missions";
+import { listedText } from "@zemagent/client/lib/voice";
+import { conversationWallpaperOf } from "@zemagent/client/lib/wallpaper";
+import { chartBlocksOf } from "@zemagent/ui/widgets/spec";
 import type { TFunction } from "i18next";
 import { type ReactNode, useCallback } from "react";
 import { useTranslation } from "react-i18next";

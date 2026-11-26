@@ -21,10 +21,10 @@ test("returnTo: a path on our site, the phone app's marker, or the home page", (
 
 test("the app's deep link carries state and code, or only the error", () => {
   const ok = new URL(appOAuthRedirect({ state: "s1", code: "c 2" }));
-  expect(`${ok.protocol}//${ok.host}${ok.pathname}`).toBe("agenteschat://connectors/oauth");
+  expect(`${ok.protocol}//${ok.host}${ok.pathname}`).toBe("zemagent://connectors/oauth");
   expect(ok.searchParams.get("state")).toBe("s1");
   expect(ok.searchParams.get("code")).toBe("c 2");
-  expect(appOAuthRedirect({ error: "access_denied" })).toBe("agenteschat://connectors/oauth?error=access_denied");
+  expect(appOAuthRedirect({ error: "access_denied" })).toBe("zemagent://connectors/oauth?error=access_denied");
 });
 
 test("the desktop app's window: its marker with a path on our site, never another host", () => {
@@ -39,13 +39,13 @@ test("the desktop app's window: its marker with a path on our site, never anothe
 
 test("the desktop app's deep link carries the organization with state and code, or the error", () => {
   const ok = new URL(desktopOAuthRedirect({ org: "o1", state: "s1", code: "c 2" }));
-  expect(`${ok.protocol}//${ok.host}${ok.pathname}`).toBe("agenteschat://desktop/connectors/oauth");
+  expect(`${ok.protocol}//${ok.host}${ok.pathname}`).toBe("zemagent://desktop/connectors/oauth");
   expect([...ok.searchParams]).toEqual([
     ["org", "o1"],
     ["state", "s1"],
     ["code", "c 2"],
   ]);
   expect(desktopOAuthRedirect({ org: "o1", error: "access_denied" })).toBe(
-    "agenteschat://desktop/connectors/oauth?org=o1&error=access_denied",
+    "zemagent://desktop/connectors/oauth?org=o1&error=access_denied",
   );
 });

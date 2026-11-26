@@ -1,10 +1,11 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { type Artifact, closeAllLiveRooms, type LiveRoom, useLivePeers } from "@agenteschat/client";
-import { agentClientId, LOCAL } from "@agenteschat/live";
+import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { type Artifact, closeAllLiveRooms, type LiveRoom, useLivePeers } from "@zemagent/client";
+import { agentClientId, LOCAL } from "@zemagent/live";
 import {
   colIds,
   getCell,
@@ -14,9 +15,8 @@ import {
   sheetIds,
   sheetLocale,
   sheetName,
-} from "@agenteschat/live/spreadsheet";
-import { isApple } from "@agenteschat/ui";
-import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
+} from "@zemagent/live/spreadsheet";
+import { isApple } from "@zemagent/ui";
 import { useState } from "react";
 import type * as Y from "yjs";
 import type { LiveEditorSearch, LiveSelection } from "@/components/live/editor";

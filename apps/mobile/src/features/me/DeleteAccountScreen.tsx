@@ -1,4 +1,4 @@
-import { ApiError, useAccountDeletionPlan, useApi, useAuthConfig, useMe } from "@agenteschat/client";
+import { ApiError, useAccountDeletionPlan, useApi, useAuthConfig, useMe } from "@zemagent/client";
 import {
   type AccountDeletionLine,
   accountDeletionLines,
@@ -10,11 +10,11 @@ import {
   workspaceLabel,
   workspaceNotes,
   workspaceOpens,
-} from "@agenteschat/client/lib/deletion";
-import { errorCode, errorText } from "@agenteschat/client/lib/errors";
-import { formatShortDate, joinNames } from "@agenteschat/client/lib/format";
-import { settingUp } from "@agenteschat/client/lib/guards";
-import { typedCode } from "@agenteschat/client/lib/join-requests";
+} from "@zemagent/client/lib/deletion";
+import { errorCode, errorText } from "@zemagent/client/lib/errors";
+import { formatShortDate, joinNames } from "@zemagent/client/lib/format";
+import { settingUp } from "@zemagent/client/lib/guards";
+import { typedCode } from "@zemagent/client/lib/join-requests";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

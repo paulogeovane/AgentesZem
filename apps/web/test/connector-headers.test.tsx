@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { ApiError, type CustomConnectStart } from "@agenteschat/client";
-import { MAX_HEADER_NAME, MAX_REQUEST_HEADERS } from "@agenteschat/client/lib/request-headers";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { ApiError, type CustomConnectStart } from "@zemagent/client";
+import { MAX_HEADER_NAME, MAX_REQUEST_HEADERS } from "@zemagent/client/lib/request-headers";
 import { backToList, openConnection, openStore, pick } from "./catalog";
 import { createFakeApi, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle, showIn } from "./render";

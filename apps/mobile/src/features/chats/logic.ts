@@ -9,11 +9,11 @@ import type {
   PreviewMeta,
   ThreadActor,
   ThreadInfo,
-} from "@agenteschat/client";
-import { hiddenAgentIds, hiddenDm, opensDm } from "@agenteschat/client/lib/audience";
-import { dmActivityAt } from "@agenteschat/client/lib/recent";
-import type { ServerCheck, ServerProblem } from "@agenteschat/client/lib/server";
-import { looksUnread, unreadTotal } from "@agenteschat/client/lib/unread";
+} from "@zemagent/client";
+import { hiddenAgentIds, hiddenDm, opensDm } from "@zemagent/client/lib/audience";
+import { dmActivityAt } from "@zemagent/client/lib/recent";
+import type { ServerCheck, ServerProblem } from "@zemagent/client/lib/server";
+import { looksUnread, unreadTotal } from "@zemagent/client/lib/unread";
 import { previewOf } from "../shared/logic";
 
 /**

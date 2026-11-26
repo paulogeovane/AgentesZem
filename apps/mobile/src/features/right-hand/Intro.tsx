@@ -6,19 +6,13 @@ import {
   useMessages,
   useSetAgentStyle,
   useTeamAnswered,
-} from "@agenteschat/client";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { aiStateOf, noAiCardShown } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import {
-  introCards,
-  introLeadKey,
-  isRightHand,
-  offersTeamSetup,
-  welcomeOpen,
-} from "@agenteschat/client/lib/right-hand";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { WAVE_SECONDS } from "@agenteschat/ui/agent/stickers";
+} from "@zemagent/client";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { aiStateOf, noAiCardShown } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { introCards, introLeadKey, isRightHand, offersTeamSetup, welcomeOpen } from "@zemagent/client/lib/right-hand";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
+import { WAVE_SECONDS } from "@zemagent/ui/agent/stickers";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

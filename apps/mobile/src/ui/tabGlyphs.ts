@@ -1,4 +1,4 @@
-import { bodyPath, EYE_STYLES, EYE_X } from "@agenteschat/ui/agent/engine";
+import { bodyPath, EYE_STYLES, EYE_X } from "@zemagent/ui/agent/engine";
 import { ICONS } from "./icons.data";
 import { MATERIAL_VIEWBOX, materialTabPathOf } from "./icons.material";
 

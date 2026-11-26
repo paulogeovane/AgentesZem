@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { type AgentInput, ApiError, keys } from "@agenteschat/client";
-import { en, ptBR } from "@agenteschat/i18n";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { type AgentInput, ApiError, keys } from "@zemagent/client";
+import { en, ptBR } from "@zemagent/i18n";
 import {
   freeHandle,
   handleProblem,

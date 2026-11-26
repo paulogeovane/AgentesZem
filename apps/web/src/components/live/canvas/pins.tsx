@@ -1,6 +1,6 @@
-import { type Artifact, keys, type Message, messageLiveRef, useThreadMessages } from "@agenteschat/client";
-import type { Point } from "@agenteschat/live/canvas";
 import { useQueryClient } from "@tanstack/react-query";
+import { type Artifact, keys, type Message, messageLiveRef, useThreadMessages } from "@zemagent/client";
+import type { Point } from "@zemagent/live/canvas";
 import { memo, useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar, PersonAvatar } from "@/components/AgentAvatar";

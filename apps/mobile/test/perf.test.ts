@@ -1,6 +1,6 @@
 import { afterEach, expect, jest, mock, test } from "bun:test";
-import type { ApiClient, ClientVitalsReport } from "@agenteschat/client";
 import { QueryClient } from "@tanstack/react-query";
+import type { ApiClient, ClientVitalsReport } from "@zemagent/client";
 
 type Listener = (state: string) => void;
 const app = { state: "active", listeners: new Set<Listener>() };

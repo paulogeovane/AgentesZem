@@ -1,4 +1,4 @@
-import { and, type Database, desc, eq, gt, isNull, ne, or, schema, sql } from "@agenteschat/db";
+import { and, type Database, desc, eq, gt, isNull, ne, or, schema, sql } from "@zemagent/db";
 import { transcriptKeys } from "./authority";
 import { isConfidentialRun } from "./confidential";
 import { cutText } from "./format";

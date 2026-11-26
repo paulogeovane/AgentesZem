@@ -1,5 +1,5 @@
-import type { Agent } from "@agenteschat/client";
-import { can, makesAgents } from "@agenteschat/client/lib/permissions";
+import type { Agent } from "@zemagent/client";
+import { can, makesAgents } from "@zemagent/client/lib/permissions";
 import type { ConversationRow } from "../chats/logic";
 import { matches } from "../search/logic";
 

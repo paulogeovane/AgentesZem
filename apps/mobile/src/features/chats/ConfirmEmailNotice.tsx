@@ -1,4 +1,4 @@
-import { useMe } from "@agenteschat/client";
+import { useMe } from "@zemagent/client";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

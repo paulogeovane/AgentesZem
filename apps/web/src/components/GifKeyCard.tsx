@@ -1,6 +1,7 @@
-import type { GifKey } from "@agenteschat/client";
-import { useGifKey, useRemoveGifKey, useSaveGifKey } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
+import { Link } from "@tanstack/react-router";
+import type { GifKey } from "@zemagent/client";
+import { useGifKey, useRemoveGifKey, useSaveGifKey } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
 import {
   Button,
   Card,
@@ -16,8 +17,7 @@ import {
   List,
   Locked,
   SettingNote,
-} from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type Ref, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { OpenPage, Step, StepTitle } from "@/components/ai/AddAccountFlow";
@@ -25,7 +25,7 @@ import { useOrg } from "@/components/org-context";
 
 /*
  * The installation's GIPHY key (ADR 0091, amended 2026-10-31), in Settings › GIFs and stickers for its owner on a
- * server that isn't agentes.chat's own (the API answers null to everyone else). The same rows as Jev's key
+ * server that isn't ZemAgent's own (the API answers null to everyone else). The same rows as Jev's key
  * (`ai/Jev.tsx`): its steps while there's none, its last 4 and its state once set.
  */
 

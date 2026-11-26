@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { and, eq, like, schema } from "@agenteschat/db";
-import { ProviderError } from "@agenteschat/providers";
+import { and, eq, like, schema } from "@zemagent/db";
+import { ProviderError } from "@zemagent/providers";
 import {
   askAgentToImplement,
   buildTeamDay,

@@ -29,9 +29,9 @@ import type {
   LiveKind,
   LivePresent,
   OfficePreview,
-} from "@agenteschat/client";
-import { ApiError, IMAGE_ASPECTS, MAX_IMAGES_PER_REQUEST } from "@agenteschat/client";
-import { FAKE_SERVER_ORIGIN, FakeLiveServer } from "@agenteschat/client/live/testing";
+} from "@zemagent/client";
+import { ApiError, IMAGE_ASPECTS, MAX_IMAGES_PER_REQUEST } from "@zemagent/client";
+import { FAKE_SERVER_ORIGIN, FakeLiveServer } from "@zemagent/client/live/testing";
 import {
   addShape,
   fillPending,
@@ -45,8 +45,8 @@ import {
   spreadsheetFromData,
   toBase64,
   updateShape,
-} from "@agenteschat/live";
-import { readPeerState } from "@agenteschat/live/awareness";
+} from "@zemagent/live";
+import { readPeerState } from "@zemagent/live/awareness";
 import * as Y from "yjs";
 import { type MockContext, mockId } from "./context";
 

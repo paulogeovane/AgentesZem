@@ -1,6 +1,6 @@
-import { useAiChoice } from "@agenteschat/client";
-import type { AiChoiceTarget } from "@agenteschat/client/lib/ai-choice";
-import { Button, Dialog, DialogBody, DialogFooter, Icon, ProviderLogo } from "@agenteschat/ui";
+import { useAiChoice } from "@zemagent/client";
+import type { AiChoiceTarget } from "@zemagent/client/lib/ai-choice";
+import { Button, Dialog, DialogBody, DialogFooter, Icon, ProviderLogo } from "@zemagent/ui";
 import type { CSSProperties, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { TeamScene } from "@/components/arrival/TeamScene";

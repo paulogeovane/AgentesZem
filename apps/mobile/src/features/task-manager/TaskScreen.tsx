@@ -1,6 +1,6 @@
-import type { EndedTask, ManagedTask } from "@agenteschat/client";
-import { endedState, endedText, linePlace, taskState, taskTitle } from "@agenteschat/client/lib/task-manager";
-import { formatDuration } from "@agenteschat/client/lib/work";
+import type { EndedTask, ManagedTask } from "@zemagent/client";
+import { endedState, endedText, linePlace, taskState, taskTitle } from "@zemagent/client/lib/task-manager";
+import { formatDuration } from "@zemagent/client/lib/work";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";

@@ -1,7 +1,7 @@
-import { useImageModels } from "@agenteschat/client";
-import { formatInt, whenAt } from "@agenteschat/client/lib/format";
-import type { ShapeView } from "@agenteschat/live/canvas";
-import { Button, Icon } from "@agenteschat/ui";
+import { useImageModels } from "@zemagent/client";
+import { formatInt, whenAt } from "@zemagent/client/lib/format";
+import type { ShapeView } from "@zemagent/live/canvas";
+import { Button, Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar, PersonAvatar } from "@/components/AgentAvatar";
 import { useOrg } from "@/components/org-context";

@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { AgentBrain, AiStatus, MachineAccount, MachineAccountKind, Message } from "@agenteschat/client";
-import { ApiError } from "@agenteschat/client";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { AgentBrain, AiStatus, MachineAccount, MachineAccountKind, Message } from "@zemagent/client";
+import { ApiError } from "@zemagent/client";
 import { loadLocale } from "@/i18n";
 import { aiSelect, chooseAi, payWith } from "./ai-picker";
 import {

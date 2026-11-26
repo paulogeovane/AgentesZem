@@ -1,12 +1,5 @@
-import {
-  ApiError,
-  type Message,
-  type MessagePin,
-  type ReplyRef,
-  type SearchHit,
-  type useApi,
-} from "@agenteschat/client";
-import { canTalk } from "@agenteschat/client/lib/audience";
+import { ApiError, type Message, type MessagePin, type ReplyRef, type SearchHit, type useApi } from "@zemagent/client";
+import { canTalk } from "@zemagent/client/lib/audience";
 import { type ComponentProps, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { useTranslation } from "react-i18next";
 import type { useToast } from "@/ui";

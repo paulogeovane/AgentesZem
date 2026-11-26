@@ -1,4 +1,4 @@
-import { isApple } from "@agenteschat/ui";
+import { isApple } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 
 /** The document's keys in "Keyboard shortcuts" (ADR 0200): what `docKeymap` binds, as the platform writes it. */

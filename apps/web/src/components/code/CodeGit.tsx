@@ -5,10 +5,10 @@ import {
   type CodeSession,
   useCodeDiff,
   useCodeGitLog,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { Button, Icon } from "@agenteschat/ui";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { Button, Icon } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DiffView } from "@/components/artifacts/views";

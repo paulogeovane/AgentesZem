@@ -1,11 +1,12 @@
-import type { ComputerBrain, MachineOutage, MachineOutages, OutageTarget } from "@agenteschat/client";
-import { useMachineOutages, useMachines, useMoveAgents } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { awayText } from "@agenteschat/client/lib/computer-queue";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { joinNames, timeAgo } from "@agenteschat/client/lib/format";
-import { planDroppedText } from "@agenteschat/client/lib/machine-outages";
-import { computerKind } from "@agenteschat/client/lib/machines";
+import { Link } from "@tanstack/react-router";
+import type { ComputerBrain, MachineOutage, MachineOutages, OutageTarget } from "@zemagent/client";
+import { useMachineOutages, useMachines, useMoveAgents } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { awayText } from "@zemagent/client/lib/computer-queue";
+import { errorText } from "@zemagent/client/lib/errors";
+import { joinNames, timeAgo } from "@zemagent/client/lib/format";
+import { planDroppedText } from "@zemagent/client/lib/machine-outages";
+import { computerKind } from "@zemagent/client/lib/machines";
 import {
   type BrainUnavailable,
   brainName,
@@ -15,8 +16,8 @@ import {
   targetBlock,
   targetsFor,
   waitingText,
-} from "@agenteschat/client/lib/outages";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client/lib/outages";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   Button,
   Checkbox,
@@ -32,8 +33,7 @@ import {
   type OptionListItem,
   ProviderLogo,
   useNow,
-} from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

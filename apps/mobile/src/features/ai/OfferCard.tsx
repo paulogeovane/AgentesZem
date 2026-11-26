@@ -10,22 +10,22 @@ import {
   useCustomServers,
   useMembers,
   useSkills,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   actionCardOf,
   connectAppDone,
   installSkillDone,
   inviteDone,
   skillUpdateState,
-} from "@agenteschat/client/lib/action-cards";
-import { APP_PAGES, appPagePath } from "@agenteschat/client/lib/app-pages";
-import { slotText } from "@agenteschat/client/lib/calendar";
-import { connectedItems, personalAllowed } from "@agenteschat/client/lib/connected";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { hostOf } from "@agenteschat/client/lib/import/shared";
-import { can } from "@agenteschat/client/lib/permissions";
-import { connectorName } from "@agenteschat/client/lib/scopes";
+} from "@zemagent/client/lib/action-cards";
+import { APP_PAGES, appPagePath } from "@zemagent/client/lib/app-pages";
+import { slotText } from "@zemagent/client/lib/calendar";
+import { connectedItems, personalAllowed } from "@zemagent/client/lib/connected";
+import { errorText } from "@zemagent/client/lib/errors";
+import { joinNames } from "@zemagent/client/lib/format";
+import { hostOf } from "@zemagent/client/lib/import/shared";
+import { can } from "@zemagent/client/lib/permissions";
+import { connectorName } from "@zemagent/client/lib/scopes";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useOrg } from "@/providers/org";

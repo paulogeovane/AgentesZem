@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import { newConfirmationCode } from "@agenteschat/engine";
+import { newConfirmationCode } from "@zemagent/engine";
 import type { BetterAuthPlugin } from "better-auth";
 import { APIError, createAuthEndpoint, sessionMiddleware } from "better-auth/api";
 import { setSessionCookie } from "better-auth/cookies";

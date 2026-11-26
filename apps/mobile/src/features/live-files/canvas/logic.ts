@@ -1,4 +1,4 @@
-import type { Peer } from "@agenteschat/live/awareness";
+import type { Peer } from "@zemagent/live/awareness";
 import {
   type ArrowRoute,
   arrowPath,
@@ -13,7 +13,7 @@ import {
   type ShapeView,
   shapeBounds,
   union,
-} from "@agenteschat/live/canvas";
+} from "@zemagent/live/canvas";
 import type * as Y from "yjs";
 import type { ArrowEndW, WBox } from "./camera";
 

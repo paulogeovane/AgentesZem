@@ -1,4 +1,4 @@
-import { EmptyState } from "@agenteschat/ui";
+import { EmptyState } from "@zemagent/ui";
 import type { PDFDocumentProxy, PDFPageProxy, RenderTask } from "pdfjs-dist";
 import { type PointerEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

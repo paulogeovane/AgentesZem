@@ -1,4 +1,4 @@
-import { onThemeChange } from "@agenteschat/ui";
+import { onThemeChange } from "@zemagent/ui";
 import {
   forwardRef,
   type ReactNode,

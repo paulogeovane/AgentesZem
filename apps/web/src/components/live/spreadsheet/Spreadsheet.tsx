@@ -1,5 +1,5 @@
-import { nextFrame, useLiveDocVersion, useLivePeers } from "@agenteschat/client";
-import { LOCAL } from "@agenteschat/live";
+import { nextFrame, useLiveDocVersion, useLivePeers } from "@zemagent/client";
+import { LOCAL } from "@zemagent/live";
 import {
   addSheet,
   type BorderPreset,
@@ -49,8 +49,8 @@ import {
   sortRange,
   uniqueSheetName,
   unmergeRange,
-} from "@agenteschat/live/spreadsheet";
-import { Button, Dialog, DialogFooter, isApple, modKey, useDarkTheme } from "@agenteschat/ui";
+} from "@zemagent/live/spreadsheet";
+import { Button, Dialog, DialogFooter, isApple, modKey, useDarkTheme } from "@zemagent/ui";
 import {
   type ClipboardEvent,
   type KeyboardEvent,
@@ -110,7 +110,7 @@ import "./sheet.css";
 
 /**
  * The spreadsheet editor (ADR 0196): the toolbar, the formula bar, the grid and the sheet tabs, over a live document
- * everyone in the file edits at once. Every change goes through `@agenteschat/live`'s edits with the `LOCAL` origin
+ * everyone in the file edits at once. Every change goes through `@zemagent/live`'s edits with the `LOCAL` origin
  * (what the person's undo takes back), values come from the room's engine computing in the person's language, and
  * the person's selection and typing go out as their presence while everyone else's comes in and is drawn.
  */

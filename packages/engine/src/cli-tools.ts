@@ -1,4 +1,4 @@
-import { BRAIN_LIMITS, PERMISSION_TOOL } from "@agenteschat/adapters";
+import { BRAIN_LIMITS, PERMISSION_TOOL } from "@zemagent/adapters";
 import { cutMarked, cutText, isJsonObject } from "./format";
 import { redactCredentials } from "./tool-detail";
 

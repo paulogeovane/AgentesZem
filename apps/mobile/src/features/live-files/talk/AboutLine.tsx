@@ -1,6 +1,6 @@
-import type { ArtifactAuthor, ArtifactDetail, LiveRef, ResolvedMark, TalkKind } from "@agenteschat/client";
-import { isMediaKind, useArtifact } from "@agenteschat/client";
-import { joinNames } from "@agenteschat/client/lib/format";
+import type { ArtifactAuthor, ArtifactDetail, LiveRef, ResolvedMark, TalkKind } from "@zemagent/client";
+import { isMediaKind, useArtifact } from "@zemagent/client";
+import { joinNames } from "@zemagent/client/lib/format";
 import { Image } from "expo-image";
 import { memo } from "react";
 import { Trans, useTranslation } from "react-i18next";

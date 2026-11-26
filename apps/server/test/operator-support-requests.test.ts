@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { enableOperatorEvents, sweepSupportRequests } from "@agenteschat/engine";
+import { eq, schema } from "@zemagent/db";
+import { enableOperatorEvents, sweepSupportRequests } from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { createOperatorApp } from "../src/operator/app";
 import { type Browser, browser, createTestServer, joinByInvitation, seedOrg, signUp, type TestServer } from "./harness";

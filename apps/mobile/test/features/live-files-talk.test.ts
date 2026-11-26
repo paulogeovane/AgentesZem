@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { LiveRef } from "@agenteschat/client";
-import type { DocBlock } from "@agenteschat/live/document";
+import type { LiveRef } from "@zemagent/client";
+import type { DocBlock } from "@zemagent/live/document";
 import { tapOnPlaced, tapOnZoomed } from "../../src/features/files/zoom";
 import { appLinkFromUrl } from "../../src/features/links/app-links";
 import { fileHref, hrefForPush, hrefFromUrl, notificationHref } from "../../src/features/links/logic";
@@ -605,11 +605,13 @@ describe("links and notices open a file at its conversation's message", () => {
     expect(fileHref("f1")).toBe("/file/f1");
     expect(fileHref("f1", "m1")).toBe("/file/f1?m=m1");
     expect(fileHref("f1", "../x")).toBe("/file/f1");
-    expect(hrefFromUrl("agenteschat://drive/f1?m=m1")).toBe("/file/f1?m=m1");
-    expect(hrefFromUrl("agenteschat://drive/f1")).toBe("/file/f1");
-    expect(hrefFromUrl("agenteschat://drive")).toBeNull();
-    expect(appLinkFromUrl("https://app.agentes.chat/org/o1/drive/f1?m=m1", "o1")).toEqual({ href: "/file/f1?m=m1" });
-    expect(appLinkFromUrl("https://app.agentes.chat/org/o1/drive/f1", "o1")).toEqual({ href: "/file/f1" });
+    expect(hrefFromUrl("zemagent://drive/f1?m=m1")).toBe("/file/f1?m=m1");
+    expect(hrefFromUrl("zemagent://drive/f1")).toBe("/file/f1");
+    expect(hrefFromUrl("zemagent://drive")).toBeNull();
+    expect(appLinkFromUrl("https://app.zemagent.invalid/org/o1/drive/f1?m=m1", "o1")).toEqual({
+      href: "/file/f1?m=m1",
+    });
+    expect(appLinkFromUrl("https://app.zemagent.invalid/org/o1/drive/f1", "o1")).toEqual({ href: "/file/f1" });
   });
 
   test("a notice about a message in a file's conversation opens the file at it, its push too", () => {

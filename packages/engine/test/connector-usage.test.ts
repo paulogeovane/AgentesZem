@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { gt, rowsOf, schema, sql } from "@agenteschat/db";
+import { gt, rowsOf, schema, sql } from "@zemagent/db";
 import {
   analyticsRange,
   composioUsageHook,

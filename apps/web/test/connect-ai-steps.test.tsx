@@ -8,13 +8,13 @@ import type {
   ComputerSetup,
   Machine,
   MachineAccount,
-} from "@agenteschat/client";
-import { ApiError, applyMachineEvent, keys } from "@agenteschat/client";
-import { LOGIN_RECONNECT_MS } from "@agenteschat/client/lib/machines";
-import { LOGIN_PER_AGENT } from "@agenteschat/client/lib/plans";
-import { en } from "@agenteschat/i18n";
-import { icons } from "@agenteschat/ui";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+} from "@zemagent/client";
+import { ApiError, applyMachineEvent, keys } from "@zemagent/client";
+import { LOGIN_RECONNECT_MS } from "@zemagent/client/lib/machines";
+import { LOGIN_PER_AGENT } from "@zemagent/client/lib/plans";
+import { en } from "@zemagent/i18n";
+import { icons } from "@zemagent/ui";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
@@ -1051,7 +1051,7 @@ describe("Conectar uma IA: one picker, plans first", () => {
     expect(calls(p.state, "machines.askTool")).toHaveLength(1);
     // An app too old to switch from afar: update it there. On a server, the command too, behind "Prefiro no Terminal".
     p = await panel({ os: "linux", mode: "system" }, "Servidor");
-    expect(p.dialog.textContent).toContain("Atualize o app do agentes.chat no Servidor para ligar daqui.");
+    expect(p.dialog.textContent).toContain("Atualize o app do ZemAgent no Servidor para ligar daqui.");
     expect(p.dialog.textContent).toContain("Prefiro no Terminal");
     expect(p.dialog.textContent).toContain("sudo agentes-runner tools enable codex");
     expect(p.button("Ligar o Codex")).toBeNull();

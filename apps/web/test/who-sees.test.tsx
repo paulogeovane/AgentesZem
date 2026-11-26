@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { ApiError, type Channel } from "@agenteschat/client";
-import { joinable } from "@agenteschat/client/lib/channel-access";
-import { audienceKind, audienceOfKind, whoSeesLabel } from "@agenteschat/client/lib/who-sees";
 import { type QueryClient, useQueryClient } from "@tanstack/react-query";
 import { act, cleanup } from "@testing-library/react";
+import { ApiError, type Channel } from "@zemagent/client";
+import { joinable } from "@zemagent/client/lib/channel-access";
+import { audienceKind, audienceOfKind, whoSeesLabel } from "@zemagent/client/lib/who-sees";
 import type { TFunction } from "i18next";
 import { IssueWhoSeesDialog } from "@/components/WhoSees";
 import { IssuePage } from "@/pages/IssuePage";

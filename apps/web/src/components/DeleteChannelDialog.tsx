@@ -1,9 +1,9 @@
-import type { Channel } from "@agenteschat/client";
-import { useDeleteChannel } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { matchesName } from "@agenteschat/client/lib/text";
-import { AffixInput, Button, Dialog, DialogBody, DialogFooter, Field, Icon, Locked } from "@agenteschat/ui";
 import { useNavigate, useRouter } from "@tanstack/react-router";
+import type { Channel } from "@zemagent/client";
+import { useDeleteChannel } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { matchesName } from "@zemagent/client/lib/text";
+import { AffixInput, Button, Dialog, DialogBody, DialogFooter, Field, Icon, Locked } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

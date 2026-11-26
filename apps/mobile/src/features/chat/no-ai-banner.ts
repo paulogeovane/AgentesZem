@@ -1,5 +1,5 @@
-import type { AiStatus, Message } from "@agenteschat/client";
-import { aiStateOf, noAiCardShown } from "@agenteschat/client/lib/no-ai";
+import type { AiStatus, Message } from "@zemagent/client";
+import { aiStateOf, noAiCardShown } from "@zemagent/client/lib/no-ai";
 
 /**
  * Which "no AI" banner the box shows, as the web's `NoAiBanner` (ADR 0061): in an agent's DM, that agent

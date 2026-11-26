@@ -3,7 +3,7 @@
  * labels the name box and "Ask an agent" show, what the fill handle reaches, and the status line's sum. No DOM, so
  * they are tested on their own and drawn by `draw.ts`.
  */
-import { formatA1Range } from "@agenteschat/live/spreadsheet";
+import { formatA1Range } from "@zemagent/live/spreadsheet";
 
 export interface CellPos {
   r: number;

@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { schema } from "@agenteschat/db";
-import { ProviderError } from "@agenteschat/providers";
+import { schema } from "@zemagent/db";
+import { ProviderError } from "@zemagent/providers";
 import {
   consultationWait,
   getMessage,

@@ -1,4 +1,4 @@
-import { isApple } from "@agenteschat/ui";
+import { isApple } from "@zemagent/ui";
 import { useEffect, useRef } from "react";
 
 /**

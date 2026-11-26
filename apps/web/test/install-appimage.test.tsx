@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { DesktopRelease } from "@agenteschat/client";
 import { cleanup, render } from "@testing-library/react";
+import type { DesktopRelease } from "@zemagent/client";
 import { I18nextProvider } from "react-i18next";
 import { appImageCommand, InstallSteps } from "@/components/install/guide";
 import { createI18n } from "@/i18n";

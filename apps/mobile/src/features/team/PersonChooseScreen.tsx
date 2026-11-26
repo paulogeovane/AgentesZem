@@ -1,5 +1,5 @@
-import { PEOPLE_SEARCH_FROM } from "@agenteschat/client/lib/roles";
-import { matchesWords } from "@agenteschat/ui/search";
+import { PEOPLE_SEARCH_FROM } from "@zemagent/client/lib/roles";
+import { matchesWords } from "@zemagent/ui/search";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";

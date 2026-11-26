@@ -1,5 +1,5 @@
-import { durations, motion as motionCurves, radius as radii, type ShadowLayer } from "@agenteschat/tokens";
-import { isAccentHex } from "@agenteschat/tokens/accent";
+import { durations, motion as motionCurves, radius as radii, type ShadowLayer } from "@zemagent/tokens";
+import { isAccentHex } from "@zemagent/tokens/accent";
 import {
   createContext,
   type ReactNode,
@@ -16,7 +16,7 @@ import { readValue, STORED, writeValue } from "@/lib/storage";
 import { type AppColors, appColors, appShadows, paintSky, type Scheme, skyAccent, withAccent } from "./palette";
 
 /**
- * The theme for React Native, from `@agenteschat/tokens` (tokens.css is the source of truth), with the light
+ * The theme for React Native, from `@zemagent/tokens` (tokens.css is the source of truth), with the light
  * theme made native like iOS (`palette.ts`). Rules (design system): neutral cards, chips with icons (never
  * colored dots), the brand blue only for agent identity, amber only for what waits on you, names in ink,
  * the mono font only for code; counts in the system font (Doto only for a rare hero number).

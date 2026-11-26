@@ -1,5 +1,5 @@
-import { newId } from "@agenteschat/live";
-import { isBlockId } from "@agenteschat/live/document";
+import { newId } from "@zemagent/live";
+import { isBlockId } from "@zemagent/live/document";
 import type { Node as PMNode } from "prosemirror-model";
 import { type EditorState, Plugin, PluginKey, type Transaction } from "prosemirror-state";
 import { Decoration, DecorationSet } from "prosemirror-view";

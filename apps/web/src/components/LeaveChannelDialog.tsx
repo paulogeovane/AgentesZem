@@ -1,8 +1,8 @@
-import { type Channel, keys, useApi, useLeaveChannel, useRoster } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { Button, Dialog, DialogFooter } from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useRouter } from "@tanstack/react-router";
+import { type Channel, keys, useApi, useLeaveChannel, useRoster } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { Button, Dialog, DialogFooter } from "@zemagent/ui";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useToast } from "@/lib/toast";

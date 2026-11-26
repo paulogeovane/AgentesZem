@@ -7,9 +7,9 @@ import {
   PERMISSION_TOOL,
   type RunnerFrame,
   workspacePath,
-} from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
-import type { ToolImage } from "@agenteschat/providers";
+} from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
+import type { ToolImage } from "@zemagent/providers";
 import { getAgentCached } from "./agents";
 import { recordAudit } from "./audit";
 import { kickRoomQueue } from "./computer-queue";

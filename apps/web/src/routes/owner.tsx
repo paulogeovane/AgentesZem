@@ -1,5 +1,5 @@
-import { meQuery } from "@agenteschat/client";
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { meQuery } from "@zemagent/client";
 import { useState } from "react";
 import { takeFragmentParam } from "@/lib/fragment";
 import { OwnerPage } from "@/pages/OwnerPage";

@@ -1,4 +1,4 @@
-import type { GitHubAppInstallation } from "@agenteschat/client";
+import type { GitHubAppInstallation } from "@zemagent/client";
 import {
   useConnections,
   useGitHubApp,
@@ -6,16 +6,16 @@ import {
   useRemoveGitHubApp,
   useRemoveGitHubAppSettings,
   useStartGitHubAppManifest,
-} from "@agenteschat/client";
-import { GITHUB_APP_AUTH } from "@agenteschat/client/lib/connected";
+} from "@zemagent/client";
+import { GITHUB_APP_AUTH } from "@zemagent/client/lib/connected";
 import {
   githubAppPanel,
   installationReach,
   removedText,
   removeInstallationText,
-} from "@agenteschat/client/lib/github-app";
-import { can } from "@agenteschat/client/lib/permissions";
-import { Button, Chip, Dialog, DialogFooter, Icon, InfoHint, List } from "@agenteschat/ui";
+} from "@zemagent/client/lib/github-app";
+import { can } from "@zemagent/client/lib/permissions";
+import { Button, Chip, Dialog, DialogFooter, Icon, InfoHint, List } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
@@ -26,7 +26,7 @@ import { useToast } from "@/lib/toast";
 const connectorsPath = (orgId: string) => `/org/${orgId}/settings/connectors`;
 
 /**
- * Settings → Conectores: the GitHub accounts where the organization installed the agentes.chat app (ADR 0033, 0156).
+ * Settings → Conectores: the GitHub accounts where the organization installed the ZemAgent app (ADR 0033, 0156).
  * Where it is installed, agents act on GitHub as the app. Each account opens its page on GitHub (Gerenciar no GitHub,
  * where its repositories are picked), and Remover uninstalls it there too. Only installations made from here count
  * for this organization. Hidden when the server has no app and nothing is installed, except for the admins whose

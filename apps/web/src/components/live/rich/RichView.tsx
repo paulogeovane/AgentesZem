@@ -1,5 +1,5 @@
-import { isRichColor, isRichHref, type RichDoc, type RichRun } from "@agenteschat/live/rich";
-import { cx } from "@agenteschat/ui";
+import { isRichColor, isRichHref, type RichDoc, type RichRun } from "@zemagent/live/rich";
+import { cx } from "@zemagent/ui";
 import type { CSSProperties, ReactNode } from "react";
 import { listNumbers, paragraphDomAttrs } from "./schema";
 import "./rich.css";

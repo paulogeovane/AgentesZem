@@ -1,5 +1,5 @@
-import { useMarkChannelRead, useMarkThreadRead, useThreadActivity } from "@agenteschat/client";
-import { listNames } from "@agenteschat/client/lib/activity";
+import { useMarkChannelRead, useMarkThreadRead, useThreadActivity } from "@zemagent/client";
+import { listNames } from "@zemagent/client/lib/activity";
 import { type ComponentProps, memo, type ReactNode, useEffect, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

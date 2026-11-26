@@ -1,6 +1,6 @@
-import { and, type Database, type Executor, eq, gt, ne, schema, sql } from "@agenteschat/db";
-import { serverText } from "@agenteschat/i18n";
-import { en } from "@agenteschat/i18n/en";
+import { and, type Database, type Executor, eq, gt, ne, schema, sql } from "@zemagent/db";
+import { serverText } from "@zemagent/i18n";
+import { en } from "@zemagent/i18n/en";
 import { ownsAgentSql } from "./audience";
 import { personAgentDmKey } from "./dms";
 import type { JobDeps } from "./jobs";

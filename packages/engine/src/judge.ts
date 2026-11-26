@@ -1,4 +1,4 @@
-import { modelInfo } from "@agenteschat/providers";
+import { modelInfo } from "@zemagent/providers";
 import { caches } from "./cache";
 import { isConfidentialRun } from "./confidential";
 import { sha256 } from "./crypto";

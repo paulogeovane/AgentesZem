@@ -1,6 +1,6 @@
-import type { SecretRequest, VaultScope } from "@agenteschat/client";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Button, Checkbox, Field, Icon, Input, Segmented, Token, TokenList } from "@agenteschat/ui";
+import type { SecretRequest, VaultScope } from "@zemagent/client";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
+import { Button, Checkbox, Field, Icon, Input, Segmented, Token, TokenList } from "@zemagent/ui";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

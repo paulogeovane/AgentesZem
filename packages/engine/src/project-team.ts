@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, type Database, eq, rowsOf, schema, sql } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, type Database, eq, rowsOf, schema, sql } from "@zemagent/db";
 import { addChannelMember, channelAudienceSql, removeChannelMember } from "./channels";
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from "./errors";
 import { requireActiveMembership } from "./organizations";

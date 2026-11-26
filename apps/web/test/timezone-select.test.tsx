@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { zoneDisplayName } from "@agenteschat/client/lib/routines";
-import { TimezoneSelect } from "@agenteschat/ui";
 import { act, cleanup, fireEvent, render, within } from "@testing-library/react";
+import { zoneDisplayName } from "@zemagent/client/lib/routines";
+import { TimezoneSelect } from "@zemagent/ui";
 import { useState } from "react";
 
 afterEach(() => cleanup());

@@ -1,4 +1,4 @@
-import type { PubSub } from "@agenteschat/adapters";
+import type { PubSub } from "@zemagent/adapters";
 import {
   and,
   type Database,
@@ -12,7 +12,7 @@ import {
   rowsOf,
   schema,
   sql,
-} from "@agenteschat/db";
+} from "@zemagent/db";
 import { announceAgentStatus } from "./agent-status";
 import { agentsOnlyIn, viewerFacts } from "./agent-work";
 import { managesAgent, ownsAgent, REACH_COLUMNS } from "./audience";

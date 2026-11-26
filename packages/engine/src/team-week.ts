@@ -1,4 +1,4 @@
-import type { PubSub } from "@agenteschat/adapters";
+import type { PubSub } from "@zemagent/adapters";
 import {
   and,
   arrayContained,
@@ -12,8 +12,8 @@ import {
   type SQL,
   schema,
   sql,
-} from "@agenteschat/db";
-import { modelForTier, modelInfo } from "@agenteschat/providers";
+} from "@zemagent/db";
+import { modelForTier, modelInfo } from "@zemagent/providers";
 import { listApprovals } from "./approvals";
 import { DIGEST_FROM, digestWaitingOn } from "./approvals-digest";
 import { ownsAgentSql } from "./audience";

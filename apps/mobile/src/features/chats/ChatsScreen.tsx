@@ -1,10 +1,10 @@
-import { keys, useChannels, useMuteChannel } from "@agenteschat/client";
-import { canTalk, listsAgent } from "@agenteschat/client/lib/audience";
-import { waitingComputerByAgent } from "@agenteschat/client/lib/machine-outages";
-import { isRightHand, rightHandOf } from "@agenteschat/client/lib/right-hand";
-import { WORKING_POLL_MS } from "@agenteschat/client/lib/working";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
 import { useQueryClient } from "@tanstack/react-query";
+import { keys, useChannels, useMuteChannel } from "@zemagent/client";
+import { canTalk, listsAgent } from "@zemagent/client/lib/audience";
+import { waitingComputerByAgent } from "@zemagent/client/lib/machine-outages";
+import { isRightHand, rightHandOf } from "@zemagent/client/lib/right-hand";
+import { WORKING_POLL_MS } from "@zemagent/client/lib/working";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import { Stack, useIsFocused } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";

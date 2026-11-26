@@ -5,9 +5,9 @@ import {
   type ShadowName,
   type ThemeColors,
   shadows as tokenShadows,
-} from "@agenteschat/tokens";
-import { accentPalette, accentSky, isAccentHex } from "@agenteschat/tokens/accent";
-import { setSkyColors } from "@agenteschat/ui/agent/engine";
+} from "@zemagent/tokens";
+import { accentPalette, accentSky, isAccentHex } from "@zemagent/tokens/accent";
+import { setSkyColors } from "@zemagent/ui/agent/engine";
 import type { TileTint } from "./icons.sf";
 
 /**

@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { OrgSummary } from "@agenteschat/client";
-import { resources } from "@agenteschat/i18n";
+import type { OrgSummary } from "@zemagent/client";
+import { resources } from "@zemagent/i18n";
 import { featureKeysEn } from "../../src/features/i18n/keys.en";
 import { featureKeysPtBR } from "../../src/features/i18n/keys.pt-BR";
 import { findSettings, settingsIndex } from "../../src/features/settings/settings-search";

@@ -11,8 +11,8 @@ import {
   type StreamControl,
   type StreamHello,
   type StreamRequest,
-} from "@agenteschat/adapters";
-import type { Database } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import type { Database } from "@zemagent/db";
 import { type MachineHub, MachineRequestError } from "./machine-hub";
 import { authenticateMachine, MachineOfflineError, MachinePausedError } from "./machines";
 import { AgentHeldError, OrgPausedError } from "./standing";

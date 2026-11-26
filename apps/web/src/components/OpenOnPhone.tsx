@@ -1,8 +1,8 @@
-import { ApiError, keys } from "@agenteschat/client";
-import { formatTimeLeft } from "@agenteschat/client/lib/actions";
-import { connectLink, isLoopback, isTailnet } from "@agenteschat/client/lib/server";
-import { Alert, Button, Chip, Dialog, DialogBody, PixelSpinner, ProviderLogo, QrCode } from "@agenteschat/ui";
 import { useQuery } from "@tanstack/react-query";
+import { ApiError, keys } from "@zemagent/client";
+import { formatTimeLeft } from "@zemagent/client/lib/actions";
+import { connectLink, isLoopback, isTailnet } from "@zemagent/client/lib/server";
+import { Alert, Button, Chip, Dialog, DialogBody, PixelSpinner, ProviderLogo, QrCode } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import { useNow } from "@/components/missions/MissionBits";

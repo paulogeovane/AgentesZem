@@ -1,10 +1,10 @@
-import type { Agent, Artifact, TalkKind } from "@agenteschat/client";
-import { keys, useFileUnread, useThreadMessages } from "@agenteschat/client";
-import { mayAsk } from "@agenteschat/client/lib/audience";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
-import { badgeCount } from "@agenteschat/client/lib/unread";
-import { Button, CountBadge, CountChip, cx } from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
+import type { Agent, Artifact, TalkKind } from "@zemagent/client";
+import { keys, useFileUnread, useThreadMessages } from "@zemagent/client";
+import { mayAsk } from "@zemagent/client/lib/audience";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
+import { badgeCount } from "@zemagent/client/lib/unread";
+import { Button, CountBadge, CountChip, cx } from "@zemagent/ui";
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";

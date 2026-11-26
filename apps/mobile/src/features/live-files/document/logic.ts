@@ -1,5 +1,5 @@
-import type { LiveSelection } from "@agenteschat/client";
-import { blockText, type DocBlock, type DocParagraph, runsText } from "@agenteschat/live/document";
+import type { LiveSelection } from "@zemagent/client";
+import { blockText, type DocBlock, type DocParagraph, runsText } from "@zemagent/live/document";
 
 /**
  * A document on the phone (ADR 0200), the pure part: which blocks the phone edits, a block's style changed (text,

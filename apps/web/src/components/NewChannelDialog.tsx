@@ -1,15 +1,17 @@
-import { type Channel, keys, type OrgRole, useChannels, useRoles } from "@agenteschat/client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import { type Channel, keys, type OrgRole, useChannels, useRoles } from "@zemagent/client";
 import {
   accessInput,
   accessValid,
   type ChannelAccess,
   type ChannelAccessMode,
-} from "@agenteschat/client/lib/channel-access";
-import { useHeldWhile } from "@agenteschat/client/lib/hold";
-import { can } from "@agenteschat/client/lib/permissions";
-import { rolePicksInSight } from "@agenteschat/client/lib/personal-view";
-import { isEveryone, sortRoles } from "@agenteschat/client/lib/roles";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/channel-access";
+import { useHeldWhile } from "@zemagent/client/lib/hold";
+import { can } from "@zemagent/client/lib/permissions";
+import { rolePicksInSight } from "@zemagent/client/lib/personal-view";
+import { isEveryone, sortRoles } from "@zemagent/client/lib/roles";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   Button,
   Dialog,
@@ -22,9 +24,7 @@ import {
   Select,
   Token,
   TokenList,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

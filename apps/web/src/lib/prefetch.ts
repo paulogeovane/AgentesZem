@@ -1,3 +1,4 @@
+import type { QueryClient } from "@tanstack/react-query";
 import {
   type ApiClient,
   agentsQuery,
@@ -14,8 +15,7 @@ import {
   messagesQuery,
   rolesQuery,
   sidebarItemsQuery,
-} from "@agenteschat/client";
-import type { QueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
 
 /**
  * Route loaders' reads: they run on a link's hover (`defaultPreload: "intent"`) and on the navigation itself, are never

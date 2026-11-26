@@ -1,9 +1,9 @@
-import type { BrowserHandoff, LiveRun, TalkKind } from "@agenteschat/client";
-import type { ConversationWait } from "@agenteschat/client/lib/computer-queue";
-import { issueTakenOf } from "@agenteschat/client/lib/issues";
-import { messageMediaOf } from "@agenteschat/client/lib/media";
-import { isEventLine } from "@agenteschat/client/lib/notices";
-import { voiceOf } from "@agenteschat/client/lib/voice";
+import type { BrowserHandoff, LiveRun, TalkKind } from "@zemagent/client";
+import type { ConversationWait } from "@zemagent/client/lib/computer-queue";
+import { issueTakenOf } from "@zemagent/client/lib/issues";
+import { messageMediaOf } from "@zemagent/client/lib/media";
+import { isEventLine } from "@zemagent/client/lib/notices";
+import { voiceOf } from "@zemagent/client/lib/voice";
 import type { ChatRow } from "../logic";
 
 export type Row =

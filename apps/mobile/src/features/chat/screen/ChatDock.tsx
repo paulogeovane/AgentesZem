@@ -1,4 +1,4 @@
-import { canTalk } from "@agenteschat/client/lib/audience";
+import { canTalk } from "@zemagent/client/lib/audience";
 import { LinearGradient } from "expo-linear-gradient";
 import type { ComponentProps, ComponentRef, RefObject } from "react";
 import { useTranslation } from "react-i18next";

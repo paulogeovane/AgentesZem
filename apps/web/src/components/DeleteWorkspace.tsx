@@ -1,3 +1,5 @@
+import { useMutation } from "@tanstack/react-query";
+import { useRouter } from "@tanstack/react-router";
 import {
   ApiError,
   type OrgSummary,
@@ -7,14 +9,14 @@ import {
   useMe,
   usePlanMove,
   useResetWorkspace,
-} from "@agenteschat/client";
-import { formatTimeLeft } from "@agenteschat/client/lib/actions";
-import { computerEdition } from "@agenteschat/client/lib/computer";
-import { deletionDueFrom, deletionProof, proofToSend } from "@agenteschat/client/lib/deletion";
-import { errorCode, errorText } from "@agenteschat/client/lib/errors";
-import { formatShortDate, formatTime } from "@agenteschat/client/lib/format";
-import { sendsEmail, typedCode } from "@agenteschat/client/lib/join-requests";
-import { matchesName } from "@agenteschat/client/lib/text";
+} from "@zemagent/client";
+import { formatTimeLeft } from "@zemagent/client/lib/actions";
+import { computerEdition } from "@zemagent/client/lib/computer";
+import { deletionDueFrom, deletionProof, proofToSend } from "@zemagent/client/lib/deletion";
+import { errorCode, errorText } from "@zemagent/client/lib/errors";
+import { formatShortDate, formatTime } from "@zemagent/client/lib/format";
+import { sendsEmail, typedCode } from "@zemagent/client/lib/join-requests";
+import { matchesName } from "@zemagent/client/lib/text";
 import {
   Alert,
   Button,
@@ -27,9 +29,7 @@ import {
   InfoHint,
   Input,
   Locked,
-} from "@agenteschat/ui";
-import { useMutation } from "@tanstack/react-query";
-import { useRouter } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { AddPasswordDialog } from "@/components/AddPassword";

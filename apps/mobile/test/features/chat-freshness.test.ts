@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { keys, type Message, openConversation } from "@agenteschat/client";
-import { LiveQueryClient } from "@agenteschat/client/lib/live-query-client";
 import { QueryObserver } from "@tanstack/react-query";
+import { keys, type Message, openConversation } from "@zemagent/client";
+import { LiveQueryClient } from "@zemagent/client/lib/live-query-client";
 import { message } from "./fixtures";
 
 const src = (f: string) => readFileSync(new URL(`../../src/${f}`, import.meta.url), "utf8");

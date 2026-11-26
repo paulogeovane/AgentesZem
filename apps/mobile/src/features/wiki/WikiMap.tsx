@@ -1,4 +1,4 @@
-import { useWikiGraph } from "@agenteschat/client";
+import { useWikiGraph } from "@zemagent/client";
 import { Stack, useIsFocused } from "expo-router";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import { StatusBar } from "expo-status-bar";

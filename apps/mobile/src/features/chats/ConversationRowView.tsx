@@ -1,4 +1,4 @@
-import { usePrefetchConversation } from "@agenteschat/client";
+import { usePrefetchConversation } from "@zemagent/client";
 import { Link } from "expo-router";
 import { memo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";

@@ -6,8 +6,8 @@ import {
   helpUrl,
   normalizeServer,
   serverHost,
-} from "@agenteschat/client/lib/server";
-import { DOWNLOAD_URL } from "@agenteschat/i18n/docs";
+} from "@zemagent/client/lib/server";
+import { DOWNLOAD_URL } from "@zemagent/i18n/docs";
 import {
   Button,
   Chip,
@@ -20,7 +20,7 @@ import {
   Icon,
   Input,
   OptionList,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "./hosting.css";

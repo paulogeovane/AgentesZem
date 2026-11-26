@@ -7,9 +7,9 @@ import {
   glidePoint,
   type PointerView,
   pointerInView,
-} from "@agenteschat/client";
-import { readableOn } from "@agenteschat/live";
-import type { PeerUser } from "@agenteschat/live/awareness";
+} from "@zemagent/client";
+import { readableOn } from "@zemagent/live";
+import type { PeerUser } from "@zemagent/live/awareness";
 import { memo, useEffect, useRef } from "react";
 import { Text as RNText, StyleSheet, useWindowDimensions, View } from "react-native";
 import Animated, {

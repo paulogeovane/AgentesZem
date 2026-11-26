@@ -1,19 +1,6 @@
-import type { ErrorTags } from "@agenteschat/adapters";
-import {
-  and,
-  type Database,
-  desc,
-  type Executor,
-  eq,
-  inArray,
-  isNull,
-  lte,
-  ne,
-  or,
-  schema,
-  sql,
-} from "@agenteschat/db";
-import { modelInfo } from "@agenteschat/providers";
+import type { ErrorTags } from "@zemagent/adapters";
+import { and, type Database, desc, type Executor, eq, inArray, isNull, lte, ne, or, schema, sql } from "@zemagent/db";
+import { modelInfo } from "@zemagent/providers";
 import { recordAgentActions } from "../agent-actions";
 import { handleOf } from "../agents";
 import { othersEditAgent } from "../audience";

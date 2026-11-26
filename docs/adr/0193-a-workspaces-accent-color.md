@@ -4,7 +4,7 @@
 - Date: 2026-11-17
 - Extends: the design system's tokens (`docs/design/design-system/tokens.css`), the workspace logo, ADR 0056 (the
   operator API)
-- Code: palette `packages/tokens/src/accent.ts` (`accentPalette`), re-exported by `@agenteschat/ui`; schema
+- Code: palette `packages/tokens/src/accent.ts` (`accentPalette`), re-exported by `@zemagent/ui`; schema
   `packages/db/src/schema/tenancy.ts` (`organizations.accent`, migration 0287); engine `packages/engine/src/avatars.ts`
   (`setOrgAccent`, `setOrgLogo`, `removeOrgLogo`); routes `apps/server/src/routes/app/account.ts`
   (`PUT …/organizations/{orgId}/accent`), `apps/server/src/operator/orgs.ts` (`PUT /orgs/{orgId}/look`); client
@@ -30,7 +30,7 @@ by hand.
    danger and success colors keep their meanings in every workspace.
 2. **Stored once, derived everywhere.** `organizations.accent` holds a lower-case `#rrggbb`, null for the default.
    The apps derive the four tokens for each theme with one pure function, `accentPalette(hex)` in
-   `@agenteschat/tokens`, which the web and the phone share:
+   `@zemagent/tokens`, which the web and the phone share:
    - `agent` is the picked color moved in HSL lightness only, as little as needed (darker in the light theme, lighter
      in the dark one), until it reaches 4.5:1 on the theme's page background and on `agentSoft`, and one of the two
      default on-colors reaches 4.5:1 on it;

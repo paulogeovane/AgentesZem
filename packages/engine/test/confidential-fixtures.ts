@@ -1,6 +1,6 @@
-import { asc, eq, rowsOf, schema, sql } from "@agenteschat/db";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { asc, eq, rowsOf, schema, sql } from "@zemagent/db";
 import { z } from "zod";
 import {
   CONFIDENTIAL_META_KEY,

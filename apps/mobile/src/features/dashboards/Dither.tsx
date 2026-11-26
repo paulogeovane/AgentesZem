@@ -1,5 +1,5 @@
-import { cellPaths } from "@agenteschat/ui/sky/chart";
 import { Group, Path, Skia } from "@shopify/react-native-skia";
+import { cellPaths } from "@zemagent/ui/sky/chart";
 import { useMemo } from "react";
 import { ditherCells, WIDGET_CELL } from "./logic";
 

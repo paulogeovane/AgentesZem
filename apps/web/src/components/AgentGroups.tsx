@@ -1,7 +1,7 @@
-import type { Agent, AgentGroup } from "@agenteschat/client";
-import { useAgentGroupAction, useRoles } from "@agenteschat/client";
-import { groupOf, NO_GROUP } from "@agenteschat/client/lib/agent-groups";
-import { errorText } from "@agenteschat/client/lib/errors";
+import type { Agent, AgentGroup } from "@zemagent/client";
+import { useAgentGroupAction, useRoles } from "@zemagent/client";
+import { groupOf, NO_GROUP } from "@zemagent/client/lib/agent-groups";
+import { errorText } from "@zemagent/client/lib/errors";
 import {
   Button,
   Dialog,
@@ -17,7 +17,7 @@ import {
   MenuItem,
   MenuRadioGroup,
   MenuSeparator,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { type DragEvent, type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDirectory } from "@/hooks/useDirectory";

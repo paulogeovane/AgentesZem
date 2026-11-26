@@ -9,8 +9,8 @@
  * `GET /emails` and `GET /pushes` (what the fakes recorded), and `POST /bridge { "down": true | false }`, which makes
  * the bridge answer 503 until turned back.
  */
-import { setSurface, surfaceFromConfig } from "@agenteschat/engine";
-import { type ModelRequest, textOf } from "@agenteschat/providers";
+import { setSurface, surfaceFromConfig } from "@zemagent/engine";
+import { type ModelRequest, textOf } from "@zemagent/providers";
 import { createLogger } from "../src/logger";
 import { operatorFetch } from "../src/operator/app";
 import { browser, createTestServer, listen, signUp } from "./harness";

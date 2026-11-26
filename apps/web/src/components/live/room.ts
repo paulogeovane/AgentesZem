@@ -1,4 +1,4 @@
-import { useMatchMedia } from "@agenteschat/ui";
+import { useMatchMedia } from "@zemagent/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { askSidebarRoom, onSidebarChange, sidebarHandToggles } from "@/components/sidebar-state";
 

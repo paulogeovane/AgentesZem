@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { addShape, readShapes } from "@agenteschat/live/canvas";
-import { fakeImagePng } from "@agenteschat/providers/testing";
+import { eq, schema } from "@zemagent/db";
+import { addShape, readShapes } from "@zemagent/live/canvas";
+import { fakeImagePng } from "@zemagent/providers/testing";
 import type * as Y from "yjs";
 import {
   absorbToolData,

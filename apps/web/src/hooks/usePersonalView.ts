@@ -1,6 +1,6 @@
-import { useMembers, useRoles } from "@agenteschat/client";
-import { isSolo, keeperKey, keeperName, othersHere } from "@agenteschat/client/lib/personal-view";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+import { useMembers, useRoles } from "@zemagent/client";
+import { isSolo, keeperKey, keeperName, othersHere } from "@zemagent/client/lib/personal-view";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 

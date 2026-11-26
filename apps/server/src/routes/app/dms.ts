@@ -1,5 +1,5 @@
-import { dmReads, listDms, markChannelRead, openDm, setChannelMuted } from "@agenteschat/engine";
 import { createRoute, z } from "@hono/zod-openapi";
+import { dmReads, listDms, markChannelRead, openDm, setChannelMuted } from "@zemagent/engine";
 import {
   type AppDeps,
   body,

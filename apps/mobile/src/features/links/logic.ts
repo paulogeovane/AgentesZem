@@ -1,11 +1,11 @@
-import type { AiStatus, AppNotification, NotificationKind, NotificationSource } from "@agenteschat/client";
-import { openTarget, ROUTINE_TROUBLE, targetPath } from "@agenteschat/client/lib/notifications";
+import type { AiStatus, AppNotification, NotificationKind, NotificationSource } from "@zemagent/client";
+import { openTarget, ROUTINE_TROUBLE, targetPath } from "@zemagent/client/lib/notifications";
 import { deviceHref, deviceNoticeOf } from "../devices/logic";
 import { isSafeId } from "../shared/logic";
 
 /**
  * Where things open in the app (Expo Router paths). Deep links
- * (`agenteschat://chat/<id>`, `approval/<id>`, `mission/<id>`, `routines/<id>`, `activity`, `threads`,
+ * (`zemagent://chat/<id>`, `approval/<id>`, `mission/<id>`, `routines/<id>`, `activity`, `threads`,
  * `join-requests`), push payloads (ADR 0035 §4) and inbox items all end up here.
  */
 
@@ -184,7 +184,7 @@ export function hrefForPush(p: PushPayload, ai?: Pick<AiStatus, "any" | "agents"
 }
 
 /**
- * `agenteschat://chat/<id>?thread=<id>` (or the same path on its own) → the
+ * `zemagent://chat/<id>?thread=<id>` (or the same path on its own) → the
  * route, checked; anything else → null.
  */
 export function hrefFromUrl(url: string): AppHref | null {
@@ -307,7 +307,7 @@ export function notificationHref(
   // A device's notice (someone's agent on it, asking for it, waiting for it, a computer asking to join): the device.
   const device = deviceNoticeOf(n);
   if (device) return deviceHref(device);
-  // An agent held on agentes.chat Cloud: its page, where the hold shows. The workspace's own hold: the web's.
+  // An agent held on ZemAgent Cloud: its page, where the hold shows. The workspace's own hold: the web's.
   if (n.kind === "org_standing") return isSafeId(s.agentId) ? `/agent/${s.agentId}` : null;
   // The month's Composio calls are counted in Uso.
   if (n.kind === "composio_limit") return "/usage";

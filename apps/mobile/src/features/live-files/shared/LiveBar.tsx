@@ -1,4 +1,4 @@
-import { type ArtifactDetail, useLivePeers } from "@agenteschat/client";
+import { type ArtifactDetail, useLivePeers } from "@zemagent/client";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

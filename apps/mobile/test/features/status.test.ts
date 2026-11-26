@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { AgentPresence, AgentStatus } from "@agenteschat/client";
-import { agentPresenceShown, agentWhyKey, STATUS_SUGGESTIONS, statusEndNote } from "@agenteschat/client/lib/presence";
+import type { AgentPresence, AgentStatus } from "@zemagent/client";
+import { agentPresenceShown, agentWhyKey, STATUS_SUGGESTIONS, statusEndNote } from "@zemagent/client/lib/presence";
 import {
   availabilityOf,
   draftOf,

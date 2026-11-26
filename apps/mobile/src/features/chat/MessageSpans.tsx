@@ -1,6 +1,6 @@
-import { everyoneWord, isEveryoneWord } from "@agenteschat/client/lib/everyone";
-import { linkPill } from "@agenteschat/client/lib/link-pills";
-import { parseFileLink, parseMessageLink } from "@agenteschat/client/lib/message-links";
+import { everyoneWord, isEveryoneWord } from "@zemagent/client/lib/everyone";
+import { linkPill } from "@zemagent/client/lib/link-pills";
+import { parseFileLink, parseMessageLink } from "@zemagent/client/lib/message-links";
 import { LinearGradient } from "expo-linear-gradient";
 import { type ComponentRef, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { createFakeGifs, type GifProvider, GifProviderError } from "@agenteschat/adapters";
-import { asc, eq, schema } from "@agenteschat/db";
-import type { ModelRequest } from "@agenteschat/providers";
+import { createFakeGifs, type GifProvider, GifProviderError } from "@zemagent/adapters";
+import { asc, eq, schema } from "@zemagent/db";
+import type { ModelRequest } from "@zemagent/providers";
 import {
   addChannelMember,
   createAgent,

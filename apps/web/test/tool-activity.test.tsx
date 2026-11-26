@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { LiveWork, Message } from "@agenteschat/client";
-import { CodeConversation } from "@agenteschat/client/lib/work-context";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { LiveWork, Message } from "@zemagent/client";
+import { CodeConversation } from "@zemagent/client/lib/work-context";
 import { useState } from "react";
 import { LiveTools, SavedTools } from "@/components/ToolCalls";
 import { ADA_ID, createFakeApi, ENG_ID, ORG_ID, seedState } from "./fake-api";

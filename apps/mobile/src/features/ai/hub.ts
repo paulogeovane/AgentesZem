@@ -6,14 +6,14 @@ import type {
   AiHub,
   AiHubAccount,
   MachineAccount,
-} from "@agenteschat/client";
-import { ACCOUNT_KINDS, compareInOrder, orderAccounts, runMayMoveTo } from "@agenteschat/client/lib/ai-accounts";
-import type { AiChoice, AiChoiceRow } from "@agenteschat/client/lib/ai-choice";
-import { firstName } from "@agenteschat/client/lib/format";
-import { planMeterText } from "@agenteschat/client/lib/plan-usage";
-import { planName } from "@agenteschat/client/lib/plans";
-import { AUTO, isAuto, providerLabel } from "@agenteschat/client/lib/providers";
-import { planOwn, planState, planWindows } from "@agenteschat/ui/plan-state";
+} from "@zemagent/client";
+import { ACCOUNT_KINDS, compareInOrder, orderAccounts, runMayMoveTo } from "@zemagent/client/lib/ai-accounts";
+import type { AiChoice, AiChoiceRow } from "@zemagent/client/lib/ai-choice";
+import { firstName } from "@zemagent/client/lib/format";
+import { planMeterText } from "@zemagent/client/lib/plan-usage";
+import { planName } from "@zemagent/client/lib/plans";
+import { AUTO, isAuto, providerLabel } from "@zemagent/client/lib/providers";
+import { planOwn, planState, planWindows } from "@zemagent/ui/plan-state";
 import type { TFunction } from "i18next";
 
 /*

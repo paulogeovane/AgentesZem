@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { agentsByAnyHandle } from "@agenteschat/client/lib/directory";
-import type { ImportCard } from "@agenteschat/client/lib/import/flow";
+import { agentsByAnyHandle } from "@zemagent/client/lib/directory";
+import type { ImportCard } from "@zemagent/client/lib/import/flow";
 import {
   handleAfterRename,
   handleProblemText,
@@ -11,8 +11,8 @@ import {
   ROLE_DEFAULTS,
   ROLE_IDS,
   takenHandles,
-} from "@agenteschat/client/lib/new-agent";
-import { gradientOf, hsvToHex } from "@agenteschat/ui/agent/engine";
+} from "@zemagent/client/lib/new-agent";
+import { gradientOf, hsvToHex } from "@zemagent/ui/agent/engine";
 import { hsvRgb, rgbHex, tileOf } from "../../src/features/agents/color-pick";
 import {
   type AgentDraft,

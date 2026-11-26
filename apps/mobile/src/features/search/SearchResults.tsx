@@ -1,8 +1,8 @@
-import { useChannels, useDms, useSearch } from "@agenteschat/client";
-import { hitText } from "@agenteschat/client/lib/media";
-import { previewBody } from "@agenteschat/client/lib/message-body";
-import { makesAgents } from "@agenteschat/client/lib/permissions";
-import { searchTerms } from "@agenteschat/client/lib/search-filters";
+import { useChannels, useDms, useSearch } from "@zemagent/client";
+import { hitText } from "@zemagent/client/lib/media";
+import { previewBody } from "@zemagent/client/lib/message-body";
+import { makesAgents } from "@zemagent/client/lib/permissions";
+import { searchTerms } from "@zemagent/client/lib/search-filters";
 import { memo, type ReactNode, useDeferredValue, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

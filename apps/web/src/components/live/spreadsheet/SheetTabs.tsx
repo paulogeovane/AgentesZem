@@ -1,4 +1,4 @@
-import { Button, cx, Popover } from "@agenteschat/ui";
+import { Button, cx, Popover } from "@zemagent/ui";
 import {
   type KeyboardEvent,
   type ReactNode,

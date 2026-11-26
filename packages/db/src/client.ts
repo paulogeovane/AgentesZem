@@ -41,7 +41,7 @@ export interface DatabaseOptions {
 
 export interface DatabaseHandle {
   db: Database;
-  /** The postgres.js client, for LISTEN/NOTIFY (see `@agenteschat/adapters`); null on PGlite (one process). */
+  /** The postgres.js client, for LISTEN/NOTIFY (see `@zemagent/adapters`); null on PGlite (one process). */
   client: postgres.Sql | null;
   /**
    * A new postgres.js client for the pub/sub's LISTEN alone; null on PGlite. postgres.js keeps one LISTEN connection per

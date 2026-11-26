@@ -1,9 +1,11 @@
-import type { AskToJoinResult, InvitationPreview } from "@agenteschat/client";
-import { ApiError, invitationQuery, invitationStateQuery, keys, useAuthConfig, useMe } from "@agenteschat/client";
-import { authErrorText, errorCode, errorText, invitedErrorText, knownErrorText } from "@agenteschat/client/lib/errors";
-import { formatShortDate, joinNames } from "@agenteschat/client/lib/format";
-import { INVITATION_MAIL_PARAM, signInPath } from "@agenteschat/client/lib/guards";
-import { type HumanAction, type HumanCheck, withHumanCheck } from "@agenteschat/client/lib/human-check";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import type { AskToJoinResult, InvitationPreview } from "@zemagent/client";
+import { ApiError, invitationQuery, invitationStateQuery, keys, useAuthConfig, useMe } from "@zemagent/client";
+import { authErrorText, errorCode, errorText, invitedErrorText, knownErrorText } from "@zemagent/client/lib/errors";
+import { formatShortDate, joinNames } from "@zemagent/client/lib/format";
+import { INVITATION_MAIL_PARAM, signInPath } from "@zemagent/client/lib/guards";
+import { type HumanAction, type HumanCheck, withHumanCheck } from "@zemagent/client/lib/human-check";
 import {
   ANSWER_POLL_MS,
   askView,
@@ -12,7 +14,7 @@ import {
   JOIN_NOTE_MAX,
   sendsEmail,
   typedCode,
-} from "@agenteschat/client/lib/join-requests";
+} from "@zemagent/client/lib/join-requests";
 import {
   emailTypoFix,
   isEmail,
@@ -20,8 +22,8 @@ import {
   nameIsPassword,
   passwordState,
   webmailOf,
-} from "@agenteschat/client/lib/text";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/text";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   Button,
   cx,
@@ -33,9 +35,7 @@ import {
   overLimit,
   PixelSpinner,
   Textarea,
-} from "@agenteschat/ui";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type FormEvent, type KeyboardEvent, type ReactNode, type Ref, useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
@@ -183,7 +183,7 @@ function InviteScreen({
 /** The host: the workspace's first agent, as it looks there; the product's own face when it has none. */
 function Host({ agent, expression, busy }: { agent?: Agentish | null; expression?: Expression; busy?: boolean }) {
   const state = busy ? "writing" : undefined;
-  if (!agent) return <AgentAvatar name="agentes.chat" size="lg" expression={expression} state={state} />;
+  if (!agent) return <AgentAvatar name="ZemAgent" size="lg" expression={expression} state={state} />;
   return <AgentAvatar name={agent.name} appearance={lookOf(agent)} size="lg" expression={expression} state={state} />;
 }
 

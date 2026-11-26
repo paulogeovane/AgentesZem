@@ -1,7 +1,7 @@
-import { type AgentLineChange, useSetAgentLines, useTeam } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
-import { mayReportTo, mayUndoLines, reportsOf, supervisorOf } from "@agenteschat/client/lib/team-views";
+import { type AgentLineChange, useSetAgentLines, useTeam } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
+import { mayReportTo, mayUndoLines, reportsOf, supervisorOf } from "@zemagent/client/lib/team-views";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { GroupedFooter, GroupedHeader, GroupedList, GroupedRow, useToast } from "@/ui";

@@ -1,8 +1,8 @@
-import { type Artifact, type LiveAsset, useApi, useLivePeers } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { LOCAL, type Point } from "@agenteschat/live";
-import type { Peer } from "@agenteschat/live/awareness";
-import type { RichAlign, RichList } from "@agenteschat/live/rich";
+import { type Artifact, type LiveAsset, useApi, useLivePeers } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { LOCAL, type Point } from "@zemagent/live";
+import type { Peer } from "@zemagent/live/awareness";
+import type { RichAlign, RichList } from "@zemagent/live/rich";
 import {
   type ElementPatch,
   type ElementView,
@@ -16,8 +16,8 @@ import {
   type ThemeId,
   textLook,
   themeOf,
-} from "@agenteschat/live/slides";
-import { Button, EmptyState, useMatchMedia } from "@agenteschat/ui";
+} from "@zemagent/live/slides";
+import { Button, EmptyState, useMatchMedia } from "@zemagent/ui";
 import {
   type ClipboardEvent,
   type KeyboardEvent,
@@ -89,7 +89,7 @@ import "./slides.css";
  * The presentation editor of a live file (ADR 0196 §2, §5, §6), the page's editor for `slides`: the toolbar, the rail
  * of slides on the left, the current slide on its stage and its speaker notes under it, presenting, and everyone in
  * the file (their faces on the slides they are on, what they chose, their pointers and carets, "Ada está apresentando
- * · Seguir"). Every change is an edit of `@agenteschat/live` with the `LOCAL` origin, so the person's undo takes back
+ * · Seguir"). Every change is an edit of `@zemagent/live` with the `LOCAL` origin, so the person's undo takes back
  * their own changes and never an agent's or another person's. Pictures are the file's own (uploaded, or copied from
  * the Drive) and drawn from their addresses.
  */

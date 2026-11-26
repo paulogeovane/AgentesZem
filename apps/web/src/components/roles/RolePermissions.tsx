@@ -1,7 +1,8 @@
-import type { OrgRole, OrgRoles, Person } from "@agenteschat/client";
-import { keys, useUpdateRole } from "@agenteschat/client";
-import { errorCode, errorText } from "@agenteschat/client/lib/errors";
-import type { RolePermission } from "@agenteschat/client/lib/permissions";
+import { useQueryClient } from "@tanstack/react-query";
+import type { OrgRole, OrgRoles, Person } from "@zemagent/client";
+import { keys, useUpdateRole } from "@zemagent/client";
+import { errorCode, errorText } from "@zemagent/client/lib/errors";
+import type { RolePermission } from "@zemagent/client/lib/permissions";
 import {
   areaRows,
   COMPUTER_KEYS,
@@ -18,7 +19,7 @@ import {
   sortRoles,
   whoStart,
   withRow,
-} from "@agenteschat/client/lib/roles";
+} from "@zemagent/client/lib/roles";
 import {
   Button,
   Card,
@@ -37,8 +38,7 @@ import {
   Switch,
   Tip,
   Toolbar,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

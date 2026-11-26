@@ -22,9 +22,9 @@ import {
   CHROME_NEEDED,
   CHROMIUM_LINUX,
   CHROMIUM_NEEDED,
-} from "@agenteschat/adapters/machine-protocol";
-import { lastLine, REQUIREMENTS as SETUP_REQUIREMENTS } from "@agenteschat/setup/src/lib";
-import { TERM_SH } from "@agenteschat/setup/src/term-sh";
+} from "@zemagent/adapters/machine-protocol";
+import { lastLine, REQUIREMENTS as SETUP_REQUIREMENTS } from "@zemagent/setup/src/lib";
+import { TERM_SH } from "@zemagent/setup/src/term-sh";
 import {
   expiredLinkScript,
   expiredLinkScriptPowerShell,
@@ -146,10 +146,10 @@ test("the server's address loses the slashes it ends with, read once however lon
 });
 
 test("the install script quotes the server URL and is valid sh", () => {
-  const script = installScript("https://agentes.chat/");
+  const script = installScript("https://zemagent.invalid/");
   expect(script.startsWith("#!/bin/sh\n")).toBe(true);
   expect(script).toContain("set -eu");
-  expect(script).toContain("SERVER='https://agentes.chat'\n");
+  expect(script).toContain("SERVER='https://zemagent.invalid'\n");
   expect(script).toContain('"$SERVER/runner/agentes-runner.mjs"');
   expect(script).toContain("service install");
   // Device-code connection (ADR 0036 §5): no code from the site; `pair` shows one and waits for the confirmation.
@@ -160,7 +160,7 @@ test("the install script quotes the server URL and is valid sh", () => {
   expect(script).toContain("grep -q '\"token\"'");
   expect(script).toContain("managedBy");
   expect(installScript("https://x.test/it's")).toContain("SERVER='https://x.test/it'\\''s'\n");
-  // The look of every agentes.chat command line, in sh (packages/setup/src/term-sh.ts).
+  // The look of every ZemAgent command line, in sh (packages/setup/src/term-sh.ts).
   expect(script).toContain(`\n${TERM_SH}`);
   if (process.platform !== "win32") {
     const check = spawnSync("sh", ["-n"], { input: script, encoding: "utf8" });
@@ -254,7 +254,7 @@ test.skipIf(process.platform === "win32")(
     const pc = fakeComputer({ bun: fakeBun(RUNNER_BUN_VERSION, true) });
     const r = pc.install(installScript("https://x.test"));
     expect(r.status).toBe(0);
-    expect(r.out).toStartWith("agentes.chat connect this computer\n◇  Bun 1.4.4 (");
+    expect(r.out).toStartWith("ZemAgent connect this computer\n◇  Bun 1.4.4 (");
     expect(r.out).toContain("◒  Downloading the runner from https://x.test\n◇  The runner, from https://x.test\n");
     expect(r.out).toContain(
       `●  To use the agentes-runner command, add it to your PATH:\n     export PATH="${pc.home}/.agentes-runner/bin:$PATH"\n`,
@@ -466,7 +466,7 @@ test.skipIf(process.platform === "win32")(
     writeFileSync(path.join(paired.home, ".agentes-runner/config.json"), '{ "token": "agm_x" }\n');
     const refused = paired.install(installScript("https://agentes.test"), ["--host-token-file", token]);
     expect(refused.status).toBe(1);
-    expect(refused.out).toContain("already connected to agentes.chat as a computer");
+    expect(refused.out).toContain("already connected to ZemAgent as a computer");
     expect(refused.log).toBe("");
 
     // Linux as a user other than root: the setup's simple mode, the agents sharing that user (ADR 0153 §5).
@@ -1086,7 +1086,7 @@ test.skipIf(process.platform === "win32")(
     writeFileSync(path.join(paired.at("var"), "config.json"), '{ "mode": "system", "token": "agm_x" }\n');
     const refused = paired.run();
     expect(refused.status).toBe(1);
-    expect(refused.out).toContain("already connected to agentes.chat as a computer");
+    expect(refused.out).toContain("already connected to ZemAgent as a computer");
     expect(refused.log).toBe("");
   },
 );
@@ -1105,10 +1105,10 @@ test("service files: systemd unit, launchd plist and the Windows task command", 
   // Restarting the runner (an update) leaves background tasks running.
   expect(unit).toContain("KillMode=process");
   expect(unit).toContain('Environment="AGENTES_RUNNER_HOME=/home/me/.agentes-runner"');
-  expect(unit).toContain("Description=agentes.chat runner (connected computer)");
+  expect(unit).toContain("Description=ZemAgent runner (connected computer)");
   // The server's own computer as a user unit: the setup's simple mode (ADR 0153 §5).
   expect(systemdUnit(launch, ["host", "--server", "http://127.0.0.1:3000"])).toContain(
-    "Description=agentes.chat runner (this server's computer)",
+    "Description=ZemAgent runner (this server's computer)",
   );
   // The install-time PATH, like the plist: tasks find claude, git, node.
   expect(systemdUnit({ ...launch, path: "/home/me/.local/bin:/usr/bin" })).toContain(
@@ -1116,7 +1116,7 @@ test("service files: systemd unit, launchd plist and the Windows task command", 
   );
 
   const plist = launchdPlist({ ...launch, script: "/Users/me/a&b/agentes-runner.mjs" });
-  expect(plist).toContain("<string>chat.agentes.runner</string>");
+  expect(plist).toContain("<string>br.com.datazam.runner</string>");
   expect(plist).toContain("<string>/Users/me/a&amp;b/agentes-runner.mjs</string>");
   expect(plist).toContain("<key>RunAtLoad</key>");
   expect(plist).toContain("<key>AbandonProcessGroup</key>\n  <true/>");

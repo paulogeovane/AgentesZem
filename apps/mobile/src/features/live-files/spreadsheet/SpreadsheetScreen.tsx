@@ -7,8 +7,8 @@ import {
   useLiveDocVersion,
   useLivePeers,
   useLiveSelector,
-} from "@agenteschat/client";
-import { LOCAL } from "@agenteschat/live";
+} from "@zemagent/client";
+import { LOCAL } from "@zemagent/live";
 import {
   addSheet,
   type ClipCell,
@@ -29,7 +29,7 @@ import {
   sheetLocale,
   sheetName,
   sortRange,
-} from "@agenteschat/live/spreadsheet";
+} from "@zemagent/live/spreadsheet";
 import * as Clipboard from "expo-clipboard";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

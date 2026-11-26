@@ -1,4 +1,4 @@
-import type { Expression } from "@agenteschat/ui/agent/engine";
+import type { Expression } from "@zemagent/ui/agent/engine";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";

@@ -1,6 +1,6 @@
-import type { ComputerDevice, DeviceStatus, PhoneDevice } from "@agenteschat/client";
-import { useRoles } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
+import type { ComputerDevice, DeviceStatus, PhoneDevice } from "@zemagent/client";
+import { useRoles } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput, View } from "react-native";

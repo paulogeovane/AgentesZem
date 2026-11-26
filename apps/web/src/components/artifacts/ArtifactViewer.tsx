@@ -1,4 +1,5 @@
-import type { ArtifactContent, ArtifactDetail } from "@agenteschat/client";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
+import type { ArtifactContent, ArtifactDetail } from "@zemagent/client";
 import {
   isLiveFileKind,
   useArtifact,
@@ -6,11 +7,11 @@ import {
   useArtifactVersions,
   useChannels,
   useSaveArtifact,
-} from "@agenteschat/client";
-import { artifactText, KIND_ICON } from "@agenteschat/client/lib/artifacts";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { fileIcon, formatBytes, isPreviewImage, mediaKindOfArtifact, previewKind } from "@agenteschat/client/lib/files";
-import { keepWhole, relativeTime } from "@agenteschat/client/lib/format";
+} from "@zemagent/client";
+import { artifactText, KIND_ICON } from "@zemagent/client/lib/artifacts";
+import { errorText } from "@zemagent/client/lib/errors";
+import { fileIcon, formatBytes, isPreviewImage, mediaKindOfArtifact, previewKind } from "@zemagent/client/lib/files";
+import { keepWhole, relativeTime } from "@zemagent/client/lib/format";
 import {
   Alert,
   Button,
@@ -24,8 +25,7 @@ import {
   Locked,
   Menu,
   MenuItem,
-} from "@agenteschat/ui";
-import { useNavigate, useRouterState } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";

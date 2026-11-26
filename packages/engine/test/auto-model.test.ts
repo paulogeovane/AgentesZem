@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { and, asc, eq, schema } from "@agenteschat/db";
+import { and, asc, eq, schema } from "@zemagent/db";
 import {
   AUTO_MODEL,
   customModelId,
@@ -8,8 +8,8 @@ import {
   parseOpenRouterModels,
   setOpenRouterModels,
   systemText,
-} from "@agenteschat/providers";
-import { CODING_PLANS, planModel } from "@agenteschat/providers/plans";
+} from "@zemagent/providers";
+import { CODING_PLANS, planModel } from "@zemagent/providers/plans";
 import fixture from "../../providers/test/fixtures/openrouter-models.json";
 import {
   agentBrainLines,

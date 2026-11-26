@@ -1,6 +1,6 @@
-import { useInviteLinks, useMakeInviteLink } from "@agenteschat/client";
-import { formatShortDate } from "@agenteschat/client/lib/format";
-import { Button, Icon, Input, SwapLabel } from "@agenteschat/ui";
+import { useInviteLinks, useMakeInviteLink } from "@zemagent/client";
+import { formatShortDate } from "@zemagent/client/lib/format";
+import { Button, Icon, Input, SwapLabel } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { LoadingLine } from "@/components/Loading";
 import { useOrg } from "@/components/org-context";

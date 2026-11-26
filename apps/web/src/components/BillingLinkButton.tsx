@@ -1,7 +1,7 @@
-import { type BillingFrom, useApi } from "@agenteschat/client";
-import { Button, type ButtonProps } from "@agenteschat/ui";
 import { useMutation } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
+import { type BillingFrom, useApi } from "@zemagent/client";
+import { Button, type ButtonProps } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { navigateAway } from "@/lib/navigate";
 import { useToast } from "@/lib/toast";

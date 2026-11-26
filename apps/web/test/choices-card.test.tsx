@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { ApiError, type ArtifactDetail } from "@agenteschat/client";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { ApiError, type ArtifactDetail } from "@zemagent/client";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 

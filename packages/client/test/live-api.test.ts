@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { toBase64 } from "@agenteschat/live";
+import { toBase64 } from "@zemagent/live";
 import {
   createHttpApi,
   createLiveApi,

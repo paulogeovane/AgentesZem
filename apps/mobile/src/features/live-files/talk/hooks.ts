@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   type Agent,
   type Artifact,
@@ -19,11 +20,10 @@ import {
   useApi,
   useMessages,
   useThreadMessages,
-} from "@agenteschat/client";
-import { mayAsk } from "@agenteschat/client/lib/audience";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { mayAsk } from "@zemagent/client/lib/audience";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
 import { useIsFocused, useNavigation } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -7,15 +7,15 @@ import {
   SCENE_LINES,
   SCENE_W,
   type SceneFace,
-} from "@agenteschat/client/lib/purpose-scene";
-import { type AgentAppearance, Avatar, cx, horizonCrest, horizonTones, mix, PixelSky } from "@agenteschat/ui";
+} from "@zemagent/client/lib/purpose-scene";
+import { type AgentAppearance, Avatar, cx, horizonCrest, horizonTones, mix, PixelSky } from "@zemagent/ui";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { type PurposeLife, sceneAgentKey, WAKE_STEP_MS } from "@/components/purpose-life";
 
 /**
- * The scene of an answer to "what will you use agentes.chat for?" (ADR 0159), the onboarding's brand moment, drawn
+ * The scene of an answer to "what will you use ZemAgent for?" (ADR 0159), the onboarding's brand moment, drawn
  * with the app's own faces and the org chart's lines, over the cards' horizon (`CardHorizon`) unless `horizon` is off
  * (the onboarding's rows draw none). For me: the person
  * signing up in the middle (their photo, or their initials as everywhere), their agents around them, each joined to

@@ -1,6 +1,6 @@
-import { type Artifact, type ArtifactDetail, useFileUnread } from "@agenteschat/client";
-import { activityText } from "@agenteschat/client/lib/activity";
-import { textOrMedia } from "@agenteschat/client/lib/media";
+import { type Artifact, type ArtifactDetail, useFileUnread } from "@zemagent/client";
+import { activityText } from "@zemagent/client/lib/activity";
+import { textOrMedia } from "@zemagent/client/lib/media";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, View } from "react-native";

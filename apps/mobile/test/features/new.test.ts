@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { Agent, DirectMessage } from "@agenteschat/client";
-import { createsRoutinesFor } from "@agenteschat/client/lib/audience";
+import type { Agent, DirectMessage } from "@zemagent/client";
+import { createsRoutinesFor } from "@zemagent/client/lib/audience";
 import { buildConversations } from "../../src/features/chats/logic";
 import { AGENT_NAMES, askTargets, chatMatches, createItems, suggestAgentName } from "../../src/features/new/logic";
 import { agent, at } from "./fixtures";

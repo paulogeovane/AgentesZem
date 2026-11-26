@@ -1,6 +1,6 @@
-import { useChannels, useIssueProjectAction, useIssueProjects, useIssues, useProjectTeams } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { inProject, teamOf } from "@agenteschat/client/lib/projects";
+import { useChannels, useIssueProjectAction, useIssueProjects, useIssues, useProjectTeams } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { inProject, teamOf } from "@zemagent/client/lib/projects";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, StyleSheet, View } from "react-native";

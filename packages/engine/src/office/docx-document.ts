@@ -6,7 +6,7 @@ import {
   type DocRun,
   LIVE_LIMITS,
   normalizeBlocks,
-} from "@agenteschat/live";
+} from "@zemagent/live";
 import { type DocxBlock, type DocxCell, type DocxInline, type DocxParagraph, readDocx } from "./docx-html";
 import { OFFICE_LIMITS, officeTooLargeToEdit } from "./limits";
 

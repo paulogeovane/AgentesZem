@@ -1,5 +1,5 @@
-import { and, eq, inArray, isNull, type SQL, schema, sql } from "@agenteschat/db";
-import { NEXT_ACCOUNT_KINDS } from "@agenteschat/providers/plans";
+import { and, eq, inArray, isNull, type SQL, schema, sql } from "@zemagent/db";
+import { NEXT_ACCOUNT_KINDS } from "@zemagent/providers/plans";
 import { accountServesSql, audienceAllowsSql } from "./serves";
 
 const { machineAccounts } = schema;
@@ -7,7 +7,7 @@ const { machineAccounts } = schema;
 /**
  * THE order of use (ADR 0041 §6), for every chooser of "which account next": `person`'s own accounts first (an agent's
  * owner, or whom the right hand answers), then by `use_order`, the unplaced after, oldest first. Room left and being
- * online are filters of the caller's, never a re-sort. `compareInOrder` (`@agenteschat/providers/plans`) is its JS twin.
+ * online are filters of the caller's, never a re-sort. `compareInOrder` (`@zemagent/providers/plans`) is its JS twin.
  */
 export function accountOrderSql(person: string | null): SQL[] {
   return [

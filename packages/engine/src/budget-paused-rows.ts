@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, type Database, eq, isNull, like, not, schema } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, type Database, eq, isNull, like, not, schema } from "@zemagent/db";
 import { resolveNotifications } from "./notifications";
 import { budgetPeriodOf } from "./usage";
 

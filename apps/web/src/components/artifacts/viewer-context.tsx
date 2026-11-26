@@ -1,9 +1,9 @@
-import type { ArtifactAuthor, ArtifactDetail, ArtifactRef } from "@agenteschat/client";
-import { keys } from "@agenteschat/client";
-import { isPreviewImage } from "@agenteschat/client/lib/files";
-import { filePath } from "@agenteschat/client/lib/message-links";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import type { ArtifactAuthor, ArtifactDetail, ArtifactRef } from "@zemagent/client";
+import { keys } from "@zemagent/client";
+import { isPreviewImage } from "@zemagent/client/lib/files";
+import { filePath } from "@zemagent/client/lib/message-links";
 import { createContext, type ReactNode, Suspense, useCallback, useContext, useMemo, useState } from "react";
 import { knownLive, openLivePage } from "@/components/live/open";
 import { useOrg } from "@/components/org-context";

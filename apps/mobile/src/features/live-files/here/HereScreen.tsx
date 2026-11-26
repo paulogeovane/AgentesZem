@@ -1,5 +1,5 @@
-import { useArtifact, useLivePeers } from "@agenteschat/client";
-import type { Peer } from "@agenteschat/live/awareness";
+import { useArtifact, useLivePeers } from "@zemagent/client";
+import type { Peer } from "@zemagent/live/awareness";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

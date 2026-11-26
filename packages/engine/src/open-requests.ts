@@ -1,4 +1,4 @@
-import { and, type Executor, eq, gt, rowsOf, schema, sql } from "@agenteschat/db";
+import { and, type Executor, eq, gt, rowsOf, schema, sql } from "@zemagent/db";
 import { UUID } from "./authority";
 import { CONFIDENTIAL_STUB, confidentialThreadSql } from "./confidential";
 import { cutText } from "./format";

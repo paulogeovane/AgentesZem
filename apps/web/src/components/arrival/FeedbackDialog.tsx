@@ -1,8 +1,10 @@
-import { ApiError, newClientId, useAiStatus, useApi, useAuthConfig } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { formatBytes } from "@agenteschat/client/lib/files";
-import { aiStateOf } from "@agenteschat/client/lib/no-ai";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
+import { useMutation } from "@tanstack/react-query";
+import { useRouterState } from "@tanstack/react-router";
+import { ApiError, newClientId, useAiStatus, useApi, useAuthConfig } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatBytes } from "@zemagent/client/lib/files";
+import { aiStateOf } from "@zemagent/client/lib/no-ai";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
 import {
   Button,
   Chip,
@@ -16,9 +18,7 @@ import {
   PixelSpinner,
   pastedFiles,
   Textarea,
-} from "@agenteschat/ui";
-import { useMutation } from "@tanstack/react-query";
-import { useRouterState } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
@@ -111,7 +111,7 @@ export function FeedbackDialog({ reported, onClose }: { reported: Reported | nul
   const status = useAiStatus(org.id);
   const connection = useConnectionStatus();
   const config = useAuthConfig().data;
-  // Read by the agentes.chat team: on its own servers, and from one whose operator gave no address (pictures only).
+  // Read by the ZemAgent team: on its own servers, and from one whose operator gave no address (pictures only).
   const relay = config?.feedbackRelay === true;
   const team = config?.cloud === true || relay;
   const where = useRouterState({ select: (s) => s.location.pathname });

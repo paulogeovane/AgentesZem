@@ -1,4 +1,4 @@
-import { busyWidgets } from "@agenteschat/client";
+import { busyWidgets } from "@zemagent/client";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, StyleSheet, View } from "react-native";

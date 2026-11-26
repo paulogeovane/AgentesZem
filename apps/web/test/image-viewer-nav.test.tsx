@@ -1,12 +1,12 @@
 import { afterAll, afterEach, beforeAll, describe, expect, spyOn, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { keys } from "@agenteschat/client";
-import { formatBytes } from "@agenteschat/client/lib/files";
-import { keepWhole } from "@agenteschat/client/lib/format";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { keys } from "@zemagent/client";
+import { formatBytes } from "@zemagent/client/lib/files";
+import { keepWhole } from "@zemagent/client/lib/format";
 import { objectUrls } from "@/components/artifacts/FileView";
 import { fileSaver } from "@/components/artifacts/fileSaver";
 import { ATLAS_ID, createFakeApi, ENG_ID, ORG_ID, seedState } from "./fake-api";

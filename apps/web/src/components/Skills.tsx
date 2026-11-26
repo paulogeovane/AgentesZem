@@ -7,7 +7,7 @@ import type {
   SkillSkipped,
   SkillSourceUpdate,
   SkillVia,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   useAgents,
   useCatalog,
@@ -18,20 +18,14 @@ import {
   useSkillSettings,
   useSkills,
   useSkillUsage,
-} from "@agenteschat/client";
-import { cardInstallAgent, cardInstallOf } from "@agenteschat/client/lib/action-cards";
-import { fromConnection } from "@agenteschat/client/lib/connected";
-import { errorText } from "@agenteschat/client/lib/errors";
-import {
-  formatBytes,
-  SKILL_ASSET_MB,
-  SKILL_TEXT_MB,
-  SKILL_ZIP_BYTES,
-  SKILL_ZIP_MB,
-} from "@agenteschat/client/lib/files";
-import { formatPercent, joinNames, relativeTime } from "@agenteschat/client/lib/format";
-import { ownerTabOf } from "@agenteschat/client/lib/owner-split";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client";
+import { cardInstallAgent, cardInstallOf } from "@zemagent/client/lib/action-cards";
+import { fromConnection } from "@zemagent/client/lib/connected";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatBytes, SKILL_ASSET_MB, SKILL_TEXT_MB, SKILL_ZIP_BYTES, SKILL_ZIP_MB } from "@zemagent/client/lib/files";
+import { formatPercent, joinNames, relativeTime } from "@zemagent/client/lib/format";
+import { ownerTabOf } from "@zemagent/client/lib/owner-split";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   changedByText,
   changesSinceLink,
@@ -57,7 +51,7 @@ import {
   skillViaText,
   skillWaitingChip,
   skippedSkillText,
-} from "@agenteschat/client/lib/skills";
+} from "@zemagent/client/lib/skills";
 import {
   Alert,
   Avatar,
@@ -92,7 +86,7 @@ import {
   Tabs,
   Textarea,
   useUnsavedInDialog,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

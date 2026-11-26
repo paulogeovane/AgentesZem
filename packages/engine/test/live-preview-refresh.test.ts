@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { SYSTEM } from "@agenteschat/live";
-import { addShape } from "@agenteschat/live/canvas";
+import { eq, schema } from "@zemagent/db";
+import { SYSTEM } from "@zemagent/live";
+import { addShape } from "@zemagent/live/canvas";
 import { getArtifact, type LiveDocs } from "../src";
 import { type Fixture, setup } from "./fixtures";
 import { liveDocsFor, makeLiveFile, personActor, setCell } from "./live-fixtures";

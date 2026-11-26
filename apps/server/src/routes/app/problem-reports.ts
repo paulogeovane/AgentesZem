@@ -1,5 +1,6 @@
-import { PROBLEM_REPORT_MAX_BYTES, redactCommon } from "@agenteschat/adapters";
-import { configFacts } from "@agenteschat/config";
+import { createRoute, z } from "@hono/zod-openapi";
+import { PROBLEM_REPORT_MAX_BYTES, redactCommon } from "@zemagent/adapters";
+import { configFacts } from "@zemagent/config";
 import {
   buildProblemReport,
   finishProblemReport,
@@ -9,8 +10,7 @@ import {
   PROBLEM_REPORT_PLACES,
   problemReportSchema,
   problemReportText,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { apiError, errorResponse } from "../../http/errors";
 import { recentLogLines } from "../../logger";
 import { telemetryFacts } from "../../telemetry";
@@ -77,7 +77,7 @@ const SendInput = z.object({
 
 /**
  * "Send a report" on a self-hosted server: preview gathers the report, send posts that same report (checked and
- * scrubbed again) to `PROBLEM_REPORT_URL`. 404 on agentes.chat itself, where operators read everything already.
+ * scrubbed again) to `PROBLEM_REPORT_URL`. 404 on ZemAgent itself, where operators read everything already.
  */
 export function problemReportRoutes(deps: AppDeps) {
   const { db, config } = deps;
@@ -150,7 +150,7 @@ export function problemReportRoutes(deps: AppDeps) {
       method: "post",
       path: "/problem-reports/send",
       tags,
-      summary: "Send a previewed problem report to agentes.chat",
+      summary: "Send a previewed problem report to ZemAgent",
       description:
         "Posts the report the preview returned, with the person's note and reply address, to `PROBLEM_REPORT_URL`. 409 `off` when that's empty, 429 with `retryAfterS` when too many went, 502 `unreachable` or `refused` when the receiver didn't take it.",
       security,
@@ -192,7 +192,7 @@ export function problemReportRoutes(deps: AppDeps) {
           signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
         });
       } catch {
-        return apiError(c, 502, "unreachable", "agentes.chat didn't answer");
+        return apiError(c, 502, "unreachable", "ZemAgent didn't answer");
       }
       if (res.status === 429) {
         const retryAfterS = Math.max(1, Number(res.headers.get("retry-after")) || 60);
@@ -200,7 +200,7 @@ export function problemReportRoutes(deps: AppDeps) {
       }
       const answer = res.ok ? ((await res.json().catch(() => null)) as { id?: unknown } | null) : null;
       if (!res.ok || typeof answer?.id !== "string") {
-        return apiError(c, 502, res.status >= 500 ? "unreachable" : "refused", "agentes.chat didn't accept the report");
+        return apiError(c, 502, res.status >= 500 ? "unreachable" : "refused", "ZemAgent didn't accept the report");
       }
       deps.log?.info("problem report sent", { id: answer.id, place: report.place });
       return c.json({ id: answer.id }, 200);

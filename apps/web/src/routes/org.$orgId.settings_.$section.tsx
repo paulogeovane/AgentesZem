@@ -1,5 +1,5 @@
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
 import { createFileRoute, Navigate, redirect } from "@tanstack/react-router";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
 import { Main } from "@/components/Main";
 import { useOrg } from "@/components/org-context";
 import { useDirectory } from "@/hooks/useDirectory";

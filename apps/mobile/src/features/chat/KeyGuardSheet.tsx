@@ -1,4 +1,4 @@
-import type { FoundKey } from "@agenteschat/client/lib/api-key-text";
+import type { FoundKey } from "@zemagent/client/lib/api-key-text";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { Button } from "@/ui";

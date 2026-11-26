@@ -11,8 +11,8 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import { AGENT_WORKER_HOMES, GROK_ACCOUNT_HOMES } from "@agenteschat/adapters/command-policy";
-import { type AgentScope, isAccountId } from "@agenteschat/adapters/machine-protocol";
+import { AGENT_WORKER_HOMES, GROK_ACCOUNT_HOMES } from "@zemagent/adapters/command-policy";
+import { type AgentScope, isAccountId } from "@zemagent/adapters/machine-protocol";
 import { agentTmpOnDisk, isAgentUid } from "./config";
 import { RunnerError } from "./errors";
 import { readJson, writeJson } from "./json-file";
@@ -287,11 +287,10 @@ function dockerUnits(uid: number): string[] {
 const CONTAINERS_LOG = "agentes-containers";
 
 /** Podman's banner before every `docker compose` (an external provider's) off. */
-const CONTAINERS_CONF =
-  "# agentes.chat wrote this once: change it as you like.\n[engine]\ncompose_warning_logs = false\n";
+const CONTAINERS_CONF = "# ZemAgent wrote this once: change it as you like.\n[engine]\ncompose_warning_logs = false\n";
 /** Images, containers and volumes in the agent's home: its disk, which moves with the workspace. */
 const storageConf = (home: string) =>
-  `# agentes.chat wrote this once: change it as you like.\n[storage]\ndriver = "overlay"\ngraphroot = "${home}/.local/share/containers/storage"\n`;
+  `# ZemAgent wrote this once: change it as you like.\n[storage]\ndriver = "overlay"\ngraphroot = "${home}/.local/share/containers/storage"\n`;
 
 /**
  * adb's server port for an agent (`ANDROID_ADB_SERVER_PORT`, which adb, the Android Gradle plugin, Expo and React
@@ -763,7 +762,7 @@ export function containersCommand(
  */
 export function ensureContainers(u: AgentUser, run: RunCommand = runSync): string | null {
   const [file = "", ...args] = containersCommand(u);
-  const description = `agentes.chat containers ${createHash("sha256")
+  const description = `ZemAgent containers ${createHash("sha256")
     .update([file, ...args].join("\0"))
     .digest("hex")
     .slice(0, 16)}`;

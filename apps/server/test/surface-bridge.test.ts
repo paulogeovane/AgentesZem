@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from "bun:test";
-import { testConfig } from "@agenteschat/config";
-import { and, asc, eq, schema } from "@agenteschat/db";
-import { createFileArtifact, SURFACE_PREFIX, setSurface, sha256, surfaceFromConfig } from "@agenteschat/engine";
+import { testConfig } from "@zemagent/config";
+import { and, asc, eq, schema } from "@zemagent/db";
+import { createFileArtifact, SURFACE_PREFIX, setSurface, sha256, surfaceFromConfig } from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { type OperatorDeps, operatorFetch, serveOperatorApi } from "../src/operator/app";
 import { type Browser, browser, createTestServer, signUp, type TestServer } from "./harness";

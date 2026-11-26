@@ -1,13 +1,15 @@
-import type { AiAccounts, PlanAccountInfo, PlanAccountUsage, PlanUseKind } from "@agenteschat/client";
-import { keys, useAiAccounts, useApi, useModels, usePlanUsage } from "@agenteschat/client";
-import { removableLogins } from "@agenteschat/client/lib/ai-accounts";
-import { computerNameOf } from "@agenteschat/client/lib/computer";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { formatPercent, formatTokensShort, formatUsd, joinNames } from "@agenteschat/client/lib/format";
-import { accountKinds } from "@agenteschat/client/lib/plan-usage";
-import { planName } from "@agenteschat/client/lib/plans";
-import { AUTO, apiProviderOf } from "@agenteschat/client/lib/providers";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+import { useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import type { AiAccounts, PlanAccountInfo, PlanAccountUsage, PlanUseKind } from "@zemagent/client";
+import { keys, useAiAccounts, useApi, useModels, usePlanUsage } from "@zemagent/client";
+import { removableLogins } from "@zemagent/client/lib/ai-accounts";
+import { computerNameOf } from "@zemagent/client/lib/computer";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatPercent, formatTokensShort, formatUsd, joinNames } from "@zemagent/client/lib/format";
+import { accountKinds } from "@zemagent/client/lib/plan-usage";
+import { planName } from "@zemagent/client/lib/plans";
+import { AUTO, apiProviderOf } from "@zemagent/client/lib/providers";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   agentGradient,
   Button,
@@ -26,9 +28,7 @@ import {
   ProviderLogo,
   planLevel,
   planLine,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { Fragment, useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

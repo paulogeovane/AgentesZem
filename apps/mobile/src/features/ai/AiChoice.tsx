@@ -1,14 +1,14 @@
-import { useAiChoice, useAiHub } from "@agenteschat/client";
+import { useAiChoice, useAiHub } from "@zemagent/client";
 import {
   type AiChoice,
   type AiChoiceRow,
   type AiChoiceTarget,
   aiChoiceOf,
   aiChoiceRows,
-} from "@agenteschat/client/lib/ai-choice";
-import type { EffortLevel } from "@agenteschat/client/lib/brain-advanced";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { isAuto } from "@agenteschat/client/lib/providers";
+} from "@zemagent/client/lib/ai-choice";
+import type { EffortLevel } from "@zemagent/client/lib/brain-advanced";
+import { errorText } from "@zemagent/client/lib/errors";
+import { isAuto } from "@zemagent/client/lib/providers";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";
 import { GroupedList, GroupedRow, ProviderLogo, useToast } from "@/ui";

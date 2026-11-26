@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { type DocBlock, type DocRun, documentBody, readDocument, writeDocument } from "@agenteschat/live/document";
+import { type DocBlock, type DocRun, documentBody, readDocument, writeDocument } from "@zemagent/live/document";
 import * as Y from "yjs";
 import {
   appendRuns,

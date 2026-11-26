@@ -1,5 +1,5 @@
-import { useDeleteVaultConnection, useSyncVaultConnection, useVault } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
+import { useDeleteVaultConnection, useSyncVaultConnection, useVault } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { GroupedFooter, GroupedHeader, GroupedList, GroupedRow, SkeletonList, useToast } from "@/ui";

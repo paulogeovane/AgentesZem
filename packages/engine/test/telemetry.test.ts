@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { MACHINE_PROTOCOL_VERSION, MACHINE_STATS_PROTOCOL } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+import { MACHINE_PROTOCOL_VERSION, MACHINE_STATS_PROTOCOL } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import {
   buildTelemetryReport,
   createMachineHub,
@@ -374,11 +374,11 @@ test("the instance id is made once and kept; the switch and the Cloud decide wha
   expect(telemetrySends(self, true)).toBe(true);
   expect(telemetrySends(self, false)).toBe(false);
   expect(telemetrySends({ ...self, TELEMETRY: "off" }, true)).toBe(false);
-  const cloud = { TELEMETRY: "off" as const, PUBLIC_URL: "https://agentes.chat" };
+  const cloud = { TELEMETRY: "off" as const, PUBLIC_URL: "https://zemagent.invalid" };
   expect(telemetrySends(cloud, false)).toBe(true);
-  expect(isAgentesCloud("https://www.agentes.chat")).toBe(true);
-  expect(isAgentesCloud("https://agentes.chat.example.com")).toBe(false);
-  expect(isAgentesCloud("https://notagentes.chat")).toBe(false);
+  expect(isAgentesCloud("https://www.zemagent.invalid")).toBe(true);
+  expect(isAgentesCloud("https://zemagent.invalid.example.com")).toBe(false);
+  expect(isAgentesCloud("https://notZemAgent")).toBe(false);
 });
 
 test("the server's own computer is one machine, however many organizations it serves", async () => {

@@ -5,18 +5,18 @@ import {
   useSaveSecretToVault,
   type VaultAccess,
   type VaultScope,
-} from "@agenteschat/client";
-import { formatTime } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
-import { secretAad } from "@agenteschat/client/lib/secret-box";
+} from "@zemagent/client";
+import { formatTime } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
+import { secretAad } from "@zemagent/client/lib/secret-box";
 import {
   secretClosedBy,
   secretLabel,
   secretRefusalKey,
   secretValueProblem,
   secretWhere,
-} from "@agenteschat/client/lib/secret-requests";
-import { secretEndedAt, secretOutcome } from "@agenteschat/client/lib/secret-words";
+} from "@zemagent/client/lib/secret-requests";
+import { secretEndedAt, secretOutcome } from "@zemagent/client/lib/secret-words";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, TextInput, View } from "react-native";

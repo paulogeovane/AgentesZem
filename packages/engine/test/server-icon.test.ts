@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { createPostgresBlobStore } from "@agenteschat/adapters";
-import { schema } from "@agenteschat/db";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { createPostgresBlobStore } from "@zemagent/adapters";
+import { schema } from "@zemagent/db";
 import {
   type ConnectorConnection,
   type CustomDeps,

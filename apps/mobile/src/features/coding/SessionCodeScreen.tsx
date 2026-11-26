@@ -1,5 +1,5 @@
-import { type CodeSession, useCodeFiles, useCodeGitLog, useCodeSession } from "@agenteschat/client";
-import { relativeTime } from "@agenteschat/client/lib/format";
+import { type CodeSession, useCodeFiles, useCodeGitLog, useCodeSession } from "@zemagent/client";
+import { relativeTime } from "@zemagent/client/lib/format";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";

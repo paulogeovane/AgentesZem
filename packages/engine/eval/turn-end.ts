@@ -5,7 +5,7 @@
  *
  *   bun --env-file=.env packages/engine/eval/turn-end.ts [--judge jev|llm]
  */
-import { createAnthropicProvider } from "@agenteschat/providers";
+import { createAnthropicProvider } from "@zemagent/providers";
 import { createJevJudge, createLlmJudge, type Judge } from "../src/judge";
 import { TURN_END_CASES, turnEndOf } from "./turn-end-cases";
 

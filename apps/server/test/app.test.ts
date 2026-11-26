@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { MachineRequestError } from "@agenteschat/engine";
-import type { ModuleContext } from "@agenteschat/modules";
+import { MachineRequestError } from "@zemagent/engine";
+import type { ModuleContext } from "@zemagent/modules";
 import { createApp } from "../src/app";
 import { workerHealth } from "../src/routes/health";
 import { createTestServer } from "./harness";

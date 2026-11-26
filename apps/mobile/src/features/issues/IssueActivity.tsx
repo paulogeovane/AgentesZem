@@ -1,6 +1,6 @@
-import { type Issue, type IssueActivity, useIssueActivity, useIssueLive } from "@agenteschat/client";
-import { whenAt } from "@agenteschat/client/lib/format";
-import { issueEventText } from "@agenteschat/client/lib/issues";
+import { type Issue, type IssueActivity, useIssueActivity, useIssueLive } from "@zemagent/client";
+import { whenAt } from "@zemagent/client/lib/format";
+import { issueEventText } from "@zemagent/client/lib/issues";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import Animated, { FadeIn, LayoutAnimationConfig, LinearTransition } from "react-native-reanimated";

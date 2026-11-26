@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
+import { eq, schema } from "@zemagent/db";
 import {
   createOrganization,
   enableOperatorEvents,
   scheduleDeletion,
   setBillingHold,
   setOrgLimits,
-} from "@agenteschat/engine";
+} from "@zemagent/engine";
 import { type Browser, browser, createTestServer, joinByInvitation, signUp, type TestServer } from "./harness";
 
 let t: TestServer | undefined;

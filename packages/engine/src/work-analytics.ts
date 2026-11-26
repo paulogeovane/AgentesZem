@@ -1,5 +1,5 @@
-import { type Database, rowsOf, type SQL, sql } from "@agenteschat/db";
-import { nanoUsdToUsd } from "@agenteschat/providers";
+import { type Database, rowsOf, type SQL, sql } from "@zemagent/db";
+import { nanoUsdToUsd } from "@zemagent/providers";
 import { ANALYTICS_ROWS_MAX, analyticsRange } from "./connector-usage";
 import { getOrMake } from "./format";
 import { heavyRead } from "./operator-paging";

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { type Database, eq, inArray, schema } from "@agenteschat/db";
-import { createTestDatabase } from "@agenteschat/db/testing";
+import { type Database, eq, inArray, schema } from "@zemagent/db";
+import { createTestDatabase } from "@zemagent/db/testing";
 import {
   APP_JOB_KINDS,
   claimJobs,

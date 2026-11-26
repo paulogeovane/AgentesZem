@@ -1,7 +1,8 @@
-import type { AccountLoginStart, AccountLoginStatus, MachineAccount, MachineAccountKind } from "@agenteschat/client";
-import { keys, useAccountLogin, useAiAccounts, useApi } from "@agenteschat/client";
-import { accountInLine, accountTitle, reusableAccount, signInOf } from "@agenteschat/client/lib/ai-accounts";
-import { knownErrorText } from "@agenteschat/client/lib/errors";
+import { useQueryClient } from "@tanstack/react-query";
+import type { AccountLoginStart, AccountLoginStatus, MachineAccount, MachineAccountKind } from "@zemagent/client";
+import { keys, useAccountLogin, useAiAccounts, useApi } from "@zemagent/client";
+import { accountInLine, accountTitle, reusableAccount, signInOf } from "@zemagent/client/lib/ai-accounts";
+import { knownErrorText } from "@zemagent/client/lib/errors";
 import {
   beginLogin,
   freeDuplicate,
@@ -13,11 +14,10 @@ import {
   loginRead,
   loginReadPasses,
   otherThanHint,
-} from "@agenteschat/client/lib/machines";
-import { GEMINI_ENTERPRISE_PROVIDER, planKeyFits, signInKey } from "@agenteschat/client/lib/plans";
-import { accountCodeAad, INSECURE_CONTEXT, sealSecret } from "@agenteschat/client/lib/secret-box";
-import { AffixInput, Button, cx, Icon, InfoHint, Locked, ProviderLogo, SettingNote, SwapLabel } from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/machines";
+import { GEMINI_ENTERPRISE_PROVIDER, planKeyFits, signInKey } from "@zemagent/client/lib/plans";
+import { accountCodeAad, INSECURE_CONTEXT, sealSecret } from "@zemagent/client/lib/secret-box";
+import { AffixInput, Button, cx, Icon, InfoHint, Locked, ProviderLogo, SettingNote, SwapLabel } from "@zemagent/ui";
 import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";

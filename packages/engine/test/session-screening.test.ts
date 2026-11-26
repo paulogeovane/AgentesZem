@@ -4,8 +4,8 @@ import {
   type MachineReplies,
   type MachineRequest,
   type StreamRequest,
-} from "@agenteschat/adapters";
-import { eq, rowsOf, schema, sql } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { eq, rowsOf, schema, sql } from "@zemagent/db";
 import {
   createSessionScreening,
   enableOperatorEvents,

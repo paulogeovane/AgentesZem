@@ -1,4 +1,4 @@
-import { and, type Executor, eq, inArray, rowsOf, type SQL, schema, sql } from "@agenteschat/db";
+import { and, type Executor, eq, inArray, rowsOf, type SQL, schema, sql } from "@zemagent/db";
 import { TtlCache } from "./cache";
 import { enqueue } from "./outbox";
 
@@ -17,7 +17,7 @@ const { agentRuns, confidentialThreads, contextItems, messages, notifications, s
  */
 
 /** The key of a tool result's `_meta` that marks it confidential, when its server is one the operator listed. */
-export const CONFIDENTIAL_META_KEY = "chat.agentes/confidential";
+export const CONFIDENTIAL_META_KEY = "br.com.datazam/confidential";
 
 /** What stands in a confidential text's place for whoever may not read it. */
 export const CONFIDENTIAL_STUB = "[confidential: readable only in its own thread]";

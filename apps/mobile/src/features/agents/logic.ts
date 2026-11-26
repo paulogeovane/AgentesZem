@@ -12,16 +12,16 @@ import type {
   Memory,
   OrgSummary,
   PreviewMeta,
-} from "@agenteschat/client";
-import { asksAt, levelOf, resourcesOf } from "@agenteschat/client/lib/access-levels";
-import { agentSections } from "@agenteschat/client/lib/agent-groups";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { planLabel, planOfAccount } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isOutOfOffice } from "@agenteschat/client/lib/presence";
-import { isAuto, providerLabel } from "@agenteschat/client/lib/providers";
-import { splitPinned } from "@agenteschat/client/lib/sidebar-view";
-import { type WorkItem, workByAgent } from "@agenteschat/client/lib/working";
+} from "@zemagent/client";
+import { asksAt, levelOf, resourcesOf } from "@zemagent/client/lib/access-levels";
+import { agentSections } from "@zemagent/client/lib/agent-groups";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { planLabel, planOfAccount } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { isOutOfOffice } from "@zemagent/client/lib/presence";
+import { isAuto, providerLabel } from "@zemagent/client/lib/providers";
+import { splitPinned } from "@zemagent/client/lib/sidebar-view";
+import { type WorkItem, workByAgent } from "@zemagent/client/lib/working";
 import type { TFunction } from "i18next";
 import { daysAgo, previewOf } from "../shared/logic";
 
@@ -30,7 +30,7 @@ import { daysAgo, previewOf } from "../shared/logic";
  * Início, and what an agent's profile shows about its month.
  */
 
-export { type WorkItem, workByAgent, workingNow } from "@agenteschat/client/lib/working";
+export { type WorkItem, workByAgent, workingNow } from "@zemagent/client/lib/working";
 
 /** Agents with something in progress. */
 export const busyAgents = (work: WorkItem[]) => new Set(work.map((w) => w.agentId));

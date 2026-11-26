@@ -1,4 +1,5 @@
-import type { Machine, MachineAccessReduce, MachinePause, MachineToolName } from "@agenteschat/client";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { Machine, MachineAccessReduce, MachinePause, MachineToolName } from "@zemagent/client";
 import {
   profilesApply,
   useAllAgents,
@@ -9,10 +10,10 @@ import {
   useMachineAction,
   useMachines,
   useReduceMachineAccess,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { clockAt, joinNames, relativeTime } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { clockAt, joinNames, relativeTime } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   allowedFolders,
   allowsInApp,
@@ -26,10 +27,10 @@ import {
   machineTitle,
   sharedFolderFacts,
   sharedFolderOf,
-} from "@agenteschat/client/lib/machines";
-import { can } from "@agenteschat/client/lib/permissions";
-import { type Seat, SHARED_SEAT } from "@agenteschat/client/lib/seat";
-import { SeatContext, useSeat } from "@agenteschat/client/lib/seat-context";
+} from "@zemagent/client/lib/machines";
+import { can } from "@zemagent/client/lib/permissions";
+import { type Seat, SHARED_SEAT } from "@zemagent/client/lib/seat";
+import { SeatContext, useSeat } from "@zemagent/client/lib/seat-context";
 import {
   AvatarStack,
   Button,
@@ -52,8 +53,7 @@ import {
   MenuItem,
   MenuSeparator,
   ProviderLogo,
-} from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -346,7 +346,7 @@ function RemoveDialog({
 }
 
 /**
- * Configurações → Computadores, first: this server's computer (`HOST_COMPUTER_TOKEN`), the machine agentes.chat
+ * Configurações → Computadores, first: this server's computer (`HOST_COMPUTER_TOKEN`), the machine ZemAgent
  * is installed on. An admin who stopped it here can use it again; with none, admins read how to make it one,
  * but only while sign-up is closed (with open sign-up the server refuses one).
  */

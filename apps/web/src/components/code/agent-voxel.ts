@@ -9,7 +9,7 @@ import {
   type EyeStyle,
   mixHex,
   rgbOf,
-} from "@agenteschat/ui/agent/engine";
+} from "@zemagent/ui/agent/engine";
 
 /*
  * An agent in cubes, the Code home's one 3D piece (ADR 0215). The agents' engine draws the avatar (body, eyes and

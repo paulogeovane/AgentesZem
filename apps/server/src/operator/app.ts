@@ -1,8 +1,8 @@
-import type { BlobStore, HumanCheck, PubSub, RateLimiter } from "@agenteschat/adapters";
-import type { Config } from "@agenteschat/config";
-import type { Database } from "@agenteschat/db";
-import { type MachineHub, type SessionScreening, SURFACE_PREFIX, safeEqual } from "@agenteschat/engine";
 import { OpenAPIHono } from "@hono/zod-openapi";
+import type { BlobStore, HumanCheck, PubSub, RateLimiter } from "@zemagent/adapters";
+import type { Config } from "@zemagent/config";
+import type { Database } from "@zemagent/db";
+import { type MachineHub, type SessionScreening, SURFACE_PREFIX, safeEqual } from "@zemagent/engine";
 import type { Context } from "hono";
 import type { EventLoopLag } from "../event-loop-lag";
 import { apiError, domainErrorResponse, routeOf, validationHook } from "../http/errors";
@@ -120,7 +120,7 @@ export function createOperatorApp(deps: OperatorDeps, token: string, readToken?:
   api.doc31("/openapi.json", {
     openapi: "3.1.0",
     info: {
-      title: "agentes.chat operator API",
+      title: "ZemAgent operator API",
       version: deps.version,
       description:
         "Each server process's memory and event loop delay and how long runs wait to be claimed, workspace and account lookups, what a run did and why a message started one or none, what a workspace connected, recorded, asked and scheduled, what a person was notified of and reaches, the messages no run answered, the job queue, the emails queued to an address and what model calls spent, the times a member asked for help, one piece of what a workspace wrote read with a reason and a member's support request answered by email (the reveal door), a workspace told afterwards that its content was read to investigate suspected abuse, workspace standing, billing holds and limits (ADR 0079), a workspace's logo and accent color (ADR 0193), the extra hostnames this server answers on with their look (ADR 0194), outside collaborators (ADR 0191), the events feed and review blocks, the workspaces' computers from an external provisioner, who may sign up (the waiting list and early-access invitations, ADR 0078), how new Claude sign-ins for all agents are made (ADR 0150), and how connectors are used (ADR 0103), for the people who run this instance (ADR 0056).",

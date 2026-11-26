@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { PersonLimitError } from "@agenteschat/engine";
-import { readShapes } from "@agenteschat/live/canvas";
-import { ProviderError } from "@agenteschat/providers";
+import { eq, schema } from "@zemagent/db";
+import { PersonLimitError } from "@zemagent/engine";
+import { readShapes } from "@zemagent/live/canvas";
+import { ProviderError } from "@zemagent/providers";
 import { Hono } from "hono";
 import * as Y from "yjs";
 import { domainErrorResponse, isExpectedError } from "../src/http/errors";

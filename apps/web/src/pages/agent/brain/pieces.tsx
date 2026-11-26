@@ -1,8 +1,8 @@
-import type { BrainSpeed, PlanUsage } from "@agenteschat/client";
-import { SPEEDS } from "@agenteschat/client/lib/brain-advanced";
-import { autoContextLine, type ContextLimit, contextSize } from "@agenteschat/client/lib/context-limits";
-import { planMeterText } from "@agenteschat/client/lib/plan-usage";
-import { AUTO } from "@agenteschat/client/lib/providers";
+import type { BrainSpeed, PlanUsage } from "@zemagent/client";
+import { SPEEDS } from "@zemagent/client/lib/brain-advanced";
+import { autoContextLine, type ContextLimit, contextSize } from "@zemagent/client/lib/context-limits";
+import { planMeterText } from "@zemagent/client/lib/plan-usage";
+import { AUTO } from "@zemagent/client/lib/providers";
 import {
   Icon,
   InfoHint,
@@ -15,7 +15,7 @@ import {
   Segmented,
   Switch,
   windowAmount,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import {
   type CSSProperties,
   Fragment,

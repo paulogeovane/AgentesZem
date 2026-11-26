@@ -5,7 +5,7 @@ import type {
   SearchIndexResolver,
   SearchKind,
   SearchQuery,
-} from "@agenteschat/adapters";
+} from "@zemagent/adapters";
 import {
   and,
   asc,
@@ -21,8 +21,8 @@ import {
   rowsOf,
   schema,
   sql,
-} from "@agenteschat/db";
-import type { EmbeddingResult } from "@agenteschat/providers";
+} from "@zemagent/db";
+import type { EmbeddingResult } from "@zemagent/providers";
 import { agentIdsSeen, isPlaybook } from "./audience";
 import { caches } from "./cache";
 import { CONFIDENTIAL_STUB, isConfidential } from "./confidential";

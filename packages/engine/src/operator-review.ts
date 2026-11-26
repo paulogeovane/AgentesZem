@@ -1,5 +1,5 @@
-import { maskSecretFields } from "@agenteschat/adapters";
-import { and, asc, type Database, eq, inArray, type SQL, schema, sql } from "@agenteschat/db";
+import { maskSecretFields } from "@zemagent/adapters";
+import { and, asc, type Database, eq, inArray, type SQL, schema, sql } from "@zemagent/db";
 import { CONFIDENTIAL_NOT_SHOWN, CONFIDENTIAL_STUB, confidentialThreadSql, threadIsConfidential } from "./confidential";
 import { getMessage, type Message } from "./messages";
 import { recordContentViewed } from "./operator-events";

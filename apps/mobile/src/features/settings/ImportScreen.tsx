@@ -1,5 +1,5 @@
-import { useApi } from "@agenteschat/client";
-import { can, makesAgents } from "@agenteschat/client/lib/permissions";
+import { useApi } from "@zemagent/client";
+import { can, makesAgents } from "@zemagent/client/lib/permissions";
 import { Directory, File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
 import { useState } from "react";

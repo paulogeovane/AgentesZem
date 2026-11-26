@@ -1,4 +1,4 @@
-import type { Message, MessageReceipt } from "@agenteschat/client";
+import type { Message, MessageReceipt } from "@zemagent/client";
 import {
   type ConversationWait,
   fanChipText,
@@ -6,7 +6,7 @@ import {
   fanOutText,
   fanShows,
   waitingFor,
-} from "@agenteschat/client/lib/computer-queue";
+} from "@zemagent/client/lib/computer-queue";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

@@ -8,9 +8,9 @@ import {
   PushError,
   type PushMessage,
   type PushSender,
-} from "@agenteschat/adapters";
-import { type Database, eq, schema } from "@agenteschat/db";
-import { createTestDatabase } from "@agenteschat/db/testing";
+} from "@zemagent/adapters";
+import { type Database, eq, schema } from "@zemagent/db";
+import { createTestDatabase } from "@zemagent/db/testing";
 import { createLocalKeyWrapper, sha256 } from "../src/crypto";
 import { ValidationError } from "../src/errors";
 import {
@@ -130,16 +130,16 @@ describe("relay sending", () => {
     const sender = createFakePushSender();
     const deps = { db, sender, rateLimiter: createMemoryRateLimiter() };
     const full = {
-      ...iphone(1, { apns: { topic: "chat.agentes.app.preview", sandbox: true }, category: "device.join" }),
+      ...iphone(1, { apns: { topic: "br.com.datazam.preview", sandbox: true }, category: "device.join" }),
       badge: 9,
     } as unknown as PushMessage;
     const plain = { ...iphone(2), apns: { sandbox: false, extra: "x" } } as unknown as PushMessage;
     // An Android message's `apns` and `category` are dropped: Firebase gets neither.
-    const android = msg(3, { apns: { topic: "chat.agentes.app" }, category: "device.join" });
+    const android = msg(3, { apns: { topic: "br.com.datazam" }, category: "device.join" });
     const results = await relaySend(deps, instance, [full, plain, iphone(4), android]);
     expect(results.map((r) => r.ok)).toEqual([true, true, true, true]);
     expect(sender.sent).toEqual([
-      iphone(1, { apns: { topic: "chat.agentes.app.preview", sandbox: true }, category: "device.join" }),
+      iphone(1, { apns: { topic: "br.com.datazam.preview", sandbox: true }, category: "device.join" }),
       iphone(2, { apns: {} }),
       iphone(4),
       msg(3),
@@ -168,7 +168,7 @@ describe("relay sending", () => {
       iphone(1, { apns: { topic: "not a bundle id" } }),
       iphone(1, { apns: { topic: 7 as never } }),
       iphone(1, { apns: { sandbox: "yes" as never } }),
-      iphone(1, { apns: "chat.agentes.app" as never }),
+      iphone(1, { apns: "br.com.datazam" as never }),
       iphone(1, { category: "has spaces" }),
       iphone(1, { category: "x".repeat(65) }),
       msg(1, { platform: "web" as never }),
@@ -266,7 +266,7 @@ const activity = (n: number, extra: Partial<LiveActivityMessage> = {}): LiveActi
   timestamp: 1_800_000_000,
   staleDate: 1_800_001_800,
   priority: 5,
-  apns: { topic: "chat.agentes.app", sandbox: true },
+  apns: { topic: "br.com.datazam", sandbox: true },
   ...extra,
 });
 
@@ -279,7 +279,7 @@ describe("relay sending, Live Activities (ADR 0210)", () => {
       event: "start",
       alert: { title: "Iris", body: "Programando" },
       attributesType: "LiveActivityAttributes",
-      attributes: { url: "agenteschat://island?org=o&channel=c" },
+      attributes: { url: "zemagent://island?org=o&channel=c" },
       inputPushToken: true,
       priority: 10,
     });

@@ -1,5 +1,5 @@
-import { type LiveRoom, useLivePeers } from "@agenteschat/client";
-import type { SlideView as SlideData } from "@agenteschat/live/slides";
+import { type LiveRoom, useLivePeers } from "@zemagent/client";
+import type { SlideView as SlideData } from "@zemagent/live/slides";
 import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

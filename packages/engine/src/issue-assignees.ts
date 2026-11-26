@@ -1,4 +1,4 @@
-import { and, asc, type Executor, eq, inArray, type SQL, schema, sql } from "@agenteschat/db";
+import { and, asc, type Executor, eq, inArray, type SQL, schema, sql } from "@zemagent/db";
 import { ValidationError } from "./errors";
 
 const { issueAssignees } = schema;

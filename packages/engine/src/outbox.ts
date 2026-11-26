@@ -1,4 +1,4 @@
-import { startInFlight } from "@agenteschat/adapters/in-flight";
+import { startInFlight } from "@zemagent/adapters/in-flight";
 import {
   and,
   type Database,
@@ -10,7 +10,7 @@ import {
   type SQL,
   schema,
   sql,
-} from "@agenteschat/db";
+} from "@zemagent/db";
 import { errorNumber } from "./errors";
 import { percentile } from "./format";
 

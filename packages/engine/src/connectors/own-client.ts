@@ -1,4 +1,4 @@
-import { and, eq, isNull, schema } from "@agenteschat/db";
+import { and, eq, isNull, schema } from "@zemagent/db";
 import { recordAudit } from "../audit";
 import { sealSecret } from "../crypto";
 import { ConflictError, NotFoundError, ValidationError } from "../errors";

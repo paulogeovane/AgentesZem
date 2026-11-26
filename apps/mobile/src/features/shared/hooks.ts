@@ -13,13 +13,13 @@ import {
   useMe,
   useMembers,
   useRoles,
-} from "@agenteschat/client";
-import { type AgentOwnerLike, ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { computerEdition } from "@agenteschat/client/lib/computer";
-import { formerById } from "@agenteschat/client/lib/directory";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { clockHour } from "@agenteschat/client/lib/format";
-import { namesComputers } from "@agenteschat/client/lib/machines";
+} from "@zemagent/client";
+import { type AgentOwnerLike, ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { computerEdition } from "@zemagent/client/lib/computer";
+import { formerById } from "@zemagent/client/lib/directory";
+import { errorText } from "@zemagent/client/lib/errors";
+import { clockHour } from "@zemagent/client/lib/format";
+import { namesComputers } from "@zemagent/client/lib/machines";
 import { NavigationContext } from "expo-router/react-navigation";
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

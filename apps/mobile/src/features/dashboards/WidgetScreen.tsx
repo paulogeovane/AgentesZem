@@ -14,11 +14,11 @@ import {
   widgetCardStatus,
   widgetWaitFix,
   widgetWaiting,
-} from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { upcomingAt, whenAt } from "@agenteschat/client/lib/format";
-import { plainInline } from "@agenteschat/client/lib/markdown";
-import { WIDGET_SCHEDULES } from "@agenteschat/ui/widgets/spec";
+} from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { upcomingAt, whenAt } from "@zemagent/client/lib/format";
+import { plainInline } from "@zemagent/client/lib/markdown";
+import { WIDGET_SCHEDULES } from "@zemagent/ui/widgets/spec";
 import { LinearGradient } from "expo-linear-gradient";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

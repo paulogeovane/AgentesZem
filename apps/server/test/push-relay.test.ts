@@ -11,9 +11,9 @@ import {
   type PushMessage,
   type PushSender,
   type RelayCredentials,
-} from "@agenteschat/adapters";
-import { type Database, eq, schema } from "@agenteschat/db";
-import { createTestDatabase } from "@agenteschat/db/testing";
+} from "@zemagent/adapters";
+import { type Database, eq, schema } from "@zemagent/db";
+import { createTestDatabase } from "@zemagent/db/testing";
 import { pushRelayRoutes } from "../src/routes/push-relay";
 import { createTestServer, type TestServer } from "./harness";
 
@@ -94,7 +94,7 @@ describe("push relay routes", () => {
     expect((await post("/send", { messages: "x" }, auth)).status).toBe(400);
     expect((await post("/send", { messages: [{ ...msg(1), to: "nope" }] }, auth)).status).toBe(400);
     expect((await post("/send", { messages: [{ ...msg(1), platform: "ios" }] }, auth)).status).toBe(400);
-    const iphone = { ...msg(1), platform: "ios", to: "0f".repeat(32), apns: { topic: "chat.agentes.app" } };
+    const iphone = { ...msg(1), platform: "ios", to: "0f".repeat(32), apns: { topic: "br.com.datazam" } };
     expect((await post("/send", { messages: [iphone] }, auth)).status).toBe(200);
     expect((await post("/send", { messages: [{ ...iphone, apns: { topic: "nope" } }] }, auth)).status).toBe(400);
     const huge = { messages: [{ ...msg(1), body: "x".repeat(600 * 1024) }] };
@@ -186,7 +186,7 @@ describe("push relay routes", () => {
       ...msg(2),
       to: "a1b2c3d4".repeat(8),
       platform: "ios",
-      apns: { topic: "chat.agentes.app" },
+      apns: { topic: "br.com.datazam" },
     };
     const results = await sender.send([msg(1), iphone]);
     expect(results).toEqual([
@@ -205,7 +205,7 @@ describe("push relay routes", () => {
 
 describe("push relay routes, Live Activities (ADR 0210)", () => {
   const activityToken = (n: number) => String(n).padStart(160, "f");
-  const activity = (n: number, topic = "chat.agentes.app"): LiveActivityMessage => ({
+  const activity = (n: number, topic = "br.com.datazam"): LiveActivityMessage => ({
     to: activityToken(n),
     event: "update",
     contentState: { name: "AgentsActivity", props: '{"v":1,"tone":"working","headline":"Iris"}' },
@@ -230,7 +230,7 @@ describe("push relay routes, Live Activities (ADR 0210)", () => {
     };
     const apns = createApnsPushSender({
       key: { key: pem, keyId: "ABC123DEFG", teamId: "XYZ987WVUT" },
-      appIds: ["chat.agentes.app"],
+      appIds: ["br.com.datazam"],
       http2,
     });
     return { apns, calls };
@@ -272,7 +272,7 @@ describe("push relay routes, Live Activities (ADR 0210)", () => {
     expect(paths).toEqual(["/instances", "/live-activities"]);
     expect(calls).toHaveLength(1);
     expect(calls[0]?.path).toBe(`/3/device/${activityToken(1)}`);
-    expect(calls[0]?.headers["apns-topic"]).toBe("chat.agentes.app.push-type.liveactivity");
+    expect(calls[0]?.headers["apns-topic"]).toBe("br.com.datazam.push-type.liveactivity");
     expect(calls[0]?.headers["apns-push-type"]).toBe("liveactivity");
     expect(calls[0]?.body).toEqual({
       aps: {

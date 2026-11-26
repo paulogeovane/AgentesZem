@@ -1,7 +1,7 @@
-import { useApplyTeamTemplate, useTeamTemplates } from "@agenteschat/client";
-import { isRightHand, RIGHT_HAND_DEFAULT } from "@agenteschat/client/lib/right-hand";
-import { teamFailureText } from "@agenteschat/client/lib/team-plan";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+import { useApplyTeamTemplate, useTeamTemplates } from "@zemagent/client";
+import { isRightHand, RIGHT_HAND_DEFAULT } from "@zemagent/client/lib/right-hand";
+import { teamFailureText } from "@zemagent/client/lib/team-plan";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

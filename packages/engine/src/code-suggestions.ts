@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, type Database, eq, schema, sql } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, type Database, eq, schema, sql } from "@zemagent/db";
 import { getAgentCached } from "./agents";
 import { runAuthority } from "./authority";
 import { requireChannelAccess } from "./channels";

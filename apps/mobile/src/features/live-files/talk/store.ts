@@ -1,4 +1,4 @@
-import type { LiveRef, LiveSelection } from "@agenteschat/client";
+import type { LiveRef, LiveSelection } from "@zemagent/client";
 import { useSyncExternalStore } from "react";
 
 /*

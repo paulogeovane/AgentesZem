@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { openTarget } from "@agenteschat/client/lib/notifications";
+import { openTarget } from "@zemagent/client/lib/notifications";
 import { notificationHref } from "../../src/features/links/logic";
 import { notification } from "./fixtures";
 

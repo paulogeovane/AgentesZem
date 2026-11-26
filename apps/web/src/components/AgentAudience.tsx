@@ -1,5 +1,5 @@
-import type { Agent, AgentAudience, AudienceMode } from "@agenteschat/client";
-import { useAgents, useAiStatus, useRoles } from "@agenteschat/client";
+import type { Agent, AgentAudience, AudienceMode } from "@zemagent/client";
+import { useAgents, useAiStatus, useRoles } from "@zemagent/client";
 import {
   agentsReach,
   audienceChip,
@@ -9,12 +9,12 @@ import {
   type EditorsValue,
   offersConsultable,
   reachShortKey,
-} from "@agenteschat/client/lib/audience";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { aiStateOf, onlyOwnerReplies } from "@agenteschat/client/lib/no-ai";
-import { rolePicksInSight } from "@agenteschat/client/lib/personal-view";
-import { isEveryone, sortRoles } from "@agenteschat/client/lib/roles";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/audience";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { aiStateOf, onlyOwnerReplies } from "@zemagent/client/lib/no-ai";
+import { rolePicksInSight } from "@zemagent/client/lib/personal-view";
+import { isEveryone, sortRoles } from "@zemagent/client/lib/roles";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   Avatar,
   Checkbox,
@@ -34,7 +34,7 @@ import {
   Switch,
   Token,
   TokenList,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

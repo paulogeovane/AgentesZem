@@ -1,5 +1,5 @@
-import { checkServer, parseConnectLink, serverHost } from "@agenteschat/client/lib/server";
-import { skyHourOf, workspaceInk } from "@agenteschat/ui/sky/workspace";
+import { checkServer, parseConnectLink, serverHost } from "@zemagent/client/lib/server";
+import { skyHourOf, workspaceInk } from "@zemagent/ui/sky/workspace";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { type NativeStackNavigationOptions, Stack } from "expo-router";
 import { useEffect, useRef, useState } from "react";

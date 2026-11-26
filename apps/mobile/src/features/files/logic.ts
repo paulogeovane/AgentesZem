@@ -1,6 +1,6 @@
-import type { ArtifactDetail, ArtifactKind } from "@agenteschat/client";
-import { extensionOf, fileIcon, isMarkdownFile, previewKind, previewType } from "@agenteschat/client/lib/files";
-import { filePath } from "@agenteschat/client/lib/message-links";
+import type { ArtifactDetail, ArtifactKind } from "@zemagent/client";
+import { extensionOf, fileIcon, isMarkdownFile, previewKind, previewType } from "@zemagent/client/lib/files";
+import { filePath } from "@zemagent/client/lib/message-links";
 import { type LiveScreen, liveRoute, opensLive, type PhoneLiveKind } from "../live-files/routes";
 
 /**
@@ -97,7 +97,7 @@ const KIND_TYPE: Record<Exclude<ArtifactKind, "file">, FileTypeKey> = {
   canvas: "canvas",
 };
 
-export { extensionOf, isCodeName } from "@agenteschat/client/lib/files";
+export { extensionOf, isCodeName } from "@zemagent/client/lib/files";
 
 /** The tile's label: "MD", "PDF", "JPEG" (4 letters at most); "" → the caller shows an icon. */
 export const extLabel = (ext: string) => ext.slice(0, 4).toUpperCase();

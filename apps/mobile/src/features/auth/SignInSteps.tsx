@@ -1,6 +1,6 @@
-import { useAuthConfig } from "@agenteschat/client";
-import { type HumanAction, humanCheckHeaders, withHumanCheck } from "@agenteschat/client/lib/human-check";
-import { emailTypoFix, isEmail, nameIsPassword, passwordState, webmailOf } from "@agenteschat/client/lib/text";
+import { useAuthConfig } from "@zemagent/client";
+import { type HumanAction, humanCheckHeaders, withHumanCheck } from "@zemagent/client/lib/human-check";
+import { emailTypoFix, isEmail, nameIsPassword, passwordState, webmailOf } from "@zemagent/client/lib/text";
 import { useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

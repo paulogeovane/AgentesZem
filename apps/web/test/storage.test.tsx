@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { keys, type StoragePlatform } from "@agenteschat/client";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { keys, type StoragePlatform } from "@zemagent/client";
 import { createFakeApi, type FakeState, fakeMachinesOf, ORG_ID, seedState } from "./fake-api";
 import { createMockStorage } from "./fakes/storage";
 import { renderApp, screen, settle } from "./render";
@@ -126,7 +126,7 @@ describe("Configurações → Armazenamento", () => {
     const ours = within(section()).getByRole("radio", { name: /Armazenamento do agentes/ });
     expect(ours.getAttribute("aria-checked")).toBe("true");
     expect(text(ours.closest("label"))).toBe(
-      "Armazenamento do agentes.chatSeus arquivos ficam no nosso armazenamento, separados por workspace.Nenhum arquivo",
+      "Armazenamento do ZemAgentSeus arquivos ficam no nosso armazenamento, separados por workspace.Nenhum arquivo",
     );
     expect(section().textContent).not.toContain("Este servidor");
   });
@@ -502,11 +502,11 @@ describe("Configurações → Armazenamento", () => {
 
     await back(true);
     expect(section().textContent).toContain(
-      "Copia para o seu bucket os arquivos que o armazenamento do agentes.chat ainda guarda.",
+      "Copia para o seu bucket os arquivos que o armazenamento do ZemAgent ainda guarda.",
     );
-    await click(within(section()).getByRole("button", { name: "Voltar para o armazenamento do agentes.chat" }));
-    const cloud = screen().getByRole("dialog", { name: "Voltar para o armazenamento do agentes.chat?" });
-    expect(cloud.textContent).toContain("Novos arquivos voltam para o armazenamento do agentes.chat.");
+    await click(within(section()).getByRole("button", { name: "Voltar para o armazenamento do ZemAgent" }));
+    const cloud = screen().getByRole("dialog", { name: "Voltar para o armazenamento do ZemAgent?" });
+    expect(cloud.textContent).toContain("Novos arquivos voltam para o armazenamento do ZemAgent.");
   });
 });
 

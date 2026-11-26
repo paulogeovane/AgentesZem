@@ -1,11 +1,13 @@
-import type { WikiAuthor, WikiPage as WikiPageData, WikiPageSummary, WikiVersion } from "@agenteschat/client";
-import { ApiError, keys, useRoles, useWikiAction, useWikiHistory, useWikiPage } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { fileIcon } from "@agenteschat/client/lib/files";
-import { relativeTime, whenAt } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
-import { type AudienceChoice, EVERYONE } from "@agenteschat/client/lib/who-sees";
-import { isImportedPage, leafTitle, wikiImportOf } from "@agenteschat/client/lib/wiki";
+import { useQueryClient } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { WikiAuthor, WikiPage as WikiPageData, WikiPageSummary, WikiVersion } from "@zemagent/client";
+import { ApiError, keys, useRoles, useWikiAction, useWikiHistory, useWikiPage } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { fileIcon } from "@zemagent/client/lib/files";
+import { relativeTime, whenAt } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
+import { type AudienceChoice, EVERYONE } from "@zemagent/client/lib/who-sees";
+import { isImportedPage, leafTitle, wikiImportOf } from "@zemagent/client/lib/wiki";
 import {
   Avatar,
   Button,
@@ -22,9 +24,7 @@ import {
   Menu,
   modKey,
   Popover,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

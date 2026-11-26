@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { APP_PAGES, appPagePath } from "@agenteschat/client/lib/app-pages";
+import { APP_PAGES, appPagePath } from "@zemagent/client/lib/app-pages";
 import { APP_LINK_PATHS, APP_LINK_WEB_QUERIES } from "../../../server/src/app-links";
 import { APP_LINK_PATTERNS } from "../../app.config";
 import {
@@ -12,7 +12,7 @@ import {
 } from "../../src/features/links/app-links";
 import { rememberLink, takeLink } from "../../src/features/links/pending";
 
-const W = "https://app.agentes.chat";
+const W = "https://app.zemagent.invalid";
 const O = "org-1";
 /** The `/link` an address opens, as its parameters. */
 const linkOf = (url: string) => {
@@ -145,7 +145,7 @@ describe("web addresses → the app's screens", () => {
     expect(appLinkFromUrl(`${W}/org/${O}/calendar`)).toEqual({ web: `/org/${O}/calendar` });
     expect(appLinkFromUrl(`${W}/org/${O}/c/..%2F..`)).toEqual({ web: `/org/${O}/c/..%2F..` });
     expect(appLinkFromUrl(`${W}/help/start`)).toEqual({ web: "/help/start" });
-    expect(appLinkFromUrl("agenteschat://chat/c1")).toBeNull();
+    expect(appLinkFromUrl("zemagent://chat/c1")).toBeNull();
     expect(appLinkFromUrl("/chat/c1")).toBeNull();
   });
 

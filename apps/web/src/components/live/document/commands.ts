@@ -1,4 +1,4 @@
-import { RICH_MAX_LEVEL, type RichAlign, type RichList } from "@agenteschat/live/rich";
+import { RICH_MAX_LEVEL, type RichAlign, type RichList } from "@zemagent/live/rich";
 import { lift, toggleMark, wrapIn } from "prosemirror-commands";
 import type { Attrs, MarkType, NodeType, Node as PMNode, ResolvedPos } from "prosemirror-model";
 import { type Command, type EditorState, NodeSelection, Selection, TextSelection } from "prosemirror-state";

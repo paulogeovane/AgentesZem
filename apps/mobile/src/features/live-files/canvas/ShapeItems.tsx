@@ -1,7 +1,7 @@
-import { useArtifact } from "@agenteschat/client";
-import { type ShapeView, strokePath } from "@agenteschat/live/canvas";
-import type { RichDoc } from "@agenteschat/live/rich";
-import type { TextLook } from "@agenteschat/live/slides";
+import { useArtifact } from "@zemagent/client";
+import { type ShapeView, strokePath } from "@zemagent/live/canvas";
+import type { RichDoc } from "@zemagent/live/rich";
+import type { TextLook } from "@zemagent/live/slides";
 import { Image, type ImageSource } from "expo-image";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";

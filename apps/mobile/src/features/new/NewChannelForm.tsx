@@ -1,6 +1,6 @@
-import { keys, useApi } from "@agenteschat/client";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
 import { useQueryClient } from "@tanstack/react-query";
+import { keys, useApi } from "@zemagent/client";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput, View } from "react-native";

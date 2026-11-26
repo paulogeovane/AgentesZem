@@ -1,18 +1,18 @@
-import { and, type Database, eq, inArray, schema } from "@agenteschat/db";
-import { serverText } from "@agenteschat/i18n";
-import { LIVE_LIMITS, type LiveOrigin } from "@agenteschat/live";
-import type { PeerState, SheetSel } from "@agenteschat/live/awareness";
-import * as cv from "@agenteschat/live/canvas";
-import { type RichDoc, richToMarkdown } from "@agenteschat/live/rich";
-import * as sl from "@agenteschat/live/slides";
-import * as ss from "@agenteschat/live/spreadsheet";
+import { and, type Database, eq, inArray, schema } from "@zemagent/db";
+import { serverText } from "@zemagent/i18n";
+import { LIVE_LIMITS, type LiveOrigin } from "@zemagent/live";
+import type { PeerState, SheetSel } from "@zemagent/live/awareness";
+import * as cv from "@zemagent/live/canvas";
+import { type RichDoc, richToMarkdown } from "@zemagent/live/rich";
+import * as sl from "@zemagent/live/slides";
+import * as ss from "@zemagent/live/spreadsheet";
 import {
   IMAGE_ASPECTS,
   type ImageAspect,
   MAX_IMAGE_PROMPT_CHARS,
   MAX_IMAGE_REFERENCES,
   type ToolImage,
-} from "@agenteschat/providers";
+} from "@zemagent/providers";
 import * as Y from "yjs";
 import { fileLanded, SHARED_DRIVE_INPUT } from "../artifact-tools";
 import {

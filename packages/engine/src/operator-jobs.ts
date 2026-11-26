@@ -1,4 +1,4 @@
-import { and, asc, count, type Database, desc, eq, gte, lt, or, type SQL, schema, sql } from "@agenteschat/db";
+import { and, asc, count, type Database, desc, eq, gte, lt, or, type SQL, schema, sql } from "@zemagent/db";
 import { confidentialThreadSql } from "./confidential";
 import { decodeCursor, encodeCursor } from "./cursor";
 import { ValidationError } from "./errors";

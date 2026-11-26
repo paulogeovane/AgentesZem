@@ -21,9 +21,9 @@ import {
   VAULT_PROTOCOL,
   vaultAad,
   workspacePath,
-} from "@agenteschat/adapters";
-import { and, eq, isNull, schema } from "@agenteschat/db";
-import type { ToolImage } from "@agenteschat/providers";
+} from "@zemagent/adapters";
+import { and, eq, isNull, schema } from "@zemagent/db";
+import type { ToolImage } from "@zemagent/providers";
 import { getAgentCached } from "./agents";
 import { FOLDER_INPUT, fileLanded, SHARED_DRIVE_INPUT } from "./artifact-tools";
 import {

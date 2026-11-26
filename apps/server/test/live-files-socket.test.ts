@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { createMemoryRateLimiter, listenResumedTopic } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+import { createMemoryRateLimiter, listenResumedTopic } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import { createLogger } from "../src/logger";
 import { createLiveSockets, type LiveSocketLimits } from "../src/realtime/live";
 import { createRealtime, type SocketData } from "../src/realtime/ws";

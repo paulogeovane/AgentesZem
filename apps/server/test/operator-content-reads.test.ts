@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
-import { type Database, eq, schema, sql } from "@agenteschat/db";
-import { addRunStep, markThreadConfidential } from "@agenteschat/engine";
+import { type Database, eq, schema, sql } from "@zemagent/db";
+import { addRunStep, markThreadConfidential } from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { createOperatorApp } from "../src/operator/app";
 import { browser, createTestServer, seedOrg, signUp, type TestServer } from "./harness";

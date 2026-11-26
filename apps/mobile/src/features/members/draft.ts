@@ -1,6 +1,6 @@
-import type { InviteLinkTtl } from "@agenteschat/client";
-import { INVITE_LINK_TTL, type InviteStart } from "@agenteschat/client/lib/invite-start";
-import { INVITE_NOTE_MAX } from "@agenteschat/client/lib/join-requests";
+import type { InviteLinkTtl } from "@zemagent/client";
+import { INVITE_LINK_TTL, type InviteStart } from "@zemagent/client/lib/invite-start";
+import { INVITE_NOTE_MAX } from "@zemagent/client/lib/join-requests";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import type { InviteAddress } from "./logic";
 

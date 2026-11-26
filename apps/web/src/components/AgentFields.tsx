@@ -1,9 +1,9 @@
-import type { Credential, Member, OrgRole } from "@agenteschat/client";
-import { useRoles } from "@agenteschat/client";
-import { ownerRoles, roleOfOwnerValue, roleOwnerValue } from "@agenteschat/client/lib/agent-owner";
-import { apiPickOptions, type BrainPickOption, brainPickText } from "@agenteschat/client/lib/brain-picker";
-import { keyLine, keySource, type ModelChoice } from "@agenteschat/client/lib/providers";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+import type { Credential, Member, OrgRole } from "@zemagent/client";
+import { useRoles } from "@zemagent/client";
+import { ownerRoles, roleOfOwnerValue, roleOwnerValue } from "@zemagent/client/lib/agent-owner";
+import { apiPickOptions, type BrainPickOption, brainPickText } from "@zemagent/client/lib/brain-picker";
+import { keyLine, keySource, type ModelChoice } from "@zemagent/client/lib/providers";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   AffixInput,
   AGENT_ACCESSORIES,
@@ -28,7 +28,7 @@ import {
   SearchSelect,
   Select,
   type SelectOption,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import {
   type CSSProperties,

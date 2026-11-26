@@ -1,6 +1,6 @@
-import { keys, useAddChannelMember, useRoster } from "@agenteschat/client";
-import { everyoneSuggestion } from "@agenteschat/client/lib/everyone";
 import { useQueryClient } from "@tanstack/react-query";
+import { keys, useAddChannelMember, useRoster } from "@zemagent/client";
+import { everyoneSuggestion } from "@zemagent/client/lib/everyone";
 import { Fragment, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Text as RNText, StyleSheet, View } from "react-native";

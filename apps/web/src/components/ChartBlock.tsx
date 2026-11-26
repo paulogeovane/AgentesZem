@@ -1,4 +1,4 @@
-import { type ChartSpec, chartShares, chartTable, formatChartValue, parseChart } from "@agenteschat/client/lib/chart";
+import { type ChartSpec, chartShares, chartTable, formatChartValue, parseChart } from "@zemagent/client/lib/chart";
 import {
   type AgentColor,
   Button,
@@ -8,7 +8,7 @@ import {
   paintCells,
   paintLineArea,
   useElementWidth,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import {
   barCells,
   CHART_CELL,
@@ -18,8 +18,8 @@ import {
   linePoints,
   ringCells,
   smoothPath,
-} from "@agenteschat/ui/sky/chart";
-import { chartBlockToWidgetSpec } from "@agenteschat/ui/widgets/spec";
+} from "@zemagent/ui/sky/chart";
+import { chartBlockToWidgetSpec } from "@zemagent/ui/widgets/spec";
 import {
   createContext,
   type ReactNode,

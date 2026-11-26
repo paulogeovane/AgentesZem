@@ -1,5 +1,5 @@
-import type { BlobStore, BlobStoreResolver, PubSub, SpeechEngine } from "@agenteschat/adapters";
-import { firstWords, typingTopic } from "@agenteschat/adapters";
+import type { BlobStore, BlobStoreResolver, PubSub, SpeechEngine } from "@zemagent/adapters";
+import { firstWords, typingTopic } from "@zemagent/adapters";
 import {
   and,
   asc,
@@ -17,7 +17,7 @@ import {
   or,
   schema,
   sql,
-} from "@agenteschat/db";
+} from "@zemagent/db";
 import { requireChannelAccess } from "./channels";
 import { markChannelRead } from "./dms";
 import { ForbiddenError, NotFoundError, ValidationError } from "./errors";
@@ -64,7 +64,7 @@ const VOICE_TYPES = [
   "audio/wav",
 ];
 
-/** Limits on agentes.chat's own servers (ADR 0100); null everywhere else. Zero turns a limit off. */
+/** Limits on ZemAgent's own servers (ADR 0100); null everywhere else. Zero turns a limit off. */
 export interface VoiceLimits {
   personMinutesPerDay: number;
   orgMinutesPerMember: number;

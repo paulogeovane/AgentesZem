@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import {
   type LiveKind,
   LiveRoom,
@@ -5,9 +6,8 @@ import {
   loadLiveState,
   type SocketLike,
   useLiveRoom,
-} from "@agenteschat/client";
-import type { PeerUser } from "@agenteschat/live/awareness";
-import { useQuery } from "@tanstack/react-query";
+} from "@zemagent/client";
+import type { PeerUser } from "@zemagent/live/awareness";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { useApi } from "@/api/context";
 import { useOrg } from "@/components/org-context";

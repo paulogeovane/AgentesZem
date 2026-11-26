@@ -1,5 +1,6 @@
-import type { Issue, IssueColumn, IssuePatch, IssueStatus } from "@agenteschat/client";
-import { keys, useIssueAction, useIssueColumnAction } from "@agenteschat/client";
+import { type Query, useQueryClient } from "@tanstack/react-query";
+import type { Issue, IssueColumn, IssuePatch, IssueStatus } from "@zemagent/client";
+import { keys, useIssueAction, useIssueColumnAction } from "@zemagent/client";
 import {
   Button,
   cx,
@@ -17,8 +18,7 @@ import {
   MenuSeparator,
   OptionList,
   useDragScroll,
-} from "@agenteschat/ui";
-import { type Query, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { type CSSProperties, type ReactNode, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { LOCALE_CODES } from "@agenteschat/i18n/locale";
-import { deepMerge } from "@agenteschat/i18n/tree";
+import { LOCALE_CODES } from "@zemagent/i18n/locale";
+import { deepMerge } from "@zemagent/i18n/tree";
 import { type EmailTemplate, emailLocale, renderEmail } from "../src";
 import { WORDS, wordsFor } from "../src/email/words";
 import { en } from "../src/email/words/en";

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { and, eq, migrationsFolder, schema, sql } from "@agenteschat/db";
+import { and, eq, migrationsFolder, schema, sql } from "@zemagent/db";
 import {
   consolidateItem,
   decideProposal,

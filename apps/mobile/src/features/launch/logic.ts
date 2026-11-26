@@ -1,5 +1,5 @@
-import { ditherCells, idlePose, inBody, mixHex, type Pose, toneAt } from "@agenteschat/ui/agent/engine";
-import { bayerAt } from "@agenteschat/ui/sky/math";
+import { ditherCells, idlePose, inBody, mixHex, type Pose, toneAt } from "@zemagent/ui/agent/engine";
+import { bayerAt } from "@zemagent/ui/sky/math";
 
 /**
  * The launch splash: pure pieces the screen and the tests share. No React

@@ -1,6 +1,6 @@
-import { useImportVaultKeys, useVault, type VaultAccess, type VaultScope } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { plainInline } from "@agenteschat/client/lib/markdown";
+import { useImportVaultKeys, useVault, type VaultAccess, type VaultScope } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { plainInline } from "@zemagent/client/lib/markdown";
 import {
   ENV_MAX_BYTES,
   ENV_MAX_KEYS,
@@ -9,7 +9,7 @@ import {
   envReview,
   parseEnvFile,
   savedKeyNames,
-} from "@agenteschat/client/lib/vault";
+} from "@zemagent/client/lib/vault";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
 import { Redirect } from "expo-router";

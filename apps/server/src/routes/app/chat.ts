@@ -1,3 +1,4 @@
+import { createRoute, z } from "@hono/zod-openapi";
 import {
   activeRunsIn,
   addChannelMember,
@@ -23,8 +24,7 @@ import {
   requireChannelAccess,
   STICKER_MOODS,
   ValidationError,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { apiError, errorResponse } from "../../http/errors";
 import {
   type AppDeps,

@@ -1,12 +1,12 @@
 import { afterEach, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { resetHeldPlaces } from "@agenteschat/client";
-import { SHARED_SEAT } from "@agenteschat/client/lib/seat";
-import { ConversationSeat } from "@agenteschat/client/lib/seat-context";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { resetHeldPlaces } from "@zemagent/client";
+import { SHARED_SEAT } from "@zemagent/client/lib/seat";
+import { ConversationSeat } from "@zemagent/client/lib/seat-context";
 import { BrowserCard } from "@/components/browser/BrowserCard";
 import { ADA_ID, createFakeApi, ENG_ID, fakeBrowserOf, LODI_ID, ORG_ID, seedState, withRightHand } from "./fake-api";
 import { renderApp, renderPage, settle } from "./render";

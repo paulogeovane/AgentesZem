@@ -1,3 +1,4 @@
+import { useNavigate } from "@tanstack/react-router";
 import {
   useAuthConfig,
   useChannels,
@@ -6,19 +7,18 @@ import {
   useProjectTeams,
   useSidebarItems,
   useWikiTree,
-} from "@agenteschat/client";
-import { AGENT_SECTIONS, AGENT_TABS, PERSONAL_AGENT_TABS } from "@agenteschat/client/lib/agent-edit";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { canTalk, listsAgent, managesAgent, opensDm } from "@agenteschat/client/lib/audience";
-import { joinable } from "@agenteschat/client/lib/channel-access";
-import { setDraftFor } from "@agenteschat/client/lib/drafts";
-import { can, makesAgents } from "@agenteschat/client/lib/permissions";
-import { settingsSectionNameKey } from "@agenteschat/client/lib/personal-view";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { offersCode } from "@agenteschat/client/lib/sidebar-items";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Avatar, ColorDot, CommandPalette, Icon, type PaletteItem } from "@agenteschat/ui";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client";
+import { AGENT_SECTIONS, AGENT_TABS, PERSONAL_AGENT_TABS } from "@zemagent/client/lib/agent-edit";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { canTalk, listsAgent, managesAgent, opensDm } from "@zemagent/client/lib/audience";
+import { joinable } from "@zemagent/client/lib/channel-access";
+import { setDraftFor } from "@zemagent/client/lib/drafts";
+import { can, makesAgents } from "@zemagent/client/lib/permissions";
+import { settingsSectionNameKey } from "@zemagent/client/lib/personal-view";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { offersCode } from "@zemagent/client/lib/sidebar-items";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
+import { Avatar, ColorDot, CommandPalette, Icon, type PaletteItem } from "@zemagent/ui";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

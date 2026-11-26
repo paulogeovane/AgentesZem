@@ -1,5 +1,5 @@
-import type { ChartSpec } from "@agenteschat/client/lib/chart";
-import type { RichDoc } from "@agenteschat/live/rich";
+import type { ChartSpec } from "@zemagent/client/lib/chart";
+import type { RichDoc } from "@zemagent/live/rich";
 import {
   type ElementView,
   type SlideBackground,
@@ -8,8 +8,8 @@ import {
   type ThemeId,
   textLook,
   themeOf,
-} from "@agenteschat/live/slides";
-import type { HexColor } from "@agenteschat/ui/agent/engine";
+} from "@zemagent/live/slides";
+import type { HexColor } from "@zemagent/ui/agent/engine";
 import { Image, type ImageSource } from "expo-image";
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";

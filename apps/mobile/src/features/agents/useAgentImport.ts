@@ -1,4 +1,5 @@
-import { type ImportItemResult, keys, type MigrationBundle, useAgents, useApi } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { type ImportItemResult, keys, type MigrationBundle, useAgents, useApi } from "@zemagent/client";
 import {
   agentsSince,
   applyInChunks,
@@ -13,10 +14,9 @@ import {
   itemId,
   NOT_GITHUB,
   picksOf,
-} from "@agenteschat/client/lib/import/flow";
-import { type ImportFile, parseImport } from "@agenteschat/client/lib/import/index";
-import { PASTED } from "@agenteschat/client/lib/import/shared";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/import/flow";
+import { type ImportFile, parseImport } from "@zemagent/client/lib/import/index";
+import { PASTED } from "@zemagent/client/lib/import/shared";
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { useMeId } from "../shared/hooks";
 import { planIn } from "./import";

@@ -1,7 +1,7 @@
-import type { AgentBrain, AgentBrainInput, BrainSpeed } from "@agenteschat/client";
-import { useAgentBrain, useAiAccounts, useModels } from "@agenteschat/client";
-import { signInPlan } from "@agenteschat/client/lib/ai-accounts";
-import { EVERYONE_AUDIENCE } from "@agenteschat/client/lib/audience";
+import type { AgentBrain, AgentBrainInput, BrainSpeed } from "@zemagent/client";
+import { useAgentBrain, useAiAccounts, useModels } from "@zemagent/client";
+import { signInPlan } from "@zemagent/client/lib/ai-accounts";
+import { EVERYONE_AUDIENCE } from "@zemagent/client/lib/audience";
 import {
   type Advanced,
   advancedSummary,
@@ -9,17 +9,17 @@ import {
   isAdvancedDefault,
   SPEEDS,
   viewSpeedFits,
-} from "@agenteschat/client/lib/brain-advanced";
+} from "@zemagent/client/lib/brain-advanced";
 import {
   autoContextLine,
   type ContextLimit,
   contextChoices,
   contextSize,
   isContextLimit,
-} from "@agenteschat/client/lib/context-limits";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { planOf } from "@agenteschat/client/lib/plans";
-import { isAuto } from "@agenteschat/client/lib/providers";
+} from "@zemagent/client/lib/context-limits";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { planOf } from "@zemagent/client/lib/plans";
+import { isAuto } from "@zemagent/client/lib/providers";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

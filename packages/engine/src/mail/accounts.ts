@@ -7,7 +7,7 @@ import {
   type MailPreset,
   type MailProvider,
   type MailTestError,
-} from "@agenteschat/adapters";
+} from "@zemagent/adapters";
 import {
   and,
   asc,
@@ -22,7 +22,7 @@ import {
   or,
   schema,
   sql,
-} from "@agenteschat/db";
+} from "@zemagent/db";
 import { recordAudit } from "../audit";
 import { caches } from "../cache";
 import { countComposioConnection } from "../connector-usage";

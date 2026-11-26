@@ -1,6 +1,6 @@
-import { useArtifact, usePoll, useVote } from "@agenteschat/client";
-import { pollAnswered, pollIsOpen, pollTally, pollToggle } from "@agenteschat/client/lib/blocks";
-import { joinNames } from "@agenteschat/client/lib/format";
+import { useArtifact, usePoll, useVote } from "@zemagent/client";
+import { pollAnswered, pollIsOpen, pollTally, pollToggle } from "@zemagent/client/lib/blocks";
+import { joinNames } from "@zemagent/client/lib/format";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, StyleSheet, View } from "react-native";

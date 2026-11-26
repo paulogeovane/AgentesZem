@@ -1,4 +1,4 @@
-import { type AgentColorName, gradientOf, mixHex } from "@agenteschat/ui/agent/engine";
+import { type AgentColorName, gradientOf, mixHex } from "@zemagent/ui/agent/engine";
 import { memo, useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useFrameTime, useLivePaused } from "@/agent/live";

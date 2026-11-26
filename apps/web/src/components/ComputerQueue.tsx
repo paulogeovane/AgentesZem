@@ -1,5 +1,6 @@
-import type { Message, ComputerQueue as Queue, QueueWhere } from "@agenteschat/client";
-import { useAiAccounts, useChannels, useDms, useMachineQueue, useMachines } from "@agenteschat/client";
+import { useNavigate } from "@tanstack/react-router";
+import type { Message, ComputerQueue as Queue, QueueWhere } from "@zemagent/client";
+import { useAiAccounts, useChannels, useDms, useMachineQueue, useMachines } from "@zemagent/client";
 import {
   type ConversationWait,
   conversationWaits,
@@ -21,10 +22,10 @@ import {
   queueView,
   queueWhereText,
   waitingFor,
-} from "@agenteschat/client/lib/computer-queue";
-import { spillDeviceText } from "@agenteschat/client/lib/devices";
-import { devicePlanName } from "@agenteschat/client/lib/no-ai";
-import { badgeCount } from "@agenteschat/client/lib/unread";
+} from "@zemagent/client/lib/computer-queue";
+import { spillDeviceText } from "@zemagent/client/lib/devices";
+import { devicePlanName } from "@zemagent/client/lib/no-ai";
+import { badgeCount } from "@zemagent/client/lib/unread";
 import {
   Button,
   Chip,
@@ -36,8 +37,7 @@ import {
   Message as MessageRow,
   Switch,
   useNow,
-} from "@agenteschat/ui";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type CSSProperties, type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

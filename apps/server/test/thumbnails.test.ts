@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { deflateSync } from "node:zlib";
-import { eq, schema } from "@agenteschat/db";
+import { eq, schema } from "@zemagent/db";
 import { type Browser, browser, createTestServer, ORIGIN, seedOrg, signUp, type TestServer } from "./harness";
 
 let t: TestServer;

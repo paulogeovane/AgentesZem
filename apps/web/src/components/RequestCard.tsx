@@ -1,5 +1,5 @@
-import type { Agent } from "@agenteschat/client";
-import { askKindWords } from "@agenteschat/client/lib/approval-words";
+import type { Agent } from "@zemagent/client";
+import { askKindWords } from "@zemagent/client/lib/approval-words";
 import {
   BoundedMap,
   cx,
@@ -12,7 +12,7 @@ import {
   Locked,
   prefersReducedMotion,
   Spinner,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import {
   createContext,
   type FormEvent,

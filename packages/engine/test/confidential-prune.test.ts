@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { channelTopic } from "@agenteschat/adapters";
-import { eq, schema, sql } from "@agenteschat/db";
+import { channelTopic } from "@zemagent/adapters";
+import { eq, schema, sql } from "@zemagent/db";
 import {
   CONFIDENTIAL_KEEP_DAYS,
   CONFIDENTIAL_REMOVED_CODE,

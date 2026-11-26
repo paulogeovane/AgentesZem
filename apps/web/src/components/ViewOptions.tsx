@@ -1,4 +1,4 @@
-import { Button, Icon, type IconName, Popover } from "@agenteschat/ui";
+import { Button, Icon, type IconName, Popover } from "@zemagent/ui";
 import { type ReactNode, useState } from "react";
 import "./view-options.css";
 

@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import {
   type Channel,
   channelsQuery,
@@ -22,14 +23,13 @@ import {
   useThreadInfo,
   useThreadMessages,
   useThreadMission,
-} from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { CHAT_RHYTHM } from "@agenteschat/client/lib/chat-look";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isRightHand, rightHandSeenKey } from "@agenteschat/client/lib/right-hand";
-import { seenMessageId } from "@agenteschat/client/lib/seen";
-import { makingImage } from "@agenteschat/client/lib/work";
-import { useQuery } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { CHAT_RHYTHM } from "@zemagent/client/lib/chat-look";
+import { can } from "@zemagent/client/lib/permissions";
+import { isRightHand, rightHandSeenKey } from "@zemagent/client/lib/right-hand";
+import { seenMessageId } from "@zemagent/client/lib/seen";
+import { makingImage } from "@zemagent/client/lib/work";
 import { useIsFocused, useIsPreview } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { frameClock } from "@/agent/clock";

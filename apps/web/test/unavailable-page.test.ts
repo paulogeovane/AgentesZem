@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { LOCALE_CODES } from "@agenteschat/i18n/locale";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { LOCALE_CODES } from "@zemagent/i18n/locale";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
@@ -27,7 +27,7 @@ const flush = async () => {
 
 /** The page opened at `env.url`, its scripts run against fakes: fetch, timers, frames, storage, location. */
 function open(env: Env = {}) {
-  const url = new URL(env.url ?? "/org/acme/c/general?tab=files#m-1", "https://app.agentes.chat");
+  const url = new URL(env.url ?? "/org/acme/c/general?tab=files#m-1", "https://app.zemagent.invalid");
   const doc = new DOMParser().parseFromString(PAGE, "text/html");
   let visibility = "visible";
   Object.defineProperty(doc, "cookie", { get: () => env.cookie ?? "" });
@@ -141,13 +141,13 @@ function open(env: Env = {}) {
 }
 
 const EN = {
-  title: "agentes.chat will be right back",
+  title: "ZemAgent will be right back",
   text: "The server isn't answering right now. This page opens by itself as soon as it's back.",
   paid: "If you just paid, there's no need to pay again.",
   retry: "Try now",
 };
 const PT = {
-  title: "O agentes.chat já volta",
+  title: "O ZemAgent já volta",
   text: "O servidor não está respondendo agora. Esta página abre sozinha assim que ele voltar.",
   paid: "Se você acabou de pagar, não precisa pagar de novo.",
   retry: "Tentar agora",
@@ -172,11 +172,11 @@ describe("the page Caddy serves while the app is down", () => {
     // Each of the twelve: picked in the app, from the cookie, from the browser.
     const ja = open({ locale: "ja", languages: ["pt-BR"] });
     expect(ja.html.lang).toBe("ja");
-    expect(ja.doc.title).toBe("agentes.chat はまもなく戻ります");
+    expect(ja.doc.title).toBe("ZemAgent はまもなく戻ります");
     expect(ja.text("retry")).toBe("今すぐ試す");
     const fr = open({ cookie: "theme=x; agentes_locale=fr", languages: ["pt-BR"] });
     expect(fr.html.lang).toBe("fr");
-    expect(fr.text("title")).toBe("agentes.chat revient tout de suite");
+    expect(fr.text("title")).toBe("ZemAgent revient tout de suite");
     expect(open({ languages: ["sv-SE", "fr-FR", "en"] }).html.lang).toBe("fr");
     expect(open({ languages: ["zh-TW"] }).html.lang).toBe("zh-Hans");
     expect(open({ languages: ["in-ID"] }).html.lang).toBe("id");

@@ -1,8 +1,8 @@
-import { type ComposioClient, composioFile, FileTooLargeError } from "@agenteschat/adapters";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import type { FetchLike, Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import type { jsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/types.js";
+import { type ComposioClient, composioFile, FileTooLargeError } from "@zemagent/adapters";
 import { ARTIFACT_LIMITS, type ArtifactDeps, createFileArtifact, fileReach } from "../artifacts";
 import { recordAudit } from "../audit";
 import { runAuthorityById } from "../authority";
@@ -97,7 +97,7 @@ const NO_OUTPUT_VALIDATION: jsonSchemaValidator = {
 
 /** Wraps an official MCP SDK client over any transport. */
 export async function mcpSessionOver(transport: Transport): Promise<McpSession> {
-  const client = new Client({ name: "agentes.chat", version: "1" }, { jsonSchemaValidator: NO_OUTPUT_VALIDATION });
+  const client = new Client({ name: "ZemAgent", version: "1" }, { jsonSchemaValidator: NO_OUTPUT_VALIDATION });
   await client.connect(transport);
   return {
     async listTools() {
@@ -293,7 +293,7 @@ const LIST_TTL_MS = 60_000;
 const STALE_MAX_MS = 10 * LIST_TTL_MS;
 
 /** Where a tool call's signed caller statement goes in the request's `params._meta` (ADR 0181). */
-export const CALLER_META_KEY = "chat.agentes/caller";
+export const CALLER_META_KEY = "br.com.datazam/caller";
 const CALLER_STATEMENT_SECONDS = 60;
 
 /** Read before Composio's own words in its executor's description: what asks a person and what doesn't. */

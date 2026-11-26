@@ -1,3 +1,4 @@
+import { Link, useNavigate } from "@tanstack/react-router";
 import {
   runningAgents,
   useAgentStatuses,
@@ -6,8 +7,8 @@ import {
   useNotificationCount,
   useTaskManager,
   useWaitingOnMe,
-} from "@agenteschat/client";
-import { returnWhen, WORK_TICK_MS } from "@agenteschat/client/lib/agent-work";
+} from "@zemagent/client";
+import { returnWhen, WORK_TICK_MS } from "@zemagent/client/lib/agent-work";
 import {
   type AgoraItem,
   type AgoraSection,
@@ -19,10 +20,10 @@ import {
   helpsWhom,
   SHORT_NAME,
   waitsOnSomeone,
-} from "@agenteschat/client/lib/agora";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { formatLineTime } from "@agenteschat/client/lib/format";
-import { linePlace, taskWaitWords, todayStart } from "@agenteschat/client/lib/task-manager";
+} from "@zemagent/client/lib/agora";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatLineTime } from "@zemagent/client/lib/format";
+import { linePlace, taskWaitWords, todayStart } from "@zemagent/client/lib/task-manager";
 import {
   Button,
   cx,
@@ -34,8 +35,7 @@ import {
   PixelSpinner,
   Popover,
   Spinner,
-} from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar, withAgentFace } from "@/components/AgentAvatar";

@@ -8,9 +8,9 @@ import {
   type RunnerInfo,
   STREAM_CLOSE,
   TERMINAL_CWD_PROTOCOL,
-} from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
-import { BROWSER_SCOPE, DESKTOP_SCOPE, grantScopes } from "@agenteschat/engine";
+} from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
+import { BROWSER_SCOPE, DESKTOP_SCOPE, grantScopes } from "@zemagent/engine";
 import { connectUrl } from "../runner/config";
 import { RunnerConnection } from "../runner/connection";
 import type { DesktopSessions } from "../runner/desktop-session";

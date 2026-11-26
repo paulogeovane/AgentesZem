@@ -1,8 +1,9 @@
-import type { Proposal } from "@agenteschat/client";
-import { ApiError, useDecideProposal, useDecideProposals, useProposals } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { relativeTime, whenAt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+import { Link } from "@tanstack/react-router";
+import type { Proposal } from "@zemagent/client";
+import { ApiError, useDecideProposal, useDecideProposals, useProposals } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { relativeTime, whenAt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   isOpen,
   proposalTarget,
@@ -11,8 +12,8 @@ import {
   proposerOf,
   sortProposals,
   staleCount,
-} from "@agenteschat/client/lib/proposals";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/proposals";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   Alert,
   Button,
@@ -26,8 +27,7 @@ import {
   Locked,
   PageHeader,
   Textarea,
-} from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

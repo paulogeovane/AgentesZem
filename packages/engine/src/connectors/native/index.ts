@@ -1,5 +1,5 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import { and, type Database, eq, gte, isNull, schema, sql } from "@agenteschat/db";
+import { and, type Database, eq, gte, isNull, schema, sql } from "@zemagent/db";
 import { type ArtifactDeps, fileBytesOf } from "../../artifacts";
 import { UUID } from "../../authority";
 import { NotFoundError } from "../../errors";

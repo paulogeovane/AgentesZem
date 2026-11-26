@@ -1,8 +1,8 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, asc, type Database, desc, type Executor, eq, gte, inArray, isNull, schema, sql } from "@agenteschat/db";
-import { serverText } from "@agenteschat/i18n";
-import type { AppLocale } from "@agenteschat/i18n/locale";
-import { plainLines } from "@agenteschat/ui/markdown";
+import type { PubSub } from "@zemagent/adapters";
+import { and, asc, type Database, desc, type Executor, eq, gte, inArray, isNull, schema, sql } from "@zemagent/db";
+import { serverText } from "@zemagent/i18n";
+import type { AppLocale } from "@zemagent/i18n/locale";
+import { plainLines } from "@zemagent/ui/markdown";
 import { runAuthority } from "./authority";
 import { confidentialThreadSql, threadIsConfidential } from "./confidential";
 import { answersHandOffs, consultationOrigin } from "./consultations";

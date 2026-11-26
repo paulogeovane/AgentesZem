@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { schema } from "@agenteschat/db";
-import { type ModelRequest, textOf } from "@agenteschat/providers";
+import { schema } from "@zemagent/db";
+import { type ModelRequest, textOf } from "@zemagent/providers";
 import { addRunStep, cancelRun, drainOutbox, postPersonMessage } from "../src";
 import {
   advance,

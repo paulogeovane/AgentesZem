@@ -1,5 +1,5 @@
-import { and, type Database, eq, gte, inArray, isNull, lt, rowsOf, schema, sql } from "@agenteschat/db";
-import { nanoUsdToUsd } from "@agenteschat/providers";
+import { and, type Database, eq, gte, inArray, isNull, lt, rowsOf, schema, sql } from "@zemagent/db";
+import { nanoUsdToUsd } from "@zemagent/providers";
 import { OWNER_COLUMNS, ownsAgent } from "./audience";
 import { accountablePerson, runAuthority } from "./authority";
 import { readableChannelIds } from "./channels";

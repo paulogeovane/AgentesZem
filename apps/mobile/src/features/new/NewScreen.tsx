@@ -1,7 +1,7 @@
-import { createsRoutinesFor } from "@agenteschat/client/lib/audience";
-import { markTerms } from "@agenteschat/client/lib/search-filters";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
 import { useTrueSheetNavigation } from "@lodev09/react-native-true-sheet/navigation/expo-router";
+import { createsRoutinesFor } from "@zemagent/client/lib/audience";
+import { markTerms } from "@zemagent/client/lib/search-filters";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import { useIsFocused } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { currentQueryCount, eq, schema } from "@agenteschat/db";
-import { ProviderError } from "@agenteschat/providers";
+import { currentQueryCount, eq, schema } from "@zemagent/db";
+import { ProviderError } from "@zemagent/providers";
 import {
   createChannel,
   createJobHandlers,

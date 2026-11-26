@@ -1,5 +1,5 @@
-import { AGENT_ARROW, CURSOR_FLIP_AT, CURSOR_IDLE_MS, cursorTagLifts, glideMs } from "@agenteschat/client";
-import type { Peer, PeerUser } from "@agenteschat/live/awareness";
+import { AGENT_ARROW, CURSOR_FLIP_AT, CURSOR_IDLE_MS, cursorTagLifts, glideMs } from "@zemagent/client";
+import type { Peer, PeerUser } from "@zemagent/live/awareness";
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { PeerFace, peerWorking, usePeerLook } from "./peers";

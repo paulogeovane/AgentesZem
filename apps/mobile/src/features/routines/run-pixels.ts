@@ -1,4 +1,4 @@
-import type { RunStatus } from "@agenteschat/client/lib/calendar";
+import type { RunStatus } from "@zemagent/client/lib/calendar";
 import {
   AGENT_GRADIENTS,
   type AgentColorName,
@@ -6,11 +6,11 @@ import {
   mixHex,
   type SkyPair,
   spriteGrid,
-} from "@agenteschat/ui/agent/engine";
+} from "@zemagent/ui/agent/engine";
 import { CellGrid, type CellRun, column } from "../browser/trail-pixels";
 
 /**
- * A routine's runs in pixels on the phone, the web's drawings (`RunStrip` and `RunLane` in `@agenteschat/ui`
+ * A routine's runs in pixels on the phone, the web's drawings (`RunStrip` and `RunLane` in `@zemagent/ui`
  * `RunPixels.tsx`) as cell lists a Skia canvas replays (./RunPixels.tsx): each run a dithered column in the
  * agent's tones as tall as its cost (`weight`), nothing new a stub, a failure in the danger tone, a skip a short
  * warm one; a run at work flickers in the sky's light. On the horizon, a lane per agent: a dotted line, the

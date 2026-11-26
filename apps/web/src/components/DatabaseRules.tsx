@@ -1,7 +1,7 @@
-import type { DatabaseConnection, DatabasePolicy } from "@agenteschat/client";
-import { useDatabaseTables, useServerDatabases } from "@agenteschat/client";
-import { DATABASE_TIMEOUTS, splitColumns, splitDatabaseNames, tableRuleNames } from "@agenteschat/client/lib/databases";
-import { CheckboxPill, Field, Input, Segmented } from "@agenteschat/ui";
+import type { DatabaseConnection, DatabasePolicy } from "@zemagent/client";
+import { useDatabaseTables, useServerDatabases } from "@zemagent/client";
+import { DATABASE_TIMEOUTS, splitColumns, splitDatabaseNames, tableRuleNames } from "@zemagent/client/lib/databases";
+import { CheckboxPill, Field, Input, Segmented } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AddressList } from "@/components/AddressList";

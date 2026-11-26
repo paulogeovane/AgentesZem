@@ -1,6 +1,6 @@
-import { type InvitationPreview, useApi } from "@agenteschat/client";
-import { emailTypoFix, isEmail } from "@agenteschat/client/lib/text";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+import { type InvitationPreview, useApi } from "@zemagent/client";
+import { emailTypoFix, isEmail } from "@zemagent/client/lib/text";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { firstName } from "@/features/shared/logic";

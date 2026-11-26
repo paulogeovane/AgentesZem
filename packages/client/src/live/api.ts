@@ -1,5 +1,5 @@
-import { fromBase64 } from "@agenteschat/live";
-import type { LiveMode } from "@agenteschat/live/protocol";
+import { fromBase64 } from "@zemagent/live";
+import type { LiveMode } from "@zemagent/live/protocol";
 import { enc, type Requester } from "../api/http";
 import type { Artifact } from "../api/types";
 import { withoutTrailingSlashes } from "../lib/server";

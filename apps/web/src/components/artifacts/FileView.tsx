@@ -1,5 +1,5 @@
-import type { ArtifactFileContent } from "@agenteschat/client";
-import { useArtifactBlob } from "@agenteschat/client";
+import type { ArtifactFileContent } from "@zemagent/client";
+import { useArtifactBlob } from "@zemagent/client";
 import {
   extensionOf,
   fileIcon,
@@ -11,8 +11,8 @@ import {
   MAX_PREVIEW_BYTES,
   previewKind,
   previewType,
-} from "@agenteschat/client/lib/files";
-import { Icon, Spinner, Tip, VideoPlayer, type VideoPlayerLabels } from "@agenteschat/ui";
+} from "@zemagent/client/lib/files";
+import { Icon, Spinner, Tip, VideoPlayer, type VideoPlayerLabels } from "@zemagent/ui";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

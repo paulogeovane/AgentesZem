@@ -1,6 +1,6 @@
-import { type CalItem, type DayEntry, dayEntries, sameDay } from "@agenteschat/client/lib/calendar";
-import { toYmd } from "@agenteschat/client/lib/format";
-import { Popover } from "@agenteschat/ui";
+import { type CalItem, type DayEntry, dayEntries, sameDay } from "@zemagent/client/lib/calendar";
+import { toYmd } from "@zemagent/client/lib/format";
+import { Popover } from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { dayLabel, EventChip } from "./EventChip";

@@ -1,10 +1,10 @@
-import { type Agent, type Me, type OrgSummary, useComputerSetup } from "@agenteschat/client";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { type AiChoice, gateDims, planLabel, planMark } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { Button, Icon, ProviderLogo } from "@agenteschat/ui";
+import { type Agent, type Me, type OrgSummary, useComputerSetup } from "@zemagent/client";
+import { joinNames } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { type AiChoice, gateDims, planLabel, planMark } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { Button, Icon, ProviderLogo } from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { usePlanGates } from "@/components/ai/ConnectAiSteps";

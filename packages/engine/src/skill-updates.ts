@@ -1,4 +1,4 @@
-import { and, type Database, eq, isNotNull, isNull, schema, sql } from "@agenteschat/db";
+import { and, type Database, eq, isNotNull, isNull, schema, sql } from "@zemagent/db";
 import { recordAudit } from "./audit";
 import { ForbiddenError, NotFoundError, ValidationError } from "./errors";
 import { dailySlot } from "./format";

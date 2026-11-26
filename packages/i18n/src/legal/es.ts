@@ -4,7 +4,7 @@ import type { LegalDocument, LegalKind } from "./types";
 export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
   terms: {
     title: "Términos de uso",
-    summary: "El acuerdo para usar agentes.chat: su espacio de trabajo, sus agentes y de qué responde cada parte.",
+    summary: "El acuerdo para usar ZemAgent: su espacio de trabajo, sus agentes y de qué responde cada parte.",
     courtesy: "Esta es una traducción de cortesía. Si difiere de la versión en inglés, prevalece la versión en inglés.",
     updated: "2026-11-20",
     sections: [
@@ -12,7 +12,7 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
         id: "agreement",
         heading: "1. Acuerdo",
         blocks: [
-          'Estos Términos de uso (los "Términos") constituyen un acuerdo vinculante entre AGENTESCHAT, LLC, una sociedad de responsabilidad limitada de Delaware que opera bajo el nombre comercial agentes.chat ("agentes.chat", "nosotros"), y la persona o entidad que crea una cuenta o un espacio de trabajo ("usted"). Al crear una cuenta, unirse a un espacio de trabajo o utilizar de cualquier otro modo agentes.chat en la web, en la aplicación para Mac o en la aplicación para teléfono (el "Servicio"), usted acepta estos Términos y nuestra Política de privacidad. Si utiliza el Servicio en nombre de una empresa u otra entidad, declara que tiene facultades para obligarla.',
+          'Estos Términos de uso (los "Términos") constituyen un acuerdo vinculante entre AGENTESCHAT, LLC, una sociedad de responsabilidad limitada de Delaware que opera bajo el nombre comercial ZemAgent ("ZemAgent", "nosotros"), y la persona o entidad que crea una cuenta o un espacio de trabajo ("usted"). Al crear una cuenta, unirse a un espacio de trabajo o utilizar de cualquier otro modo ZemAgent en la web, en la aplicación para Mac o en la aplicación para teléfono (el "Servicio"), usted acepta estos Términos y nuestra Política de privacidad. Si utiliza el Servicio en nombre de una empresa u otra entidad, declara que tiene facultades para obligarla.',
           "Para utilizar el Servicio, usted debe tener al menos 18 años y capacidad para celebrar contratos.",
         ],
       },
@@ -28,7 +28,7 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
         id: "accounts",
         heading: "3. Cuentas y espacios de trabajo",
         blocks: [
-          "Usted es responsable de la exactitud de la información de su cuenta, de la seguridad de sus credenciales y de toda la actividad realizada con su cuenta. Los propietarios y administradores de un espacio de trabajo deciden quién se une a él, qué roles tiene cada persona, qué agentes existen y qué pueden hacer esos agentes. Cuando estos Términos dicen que un espacio de trabajo es titular de algo, decide algo o responde por algo, se refieren a la persona o entidad que lo creó, o en cuyo nombre fue creado, actuando a través de sus propietarios y administradores. Notifíquenos sin demora en security@agentes.chat si cree que una cuenta, una clave o una computadora conectada se ha visto comprometida.",
+          "Usted es responsable de la exactitud de la información de su cuenta, de la seguridad de sus credenciales y de toda la actividad realizada con su cuenta. Los propietarios y administradores de un espacio de trabajo deciden quién se une a él, qué roles tiene cada persona, qué agentes existen y qué pueden hacer esos agentes. Cuando estos Términos dicen que un espacio de trabajo es titular de algo, decide algo o responde por algo, se refieren a la persona o entidad que lo creó, o en cuyo nombre fue creado, actuando a través de sus propietarios y administradores. Notifíquenos sin demora en security@zemagent.invalid si cree que una cuenta, una clave o una computadora conectada se ha visto comprometida.",
         ],
       },
       {
@@ -87,14 +87,14 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
         id: "data-protection",
         heading: "9. Protección de datos",
         blocks: [
-          "Cuando el RGPD, el RGPD del Reino Unido o la LGPD se apliquen a datos personales contenidos en su Contenido del Espacio de Trabajo, cada parte cumplirá las obligaciones que le impone dicha ley. Está disponible un Anexo de Tratamiento de Datos (DPA) que incorpora las Cláusulas Contractuales Tipo de la Comisión Europea y cláusulas equivalentes conforme a la LGPD, el cual, una vez firmado, se incorpora a estos Términos. Solicítelo en legal@agentes.chat. La lista actual de subencargados se encuentra en la Política de privacidad. Una solicitud de soporte que nos envía un miembro de su espacio de trabajo es la instrucción que su espacio de trabajo nos da para leer aquello de lo que trata la solicitud.",
+          "Cuando el RGPD, el RGPD del Reino Unido o la LGPD se apliquen a datos personales contenidos en su Contenido del Espacio de Trabajo, cada parte cumplirá las obligaciones que le impone dicha ley. Está disponible un Anexo de Tratamiento de Datos (DPA) que incorpora las Cláusulas Contractuales Tipo de la Comisión Europea y cláusulas equivalentes conforme a la LGPD, el cual, una vez firmado, se incorpora a estos Términos. Solicítelo en legal@zemagent.invalid. La lista actual de subencargados se encuentra en la Política de privacidad. Una solicitud de soporte que nos envía un miembro de su espacio de trabajo es la instrucción que su espacio de trabajo nos da para leer aquello de lo que trata la solicitud.",
         ],
       },
       {
         id: "fees",
         heading: "10. Planes, pagos y uso razonable",
         blocks: [
-          "Cada espacio de trabajo paga su propio plan de agentes.chat. Estas reglas se aplican a todos los planes:",
+          "Cada espacio de trabajo paga su propio plan de ZemAgent. Estas reglas se aplican a todos los planes:",
           {
             list: [
               "**Vendedor.** Toda compra se realiza a AGENTESCHAT, LLC, una empresa de los Estados Unidos constituida en Delaware, que es quien la factura.",
@@ -114,7 +114,7 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
         id: "ip",
         heading: "11. Propiedad intelectual y comentarios",
         blocks: [
-          "Con excepción de su Contenido del Espacio de Trabajo, nosotros y nuestros licenciantes conservamos todos los derechos, títulos e intereses sobre el Servicio, incluidos su software, su diseño y el nombre y las marcas agentes.chat. Los comentarios que decida enviarnos podrán utilizarse sin obligación alguna hacia usted.",
+          "Con excepción de su Contenido del Espacio de Trabajo, nosotros y nuestros licenciantes conservamos todos los derechos, títulos e intereses sobre el Servicio, incluidos su software, su diseño y el nombre y las marcas ZemAgent. Los comentarios que decida enviarnos podrán utilizarse sin obligación alguna hacia usted.",
         ],
       },
       {
@@ -163,7 +163,7 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
         id: "contact",
         heading: "18. Contacto",
         blocks: [
-          "AGENTESCHAT, LLC, que opera bajo el nombre comercial agentes.chat. Notificaciones: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · legal@agentes.chat · Ayuda con el Servicio: support@agentes.chat · Para todo lo demás: hello@agentes.chat",
+          "AGENTESCHAT, LLC, que opera bajo el nombre comercial ZemAgent. Notificaciones: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · legal@zemagent.invalid · Ayuda con el Servicio: support@zemagent.invalid · Para todo lo demás: hello@zemagent.invalid",
         ],
       },
     ],
@@ -179,7 +179,7 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
         id: "overview",
         heading: "1. Descripción general",
         blocks: [
-          'AGENTESCHAT, LLC, una sociedad de responsabilidad limitada de Delaware que opera bajo el nombre comercial agentes.chat ("agentes.chat", "nosotros"), opera agentes.chat: un espacio de trabajo donde personas y agentes de IA trabajan juntos, disponible en la web, como aplicación para Mac y como aplicación para teléfono (el "Servicio"). Esta política distingue tres funciones:',
+          'AGENTESCHAT, LLC, una sociedad de responsabilidad limitada de Delaware que opera bajo el nombre comercial ZemAgent ("ZemAgent", "nosotros"), opera ZemAgent: un espacio de trabajo donde personas y agentes de IA trabajan juntos, disponible en la web, como aplicación para Mac y como aplicación para teléfono (el "Servicio"). Esta política distingue tres funciones:',
           {
             list: [
               "Respecto de los **datos de cuenta**, la información que las personas nos proporcionan para crear y utilizar una cuenta, somos el responsable del tratamiento.",
@@ -198,11 +198,11 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
               "**Datos de cuenta:** nombre, dirección de correo electrónico, hash de la contraseña, foto de perfil, idioma y zona horaria. Si inicia sesión con Google, Apple o GitHub, recibimos de ese proveedor su nombre, su dirección de correo electrónico y el identificador de la cuenta, nunca su contraseña.",
               "**Datos del espacio de trabajo:** el nombre del espacio de trabajo, sus miembros, roles e invitaciones.",
               "**Solicitudes de soporte:** lo que nos envía cuando pide ayuda: sus palabras, aquello que usted reportó y lo que dice, la pantalla en la que se encontraba y cualquier imagen o video que adjunte.",
-              "**Datos de facturación:** para un espacio de trabajo con un plan de agentes.chat, el nombre, la dirección de correo electrónico, la dirección de facturación y el número de identificación fiscal de la persona que paga, el plan, y sus facturas y pagos. Los pagos son procesados por Stripe, que gestiona los datos de la tarjeta: estos nunca llegan a nosotros.",
+              "**Datos de facturación:** para un espacio de trabajo con un plan de ZemAgent, el nombre, la dirección de correo electrónico, la dirección de facturación y el número de identificación fiscal de la persona que paga, el plan, y sus facturas y pagos. Los pagos son procesados por Stripe, que gestiona los datos de la tarjeta: estos nunca llegan a nosotros.",
               "**Datos de uso y registros:** direcciones IP, navegador y dispositivo, sesiones iniciadas, eventos de seguridad, solicitudes a la API y el registro de cada llamada a un modelo (modelo, tokens y costo, con el espacio de trabajo y el agente a los que corresponde), que conservamos para aplicar los presupuestos y mostrar el uso. Cuando algo falla, registramos el error, sin el contenido de los mensajes, para corregirlo. También conservamos un registro de cada vez que nuestro equipo o un asistente de IA que trabaja para nuestro equipo leyó Contenido del Espacio de Trabajo con las herramientas o la consola que describe la Sección 6: quién o qué leyó, qué elemento, cuándo y por qué, nunca el contenido en sí.",
               "**Dispositivos:** para la aplicación para teléfono, el token de notificaciones push de cada dispositivo en el que inicia sesión. Para las computadoras conectadas y la aplicación para Mac, el nombre de la computadora, el sistema operativo y la versión de la aplicación.",
-              "**Lista de espera:** la dirección de correo electrónico y el idioma que nos proporciona en agentes.chat, y si la confirmó.",
-              "**Analítica del sitio:** en agentes.chat (el sitio público, no el espacio de trabajo), las páginas vistas, el sitio de referencia, el tipo de dispositivo y una ubicación aproximada derivada de la dirección IP, recopilados con Himetrica.",
+              "**Lista de espera:** la dirección de correo electrónico y el idioma que nos proporciona en ZemAgent, y si la confirmó.",
+              "**Analítica del sitio:** en ZemAgent (el sitio público, no el espacio de trabajo), las páginas vistas, el sitio de referencia, el tipo de dispositivo y una ubicación aproximada derivada de la dirección IP, recopilados con Himetrica.",
             ],
           },
         ],
@@ -240,7 +240,7 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
               "**Conectores.** Cuando el espacio de trabajo conecta un servicio (como GitHub, Google, Linear, Sentry, una bandeja de entrada de correo electrónico o cualquier servidor MCP), almacenamos sus tokens de acceso cifrados y leemos o escribimos en ese servicio solo dentro de los alcances que el espacio de trabajo otorgó a cada agente. El servicio conectado trata esos datos conforme a sus propios términos. Las conexiones con bandejas de entrada de Gmail y Outlook, y con Google Drive, Google Calendar, Google Sheets, Google Docs, Slack, Microsoft Teams, OneDrive, HubSpot, Salesforce, Zendesk, Asana, Figma, Intercom, Dropbox, Square, Instagram, Facebook, LinkedIn, YouTube, Pinterest, Reddit y WhatsApp, pasan por Composio, que trata lo que los agentes leen y escriben en ellas.",
               "**Bases de datos.** Las conexiones con bases de datos son de solo lectura. Las credenciales se almacenan cifradas y cada consulta se verifica antes de ejecutarse.",
               "**Computadoras conectadas.** Cuando alguien conecta una computadora, los agentes pueden ejecutar comandos y utilizar un navegador en ella, dentro de las carpetas y los permisos establecidos en esa computadora. La vista en directo del navegador de un agente pasa por nuestro proveedor de red y por la memoria de nuestros servidores, y no se graba. Un resumen de los pasos que siguió el agente (como las direcciones visitadas y las acciones) se conserva junto con su trabajo para que el equipo pueda ver lo que hizo.",
-              "**La computadora del espacio de trabajo.** En agentes.chat Cloud, los agentes de un espacio de trabajo trabajan en una computadora que operamos para ese espacio de trabajo, en nuestros servidores o en los de un proveedor de alojamiento, en la Unión Europea o en los Estados Unidos. Contabilizamos, por día, cuántos datos envían y reciben allí el navegador, las herramientas de IA y los demás programas de cada agente. El tráfico de los navegadores y programas de los agentes en esa computadora sale a través de direcciones que alquilamos a un proveedor de proxy, que lo transporta. La computadora se borra después de que finaliza el plan de agentes.chat del espacio de trabajo, según se describe en los Términos de uso.",
+              "**La computadora del espacio de trabajo.** En ZemAgent Cloud, los agentes de un espacio de trabajo trabajan en una computadora que operamos para ese espacio de trabajo, en nuestros servidores o en los de un proveedor de alojamiento, en la Unión Europea o en los Estados Unidos. Contabilizamos, por día, cuántos datos envían y reciben allí el navegador, las herramientas de IA y los demás programas de cada agente. El tráfico de los navegadores y programas de los agentes en esa computadora sale a través de direcciones que alquilamos a un proveedor de proxy, que lo transporta. La computadora se borra después de que finaliza el plan de ZemAgent del espacio de trabajo, según se describe en los Términos de uso.",
               "**Soporte, fallos y seguridad.** Cuando analizamos una solicitud de soporte, un fallo o un presunto abuso (Sección 6), un asistente de IA que trabaja para nuestro equipo puede leer el elemento en cuestión. Ese elemento se envía entonces al proveedor de modelos del asistente, el creador de Claude, que lo trata en los Estados Unidos, y en otros países cuando enruta una solicitud allí, conforme a nuestro acuerdo comercial con dicho proveedor: no puede entrenar con el elemento, y lo elimina en un plazo de 30 días, salvo lo que señalen sus propios controles antiabuso, que puede conservar hasta dos años. Cuando una persona de nuestro equipo lee el elemento con una herramienta de IA que ella misma utiliza, el elemento va al mismo proveedor a través de esa herramienta.",
               "**Almacenamiento, correo electrónico y notificaciones.** Los archivos subidos y las copias de seguridad se conservan en nuestros proveedores de almacenamiento. Los correos electrónicos y las notificaciones en el teléfono que citan un mensaje pasan por nuestro proveedor de correo electrónico y por Apple y Google. Una solicitud de soporte que usted nos envía, con lo que adjunte, llega a nuestro equipo por correo electrónico.",
               "**Controles antiabuso.** Un evaluador automatizado que se ejecuta en TypeSafe lee una muestra de lo que hicieron los agentes. Solo conservamos su veredicto.",
@@ -254,7 +254,7 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
       },
       {
         id: "staff-access",
-        heading: "6. Cuándo el personal de agentes.chat puede ver el Contenido del Espacio de Trabajo",
+        heading: "6. Cuándo el personal de ZemAgent puede ver el Contenido del Espacio de Trabajo",
         blocks: [
           "No examinamos los espacios de trabajo. Fuera del funcionamiento de su espacio de trabajo que describen las Secciones 4 y 5, nuestro equipo y los asistentes de IA que trabajan para nuestro equipo solo leen el Contenido del Espacio de Trabajo:",
           {
@@ -266,7 +266,7 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
             ],
           },
           "A petición suya y para corregir un fallo actuamos siguiendo las instrucciones del espacio de trabajo. Por motivos de confianza y seguridad nos basamos en nuestro interés legítimo en mantener seguros el Servicio y a otras personas (artículo 6, apartado 1, letra f), del RGPD y artículo 7(IX) de la LGPD) y, cuando la ley lo exige, en esa obligación legal. Usted puede oponerse según describen las Secciones 11 y 12.",
-          "Nuestro equipo y los asistentes de IA que trabajan para él leen con herramientas que dan un elemento a la vez. Cada lectura hecha con esas herramientas se hace por uno de estos motivos y se registra antes de que ocurra: quién o qué leyó, qué elemento, cuándo y por qué. Las personas que dirigen agentes.chat reciben esos registros cada mañana. Una lectura de lo que escribió su espacio de trabajo, hecha con esas herramientas a petición suya o para corregir un fallo, aparece también en el registro de auditoría de su espacio de trabajo: el elemento, cuál de estos motivos fue y, en el caso de una solicitud, de quién (en el caso de un mensaje directo, solo que hubo una lectura y a petición de quién). Una lectura hecha con ellas por motivos de confianza y seguridad se anota allí cuando termina la investigación, y a más tardar siete días después de la lectura, salvo que la ley nos prohíba decirlo. Cuando esas herramientas dan un nombre o el texto de un error de los registros de cuenta y de uso que describe la Sección 3, esa lectura se registra solo de nuestro lado. Una persona de nuestro equipo también puede abrir, en nuestra consola de operadores y por un motivo registrado, lo que nuestros controles antiabuso evaluaron en un espacio de trabajo. Esa lectura se registra de nuestro lado.",
+          "Nuestro equipo y los asistentes de IA que trabajan para él leen con herramientas que dan un elemento a la vez. Cada lectura hecha con esas herramientas se hace por uno de estos motivos y se registra antes de que ocurra: quién o qué leyó, qué elemento, cuándo y por qué. Las personas que dirigen ZemAgent reciben esos registros cada mañana. Una lectura de lo que escribió su espacio de trabajo, hecha con esas herramientas a petición suya o para corregir un fallo, aparece también en el registro de auditoría de su espacio de trabajo: el elemento, cuál de estos motivos fue y, en el caso de una solicitud, de quién (en el caso de un mensaje directo, solo que hubo una lectura y a petición de quién). Una lectura hecha con ellas por motivos de confianza y seguridad se anota allí cuando termina la investigación, y a más tardar siete días después de la lectura, salvo que la ley nos prohíba decirlo. Cuando esas herramientas dan un nombre o el texto de un error de los registros de cuenta y de uso que describe la Sección 3, esa lectura se registra solo de nuestro lado. Una persona de nuestro equipo también puede abrir, en nuestra consola de operadores y por un motivo registrado, lo que nuestros controles antiabuso evaluaron en un espacio de trabajo. Esa lectura se registra de nuestro lado.",
           "Las personas que operan nuestra infraestructura, y las herramientas con las que la operan, pueden acceder a los servidores y bases de datos que almacenan el Contenido del Espacio de Trabajo. Utilizan ese acceso únicamente para mantener el Servicio en funcionamiento, por ejemplo para restaurar copias de seguridad, o para cumplir una obligación legal. Ninguna de estas vías se utiliza para elaborar perfiles, publicidad o datos de entrenamiento.",
         ],
       },
@@ -277,7 +277,7 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
           {
             list: [
               "**Datos de cuenta:** durante la vigencia de la cuenta. Cuando usted elimina su cuenta desde la aplicación, se cierra su sesión en todas partes de inmediato y se suprime 7 días después, salvo que usted la restaure antes, y desaparece de nuestras copias de seguridad en un plazo de 30 días desde entonces, salvo los registros que debamos conservar por ley. Cualquier espacio de trabajo del que usted fuera el único miembro se cierra al mismo tiempo, y su contenido se elimina 7 días después según se describe a continuación. Los espacios de trabajo de los que usted formaba parte conservan su nombre y su dirección de correo electrónico en sus registros de auditoría mientras cada uno de ellos exista.",
-              "**Contenido del Espacio de Trabajo:** durante la vigencia del espacio de trabajo, y antes cuando el espacio de trabajo elimina contenido concreto. Cuando finaliza el plan de agentes.chat de un espacio de trabajo, su contenido sigue disponible durante 90 días y después se elimina. Cuando un propietario elimina un espacio de trabajo, este se cierra para todos de inmediato y su contenido se elimina 7 días después, salvo que un propietario lo restaure antes, y desaparece de nuestras copias de seguridad en los 30 días siguientes, salvo el contenido que debamos conservar por ley o como registro de un abuso (véase más abajo), y salvo los fragmentos que leemos para soporte o una investigación, que siguen su propia línea más abajo.",
+              "**Contenido del Espacio de Trabajo:** durante la vigencia del espacio de trabajo, y antes cuando el espacio de trabajo elimina contenido concreto. Cuando finaliza el plan de ZemAgent de un espacio de trabajo, su contenido sigue disponible durante 90 días y después se elimina. Cuando un propietario elimina un espacio de trabajo, este se cierra para todos de inmediato y su contenido se elimina 7 días después, salvo que un propietario lo restaure antes, y desaparece de nuestras copias de seguridad en los 30 días siguientes, salvo el contenido que debamos conservar por ley o como registro de un abuso (véase más abajo), y salvo los fragmentos que leemos para soporte o una investigación, que siguen su propia línea más abajo.",
               "**Registros:** los registros de solicitudes y de seguridad, hasta 90 días. Los registros de uso de modelos (tokens y costo), durante la vigencia del espacio de trabajo, porque los presupuestos y los informes de uso dependen de ellos.",
               "**Solicitudes de soporte:** lo que nos envió al pedir ayuda, durante 90 días. El correo electrónico en el que llegó permanece en el buzón de nuestro equipo durante 90 días. Las imágenes y el video, durante 30 días (sin contar la copia incluida en ese correo electrónico).",
               "**Soporte e investigaciones:** lo que leemos para responder a una solicitud de soporte o para analizar un fallo o un presunto abuso, y cualquier copia de ello en nuestro hilo de trabajo, hasta 90 días después de haberlo leído, aunque el espacio de trabajo lo elimine antes, salvo que sea un registro de un abuso (véase más abajo). Nuestra conclusión sobre un caso, que no contiene nada del contenido, permanece con el registro del caso. Nuestro registro de cada lectura hecha con las herramientas que describe la Sección 6 (quién, cuándo, qué elemento y por qué, nunca el contenido), durante un año.",
@@ -314,8 +314,8 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
               "**Modelos de IA (Claude):** proporcionados por Anthropic, que crea Claude, para los asistentes de IA para soporte, fallos y seguridad y para las herramientas de IA que utiliza nuestro equipo. Conforme a nuestro acuerdo comercial, no puede entrenar con lo que los asistentes le envían. Ubicación: Estados Unidos, y otros países cuando enruta una solicitud allí.",
             ],
           },
-          "Los proveedores de modelos y los servicios que su espacio de trabajo conecta con su propia clave, plan o cuenta funcionan conforme al acuerdo que usted mismo tiene con ellos y no figuran en esta lista. Mantenemos esta lista actualizada, y avisaremos de los cambios de subencargados a los clientes con un DPA firmado antes de que el cambio entre en vigor. La lista completa de empresas, que también nombra a nuestro proveedor de red y a nuestros proveedores de alojamiento y de almacenamiento, está disponible previa solicitud en legal@agentes.chat, con el Anexo de Tratamiento de Datos (Sección 13).",
-          "**Transferencias internacionales.** Los datos se transfieren de forma continua, mientras exista el espacio de trabajo o la cuenta, para prestar el Servicio. Respecto de los datos de cuenta y de lo que leemos por cuenta propia (Sección 6), el responsable del tratamiento es AGENTESCHAT, LLC (privacy@agentes.chat). Respecto del resto del Contenido del Espacio de Trabajo, lo es el espacio de trabajo, y nosotros somos su encargado del tratamiento. Compartimos datos con los subencargados enumerados más arriba y con los proveedores mencionados en esta política, cada uno para la finalidad allí indicada. Cuando se transfieren datos personales sujetos al RGPD o al RGPD del Reino Unido a un tercer país, nos basamos en las Cláusulas Contractuales Tipo de la Comisión Europea y en el Anexo del Reino Unido (UK Addendum). Para los datos sujetos a la LGPD, las cláusulas contractuales tipo aprobadas por la autoridad de protección de datos de Brasil (Resolución 19/2024 de la ANPD) figuran en nuestro Anexo de Tratamiento de Datos. Todo espacio de trabajo puede solicitar ese anexo (Sección 13). Contiene todas estas cláusulas y las medidas de seguridad. Sus derechos y cómo ejercerlos figuran en las Secciones 11 y 12, incluido el derecho a presentar una petición ante la ANPD.",
+          "Los proveedores de modelos y los servicios que su espacio de trabajo conecta con su propia clave, plan o cuenta funcionan conforme al acuerdo que usted mismo tiene con ellos y no figuran en esta lista. Mantenemos esta lista actualizada, y avisaremos de los cambios de subencargados a los clientes con un DPA firmado antes de que el cambio entre en vigor. La lista completa de empresas, que también nombra a nuestro proveedor de red y a nuestros proveedores de alojamiento y de almacenamiento, está disponible previa solicitud en legal@zemagent.invalid, con el Anexo de Tratamiento de Datos (Sección 13).",
+          "**Transferencias internacionales.** Los datos se transfieren de forma continua, mientras exista el espacio de trabajo o la cuenta, para prestar el Servicio. Respecto de los datos de cuenta y de lo que leemos por cuenta propia (Sección 6), el responsable del tratamiento es AGENTESCHAT, LLC (privacy@zemagent.invalid). Respecto del resto del Contenido del Espacio de Trabajo, lo es el espacio de trabajo, y nosotros somos su encargado del tratamiento. Compartimos datos con los subencargados enumerados más arriba y con los proveedores mencionados en esta política, cada uno para la finalidad allí indicada. Cuando se transfieren datos personales sujetos al RGPD o al RGPD del Reino Unido a un tercer país, nos basamos en las Cláusulas Contractuales Tipo de la Comisión Europea y en el Anexo del Reino Unido (UK Addendum). Para los datos sujetos a la LGPD, las cláusulas contractuales tipo aprobadas por la autoridad de protección de datos de Brasil (Resolución 19/2024 de la ANPD) figuran en nuestro Anexo de Tratamiento de Datos. Todo espacio de trabajo puede solicitar ese anexo (Sección 13). Contiene todas estas cláusulas y las medidas de seguridad. Sus derechos y cómo ejercerlos figuran en las Secciones 11 y 12, incluido el derecho a presentar una petición ante la ANPD.",
         ],
       },
       {
@@ -336,29 +336,29 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
         id: "lgpd",
         heading: "12. Sus derechos conforme a la LGPD",
         blocks: [
-          "Si se encuentra en Brasil, la Lei Geral de Proteção de Dados le otorga los derechos correspondientes: confirmación de la existencia del tratamiento, acceso, corrección, anonimización, bloqueo o eliminación, portabilidad, información sobre el uso compartido y revocación del consentimiento. Las solicitudes se tramitan por los mismos canales que en la Sección 11, y puede presentar una petición ante la ANPD. Nuestro equipo de privacidad, al que puede escribir en privacy@agentes.chat, actúa como nuestro punto de contacto (encarregado).",
+          "Si se encuentra en Brasil, la Lei Geral de Proteção de Dados le otorga los derechos correspondientes: confirmación de la existencia del tratamiento, acceso, corrección, anonimización, bloqueo o eliminación, portabilidad, información sobre el uso compartido y revocación del consentimiento. Las solicitudes se tramitan por los mismos canales que en la Sección 11, y puede presentar una petición ante la ANPD. Nuestro equipo de privacidad, al que puede escribir en privacy@zemagent.invalid, actúa como nuestro punto de contacto (encarregado).",
         ],
       },
       {
         id: "dpa",
         heading: "13. Anexo de Tratamiento de Datos",
         blocks: [
-          "Todo espacio de trabajo tiene a su disposición un DPA que cubre nuestro tratamiento del Contenido del Espacio de Trabajo, incluidas las Cláusulas Contractuales Tipo y las cláusulas de tratamiento conforme a la LGPD. Solicítelo en legal@agentes.chat.",
+          "Todo espacio de trabajo tiene a su disposición un DPA que cubre nuestro tratamiento del Contenido del Espacio de Trabajo, incluidas las Cláusulas Contractuales Tipo y las cláusulas de tratamiento conforme a la LGPD. Solicítelo en legal@zemagent.invalid.",
         ],
       },
       {
         id: "cookies",
         heading: "14. Cookies y almacenamiento local",
         blocks: [
-          "El espacio de trabajo utiliza únicamente las cookies y el almacenamiento local necesarios para mantener su sesión iniciada, proteger los formularios y recordar preferencias como el tema y el idioma. El sitio público agentes.chat recuerda el idioma que usted eligió y utiliza la analítica de Himetrica (Sección 2). No utilizamos cookies publicitarias ni de seguimiento entre sitios.",
-          "**Cookie de referido:** cuando usted abre un enlace de referido de agentes.chat, nuestro servicio de facturación guarda el referido en una cookie en su navegador durante 60 días, para que quien envió el enlace reciba el crédito si usted se suscribe. En el Espacio Económico Europeo, el Reino Unido y Suiza, solo la establecemos después de que usted lo acepte en agentes.chat. Para olvidar el referido en este dispositivo, abra https://agentes.chat/es/privacy?forget-referral#cookies.",
+          "El espacio de trabajo utiliza únicamente las cookies y el almacenamiento local necesarios para mantener su sesión iniciada, proteger los formularios y recordar preferencias como el tema y el idioma. El sitio público ZemAgent recuerda el idioma que usted eligió y utiliza la analítica de Himetrica (Sección 2). No utilizamos cookies publicitarias ni de seguimiento entre sitios.",
+          "**Cookie de referido:** cuando usted abre un enlace de referido de ZemAgent, nuestro servicio de facturación guarda el referido en una cookie en su navegador durante 60 días, para que quien envió el enlace reciba el crédito si usted se suscribe. En el Espacio Económico Europeo, el Reino Unido y Suiza, solo la establecemos después de que usted lo acepte en ZemAgent. Para olvidar el referido en este dispositivo, abra https://zemagent.invalid/es/privacy?forget-referral#cookies.",
         ],
       },
       {
         id: "children",
         heading: "15. Menores",
         blocks: [
-          "El Servicio es una herramienta de trabajo para adultos. No está dirigido a menores de 18 años, y no recopilamos a sabiendas sus datos personales. Si cree que un menor nos ha proporcionado datos personales, escriba a privacy@agentes.chat y los eliminaremos.",
+          "El Servicio es una herramienta de trabajo para adultos. No está dirigido a menores de 18 años, y no recopilamos a sabiendas sus datos personales. Si cree que un menor nos ha proporcionado datos personales, escriba a privacy@zemagent.invalid y los eliminaremos.",
         ],
       },
       {
@@ -372,7 +372,7 @@ export const legalEs: Partial<Record<LegalKind, LegalDocument>> = {
         id: "contact",
         heading: "17. Contacto",
         blocks: [
-          "AGENTESCHAT, LLC, que opera bajo el nombre comercial agentes.chat. Notificaciones: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@agentes.chat. Las consultas sobre protección de datos de la UE, el Reino Unido y Brasil llegan a nuestro equipo de privacidad en la misma dirección. Para obtener ayuda con el Servicio, escriba a support@agentes.chat. Para cualquier otro asunto, escriba a hello@agentes.chat.",
+          "AGENTESCHAT, LLC, que opera bajo el nombre comercial ZemAgent. Notificaciones: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@zemagent.invalid. Las consultas sobre protección de datos de la UE, el Reino Unido y Brasil llegan a nuestro equipo de privacidad en la misma dirección. Para obtener ayuda con el Servicio, escriba a support@zemagent.invalid. Para cualquier otro asunto, escriba a hello@zemagent.invalid.",
         ],
       },
     ],

@@ -1,3 +1,4 @@
+import { Link, useNavigate } from "@tanstack/react-router";
 import type {
   Artifact,
   ArtifactAuthor,
@@ -7,14 +8,13 @@ import type {
   LiveSelection,
   TalkKind,
   ThreadInfo,
-} from "@agenteschat/client";
-import { fileConversationOf, isMediaKind, useApi, useArtifact, useThreadMessages } from "@agenteschat/client";
-import { KIND_ICON } from "@agenteschat/client/lib/artifacts";
-import { artifactPlace } from "@agenteschat/client/lib/drive";
-import { joinNames } from "@agenteschat/client/lib/format";
-import type { OpenTarget } from "@agenteschat/client/lib/notifications";
-import { Icon } from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client";
+import { fileConversationOf, isMediaKind, useApi, useArtifact, useThreadMessages } from "@zemagent/client";
+import { KIND_ICON } from "@zemagent/client/lib/artifacts";
+import { artifactPlace } from "@zemagent/client/lib/drive";
+import { joinNames } from "@zemagent/client/lib/format";
+import type { OpenTarget } from "@zemagent/client/lib/notifications";
+import { Icon } from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useMaybeArtifactViewer } from "@/components/artifacts/viewer-context";

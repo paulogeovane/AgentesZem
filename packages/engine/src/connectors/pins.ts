@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { and, type Database, eq, inArray, schema } from "@agenteschat/db";
+import { and, type Database, eq, inArray, schema } from "@zemagent/db";
 import { recordAudit } from "../audit";
 import { cachesEnabled, TtlCache } from "../cache";
 import { cutText } from "../format";

@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { keys } from "@agenteschat/client";
 import { QueryClient } from "@tanstack/react-query";
+import { keys } from "@zemagent/client";
 import { Route } from "@/routes/org.$orgId";
 import { createFakeApi, ORG_ID, seedState } from "./fake-api";
 

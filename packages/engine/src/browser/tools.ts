@@ -27,8 +27,8 @@ import {
   VAULT_TYPE_REFUSALS,
   vaultAad,
   vaultRuleLabel,
-} from "@agenteschat/adapters";
-import { and, type Database, desc, eq, isNull, schema, sql } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, type Database, desc, eq, isNull, schema, sql } from "@zemagent/db";
 import { getAgentCached } from "../agents";
 import { ToolOffError } from "../errors";
 import type { Judge } from "../judge";

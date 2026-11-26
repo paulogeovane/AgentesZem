@@ -1,4 +1,4 @@
-import { useMembers } from "@agenteschat/client";
+import { useMembers } from "@zemagent/client";
 import { useMemo } from "react";
 import { useOrg } from "@/components/org-context";
 

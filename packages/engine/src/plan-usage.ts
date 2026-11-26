@@ -4,10 +4,10 @@ import {
   type PlanUsage,
   type PlanWindow,
   type PlanWindowKind,
-} from "@agenteschat/adapters";
-import { and, type Database, eq, gte, inArray, isNull, or, schema, sql } from "@agenteschat/db";
-import { catalogModelOf, nanoUsdToUsd, summedCostNanoUsd } from "@agenteschat/providers";
-import { modelLimitOf } from "@agenteschat/providers/plans";
+} from "@zemagent/adapters";
+import { and, type Database, eq, gte, inArray, isNull, or, schema, sql } from "@zemagent/db";
+import { catalogModelOf, nanoUsdToUsd, summedCostNanoUsd } from "@zemagent/providers";
+import { modelLimitOf } from "@zemagent/providers/plans";
 import { agentIdsWithDetails, canTalkTo, speakerFor } from "./audience";
 import { sha256 } from "./crypto";
 import { NotFoundError } from "./errors";

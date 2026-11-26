@@ -1,3 +1,4 @@
+import type { Terminal } from "@xterm/xterm";
 import {
   type TerminalEnd,
   terminalCloseState,
@@ -5,9 +6,8 @@ import {
   terminalSize,
   terminalSocketUrl,
   useMachines,
-} from "@agenteschat/client";
-import { Button } from "@agenteschat/ui";
-import type { Terminal } from "@xterm/xterm";
+} from "@zemagent/client";
+import { Button } from "@zemagent/ui";
 import { useContext, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ToolOffWayOut } from "@/components/devices/ToolOneClick";

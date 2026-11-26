@@ -1,5 +1,5 @@
-import { useSetOrgAccent } from "@agenteschat/client";
-import { DEFAULT_ACCENT } from "@agenteschat/tokens/accent";
+import { useSetOrgAccent } from "@zemagent/client";
+import { DEFAULT_ACCENT } from "@zemagent/tokens/accent";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import {
   ApiError,
   applyUnreadEvent,
@@ -11,8 +12,7 @@ import {
   useMarkChannelRead,
   useMarkThreadRead,
   useThreadActivity,
-} from "@agenteschat/client";
-import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
+} from "@zemagent/client";
 import type { ReactNode } from "react";
 import { AppProviders } from "@/app/providers";
 import { createFakeApi, ENG_ID, GENERAL_ID, ORG_ID, seedState } from "./fake-api";

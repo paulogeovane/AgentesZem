@@ -4,8 +4,8 @@
  * drawings and the agents as paths at up to twice the screen's pixels, a color in one pixel the box stretches. A photo
  * is not painted here: `ChatWallpaper` shows it as the box's cover image.
  */
-import type { Wallpaper, WallpaperHue, WallpaperNeutral } from "@agenteschat/client/lib/wallpaper";
-import { parseColor } from "@agenteschat/ui/sky/math";
+import type { Wallpaper, WallpaperHue, WallpaperNeutral } from "@zemagent/client/lib/wallpaper";
+import { parseColor } from "@zemagent/ui/sky/math";
 import {
   CROWD,
   CROWD_TILE,
@@ -26,7 +26,7 @@ import {
   wallpaperGrid,
   wallpaperSkyIndex,
   wallpaperSkyTones,
-} from "@agenteschat/ui/sky/wallpaper";
+} from "@zemagent/ui/sky/wallpaper";
 import type { CSSProperties } from "react";
 
 export interface PaintOptions {

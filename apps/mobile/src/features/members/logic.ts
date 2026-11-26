@@ -10,7 +10,7 @@ import type {
   Member,
   OrgRole,
   Person,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   daysBetween,
   formatInt,
@@ -20,7 +20,7 @@ import {
   namesText,
   relativeTime,
   timeLeft,
-} from "@agenteschat/client/lib/format";
+} from "@zemagent/client/lib/format";
 import {
   changedLists,
   INVITE_LINK_TTL,
@@ -31,12 +31,12 @@ import {
   invitePickable,
   inviteStart,
   type LinkChoices,
-} from "@agenteschat/client/lib/invite-start";
-import { askedLabel } from "@agenteschat/client/lib/join-requests";
-import { personalHelperRole, personalRoleKey } from "@agenteschat/client/lib/personal-view";
-import { everyoneOf, grants, isEveryone, rolesOf, sortRoles } from "@agenteschat/client/lib/roles";
-import { addressesIn } from "@agenteschat/client/lib/text";
-import { matchesWords } from "@agenteschat/ui/search";
+} from "@zemagent/client/lib/invite-start";
+import { askedLabel } from "@zemagent/client/lib/join-requests";
+import { personalHelperRole, personalRoleKey } from "@zemagent/client/lib/personal-view";
+import { everyoneOf, grants, isEveryone, rolesOf, sortRoles } from "@zemagent/client/lib/roles";
+import { addressesIn } from "@zemagent/client/lib/text";
+import { matchesWords } from "@zemagent/ui/search";
 import type { TFunction } from "i18next";
 import { channelGroups, channelMatches } from "../roles/logic";
 import type { InviteDraft } from "./draft";

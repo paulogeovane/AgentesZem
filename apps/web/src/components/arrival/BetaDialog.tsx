@@ -1,6 +1,6 @@
-import { useAuthConfig } from "@agenteschat/client";
-import { rightHandOf, sceneTeam } from "@agenteschat/client/lib/right-hand";
-import { Button, Dialog, DialogBody, DialogFooter, Icon, type IconName } from "@agenteschat/ui";
+import { useAuthConfig } from "@zemagent/client";
+import { rightHandOf, sceneTeam } from "@zemagent/client/lib/right-hand";
+import { Button, Dialog, DialogBody, DialogFooter, Icon, type IconName } from "@zemagent/ui";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

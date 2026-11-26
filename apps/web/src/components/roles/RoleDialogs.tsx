@@ -1,4 +1,5 @@
-import type { OrgRole, OrgRoles, Person } from "@agenteschat/client";
+import { useQueries } from "@tanstack/react-query";
+import type { OrgRole, OrgRoles, Person } from "@zemagent/client";
 import {
   channelMembersQuery,
   useApi,
@@ -6,8 +7,8 @@ import {
   useCreateRole,
   useDeleteRole,
   useUpdateRole,
-} from "@agenteschat/client";
-import { errorCode, errorText } from "@agenteschat/client/lib/errors";
+} from "@zemagent/client";
+import { errorCode, errorText } from "@zemagent/client/lib/errors";
 import {
   deleteLeavers,
   holdsAll,
@@ -17,7 +18,7 @@ import {
   ROLES_MAX,
   roleName,
   sortRoles,
-} from "@agenteschat/client/lib/roles";
+} from "@zemagent/client/lib/roles";
 import {
   type AgentColor,
   Alert,
@@ -36,8 +37,7 @@ import {
   Select,
   SettingRow,
   Switch,
-} from "@agenteschat/ui";
-import { useQueries } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { type CSSProperties, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

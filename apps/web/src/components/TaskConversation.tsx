@@ -1,8 +1,8 @@
-import type { Issue } from "@agenteschat/client";
-import { runsInChannel, useTaskConversation, useTaskUnread } from "@agenteschat/client";
-import { conversationLine } from "@agenteschat/client/lib/issues";
-import { badgeCount } from "@agenteschat/client/lib/unread";
-import { Button, CountBadge, CountChip, Icon } from "@agenteschat/ui";
+import type { Issue } from "@zemagent/client";
+import { runsInChannel, useTaskConversation, useTaskUnread } from "@zemagent/client";
+import { conversationLine } from "@zemagent/client/lib/issues";
+import { badgeCount } from "@zemagent/client/lib/unread";
+import { Button, CountBadge, CountChip, Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { ThreadLineBody } from "@/components/threads/ThreadLines";

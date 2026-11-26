@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { channelTopic } from "@agenteschat/adapters";
-import { countQueries, eq, schema } from "@agenteschat/db";
-import type { ModelRequest } from "@agenteschat/providers";
+import { channelTopic } from "@zemagent/adapters";
+import { countQueries, eq, schema } from "@zemagent/db";
+import type { ModelRequest } from "@zemagent/providers";
 import {
   addChannelMember,
   ConflictError,

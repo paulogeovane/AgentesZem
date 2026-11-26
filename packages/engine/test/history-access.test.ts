@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { type RealtimeEvent, userTopic } from "@agenteschat/adapters";
-import { schema } from "@agenteschat/db";
+import { type RealtimeEvent, userTopic } from "@zemagent/adapters";
+import { schema } from "@zemagent/db";
 import {
   createChannel,
   createRole,

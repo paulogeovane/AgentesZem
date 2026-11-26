@@ -1,6 +1,6 @@
-import type { MachineTask, Mission } from "@agenteschat/client";
-import { useTaskOutput } from "@agenteschat/client";
-import { formatTime } from "@agenteschat/client/lib/format";
+import type { MachineTask, Mission } from "@zemagent/client";
+import { useTaskOutput } from "@zemagent/client";
+import { formatTime } from "@zemagent/client/lib/format";
 import {
   appendOutputLine,
   formatSpan,
@@ -9,8 +9,8 @@ import {
   taskPr,
   taskRange,
   taskSeconds,
-} from "@agenteschat/client/lib/missions";
-import { Button, DetailsDialog, Icon, type IconName, Segmented } from "@agenteschat/ui";
+} from "@zemagent/client/lib/missions";
+import { Button, DetailsDialog, Icon, type IconName, Segmented } from "@zemagent/ui";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentSpinner } from "@/components/AgentAvatar";

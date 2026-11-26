@@ -1,4 +1,3 @@
-import { bodyTones, drawAgent, type Pose, spriteGrid } from "@agenteschat/ui/agent/engine";
 import {
   Canvas,
   createPicture,
@@ -13,6 +12,7 @@ import {
   useClock,
   usePathValue,
 } from "@shopify/react-native-skia";
+import { bodyTones, drawAgent, type Pose, spriteGrid } from "@zemagent/ui/agent/engine";
 import { useNetworkState } from "expo-network";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -341,7 +341,7 @@ export function LaunchSplash({
       onLayout={onLayout}
       // One element for screen readers, except while it waits on the person: then its buttons are reachable.
       accessible={!asking}
-      accessibilityLabel={lineText ? `agentes.chat. ${lineText}` : "agentes.chat"}
+      accessibilityLabel={lineText ? `ZemAgent. ${lineText}` : "ZemAgent"}
       accessibilityLiveRegion="polite"
     >
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: c.bg }, ground]} />

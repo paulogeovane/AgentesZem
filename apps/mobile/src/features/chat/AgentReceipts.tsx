@@ -7,14 +7,14 @@ import {
   useApi,
   useReactions,
   useSteerState,
-} from "@agenteschat/client";
-import { listNames } from "@agenteschat/client/lib/activity";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { failedRunFix, filesTextOnlyOf, runFailureLine } from "@agenteschat/client/lib/errors";
-import { sentAtLine } from "@agenteschat/client/lib/format";
-import { mayConnectAi, plansNotYoursOf } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { deciderOf, everyoneLineOf } from "@agenteschat/client/lib/routing";
+} from "@zemagent/client";
+import { listNames } from "@zemagent/client/lib/activity";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { failedRunFix, filesTextOnlyOf, runFailureLine } from "@zemagent/client/lib/errors";
+import { sentAtLine } from "@zemagent/client/lib/format";
+import { mayConnectAi, plansNotYoursOf } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { deciderOf, everyoneLineOf } from "@zemagent/client/lib/routing";
 import { memo, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";

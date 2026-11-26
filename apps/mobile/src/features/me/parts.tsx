@@ -1,5 +1,5 @@
-import { keys, useApi } from "@agenteschat/client";
 import { type QueryClient, useQueryClient } from "@tanstack/react-query";
+import { keys, useApi } from "@zemagent/client";
 import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";

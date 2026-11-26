@@ -1,4 +1,4 @@
-import { prefersReducedMotion } from "@agenteschat/ui";
+import { prefersReducedMotion } from "@zemagent/ui";
 import { type RefObject, useLayoutEffect, useRef } from "react";
 
 /**

@@ -1,3 +1,4 @@
+import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import {
   type Agent,
   type AgentAccess,
@@ -7,12 +8,11 @@ import {
   useConnections,
   useCustomServers,
   useMembers,
-} from "@agenteschat/client";
-import { type AccessResource, type Level, saveLevels } from "@agenteschat/client/lib/access-levels";
-import { type ConnectedItem, connectedItems, itemName } from "@agenteschat/client/lib/connected";
-import { isSolo, othersHere } from "@agenteschat/client/lib/personal-view";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { type AccessResource, type Level, saveLevels } from "@zemagent/client/lib/access-levels";
+import { type ConnectedItem, connectedItems, itemName } from "@zemagent/client/lib/connected";
+import { isSolo, othersHere } from "@zemagent/client/lib/personal-view";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import type { TFunction } from "i18next";
 import { useEffect, useMemo, useState } from "react";
 import { useOrg } from "@/providers/org";

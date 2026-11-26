@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, count, type Database, type Executor, eq, isNull, schema } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, count, type Database, type Executor, eq, isNull, schema } from "@zemagent/db";
 import { recordAudit } from "./audit";
 import { caches } from "./cache";
 import { ValidationError } from "./errors";

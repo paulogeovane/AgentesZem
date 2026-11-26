@@ -1,6 +1,6 @@
-import { authConfigQuery, invitationQuery, meQuery } from "@agenteschat/client";
-import { safeRedirect, signInFor } from "@agenteschat/client/lib/guards";
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { authConfigQuery, invitationQuery, meQuery } from "@zemagent/client";
+import { safeRedirect, signInFor } from "@zemagent/client/lib/guards";
 import { fallBackToAccount } from "@/lib/accounts";
 import { AuthPage } from "@/pages/AuthPage";
 

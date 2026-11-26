@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import type {
   Agent,
   AppNotification,
@@ -6,7 +7,7 @@ import type {
   NotificationActor,
   NotificationFilter,
   Proposal,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   dropNotification,
   keys,
@@ -23,17 +24,17 @@ import {
   useProposals,
   useTaskConversation,
   useThreadMessages,
-} from "@agenteschat/client";
-import { approvalCardItems } from "@agenteschat/client/lib/approval-card";
-import { approvalOriginWords } from "@agenteschat/client/lib/approval-origin";
-import { appCreatedLine } from "@agenteschat/client/lib/apps";
-import { deviceNoticeOf } from "@agenteschat/client/lib/devices";
-import { errorText, restrictionLine } from "@agenteschat/client/lib/errors";
-import { daysBetween, formatShortDate, formatTime, namesText, timeLeft } from "@agenteschat/client/lib/format";
-import { agentGrammar, isFeminineName } from "@agenteschat/client/lib/grammar";
-import { plainLine } from "@agenteschat/client/lib/markdown";
-import { mediaKindOf, mediaWord, messageMediaOf, textOrMedia } from "@agenteschat/client/lib/media";
-import { latestText } from "@agenteschat/client/lib/message-body";
+} from "@zemagent/client";
+import { approvalCardItems } from "@zemagent/client/lib/approval-card";
+import { approvalOriginWords } from "@zemagent/client/lib/approval-origin";
+import { appCreatedLine } from "@zemagent/client/lib/apps";
+import { deviceNoticeOf } from "@zemagent/client/lib/devices";
+import { errorText, restrictionLine } from "@zemagent/client/lib/errors";
+import { daysBetween, formatShortDate, formatTime, namesText, timeLeft } from "@zemagent/client/lib/format";
+import { agentGrammar, isFeminineName } from "@zemagent/client/lib/grammar";
+import { plainLine } from "@zemagent/client/lib/markdown";
+import { mediaKindOf, mediaWord, messageMediaOf, textOrMedia } from "@zemagent/client/lib/media";
+import { latestText } from "@zemagent/client/lib/message-body";
 import {
   allItems,
   askersOf,
@@ -55,11 +56,11 @@ import {
   WIDGET_NOTICES,
   widgetNoticeOf,
   workspaceHeadline,
-} from "@agenteschat/client/lib/notifications";
-import { usageLimitLine } from "@agenteschat/client/lib/person-usage";
-import { isOpen, proposalTitle, proposalWhy, proposerOf, sortProposals } from "@agenteschat/client/lib/proposals";
-import { routineNotificationWords } from "@agenteschat/client/lib/routine-view";
-import { secretNoticeLine } from "@agenteschat/client/lib/secret-requests";
+} from "@zemagent/client/lib/notifications";
+import { usageLimitLine } from "@zemagent/client/lib/person-usage";
+import { isOpen, proposalTitle, proposalWhy, proposerOf, sortProposals } from "@zemagent/client/lib/proposals";
+import { routineNotificationWords } from "@zemagent/client/lib/routine-view";
+import { secretNoticeLine } from "@zemagent/client/lib/secret-requests";
 import {
   Button,
   cx,
@@ -80,8 +81,7 @@ import {
   PlanStrip,
   prefersReducedMotion,
   Spinner,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { Fragment, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

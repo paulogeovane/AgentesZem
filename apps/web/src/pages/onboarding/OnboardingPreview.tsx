@@ -1,7 +1,7 @@
-import type { User } from "@agenteschat/client";
-import { channelsQuery } from "@agenteschat/client";
-import { type AgentAppearance, Avatar, Icon } from "@agenteschat/ui";
 import { useQuery } from "@tanstack/react-query";
+import type { User } from "@zemagent/client";
+import { channelsQuery } from "@zemagent/client";
+import { type AgentAppearance, Avatar, Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import { AgentAvatar } from "@/components/AgentAvatar";

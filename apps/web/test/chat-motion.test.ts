@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { LiveWork, Message } from "@agenteschat/client";
-import { applyChannelEvent, emptyStreams, runsInChannel } from "@agenteschat/client";
+import type { LiveWork, Message } from "@zemagent/client";
+import { applyChannelEvent, emptyStreams, runsInChannel } from "@zemagent/client";
 import {
   type ActivityEntry,
   activityText,
@@ -11,7 +11,7 @@ import {
   runElapsed,
   toolActivity,
   waitsForWords,
-} from "@agenteschat/client/lib/activity";
+} from "@zemagent/client/lib/activity";
 import {
   entersWithMotion,
   greetingSuggestions,
@@ -19,10 +19,10 @@ import {
   nearBottom,
   suggestionTopic,
   usageLine,
-} from "@agenteschat/client/lib/chat";
-import { dayLabel, shortTarget } from "@agenteschat/client/lib/format";
-import { buildTimeline, groupsWith, messageKey } from "@agenteschat/client/lib/timeline";
-import { barStep, stepLabel, stepPhrase, toolPhrase, toolWhy, waitStep } from "@agenteschat/client/lib/work";
+} from "@zemagent/client/lib/chat";
+import { dayLabel, shortTarget } from "@zemagent/client/lib/format";
+import { buildTimeline, groupsWith, messageKey } from "@zemagent/client/lib/timeline";
+import { barStep, stepLabel, stepPhrase, toolPhrase, toolWhy, waitStep } from "@zemagent/client/lib/work";
 import type { TFunction } from "i18next";
 import { createI18n } from "@/i18n";
 

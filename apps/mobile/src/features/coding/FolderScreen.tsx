@@ -1,4 +1,4 @@
-import { useCodeFiles, useCodeSession } from "@agenteschat/client";
+import { useCodeFiles, useCodeSession } from "@zemagent/client";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, ScrollView, StyleSheet } from "react-native";
 import { SCREEN_X, SkeletonList, useTheme } from "@/ui";

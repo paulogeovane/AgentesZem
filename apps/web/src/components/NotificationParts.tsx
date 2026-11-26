@@ -1,20 +1,20 @@
-import type { AppNotification, NotificationActor } from "@agenteschat/client";
-import { appCreatedLine } from "@agenteschat/client/lib/apps";
-import { WORKSPACE_COMPUTER_KIND } from "@agenteschat/client/lib/computer";
-import { deviceNoticeOf } from "@agenteschat/client/lib/devices";
-import { formatUsd, namesText } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+import type { AppNotification, NotificationActor } from "@zemagent/client";
+import { appCreatedLine } from "@zemagent/client/lib/apps";
+import { WORKSPACE_COMPUTER_KIND } from "@zemagent/client/lib/computer";
+import { deviceNoticeOf } from "@zemagent/client/lib/devices";
+import { formatUsd, namesText } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   askersOf,
   channelOf,
   runFailedGroupOf,
   widgetNoticeOf,
   workspaceHeadline,
-} from "@agenteschat/client/lib/notifications";
-import type { Words } from "@agenteschat/client/lib/routine-view";
-import { teamWatchLine } from "@agenteschat/client/lib/team-watch";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { Avatar, ComputerIcon, cx, Icon } from "@agenteschat/ui";
+} from "@zemagent/client/lib/notifications";
+import type { Words } from "@zemagent/client/lib/routine-view";
+import { teamWatchLine } from "@zemagent/client/lib/team-watch";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { Avatar, ComputerIcon, cx, Icon } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { Trans, useTranslation } from "react-i18next";
 import { ActorAvatar, AgentAvatar } from "@/components/AgentAvatar";

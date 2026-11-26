@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   type Person,
   type RemovalPreview,
@@ -7,15 +8,14 @@ import {
   usePeople,
   useRemoveMember,
   useRoles,
-} from "@agenteschat/client";
-import { settingsFrozen } from "@agenteschat/client/lib/deletion";
-import { knownErrorText } from "@agenteschat/client/lib/errors";
-import { namesText } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
-import { removalLines } from "@agenteschat/client/lib/removal";
-import { isBelow, leaves, removes } from "@agenteschat/client/lib/roles";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { settingsFrozen } from "@zemagent/client/lib/deletion";
+import { knownErrorText } from "@zemagent/client/lib/errors";
+import { namesText } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
+import { removalLines } from "@zemagent/client/lib/removal";
+import { isBelow, leaves, removes } from "@zemagent/client/lib/roles";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";

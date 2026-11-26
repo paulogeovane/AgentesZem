@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { runMigration } from "@agenteschat/db/testing";
-import { customModelId, ProviderError } from "@agenteschat/providers";
+import { eq, schema } from "@zemagent/db";
+import { runMigration } from "@zemagent/db/testing";
+import { customModelId, ProviderError } from "@zemagent/providers";
 import {
   checkCredential,
   createAgent,

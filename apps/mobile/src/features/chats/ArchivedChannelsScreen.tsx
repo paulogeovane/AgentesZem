@@ -1,6 +1,6 @@
-import { type ArchivedChannel, useArchivedChannels, useUnarchiveChannel } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { formatShortDate } from "@agenteschat/client/lib/format";
+import { type ArchivedChannel, useArchivedChannels, useUnarchiveChannel } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatShortDate } from "@zemagent/client/lib/format";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, StyleSheet, View } from "react-native";
 import { EmptyState, GroupedList, GroupedRow, SkeletonList, useToast } from "@/ui";

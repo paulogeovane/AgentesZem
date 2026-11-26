@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { LOCAL } from "@agenteschat/live";
+import { LOCAL } from "@zemagent/live";
 import {
   acquireLiveRoom,
   closeAllLiveRooms,

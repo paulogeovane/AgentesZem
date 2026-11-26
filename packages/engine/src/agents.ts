@@ -1,4 +1,4 @@
-import { holdEvents, type PubSub } from "@agenteschat/adapters";
+import { holdEvents, type PubSub } from "@zemagent/adapters";
 import {
   and,
   arrayContains,
@@ -12,7 +12,7 @@ import {
   rowsOf,
   schema,
   sql,
-} from "@agenteschat/db";
+} from "@zemagent/db";
 import {
   AUTO_MODEL,
   customModelId,
@@ -20,8 +20,8 @@ import {
   isAutoModel,
   MODEL_CATALOG,
   parseCustomModel,
-} from "@agenteschat/providers";
-import { isIdHandle } from "@agenteschat/ui/names";
+} from "@zemagent/providers";
+import { isIdHandle } from "@zemagent/ui/names";
 import { type AgentAppearance, type AppearanceInput, setAgentAppearance } from "./appearance";
 import { dropAgentRules } from "./approval-rules";
 import {

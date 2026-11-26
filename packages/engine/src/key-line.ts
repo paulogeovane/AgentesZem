@@ -1,5 +1,5 @@
-import { and, type Database, type Executor, eq, inArray, schema, sql } from "@agenteschat/db";
-import { modelProvider, ProviderError, parseCustomModel } from "@agenteschat/providers";
+import { and, type Database, type Executor, eq, inArray, schema, sql } from "@zemagent/db";
+import { modelProvider, ProviderError, parseCustomModel } from "@zemagent/providers";
 import type { Agent } from "./agents";
 import { enqueue } from "./outbox";
 import { runState } from "./run-state";

@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, type Database, desc, eq, gte, isNull, schema, sql } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, type Database, desc, eq, gte, isNull, schema, sql } from "@zemagent/db";
 import { getAgent } from "../agents";
 import { audienceError, canTalkTo, speakerOf } from "../audience";
 import { UUID } from "../authority";
@@ -356,9 +356,9 @@ function eventLine(e: GitHubItemEvent, who: string) {
           ? `${who} asked for changes on ${item} on GitHub`
           : `${who} reviewed ${item} on GitHub`;
     case "review_requested":
-      return `${who} asked the agentes.chat app to review ${item} on GitHub`;
+      return `${who} asked the ZemAgent app to review ${item} on GitHub`;
     case "opened":
-      return `${who} opened ${item} on GitHub, naming the agentes.chat app`;
+      return `${who} opened ${item} on GitHub, naming the ZemAgent app`;
     case "pr_opened":
       return `${who} opened ${item} on GitHub`;
     case "merged":

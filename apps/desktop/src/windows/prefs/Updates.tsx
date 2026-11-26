@@ -1,6 +1,5 @@
-import { LICENSE_URL, PUBLIC_SOURCE_URL } from "@agenteschat/client/lib/about";
-import { DOCS_SITE } from "@agenteschat/i18n/docs";
-import { Button, Chip, InfoHint, Switch } from "@agenteschat/ui";
+import { ATTRIBUTION_URL, LICENSE_URL, PUBLIC_SOURCE_URL } from "@zemagent/client/lib/about";
+import { Button, Chip, InfoHint, Switch } from "@zemagent/ui";
 import { type ReactNode, useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useHost } from "../../app";
@@ -228,7 +227,7 @@ function About() {
       <CardTitle>{t("settings.section.about")}</CardTitle>
       <PrefCard padded>
         <p className="dk-help">
-          <Trans i18nKey="settings.about.basedOn" components={{ site: <Out href={DOCS_SITE} /> }} />
+          <Trans i18nKey="settings.about.basedOn" components={{ site: <Out href={ATTRIBUTION_URL} /> }} />
         </p>
         <p className="dk-help">
           <Trans i18nKey="settings.about.license" components={{ license: <Out href={LICENSE_URL} /> }} />

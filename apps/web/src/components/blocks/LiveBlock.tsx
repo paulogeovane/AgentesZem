@@ -5,18 +5,12 @@ import {
   useBlockReply,
   useKeepBlock,
   useSharedBlock,
-} from "@agenteschat/client";
-import {
-  type BlockEvent,
-  type BlockHost,
-  blockEvent,
-  blockPage,
-  DRAFT_SETTLE_MS,
-} from "@agenteschat/client/lib/blocks";
-import { formatTime } from "@agenteschat/client/lib/format";
-import { PAGE_SANDBOX } from "@agenteschat/client/lib/isolated-page";
-import { BoundedMap, Button, Menu, MenuItem, Spinner } from "@agenteschat/ui";
-import { chartRamp } from "@agenteschat/ui/sky/chart";
+} from "@zemagent/client";
+import { type BlockEvent, type BlockHost, blockEvent, blockPage, DRAFT_SETTLE_MS } from "@zemagent/client/lib/blocks";
+import { formatTime } from "@zemagent/client/lib/format";
+import { PAGE_SANDBOX } from "@zemagent/client/lib/isolated-page";
+import { BoundedMap, Button, Menu, MenuItem, Spinner } from "@zemagent/ui";
+import { chartRamp } from "@zemagent/ui/sky/chart";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageUrl } from "@/components/artifacts/HtmlFrame";

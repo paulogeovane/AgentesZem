@@ -1,7 +1,7 @@
-import type { LiveRoom } from "@agenteschat/client";
-import { LIVE_LIMITS, LOCAL } from "@agenteschat/live";
-import { setNotes, slideNotes } from "@agenteschat/live/slides";
-import { Icon } from "@agenteschat/ui";
+import type { LiveRoom } from "@zemagent/client";
+import { LIVE_LIMITS, LOCAL } from "@zemagent/live";
+import { setNotes, slideNotes } from "@zemagent/live/slides";
+import { Icon } from "@zemagent/ui";
 import { type KeyboardEvent, useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import type * as Y from "yjs";

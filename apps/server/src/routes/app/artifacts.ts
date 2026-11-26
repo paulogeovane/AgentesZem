@@ -1,4 +1,5 @@
-import { and, eq, schema } from "@agenteschat/db";
+import { createRoute, z } from "@hono/zod-openapi";
+import { and, eq, schema } from "@zemagent/db";
 import {
   ARTIFACT_LIMITS,
   ARTIFACT_PAGE_MAX,
@@ -47,8 +48,7 @@ import {
   ValidationError,
   votePoll,
   withPersonFacts,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import type { Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { etagMatches, rangedResponse, storedResponse } from "../../http/byte-range";
@@ -133,7 +133,7 @@ const FileContent = z
     description: "An uploaded file as is: metadata only; the bytes come from the download link.",
   });
 
-/** A live file's preview (`@agenteschat/live`'s, typed there): what the apps draw on its card. */
+/** A live file's preview (`@zemagent/live`'s, typed there): what the apps draw on its card. */
 function livePreview(what: string) {
   return z.any().openapi({ type: "object", description: `What its card draws: ${what}.` });
 }
@@ -308,13 +308,9 @@ export const Artifact = z
   .openapi("Artifact");
 
 /** A new Drive item's project: an id, or null for none. Left out: its folder's, else its conversation's. */
-const NewProjectId = z
-  .uuid()
-  .nullable()
-  .optional()
-  .openapi({
-    description: "The task project whose Drive it goes in (null = none). Left out: its folder's or its conversation's.",
-  });
+const NewProjectId = z.uuid().nullable().optional().openapi({
+  description: "The task project whose Drive it goes in (null = none). Left out: its folder's or its conversation's.",
+});
 
 const Folder = z
   .object({

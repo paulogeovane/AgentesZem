@@ -1,10 +1,10 @@
-import type { Mission } from "@agenteschat/client";
-import { useChannels, useMissionList } from "@agenteschat/client";
-import { formatShortDate, relativeTime } from "@agenteschat/client/lib/format";
-import { isOpenMission, missionCells, missionCellTitles, waitingText } from "@agenteschat/client/lib/missions";
-import { can } from "@agenteschat/client/lib/permissions";
-import { Button, EmptyState, GroupHeading, Icon, Menu } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
+import type { Mission } from "@zemagent/client";
+import { useChannels, useMissionList } from "@zemagent/client";
+import { formatShortDate, relativeTime } from "@zemagent/client/lib/format";
+import { isOpenMission, missionCells, missionCellTitles, waitingText } from "@zemagent/client/lib/missions";
+import { can } from "@zemagent/client/lib/permissions";
+import { Button, EmptyState, GroupHeading, Icon, Menu } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentSpinner } from "@/components/AgentAvatar";

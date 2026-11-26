@@ -1,10 +1,10 @@
-import type { CardDelegate } from "@agenteschat/client";
-import { useUndoRightHand } from "@agenteschat/client";
-import { delegateLine } from "@agenteschat/client/lib/approval-words";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { can } from "@agenteschat/client/lib/permissions";
-import { Button, Icon } from "@agenteschat/ui";
+import type { CardDelegate } from "@zemagent/client";
+import { useUndoRightHand } from "@zemagent/client";
+import { delegateLine } from "@zemagent/client/lib/approval-words";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { errorText } from "@zemagent/client/lib/errors";
+import { can } from "@zemagent/client/lib/permissions";
+import { Button, Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { useDirectory } from "@/hooks/useDirectory";

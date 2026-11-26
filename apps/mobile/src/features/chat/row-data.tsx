@@ -1,5 +1,5 @@
-import { type OrgRole, type RunConsultation, useConsultations, useRoles } from "@agenteschat/client";
-import { asExchanges, groupsByRun } from "@agenteschat/client/lib/consult-group";
+import { type OrgRole, type RunConsultation, useConsultations, useRoles } from "@zemagent/client";
+import { asExchanges, groupsByRun } from "@zemagent/client/lib/consult-group";
 import {
   createContext,
   type ReactNode,

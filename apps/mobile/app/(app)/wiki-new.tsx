@@ -1,4 +1,4 @@
-import { NO_PROJECT } from "@agenteschat/client/lib/issue-projects";
+import { NO_PROJECT } from "@zemagent/client/lib/issue-projects";
 import { useLocalSearchParams } from "expo-router";
 import { useShownProject } from "@/features/projects/useProject";
 import { isSafeId } from "@/features/shared/logic";

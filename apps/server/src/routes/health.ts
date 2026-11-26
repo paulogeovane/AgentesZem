@@ -1,5 +1,5 @@
-import type { Edition } from "@agenteschat/modules";
 import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+import type { Edition } from "@zemagent/modules";
 
 const HealthResponse = z
   .object({

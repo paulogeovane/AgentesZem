@@ -1,8 +1,8 @@
-import { type ArtifactRef, newClientId } from "@agenteschat/client";
-import { playSound } from "@agenteschat/client/lib/sounds";
-import { VOICE_MAX_MS, VOICE_MIN_MS } from "@agenteschat/client/lib/voice";
 import { Skia } from "@shopify/react-native-skia";
 import { useQueryClient } from "@tanstack/react-query";
+import { type ArtifactRef, newClientId } from "@zemagent/client";
+import { playSound } from "@zemagent/client/lib/sounds";
+import { VOICE_MAX_MS, VOICE_MIN_MS } from "@zemagent/client/lib/voice";
 import {
   getRecordingPermissionsAsync,
   type RecordingOptions,

@@ -1,7 +1,7 @@
-import type { Agent, PhoneDevice } from "@agenteschat/client";
-import { type ComputerSurface, surfaceOf } from "@agenteschat/client/lib/agent-computer";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { Button, cx, Icon, Select } from "@agenteschat/ui";
+import type { Agent, PhoneDevice } from "@zemagent/client";
+import { type ComputerSurface, surfaceOf } from "@zemagent/client/lib/agent-computer";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { Button, cx, Icon, Select } from "@zemagent/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ComputerStage } from "@/components/computer/ComputerDialog";

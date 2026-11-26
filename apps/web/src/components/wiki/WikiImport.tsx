@@ -1,8 +1,10 @@
-import { keys, useCatalog, useWikiTree, type WikiImportNote, type WikiImportSource } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
-import { hiddenRepoOf, hiddenRepoText } from "@agenteschat/client/lib/skills";
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import { keys, useCatalog, useWikiTree, type WikiImportNote, type WikiImportSource } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { joinNames } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
+import { hiddenRepoOf, hiddenRepoText } from "@zemagent/client/lib/skills";
 import {
   Alert,
   Button,
@@ -16,9 +18,7 @@ import {
   Input,
   OptionCard,
   Segmented,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type DragEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { AccountAudience, AccountOrderGroup, AiHubAccount } from "@agenteschat/client";
-import type { AiChoiceRow } from "@agenteschat/client/lib/ai-choice";
+import type { AccountAudience, AccountOrderGroup, AiHubAccount } from "@zemagent/client";
+import type { AiChoiceRow } from "@zemagent/client/lib/ai-choice";
 import {
   audienceLabel,
   audienceOf,

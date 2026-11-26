@@ -1,4 +1,4 @@
-import type { FoundKey } from "@agenteschat/client/lib/api-key-text";
+import type { FoundKey } from "@zemagent/client/lib/api-key-text";
 
 /**
  * The key guard's choices, top to bottom (the web's `KeyGuardDialog`): the Vault for anyone, the workspace's AI key

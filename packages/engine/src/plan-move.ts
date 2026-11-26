@@ -1,4 +1,4 @@
-import { type Database, eq, schema } from "@agenteschat/db";
+import { type Database, eq, schema } from "@zemagent/db";
 import { recordAudit } from "./audit";
 import { ForbiddenError, ValidationError } from "./errors";
 import { recordOperatorEvent } from "./operator-events";

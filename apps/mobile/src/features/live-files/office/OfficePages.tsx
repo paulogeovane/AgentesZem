@@ -1,6 +1,6 @@
-import { type ArtifactDetail, useOfficePreview, useOpenAs } from "@agenteschat/client";
-import { can } from "@agenteschat/client/lib/permissions";
-import type { DeckData } from "@agenteschat/live/office";
+import { type ArtifactDetail, useOfficePreview, useOpenAs } from "@zemagent/client";
+import { can } from "@zemagent/client/lib/permissions";
+import type { DeckData } from "@zemagent/live/office";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { FlatList, StyleSheet, useWindowDimensions, View } from "react-native";

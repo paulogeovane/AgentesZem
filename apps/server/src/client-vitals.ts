@@ -1,5 +1,5 @@
-import type { schema } from "@agenteschat/db";
 import { z } from "@hono/zod-openapi";
+import type { schema } from "@zemagent/db";
 
 type ClientVitalStat = schema.ClientVitalStat;
 type ClientVitalsSummary = schema.ClientVitalsSummary;

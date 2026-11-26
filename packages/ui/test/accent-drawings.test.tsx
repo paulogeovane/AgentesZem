@@ -3,8 +3,8 @@ import { setupDom } from "../testing/dom";
 
 setupDom();
 
-import { accentSky } from "@agenteschat/tokens/accent";
 import { act, cleanup, render } from "@testing-library/react";
+import { accentSky } from "@zemagent/tokens/accent";
 import { bodyTones, DEFAULT_SKY, drawnKey, gradientOf, setSkyColors } from "../src/agent/engine.js";
 import { EffortPixels } from "../src/components/EffortPixels";
 import { workspaceSky } from "../src/sky/accent";

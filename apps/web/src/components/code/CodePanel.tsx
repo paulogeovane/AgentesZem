@@ -1,5 +1,5 @@
-import type { CodeSession } from "@agenteschat/client";
-import { Button, TabPanel, Tabs } from "@agenteschat/ui";
+import type { CodeSession } from "@zemagent/client";
+import { Button, TabPanel, Tabs } from "@zemagent/ui";
 import { type CSSProperties, useCallback, useLayoutEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

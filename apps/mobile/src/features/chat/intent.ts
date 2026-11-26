@@ -1,4 +1,4 @@
-import type { Agent } from "@agenteschat/client";
+import type { Agent } from "@zemagent/client";
 import type { IconName } from "@/ui";
 
 /**

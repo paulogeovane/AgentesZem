@@ -9,7 +9,7 @@
  * last period stays as typed; and a long run with no break gets one.
  */
 
-import { isPhoneNumber, maskPhone } from "@agenteschat/i18n/format";
+import { isPhoneNumber, maskPhone } from "@zemagent/i18n/format";
 
 /**
  * U+200A HAIR SPACE, set after a ".", "@", ":" or "\" inside a token. Mail clients link by scanning text

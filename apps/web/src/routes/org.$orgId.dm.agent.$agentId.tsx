@@ -1,5 +1,5 @@
-import { isPaidReturn } from "@agenteschat/client/lib/billing";
 import { createFileRoute } from "@tanstack/react-router";
+import { isPaidReturn } from "@zemagent/client/lib/billing";
 import { agentPanelSearch, threadSearch } from "@/lib/open-param";
 import { prefetchDm } from "@/lib/prefetch";
 import { DmPage } from "@/pages/DmPage";

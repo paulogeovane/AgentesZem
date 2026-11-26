@@ -1,10 +1,10 @@
-import type { Agent } from "@agenteschat/client";
-import { mayAsk } from "@agenteschat/client/lib/audience";
-import { setDraftFor } from "@agenteschat/client/lib/drafts";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
-import { Button, type ButtonProps } from "@agenteschat/ui";
 import { useNavigate } from "@tanstack/react-router";
+import type { Agent } from "@zemagent/client";
+import { mayAsk } from "@zemagent/client/lib/audience";
+import { setDraftFor } from "@zemagent/client/lib/drafts";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
+import { Button, type ButtonProps } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { useDirectory } from "@/hooks/useDirectory";

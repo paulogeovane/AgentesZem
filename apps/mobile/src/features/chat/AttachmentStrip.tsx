@@ -1,4 +1,4 @@
-import { formatBytes } from "@agenteschat/client/lib/files";
+import { formatBytes } from "@zemagent/client/lib/files";
 import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Text as RNText, ScrollView, StyleSheet, View } from "react-native";

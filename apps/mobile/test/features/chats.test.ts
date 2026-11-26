@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Channel, DirectMessage, OrgSummary } from "@agenteschat/client";
-import { previewBody, serverBody } from "@agenteschat/client/lib/message-body";
-import { resources } from "@agenteschat/i18n";
+import type { Channel, DirectMessage, OrgSummary } from "@zemagent/client";
+import { previewBody, serverBody } from "@zemagent/client/lib/message-body";
+import { resources } from "@zemagent/i18n";
 import i18next from "i18next";
 import {
   appBadgeCount,

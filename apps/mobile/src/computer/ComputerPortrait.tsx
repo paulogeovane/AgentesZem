@@ -1,6 +1,3 @@
-import { useMachines } from "@agenteschat/client";
-import { computerKind } from "@agenteschat/client/lib/machines";
-import { COMPUTER_GRID } from "@agenteschat/ui/computer/portrait";
 import {
   Canvas,
   createPicture,
@@ -10,6 +7,9 @@ import {
   type SkPaint,
   type SkPicture,
 } from "@shopify/react-native-skia";
+import { useMachines } from "@zemagent/client";
+import { computerKind } from "@zemagent/client/lib/machines";
+import { COMPUTER_GRID } from "@zemagent/ui/computer/portrait";
 import { memo, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import { frameClock } from "@/agent/clock";
@@ -123,7 +123,7 @@ function ComputerPortraitView({ kind, state, size = 48, live = true, label }: Co
 
 /**
  * A computer's portrait, drawn by the shared engine
- * (`@agenteschat/ui/computer/portrait`) on a Skia canvas, the way agents are: a Mac laptop, a Windows
+ * (`@zemagent/ui/computer/portrait`) on a Skia canvas, the way agents are: a Mac laptop, a Windows
  * monitor or a Linux tower, its screen lit, dimmed (paused) or dark (offline). It
  * sits directly on the surface, no tile. Living portraits share the app's clock; with reduced motion,
  * `live={false}` or an off-screen screen they hold a still frame. Below 48 points use `ComputerIcon`.

@@ -1,5 +1,5 @@
-import type { PlanMove } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
+import type { PlanMove } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { Button, GroupedList, GroupedRow, useToast } from "@/ui";

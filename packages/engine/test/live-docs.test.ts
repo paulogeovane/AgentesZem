@@ -6,9 +6,9 @@ import {
   orgTopic,
   type PubSub,
   type RealtimeEvent,
-} from "@agenteschat/adapters";
-import { and, asc, eq, schema } from "@agenteschat/db";
-import { agentClientId, agentOrigin, LIVE_LIMITS, SYSTEM } from "@agenteschat/live";
+} from "@zemagent/adapters";
+import { and, asc, eq, schema } from "@zemagent/db";
+import { agentClientId, agentOrigin, LIVE_LIMITS, SYSTEM } from "@zemagent/live";
 import * as encoding from "lib0/encoding";
 import * as Y from "yjs";
 import { createChannel, type LiveDocs, type LiveTiming, NotFoundError, ValidationError } from "../src";

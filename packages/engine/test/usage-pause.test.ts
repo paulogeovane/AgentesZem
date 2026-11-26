@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, setSystemTime, test } from "bun:test";
-import { channelTopic, MACHINE_PROTOCOL_VERSION, orgTopic, type PlanUsage } from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
-import { autoPlanModel, CODING_PLANS, learnPlanModels } from "@agenteschat/providers/plans";
+import { channelTopic, MACHINE_PROTOCOL_VERSION, orgTopic, type PlanUsage } from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
+import { autoPlanModel, CODING_PLANS, learnPlanModels } from "@zemagent/providers/plans";
 import {
   addChannelMember,
   archiveAgent,
@@ -91,7 +91,7 @@ const statusOf = (machineId: string): MachineStatus => ({
 });
 
 async function computerAgent(fx: Fixture, over: Partial<typeof schema.agents.$inferInsert> = {}) {
-  const deps = { db: fx.db, pubsub: fx.pubsub, publicUrl: "https://agentes.chat" };
+  const deps = { db: fx.db, pubsub: fx.pubsub, publicUrl: "https://zemagent.invalid" };
   const paired = await pairMachine(deps, fx.owner.id, fx.org.id, { name: "MacBook", ...RUNNER, exec: true });
   await fx.db
     .update(schema.agents)

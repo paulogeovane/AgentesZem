@@ -1,4 +1,4 @@
-import { and, type Database, eq, inArray, isNull, schema } from "@agenteschat/db";
+import { and, type Database, eq, inArray, isNull, schema } from "@zemagent/db";
 import { caches, invalidateOrg } from "../cache";
 import { enqueueIndex } from "../search";
 import { type Evidence, insertContextItem, itemWords, looksLikeSecret } from "./items";

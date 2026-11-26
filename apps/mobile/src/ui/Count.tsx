@@ -1,4 +1,4 @@
-import { formatInt } from "@agenteschat/client/lib/format";
+import { formatInt } from "@zemagent/client/lib/format";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";

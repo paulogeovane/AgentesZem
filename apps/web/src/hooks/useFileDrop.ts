@@ -1,4 +1,4 @@
-import { dragsFiles, transferFiles } from "@agenteschat/ui";
+import { dragsFiles, transferFiles } from "@zemagent/ui";
 import { type DragEvent, useState } from "react";
 
 /** Only computer files count. Nested elements enter/leave separately while the pointer stays over the surface. */

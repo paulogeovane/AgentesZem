@@ -1,9 +1,9 @@
-import type { AppNotification } from "@agenteschat/client";
-import { useDecideDashboardProposal, useRefreshWidget } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { namesText } from "@agenteschat/client/lib/format";
-import { widgetNoticeOf } from "@agenteschat/client/lib/notifications";
-import { Button } from "@agenteschat/ui";
+import type { AppNotification } from "@zemagent/client";
+import { useDecideDashboardProposal, useRefreshWidget } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { namesText } from "@zemagent/client/lib/format";
+import { widgetNoticeOf } from "@zemagent/client/lib/notifications";
+import { Button } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import type { Dir } from "@/components/NotificationParts";

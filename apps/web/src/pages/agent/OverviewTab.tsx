@@ -1,10 +1,10 @@
-import { useAgentDetail, useChannels, useProposals, useRuns } from "@agenteschat/client";
-import { whenAt } from "@agenteschat/client/lib/format";
-import { pendingOnAgent, proposalTitle } from "@agenteschat/client/lib/proposals";
-import { excerpt } from "@agenteschat/client/lib/text";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Button, Card, Icon } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import { useAgentDetail, useChannels, useProposals, useRuns } from "@zemagent/client";
+import { whenAt } from "@zemagent/client/lib/format";
+import { pendingOnAgent, proposalTitle } from "@zemagent/client/lib/proposals";
+import { excerpt } from "@zemagent/client/lib/text";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
+import { Button, Card, Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { AgentSetupCard } from "@/components/AgentSetup";
 import { useOrg } from "@/components/org-context";

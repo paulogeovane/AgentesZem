@@ -1,3 +1,4 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   keys,
   type SurfaceLink,
@@ -6,11 +7,11 @@ import {
   useConfirmSurfaceLink,
   useRemoveSurfaceLink,
   useSurfaceLinks,
-} from "@agenteschat/client";
-import { formatTimeLeft } from "@agenteschat/client/lib/actions";
-import { isHttpsUrl } from "@agenteschat/client/lib/custom-tools";
-import { errorCode, errorText } from "@agenteschat/client/lib/errors";
-import { rightHandName } from "@agenteschat/client/lib/right-hand";
+} from "@zemagent/client";
+import { formatTimeLeft } from "@zemagent/client/lib/actions";
+import { isHttpsUrl } from "@zemagent/client/lib/custom-tools";
+import { errorCode, errorText } from "@zemagent/client/lib/errors";
+import { rightHandName } from "@zemagent/client/lib/right-hand";
 import {
   CODE_TTL_MS,
   codeDeadline,
@@ -19,10 +20,9 @@ import {
   RENEW_BEFORE_MS,
   surfaceMarkUrl,
   surfaceRowOf,
-} from "@agenteschat/client/lib/surface-links";
-import { formatPhone } from "@agenteschat/i18n/format";
-import { Alert, Button, Dialog, DialogBody, DialogFooter, Icon, PixelSpinner, QrCode, useNow } from "@agenteschat/ui";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/surface-links";
+import { formatPhone } from "@zemagent/i18n/format";
+import { Alert, Button, Dialog, DialogBody, DialogFooter, Icon, PixelSpinner, QrCode, useNow } from "@zemagent/ui";
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

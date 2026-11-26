@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import type { ImportItemResult, MigrationBundle } from "@agenteschat/client";
-import { cardName, defaultMethod, IMPORT_CARDS, mcpClient } from "@agenteschat/client/lib/import/flow";
-import { parseImport } from "@agenteschat/client/lib/import/index";
+import type { ImportItemResult, MigrationBundle } from "@zemagent/client";
+import { cardName, defaultMethod, IMPORT_CARDS, mcpClient } from "@zemagent/client/lib/import/flow";
+import { parseImport } from "@zemagent/client/lib/import/index";
 import {
   agentRows,
   arrivedAgents,

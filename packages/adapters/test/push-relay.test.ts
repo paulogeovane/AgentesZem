@@ -15,7 +15,7 @@ const msg = (n: number): PushMessage => ({
 /** An iPhone's message: an APNs device token, with its app and Apple's environment unless told otherwise. */
 const iphone = (
   n: number,
-  apns: PushMessage["apns"] = { topic: "chat.agentes.app.preview", sandbox: true },
+  apns: PushMessage["apns"] = { topic: "br.com.datazam.preview", sandbox: true },
 ): PushMessage => ({ ...msg(n), to: String(n).padStart(64, "e"), platform: "ios", apns });
 
 function memoryCredentials(initial: { instanceId: string; secret: string } | null = null) {
@@ -155,7 +155,7 @@ describe("relay push sender", () => {
         title: "Oi",
         body: "Tudo certo?",
         data: { orgId: "o", kind: "mention", notificationId: "n1" },
-        apns: { topic: "chat.agentes.app.preview", sandbox: true },
+        apns: { topic: "br.com.datazam.preview", sandbox: true },
         category: "device.join",
       },
       {

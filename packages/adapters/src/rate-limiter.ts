@@ -1,5 +1,5 @@
 import { isIPv6 } from "node:net";
-import { type Database, lt, schema, sql } from "@agenteschat/db";
+import { type Database, lt, schema, sql } from "@zemagent/db";
 
 export interface RateLimitResult {
   allowed: boolean;

@@ -1,9 +1,10 @@
-import type { AgentGroup, OrgRole, Team, TeamAgent } from "@agenteschat/client";
-import { useApprovals, useRoles } from "@agenteschat/client";
-import { agentSections } from "@agenteschat/client/lib/agent-groups";
-import { hasAgentOwner, ownerValueOf, ownsAgentAs, roleOfOwnerValue } from "@agenteschat/client/lib/agent-owner";
-import { managesAgent, opensDm } from "@agenteschat/client/lib/audience";
-import { filterTeam, sortTeam, type TeamFilter, type TeamSort } from "@agenteschat/client/lib/team-views";
+import { Link } from "@tanstack/react-router";
+import type { AgentGroup, OrgRole, Team, TeamAgent } from "@zemagent/client";
+import { useApprovals, useRoles } from "@zemagent/client";
+import { agentSections } from "@zemagent/client/lib/agent-groups";
+import { hasAgentOwner, ownerValueOf, ownsAgentAs, roleOfOwnerValue } from "@zemagent/client/lib/agent-owner";
+import { managesAgent, opensDm } from "@zemagent/client/lib/audience";
+import { filterTeam, sortTeam, type TeamFilter, type TeamSort } from "@zemagent/client/lib/team-views";
 import {
   Button,
   Card,
@@ -16,8 +17,7 @@ import {
   TabPanel,
   Tabs,
   Toolbar,
-} from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { Fragment, type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar, PersonAvatar } from "@/components/AgentAvatar";

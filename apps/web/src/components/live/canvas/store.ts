@@ -1,7 +1,7 @@
-import type { LiveRoom } from "@agenteschat/client";
-import { nextFrame } from "@agenteschat/client";
-import { compareStack } from "@agenteschat/live";
-import { readShape, type ShapeView, shapesMapOf } from "@agenteschat/live/canvas";
+import type { LiveRoom } from "@zemagent/client";
+import { nextFrame } from "@zemagent/client";
+import { compareStack } from "@zemagent/live";
+import { readShape, type ShapeView, shapesMapOf } from "@zemagent/live/canvas";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import * as Y from "yjs";
 

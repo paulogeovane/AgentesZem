@@ -1,7 +1,7 @@
-import { type Agent, type AgentBrakes, BRAKES_DEFAULTS, useUpdateAgent } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+import { type Agent, type AgentBrakes, BRAKES_DEFAULTS, useUpdateAgent } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { joinNames } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput } from "react-native";

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { asc, eq, schema } from "@agenteschat/db";
-import { issuedBy } from "@agenteschat/db/testing";
-import { textOf } from "@agenteschat/providers";
+import { asc, eq, schema } from "@zemagent/db";
+import { issuedBy } from "@zemagent/db/testing";
+import { textOf } from "@zemagent/providers";
 import {
   actionHash,
   canonicalJson,

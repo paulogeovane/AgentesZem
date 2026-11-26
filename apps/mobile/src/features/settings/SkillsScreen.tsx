@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import type {
   Connection,
   SkillAgentChange,
@@ -7,7 +8,7 @@ import type {
   SkillSkipped,
   SkillSourceUpdate,
   SkillVia,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   keys,
   useAgents,
@@ -20,18 +21,12 @@ import {
   useSkillSettings,
   useSkills,
   useSkillUsage,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import {
-  formatBytes,
-  SKILL_ASSET_MB,
-  SKILL_TEXT_MB,
-  SKILL_ZIP_BYTES,
-  SKILL_ZIP_MB,
-} from "@agenteschat/client/lib/files";
-import { formatPercent, relativeTime } from "@agenteschat/client/lib/format";
-import { ownerTabOf } from "@agenteschat/client/lib/owner-split";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatBytes, SKILL_ASSET_MB, SKILL_TEXT_MB, SKILL_ZIP_BYTES, SKILL_ZIP_MB } from "@zemagent/client/lib/files";
+import { formatPercent, relativeTime } from "@zemagent/client/lib/format";
+import { ownerTabOf } from "@zemagent/client/lib/owner-split";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   changedByText,
   changesSinceLink,
@@ -55,10 +50,9 @@ import {
   skillUpdateWords,
   skillViaText,
   skippedSkillText,
-} from "@agenteschat/client/lib/skills";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { diffLines } from "@agenteschat/ui/diff";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/skills";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
+import { diffLines } from "@zemagent/ui/diff";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
 import { useEffect, useRef, useState } from "react";

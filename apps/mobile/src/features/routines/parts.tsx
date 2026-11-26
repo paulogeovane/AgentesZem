@@ -1,14 +1,8 @@
-import type { Routine, RoutineRun } from "@agenteschat/client";
-import { capitalize, whenAt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import {
-  isRunAtWork,
-  runMessageLink,
-  runOutcome,
-  runPixelStatus,
-  runPixels,
-} from "@agenteschat/client/lib/routine-view";
-import { formatDuration } from "@agenteschat/client/lib/work";
+import type { Routine, RoutineRun } from "@zemagent/client";
+import { capitalize, whenAt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { isRunAtWork, runMessageLink, runOutcome, runPixelStatus, runPixels } from "@zemagent/client/lib/routine-view";
+import { formatDuration } from "@zemagent/client/lib/work";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

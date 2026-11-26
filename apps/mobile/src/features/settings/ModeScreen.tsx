@@ -1,8 +1,8 @@
-import { keys, type Me, useUpdateSettings, type WorkspaceMode } from "@agenteschat/client";
-import { can } from "@agenteschat/client/lib/permissions";
-import { modeSwitchLines } from "@agenteschat/client/lib/personal-view";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
 import { useQueryClient } from "@tanstack/react-query";
+import { keys, type Me, useUpdateSettings, type WorkspaceMode } from "@zemagent/client";
+import { can } from "@zemagent/client/lib/permissions";
+import { modeSwitchLines } from "@zemagent/client/lib/personal-view";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput, View } from "react-native";

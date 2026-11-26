@@ -1,6 +1,6 @@
-import { type BlockChange, useArtifact, useBlockReply, useKeepBlock, useSharedBlock } from "@agenteschat/client";
-import { type BlockEvent, blockEvent, blockPage, DRAFT_SETTLE_MS } from "@agenteschat/client/lib/blocks";
-import { chartRamp } from "@agenteschat/ui/sky/chart";
+import { type BlockChange, useArtifact, useBlockReply, useKeepBlock, useSharedBlock } from "@zemagent/client";
+import { type BlockEvent, blockEvent, blockPage, DRAFT_SETTLE_MS } from "@zemagent/client/lib/blocks";
+import { chartRamp } from "@zemagent/ui/sky/chart";
 import { randomUUID } from "expo-crypto";
 import { LinearGradient } from "expo-linear-gradient";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";

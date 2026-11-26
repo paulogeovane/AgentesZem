@@ -48,12 +48,12 @@ afterAll(async () => {
   await t.close();
 });
 
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { createHttpApi, UNREAD_REFRESH_MS, UNREAD_SPREAD_MS } from "@agenteschat/client";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { createHttpApi, UNREAD_REFRESH_MS, UNREAD_SPREAD_MS } from "@zemagent/client";
 import { DESKTOP_QUERY } from "@/components/NavDrawer";
 import { renderApp, settle } from "./render";
 

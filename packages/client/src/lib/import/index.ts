@@ -1,4 +1,4 @@
-import { isSecretFile } from "@agenteschat/tokens/names";
+import { isSecretFile } from "@zemagent/tokens/names";
 import type { MigrationBundle } from "../../api/types";
 import { MAX_UPLOAD_BYTES } from "../files";
 import { excerpt } from "../text";
@@ -86,7 +86,7 @@ export const SOURCE_NAME: Record<ImportSource, string> = {
   openclaw: "OpenClaw",
   paperclip: "Paperclip",
   openbot: "OpenBot",
-  agenteschat: "agentes.chat",
+  agenteschat: "ZemAgent",
 };
 const ARCHIVES = ".zip,.tar.gz,.tgz,.tar,application/zip,application/gzip,application/x-tar";
 /** What the file picker offers for each source. */

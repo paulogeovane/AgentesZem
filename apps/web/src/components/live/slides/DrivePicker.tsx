@@ -1,5 +1,5 @@
-import { type Artifact, useArtifacts } from "@agenteschat/client";
-import { Dialog, DialogBody, EmptyState, SearchField, SkeletonGroup } from "@agenteschat/ui";
+import { type Artifact, useArtifacts } from "@zemagent/client";
+import { Dialog, DialogBody, EmptyState, SearchField, SkeletonGroup } from "@zemagent/ui";
 import { useDeferredValue, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DrivePreview } from "@/components/drive/DrivePreview";

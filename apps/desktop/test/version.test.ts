@@ -51,7 +51,7 @@ describe("latest release", () => {
     });
     expect(ok?.version).toBe("0.2.0");
     expect(parseLatest({ version: "0.2.0", url: "https://evil.example/agentes.dmg" })).toBeNull();
-    expect(parseLatest({ version: "x", url: "https://app.agentes.chat/x" })).toBeNull();
+    expect(parseLatest({ version: "x", url: "https://app.zemagent.invalid/x" })).toBeNull();
     expect(parseLatest(null)).toBeNull();
   });
   test("available and required", () => {

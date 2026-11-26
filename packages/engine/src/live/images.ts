@@ -1,6 +1,6 @@
-import { and, type Executor, eq, inArray, schema } from "@agenteschat/db";
-import type { PeerUser } from "@agenteschat/live/awareness";
-import { addShape, deleteShapes, fillPending, placeBoxes, readShapes, updateShape } from "@agenteschat/live/canvas";
+import { and, type Executor, eq, inArray, schema } from "@zemagent/db";
+import type { PeerUser } from "@zemagent/live/awareness";
+import { addShape, deleteShapes, fillPending, placeBoxes, readShapes, updateShape } from "@zemagent/live/canvas";
 import {
   aspectRatio,
   bytesToBase64,
@@ -16,7 +16,7 @@ import {
   providerCause,
   type ToolImage,
   typicalImageCostNanoUsd,
-} from "@agenteschat/providers";
+} from "@zemagent/providers";
 import type * as Y from "yjs";
 import { type ArtifactActor, type ArtifactDeps, createFileArtifact, requireLiveFile } from "../artifacts";
 import { accountablePerson, runAuthorityById, UUID } from "../authority";

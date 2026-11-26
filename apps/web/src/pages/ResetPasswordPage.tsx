@@ -1,7 +1,7 @@
-import { authErrorText } from "@agenteschat/client/lib/errors";
-import { passwordState } from "@agenteschat/client/lib/text";
-import { Button, Icon, Input, Locked } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import { authErrorText } from "@zemagent/client/lib/errors";
+import { passwordState } from "@zemagent/client/lib/text";
+import { Button, Icon, Input, Locked } from "@zemagent/ui";
 import { type FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/auth/context";
@@ -45,7 +45,7 @@ export function ResetPasswordPage({ token }: { token?: string }) {
     <AuthShell>
       <form className="auth__form" onSubmit={submit} noValidate>
         <header className="auth__ask">
-          <AgentAvatar name="agentes.chat" size="lg" state={pending ? "writing" : undefined} expression={expression} />
+          <AgentAvatar name="ZemAgent" size="lg" state={pending ? "writing" : undefined} expression={expression} />
           <div className="auth__bubble" key={`${expired}-${done}`} aria-live="polite">
             <h1 className="auth__title">{title}</h1>
             {lead && <p className="auth__lead">{lead}</p>}

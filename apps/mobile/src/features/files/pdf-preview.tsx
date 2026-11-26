@@ -1,5 +1,5 @@
-import { type ArtifactDetail, useApi } from "@agenteschat/client";
 import { useQuery } from "@tanstack/react-query";
+import { type ArtifactDetail, useApi } from "@zemagent/client";
 import { type ComponentRef, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import { PdfUtil, PdfView } from "react-native-pdf-light";

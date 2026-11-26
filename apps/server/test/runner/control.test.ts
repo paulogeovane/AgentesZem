@@ -6,8 +6,8 @@ import {
   MACHINE_PROTOCOL_VERSION,
   type RunnerReportParts,
   type ServerFrame,
-} from "@agenteschat/adapters/machine-protocol";
-import { CONTROL_PROTOCOL_VERSION, type ControlEvent, type ControlOut } from "@agenteschat/adapters/runner-control";
+} from "@zemagent/adapters/machine-protocol";
+import { CONTROL_PROTOCOL_VERSION, type ControlEvent, type ControlOut } from "@zemagent/adapters/runner-control";
 import { configPath, readStoredConfig, type StoredConfig, writeConfig } from "../../runner/config";
 import type { Dial, Socket, SocketHandlers } from "../../runner/connection";
 import { EXIT_LOCKED, type RunControlOptions, runControl } from "../../runner/control";

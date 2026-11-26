@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { DESKTOP_TEXT_PROTOCOL } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+import { DESKTOP_TEXT_PROTOCOL } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import {
   addRunStep,
   CONFIDENTIAL_NOT_SHOWN,
@@ -13,7 +13,7 @@ import {
   SESSION_KEEP_MS,
   type Stream,
   type ToolSource,
-} from "@agenteschat/engine";
+} from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { createOperatorApp } from "../src/operator/app";
 import { type Browser, browser, createTestServer, ORIGIN, seedOrg, signUp, type TestServer } from "./harness";

@@ -1,8 +1,8 @@
-import type { Mission, MissionCommand } from "@agenteschat/client";
-import { useMissionCommands, useMissionDecisions, useMissionList, useMissionReviews } from "@agenteschat/client";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { Chip, GroupHeading, type IconName } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import type { Mission, MissionCommand } from "@zemagent/client";
+import { useMissionCommands, useMissionDecisions, useMissionList, useMissionReviews } from "@zemagent/client";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { Chip, GroupHeading, type IconName } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useOrg } from "@/components/org-context";

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Me, OrgSummary } from "@agenteschat/client";
+import type { Me, OrgSummary } from "@zemagent/client";
 import { workspacesBeyond } from "../src/features/me/logic";
 import { orderedServers, unreadElsewhere, workspacesOf } from "../src/features/me/workspaces-logic";
 import { newWorkspaceMade, offersNewWorkspaceHere } from "../src/lib/new-workspace";
@@ -28,30 +28,30 @@ import {
 } from "../src/lib/server-choice";
 
 // Workspaces across servers (ADR 0154).
-const cloud = "https://app.agentes.chat";
+const cloud = "https://app.zemagent.invalid";
 const box = "https://agentes.exemplo.com.br";
 const lab = "https://lab.tail1234.ts.net";
 
 describe("a session per server", () => {
   test("the server used before keeps the old prefix, so whoever was signed in stays", () => {
-    expect(prefixesFrom(null, box, "agenteschat")).toEqual({ [box]: "agenteschat" });
-    const kept = prefixesFrom(JSON.stringify({ [box]: "agenteschat" }), cloud, "agenteschat");
-    expect(kept).toEqual({ [box]: "agenteschat" });
+    expect(prefixesFrom(null, box, "zemagent")).toEqual({ [box]: "zemagent" });
+    const kept = prefixesFrom(JSON.stringify({ [box]: "zemagent" }), cloud, "zemagent");
+    expect(kept).toEqual({ [box]: "zemagent" });
     // Unreadable or odd values: as on the first launch, or dropped.
-    expect(prefixesFrom("{", box, "agenteschat")).toEqual({ [box]: "agenteschat" });
-    expect(prefixesFrom(JSON.stringify({ [box]: "a b", [cloud]: 3 }), box, "agenteschat")).toEqual({});
+    expect(prefixesFrom("{", box, "zemagent")).toEqual({ [box]: "zemagent" });
+    expect(prefixesFrom(JSON.stringify({ [box]: "a b", [cloud]: 3 }), box, "zemagent")).toEqual({});
   });
 
   test("a server signed in to before prefixes were saved keeps the one made from its address, and its files", () => {
-    const kept = claimedPrefixes({ [box]: "agenteschat" }, [box, cloud], "agenteschat");
-    expect(kept).toEqual({ [box]: "agenteschat", [cloud]: `agenteschat_${serverSlug(cloud)}` });
+    const kept = claimedPrefixes({ [box]: "zemagent" }, [box, cloud], "zemagent");
+    expect(kept).toEqual({ [box]: "zemagent", [cloud]: `zemagent_${serverSlug(cloud)}` });
     expect(kept[cloud]).toMatch(/^[A-Za-z0-9._-]+$/);
     // Saved once, it is read back as it is.
-    const read = prefixesFrom(JSON.stringify(kept), lab, "agenteschat");
-    expect(claimedPrefixes(read, [box, cloud], "agenteschat")).toEqual(kept);
-    expect(perServerName("outbox", kept[box] ?? "", "agenteschat")).toBe("outbox");
-    expect(perServerName("outbox", kept[cloud] ?? "", "agenteschat")).toBe(`outbox.${serverSlug(cloud)}`);
-    expect(perServerName("outbox", "agenteschat_0b1c2d3e-random", "agenteschat")).toBe("outbox.0b1c2d3e-random");
+    const read = prefixesFrom(JSON.stringify(kept), lab, "zemagent");
+    expect(claimedPrefixes(read, [box, cloud], "zemagent")).toEqual(kept);
+    expect(perServerName("outbox", kept[box] ?? "", "zemagent")).toBe("outbox");
+    expect(perServerName("outbox", kept[cloud] ?? "", "zemagent")).toBe(`outbox.${serverSlug(cloud)}`);
+    expect(perServerName("outbox", "zemagent_0b1c2d3e-random", "zemagent")).toBe("outbox.0b1c2d3e-random");
   });
 
   test("a prefix has one owner: an address made to match another server's never gets that server's session", () => {
@@ -61,25 +61,25 @@ describe("a session per server", () => {
     expect(serverSlug(lookalike)).toBe(serverSlug(mine));
 
     // Only a server signed in to keeps a prefix made from its address: one added later has none and gets a random one.
-    const kept = claimedPrefixes({ [box]: "agenteschat" }, [mine], "agenteschat");
-    expect(kept[mine]).toBe(`agenteschat_${serverSlug(mine)}`);
+    const kept = claimedPrefixes({ [box]: "zemagent" }, [mine], "zemagent");
+    expect(kept[mine]).toBe(`zemagent_${serverSlug(mine)}`);
     expect(kept[lookalike]).toBeUndefined();
     // Both signed in to already: the first keeps it, the other starts over.
-    expect(claimedPrefixes({}, [mine, lookalike], "agenteschat")).toEqual({ [mine]: kept[mine] ?? "" });
-    expect(claimedPrefixes(kept, [lookalike, mine], "agenteschat")).toEqual(kept);
+    expect(claimedPrefixes({}, [mine, lookalike], "zemagent")).toEqual({ [mine]: kept[mine] ?? "" });
+    expect(claimedPrefixes(kept, [lookalike, mine], "zemagent")).toEqual(kept);
     // Met for the first time, each gets a random prefix of its own, never the one made from its address.
     let n = 0;
     const id = () => `id-${++n}`;
-    const first = withPrefix({ [box]: "agenteschat" }, mine, "agenteschat", id);
-    const both = withPrefix(first, lookalike, "agenteschat", id);
-    expect(both).toEqual({ [box]: "agenteschat", [mine]: "agenteschat_id-1", [lookalike]: "agenteschat_id-2" });
-    expect(Object.values(both)).not.toContain(`agenteschat_${serverSlug(mine)}`);
+    const first = withPrefix({ [box]: "zemagent" }, mine, "zemagent", id);
+    const both = withPrefix(first, lookalike, "zemagent", id);
+    expect(both).toEqual({ [box]: "zemagent", [mine]: "zemagent_id-1", [lookalike]: "zemagent_id-2" });
+    expect(Object.values(both)).not.toContain(`zemagent_${serverSlug(mine)}`);
     // A server that has one keeps it.
-    expect(withPrefix(both, mine, "agenteschat", id)).toEqual(both);
-    expect(withPrefix(kept, lookalike, "agenteschat", id)[lookalike]).toBe("agenteschat_id-3");
+    expect(withPrefix(both, mine, "zemagent", id)).toEqual(both);
+    expect(withPrefix(kept, lookalike, "zemagent", id)[lookalike]).toBe("zemagent_id-3");
     // Stored with two owners: the second is dropped.
     const stored = JSON.stringify({ [mine]: "p1", [lookalike]: "p1", [cloud]: "p2" });
-    expect(prefixesFrom(stored, box, "agenteschat")).toEqual({ [mine]: "p1", [cloud]: "p2" });
+    expect(prefixesFrom(stored, box, "zemagent")).toEqual({ [mine]: "p1", [cloud]: "p2" });
   });
 
   test("a session's cookie goes to its own server's addresses only", () => {
@@ -144,7 +144,7 @@ describe("Workspaces", () => {
       ],
       failed: false,
     });
-    expect(here.host).toBe("agentes.chat");
+    expect(here.host).toBe("ZemAgent");
     expect(here.orgs.map((o) => [o.id, o.unread])).toEqual([
       ["a", 2],
       ["n", 3],
@@ -188,7 +188,7 @@ describe("Workspaces", () => {
     expect(offersNewWorkspaceHere(box, me())).toBe(true);
     expect(offersNewWorkspaceHere(box, me(false))).toBe(false);
     expect(offersNewWorkspaceHere(box, undefined)).toBe(false);
-    // On agentes.chat its own row makes one there.
+    // On ZemAgent its own row makes one there.
     expect(offersNewWorkspaceHere(cloud, me(true))).toBe(false);
     const sheet = readFileSync(join(import.meta.dir, "../src/features/me/WorkspacesPages.tsx"), "utf8");
     expect(sheet).toContain("{offersNewWorkspaceHere(server, me) ? (");

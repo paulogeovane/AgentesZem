@@ -1,7 +1,7 @@
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { can } from "@zemagent/client/lib/permissions";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";
 import { EmptyState, GroupedList, GroupedRow } from "@/ui";

@@ -18,21 +18,21 @@ import {
   useNewAgentSetup,
   usePlatformKey,
   useSkills,
-} from "@agenteschat/client";
-import { type Level, saveLevels } from "@agenteschat/client/lib/access-levels";
-import { draftLevels, draftMailLevels, suggestedAiText } from "@agenteschat/client/lib/action-cards";
-import { newAgentStart, newAgentStartText } from "@agenteschat/client/lib/agent-setup";
-import { aiChoiceRows } from "@agenteschat/client/lib/ai-choice";
+} from "@zemagent/client";
+import { type Level, saveLevels } from "@zemagent/client/lib/access-levels";
+import { draftLevels, draftMailLevels, suggestedAiText } from "@zemagent/client/lib/action-cards";
+import { newAgentStart, newAgentStartText } from "@zemagent/client/lib/agent-setup";
+import { aiChoiceRows } from "@zemagent/client/lib/ai-choice";
 import {
   brainPickOptions,
   newPlanAccountOption,
   planAccountOption,
   planAccountOptionOf,
-} from "@agenteschat/client/lib/brain-picker";
-import { connectedItems, itemName } from "@agenteschat/client/lib/connected";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { defaultPolicy, toMailLevel } from "@agenteschat/client/lib/mail";
+} from "@zemagent/client/lib/brain-picker";
+import { connectedItems, itemName } from "@zemagent/client/lib/connected";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { defaultPolicy, toMailLevel } from "@zemagent/client/lib/mail";
 import {
   cleanHandle,
   freeHandle,
@@ -47,10 +47,10 @@ import {
   type RoleId,
   savePart,
   takenHandles,
-} from "@agenteschat/client/lib/new-agent";
-import { addsAgentsTo, can } from "@agenteschat/client/lib/permissions";
-import { modelChoices, usableModels } from "@agenteschat/client/lib/providers";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/new-agent";
+import { addsAgentsTo, can } from "@zemagent/client/lib/permissions";
+import { modelChoices, usableModels } from "@zemagent/client/lib/providers";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { Image } from "expo-image";
 import { useNavigation } from "expo-router";
 import { Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from "react";

@@ -1,4 +1,4 @@
-import { useSetChatPrefs } from "@agenteschat/client";
+import { useSetChatPrefs } from "@zemagent/client";
 import {
   CHAT_STYLES,
   CHAT_TEXT_SIZES,
@@ -11,9 +11,9 @@ import {
   facesShown,
   openAtOf,
   textSizeOf,
-} from "@agenteschat/client/lib/chat-look";
-import { defaultWallpaperOf, hasWallpaper, resolveWallpaper, wallpaperHueOf } from "@agenteschat/client/lib/wallpaper";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/chat-look";
+import { defaultWallpaperOf, hasWallpaper, resolveWallpaper, wallpaperHueOf } from "@zemagent/client/lib/wallpaper";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   agentGradient,
   Button,
@@ -25,7 +25,7 @@ import {
   RadioGroup,
   Segmented,
   Switch,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";

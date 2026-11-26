@@ -1,12 +1,12 @@
-import { useApi } from "@agenteschat/client";
+import { useApi } from "@zemagent/client";
 import {
   type DocBlock,
   type DocParagraph,
   type DocRun,
   type DocumentPreview,
   markdownToBlocks,
-} from "@agenteschat/live/document";
-import { cx } from "@agenteschat/ui";
+} from "@zemagent/live/document";
+import { cx } from "@zemagent/ui";
 import { type CSSProperties, type ReactNode, useMemo } from "react";
 import { useOrg } from "@/components/org-context";
 import "./doc-cover.css";

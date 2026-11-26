@@ -1,4 +1,4 @@
-import { type Executor, eq, schema } from "@agenteschat/db";
+import { type Executor, eq, schema } from "@zemagent/db";
 import { recordAudit } from "../audit";
 import { ValidationError } from "../errors";
 import { requirePermission } from "../organizations";

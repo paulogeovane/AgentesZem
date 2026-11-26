@@ -1,6 +1,6 @@
-import type { DirectMessage, LiveConsult, LiveRun, RosterMember, RunConsultation } from "@agenteschat/client";
-import { activityVerb } from "@agenteschat/client/lib/activity";
-import { capitalize } from "@agenteschat/client/lib/format";
+import type { DirectMessage, LiveConsult, LiveRun, RosterMember, RunConsultation } from "@zemagent/client";
+import { activityVerb } from "@zemagent/client/lib/activity";
+import { capitalize } from "@zemagent/client/lib/format";
 import { type ComponentProps, memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

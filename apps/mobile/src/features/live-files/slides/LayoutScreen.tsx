@@ -1,5 +1,5 @@
-import type { LiveRoom } from "@agenteschat/client";
-import { LOCAL } from "@agenteschat/live";
+import type { LiveRoom } from "@zemagent/client";
+import { LOCAL } from "@zemagent/live";
 import {
   addSlide,
   LAYOUTS,
@@ -10,7 +10,7 @@ import {
   setLayout,
   type ThemeId,
   themeOf,
-} from "@agenteschat/live/slides";
+} from "@zemagent/live/slides";
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { FlatList, StyleSheet, useWindowDimensions, View } from "react-native";

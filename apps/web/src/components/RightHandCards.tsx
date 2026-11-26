@@ -1,3 +1,5 @@
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import type {
   AgentAction,
   AppNotification,
@@ -5,7 +7,7 @@ import type {
   Message,
   Proposal,
   WorkspaceActionCard,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   CardVia,
   keys,
@@ -25,7 +27,7 @@ import {
   useRoles,
   useSendDm,
   useSetMemberRoles,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   actionCardApplyKey,
   actionCardDestroys,
@@ -44,13 +46,13 @@ import {
   type OpenPageCard,
   rolesAfter,
   type SettingsProposalCard,
-} from "@agenteschat/client/lib/action-cards";
-import { APP_PAGES, appPagePath } from "@agenteschat/client/lib/app-pages";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { formatTime } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { can } from "@agenteschat/client/lib/permissions";
-import { settingsSectionNameKey } from "@agenteschat/client/lib/personal-view";
+} from "@zemagent/client/lib/action-cards";
+import { APP_PAGES, appPagePath } from "@zemagent/client/lib/app-pages";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatTime } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { can } from "@zemagent/client/lib/permissions";
+import { settingsSectionNameKey } from "@zemagent/client/lib/personal-view";
 import {
   cardDecidedBy,
   cardOutcome,
@@ -63,10 +65,8 @@ import {
   rowStatus,
   sentToText,
   settingLineText,
-} from "@agenteschat/client/lib/proposals";
-import { Button, EventPillAction, Icon, Switch } from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/proposals";
+import { Button, EventPillAction, Icon, Switch } from "@zemagent/ui";
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { AgentProposalCardView } from "@/components/ActionCard";

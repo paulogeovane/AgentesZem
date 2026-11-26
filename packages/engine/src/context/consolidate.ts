@@ -1,4 +1,4 @@
-import { and, asc, type Database, eq, inArray, isNull, lt, lte, ne, or, rowsOf, schema, sql } from "@agenteschat/db";
+import { and, asc, type Database, eq, inArray, isNull, lt, lte, ne, or, rowsOf, schema, sql } from "@zemagent/db";
 import { isPlaybook } from "../audience";
 import { dailySlot } from "../format";
 import { enqueue, enqueueBatch } from "../outbox";

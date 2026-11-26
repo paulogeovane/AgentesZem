@@ -1,4 +1,4 @@
-import { firstWords, type SpeechEngine } from "@agenteschat/adapters";
+import { firstWords, type SpeechEngine } from "@zemagent/adapters";
 import { clockOf } from "./format";
 
 /**

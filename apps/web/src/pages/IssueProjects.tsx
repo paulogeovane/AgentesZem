@@ -1,19 +1,14 @@
-import type { IssueProject, IssueProjectRef, IssueProjects } from "@agenteschat/client";
-import { useChannelCategories, useChannels, useIssueProjectAction, useIssueProjects } from "@agenteschat/client";
+import type { IssueProject, IssueProjectRef, IssueProjects } from "@zemagent/client";
+import { useChannelCategories, useChannels, useIssueProjectAction, useIssueProjects } from "@zemagent/client";
 import {
   NO_PROJECT,
   PROJECT_COLORS,
   PROJECT_NAME_MAX,
   pickableProjects,
   projectFilterRows,
-} from "@agenteschat/client/lib/issue-projects";
-import { can } from "@agenteschat/client/lib/permissions";
-import {
-  freeProjectColor,
-  mainChannelChoices,
-  projectChange,
-  taskChannelChoices,
-} from "@agenteschat/client/lib/projects";
+} from "@zemagent/client/lib/issue-projects";
+import { can } from "@zemagent/client/lib/permissions";
+import { freeProjectColor, mainChannelChoices, projectChange, taskChannelChoices } from "@zemagent/client/lib/projects";
 import {
   Button,
   ColorDot,
@@ -29,7 +24,7 @@ import {
   Select,
   type SelectOption,
   Switch,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFilterCopy } from "@/components/filters";

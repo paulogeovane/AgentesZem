@@ -4,11 +4,11 @@ import {
   type ProjectTeamChange,
   useMembers,
   useProjectTeamAction,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { can } from "@agenteschat/client/lib/permissions";
-import type { teamOf } from "@agenteschat/client/lib/projects";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { can } from "@zemagent/client/lib/permissions";
+import type { teamOf } from "@zemagent/client/lib/projects";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { useOrg } from "@/providers/org";

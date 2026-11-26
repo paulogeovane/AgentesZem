@@ -1,6 +1,6 @@
 /**
- * The look every agentes.chat command line shares: the logo, a line down the left with a mark per step,
- * spinners and questions. The setup uses it, and so does the runner (`@agenteschat/setup/src/term`); the
+ * The look every ZemAgent command line shares: the logo, a line down the left with a mark per step,
+ * spinners and questions. The setup uses it, and so does the runner (`@zemagent/setup/src/term`); the
  * installers draw the same marks in POSIX sh (term-sh.ts).
  *
  * It degrades on its own: no color with NO_COLOR, FORCE_COLOR=0 or TERM=dumb (Node's and Bun's
@@ -495,9 +495,9 @@ export function createTerm(o: TermOptions = {}) {
     /** The logo where it fits, then ┌ and the badge; nothing when the frame is the parent's. */
     intro(title: string, logo = true) {
       if (inherited) return;
-      if (!tty) return say([`agentes.chat ${title}`]);
+      if (!tty) return say([`ZemAgent ${title}`]);
       if (logo && unicode && width >= LOGO_WIDTH + 1) say(["", ...logoLines(depth), ""]);
-      const badge = depth > 1 ? `\x1b[${BADGE[depth]}m agentes.chat \x1b[0m` : "agentes.chat";
+      const badge = depth > 1 ? `\x1b[${BADGE[depth]}m ZemAgent \x1b[0m` : "ZemAgent";
       say([...wrap(`${badge} ${title}`, width - 3).map((l, i) => lineOf(i === 0 ? dim(S.start) : bar(), l)), bar()]);
       gapped = true;
     },

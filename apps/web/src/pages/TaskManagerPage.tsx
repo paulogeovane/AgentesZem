@@ -1,9 +1,10 @@
-import type { CanceledReturn, ComputerSummary, EndedTask, ManagedTask, PendingReturn } from "@agenteschat/client";
-import { useCancelFollowUp, useTaskManager } from "@agenteschat/client";
-import { returnClock, returnWhen } from "@agenteschat/client/lib/agent-work";
-import { listsAgent } from "@agenteschat/client/lib/audience";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { formatLineTime } from "@agenteschat/client/lib/format";
+import { useNavigate } from "@tanstack/react-router";
+import type { CanceledReturn, ComputerSummary, EndedTask, ManagedTask, PendingReturn } from "@zemagent/client";
+import { useCancelFollowUp, useTaskManager } from "@zemagent/client";
+import { returnClock, returnWhen } from "@zemagent/client/lib/agent-work";
+import { listsAgent } from "@zemagent/client/lib/audience";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatLineTime } from "@zemagent/client/lib/format";
 import {
   type AgentTasks,
   agentCardLine,
@@ -31,8 +32,8 @@ import {
   taskWhere,
   todayStart,
   type WaitCause,
-} from "@agenteschat/client/lib/task-manager";
-import { formatDuration } from "@agenteschat/client/lib/work";
+} from "@zemagent/client/lib/task-manager";
+import { formatDuration } from "@zemagent/client/lib/work";
 import {
   Button,
   Carousel,
@@ -51,8 +52,7 @@ import {
   ProviderLogo,
   SearchField,
   Tip,
-} from "@agenteschat/ui";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type CSSProperties, Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";

@@ -1,5 +1,6 @@
-import type { SearchHit, SearchKind, SearchSort } from "@agenteschat/client";
-import { useChannels, useDms, useSearch } from "@agenteschat/client";
+import { linkOptions } from "@tanstack/react-router";
+import type { SearchHit, SearchKind, SearchSort } from "@zemagent/client";
+import { useChannels, useDms, useSearch } from "@zemagent/client";
 import {
   formatSearch,
   hasSearch,
@@ -11,8 +12,7 @@ import {
   searchFilterInput,
   searchSortFor,
   searchWords,
-} from "@agenteschat/client/lib/search-filters";
-import { linkOptions } from "@tanstack/react-router";
+} from "@zemagent/client/lib/search-filters";
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

@@ -1,13 +1,13 @@
-import type { Agent, Message } from "@agenteschat/client";
-import { useAiAccounts } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { mayPickModel } from "@agenteschat/client/lib/brain-picker";
+import type { Agent, Message } from "@zemagent/client";
+import { useAiAccounts } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { mayPickModel } from "@zemagent/client/lib/brain-picker";
 
-import { modelStandInKey } from "@agenteschat/client/lib/plan-usage";
-import { planOf } from "@agenteschat/client/lib/plans";
+import { modelStandInKey } from "@zemagent/client/lib/plan-usage";
+import { planOf } from "@zemagent/client/lib/plans";
 
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { BrainIcon, cx, EventPill, EventPillAction, Icon, ProviderLogo } from "@agenteschat/ui";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { BrainIcon, cx, EventPill, EventPillAction, Icon, ProviderLogo } from "@zemagent/ui";
 
 import { cloneElement, type ReactElement, type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";

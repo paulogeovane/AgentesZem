@@ -1,5 +1,5 @@
-import type { ArrowHeads, ArrowRoute, CanvasShapeKind, DrawTool, ShapeView } from "@agenteschat/live/canvas";
-import type { IconName } from "@agenteschat/ui";
+import type { ArrowHeads, ArrowRoute, CanvasShapeKind, DrawTool, ShapeView } from "@zemagent/live/canvas";
+import type { IconName } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 
 /**

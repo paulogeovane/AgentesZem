@@ -1,5 +1,5 @@
-import { opensDetails } from "@agenteschat/client/lib/audience";
 import { useNavigate } from "@tanstack/react-router";
+import { opensDetails } from "@zemagent/client/lib/audience";
 import type { MouseEvent, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

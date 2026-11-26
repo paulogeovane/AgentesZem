@@ -1,4 +1,4 @@
-import { and, type Database, eq, isNotNull, isNull, schema, sql } from "@agenteschat/db";
+import { and, type Database, eq, isNotNull, isNull, schema, sql } from "@zemagent/db";
 import { managesAgent, ownsAgent } from "./audience";
 import { caches } from "./cache";
 import { NotFoundError } from "./errors";

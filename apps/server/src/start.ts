@@ -39,15 +39,15 @@ import {
   type MailAdapters,
   postgresJsNotifier,
   type WebPushSender,
-} from "@agenteschat/adapters";
-import { type Config, ConfigError, composioAuthConfigs, loadConfig, redactConfig } from "@agenteschat/config";
+} from "@zemagent/adapters";
+import { type Config, ConfigError, composioAuthConfigs, loadConfig, redactConfig } from "@zemagent/config";
 import {
   createDatabase,
   type Database,
   type DatabaseHandle,
   ensureMessagePartitions,
   MigrationMismatchError,
-} from "@agenteschat/db";
+} from "@zemagent/db";
 import {
   APP_JOB_KINDS,
   adoptRestoredOperatorEvents,
@@ -95,9 +95,9 @@ import {
   vapidKeys,
   vapidSubject,
   widenDmHowTos,
-} from "@agenteschat/engine";
-import { type AgentesModule, type Edition, type ModuleContext, resolveAdapters } from "@agenteschat/modules";
-import { createModelProviders, enableOpenRouterModels } from "@agenteschat/providers";
+} from "@zemagent/engine";
+import { type AgentesModule, type Edition, type ModuleContext, resolveAdapters } from "@zemagent/modules";
+import { createModelProviders, enableOpenRouterModels } from "@zemagent/providers";
 import { createApp } from "./app";
 import { createAuth } from "./auth";
 import { clientVitals } from "./client-vitals";
@@ -148,7 +148,7 @@ export interface StartOptions {
  * test that boots like a given setup (the Cloud) sets them the same way.
  */
 export function applyBootSwitches(config: Config, log?: Logger) {
-  // On agentes.chat Cloud a restriction names its kind and how to contest it, elsewhere it reads as before.
+  // On ZemAgent Cloud a restriction names its kind and how to contest it, elsewhere it reads as before.
   setRestrictionNotices(config.PUBLIC_URL);
   // The links to messages that agents write and their tools return.
   setMessageLinkBase(config.PUBLIC_URL);
@@ -161,7 +161,7 @@ export function applyBootSwitches(config: Config, log?: Logger) {
 }
 
 /**
- * Boots an agentes.chat server: config → database → migrations → adapters
+ * Boots an ZemAgent server: config → database → migrations → adapters
  * (core defaults, then module overrides) → HTTP + WebSocket → workers.
  * Shared by the self-hosted entrypoint (`src/main.ts`) and any entrypoint
  * that adds public modules (ADR 0002); only `modules` differ.
@@ -215,7 +215,7 @@ async function boot(
   release: string,
   errors: ErrorReporter,
 ) {
-  log.info("starting agentes.chat", { version: release, edition, config: redactConfig(config) });
+  log.info("starting ZemAgent", { version: release, edition, config: redactConfig(config) });
   log.info(
     "error reports",
     config.SENTRY_DSN
@@ -380,7 +380,7 @@ async function boot(
     modules,
     base,
     defaults,
-    // A workspace's own model endpoint (ADR 0146): on agentes.chat Cloud every call connects only to public addresses.
+    // A workspace's own model endpoint (ADR 0146): on ZemAgent Cloud every call connects only to public addresses.
     createModelProviders({
       endpointFetch: allowsPrivateEndpoints(config) ? undefined : publicHttpsFetch(),
       version: release,
@@ -413,12 +413,12 @@ async function boot(
   // Addresses a workspace names (custom MCP servers, its own bucket, pages agents read) are pinned to public ones at
   // every request, except where the operator lets workspaces reach this server's network.
   allowPrivateOutbound(allowsPrivateEndpoints(config));
-  // The private hosts and ranges the operator named pass every guard for typed addresses (ADR 0210). agentes.chat
+  // The private hosts and ranges the operator named pass every guard for typed addresses (ADR 0210). ZemAgent
   // Cloud never lets a workspace reach a private network, whatever is set.
   const outboundLists = { hosts: config.OUTBOUND_ALLOW_HOSTS, cidrs: config.OUTBOUND_ALLOW_CIDRS };
   if (!isAgentesCloud(config.PUBLIC_URL)) allowOutbound(outboundLists);
   else if (outboundLists.hosts.length || outboundLists.cidrs.length)
-    log.warn("OUTBOUND_ALLOW_HOSTS and OUTBOUND_ALLOW_CIDRS are ignored on agentes.chat Cloud");
+    log.warn("OUTBOUND_ALLOW_HOSTS and OUTBOUND_ALLOW_CIDRS are ignored on ZemAgent Cloud");
   // Per-process caches for agent/org/channel config, scopes, connections, credential rows (30 s TTL).
   enableCaches();
   // A write in any process (the app, a worker) clears what every process cached of it.
@@ -948,7 +948,7 @@ function webPushSender(config: Config, db: Database, wrappers: () => KeyWrapper[
 }
 
 /**
- * GIF search (ADR 0091): on agentes.chat's own servers GIPHY only with `GIPHY_API_KEY`; elsewhere a provider that
+ * GIF search (ADR 0091): on ZemAgent's own servers GIPHY only with `GIPHY_API_KEY`; elsewhere a provider that
  * follows the installation's key (`GIPHY_API_KEY`, or the one its owner adds in Settings), there while it has one.
  */
 function gifProvider(config: Config, key: () => string | null): GifProvider | null {

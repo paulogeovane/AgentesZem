@@ -5,7 +5,7 @@
 - Amends: 0019 (artifacts, versions), 0010 (realtime: a socket of its own for documents), 0157 (who sees a file is
   also who edits a live file)
 - Amended by: 0202 (who sees edits only while nobody limits it; agents get levels of their own)
-- Code: `packages/live` (`@agenteschat/live`: the documents' shape, formulas, number formats, rich text, the sync
+- Code: `packages/live` (`@zemagent/live`: the documents' shape, formulas, number formats, rich text, the sync
   protocol, presence), engine `packages/engine/src/live/*` (`createLiveDocs`, tools, assets, checkpoints), server
   `apps/server/src/realtime/live.ts` (`/api/live`) and `apps/server/src/routes/app/live.ts`, client
   `packages/client/src/live/*`, web `apps/web/src/components/live/*` and the route `org.$orgId.drive_.$fileId`,
@@ -46,7 +46,7 @@ a "newer version" error, offline edits sync when the connection comes back, and 
 the desktop app, the phone (Hermes, with `crypto.getRandomValues` from `expo-crypto` through a Metro alias of
 `lib0/webcrypto`) and the server.
 
-`@agenteschat/live` (pure TypeScript, no DOM, no React) holds everything all of them must agree on:
+`@zemagent/live` (pure TypeScript, no DOM, no React) holds everything all of them must agree on:
 
 - **Spreadsheet.** Sheets in order (`sheetOrder`, `sheets`), each with its rows and columns as arrays of ids and its
   cells in a map keyed `rowId:colId`. A cell is one plain object replaced whole (`v` a value or `f` a formula, `s`

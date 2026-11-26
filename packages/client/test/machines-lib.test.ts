@@ -67,8 +67,8 @@ describe("connected computers helpers (ADR 0036)", () => {
   });
 
   test("commands: the installer has no code; granting quotes paths that need it", () => {
-    expect(installCommand("https://app.agentes.chat/")).toBe(
-      "curl -fsSL https://app.agentes.chat/api/machines/install.sh | sh",
+    expect(installCommand("https://app.zemagent.invalid/")).toBe(
+      "curl -fsSL https://app.zemagent.invalid/api/machines/install.sh | sh",
     );
     expect(allowFolderCommand("/Users/you/Projects/loja-v5", "bento")).toBe(
       "agentes-runner folders allow /Users/you/Projects/loja-v5 --agent bento",
@@ -86,7 +86,7 @@ describe("connected computers helpers (ADR 0036)", () => {
   });
 
   test("why a computer can't yet: the runner's code in the person's words; an older runner's own English as it is", async () => {
-    const { ptBR, resources } = await import("@agenteschat/i18n");
+    const { ptBR, resources } = await import("@zemagent/i18n");
     const i18next = (await import("i18next")).default;
     const instance = i18next.createInstance();
     void instance.init({ lng: "pt-BR", fallbackLng: "en", resources, initAsync: false });
@@ -156,10 +156,10 @@ describe("connected computers helpers (ADR 0036)", () => {
   });
 
   test("download link and location", () => {
-    expect(downloadHref("/api/desktop/download/0.2.0/a.dmg", "https://app.agentes.chat")).toBe(
-      "https://app.agentes.chat/api/desktop/download/0.2.0/a.dmg",
+    expect(downloadHref("/api/desktop/download/0.2.0/a.dmg", "https://app.zemagent.invalid")).toBe(
+      "https://app.zemagent.invalid/api/desktop/download/0.2.0/a.dmg",
     );
-    expect(downloadHref("https://cdn.example/a.dmg", "https://app.agentes.chat")).toBe("https://cdn.example/a.dmg");
+    expect(downloadHref("https://cdn.example/a.dmg", "https://app.zemagent.invalid")).toBe("https://cdn.example/a.dmg");
     expect(locationText({ city: "Curitiba", region: null, country: "Brasil" })).toBe("Curitiba, Brasil");
   });
 
@@ -413,8 +413,8 @@ describe("connected computers helpers (ADR 0036)", () => {
       new TypeError("Failed to fetch"),
       new ApiError(502, "http_502", "Bad Gateway"),
       new ApiError(521, "http_521", "Web server is down"),
-      new ApiError(409, "machine.offline", "The computer agentes.chat isn't answering right now."),
-      new ApiError(502, "machine.timeout", "the computer agentes.chat did not answer in time"),
+      new ApiError(409, "machine.offline", "The computer ZemAgent isn't answering right now."),
+      new ApiError(502, "machine.timeout", "the computer ZemAgent did not answer in time"),
     ])
       expect(loginReadPasses(error)).toBe(true);
     // The sign-in gone from the server or the computer, the session over, or the server's own error.
@@ -638,7 +638,7 @@ describe("one click where a tool is off (ADR 0036 §8)", () => {
   });
 
   test("a CLI the apps don't install: the line to run there, for every agent's user in system mode", async () => {
-    const { ptBR, resources } = await import("@agenteschat/i18n");
+    const { ptBR, resources } = await import("@zemagent/i18n");
     const i18next = (await import("i18next")).default;
     const instance = i18next.createInstance();
     void instance.init({ lng: "pt-BR", fallbackLng: "en", resources, initAsync: false });
@@ -732,9 +732,9 @@ describe("one click where a tool is off (ADR 0036 §8)", () => {
   });
 
   test("the runner's refusal of a browser that is off is read in every runner version's words", () => {
-    expect(
-      browserOffMessage("Browser is turned off on this computer (its owner can turn it on from agentes.chat)"),
-    ).toBe(true);
+    expect(browserOffMessage("Browser is turned off on this computer (its owner can turn it on from ZemAgent)")).toBe(
+      true,
+    );
     expect(
       browserOffMessage(
         "Browser is turned off on this computer (its owner can turn it on in the agentes app (Preferences > Tools))",

@@ -1,4 +1,5 @@
-import type { Agent, AgentBrain } from "@agenteschat/client";
+import { Link } from "@tanstack/react-router";
+import type { Agent, AgentBrain } from "@zemagent/client";
 import {
   useAgentBrain,
   useAuthConfig,
@@ -11,32 +12,30 @@ import {
   useUpdateAgent,
   useUpdateSettings,
   useWorkspaceUsesApi,
-} from "@agenteschat/client";
-import { selfHosted } from "@agenteschat/client/lib/about";
-import { accountTitle } from "@agenteschat/client/lib/ai-accounts";
-import { audienceOf, audiencePatch } from "@agenteschat/client/lib/audience";
-
-import { modelRows } from "@agenteschat/client/lib/brain-picker";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { handleAfterRename } from "@agenteschat/client/lib/new-agent";
-
-import { can } from "@agenteschat/client/lib/permissions";
-import { brainPlan } from "@agenteschat/client/lib/plans";
-import { AUTO, modelChoices } from "@agenteschat/client/lib/providers";
+} from "@zemagent/client";
+import { selfHosted } from "@zemagent/client/lib/about";
+import { accountTitle } from "@zemagent/client/lib/ai-accounts";
+import { audienceOf, audiencePatch } from "@zemagent/client/lib/audience";
+import { modelRows } from "@zemagent/client/lib/brain-picker";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { handleAfterRename } from "@zemagent/client/lib/new-agent";
+import { can } from "@zemagent/client/lib/permissions";
+import { brainPlan } from "@zemagent/client/lib/plans";
+import { AUTO, modelChoices } from "@zemagent/client/lib/providers";
 import {
   mineStatus,
   RIGHT_HAND_POWERS,
   rightHandComputerLine,
   rightHandNoComputer,
-} from "@agenteschat/client/lib/right-hand";
+} from "@zemagent/client/lib/right-hand";
 import {
   type LodiPrefs,
   type LodiPrefsPatch,
   type LodiSwitch,
   type TeamWeekPeriod,
   teamWeekOn,
-} from "@agenteschat/client/lib/right-hand-prefs";
+} from "@zemagent/client/lib/right-hand-prefs";
 import {
   AffixInput,
   BrainLogo,
@@ -52,9 +51,7 @@ import {
   Input,
   ProviderLogo,
   Switch,
-} from "@agenteschat/ui";
-
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 
 import { type ReactNode, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";

@@ -1,3 +1,4 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   browserHandoffOf,
   browserTrailOf,
@@ -19,16 +20,16 @@ import {
   useReactions,
   useToggleReaction,
   useWaiting,
-} from "@agenteschat/client";
-import { actionCardOf, costlyProposalOf, stretchCardOf } from "@agenteschat/client/lib/action-cards";
-import { foldTalk, TALK_LINE_CHARS, talksToAgent } from "@agenteschat/client/lib/agent-talk";
-import { APP_BRANDS } from "@agenteschat/client/lib/apps";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { channelRefsOf } from "@agenteschat/client/lib/channel-refs";
-import { type RunPosition, runAround } from "@agenteschat/client/lib/chat";
-import { mineOnRight } from "@agenteschat/client/lib/chat-look";
-import { choiceReplyLine } from "@agenteschat/client/lib/choices";
-import { agentsByAnyHandle } from "@agenteschat/client/lib/directory";
+} from "@zemagent/client";
+import { actionCardOf, costlyProposalOf, stretchCardOf } from "@zemagent/client/lib/action-cards";
+import { foldTalk, TALK_LINE_CHARS, talksToAgent } from "@zemagent/client/lib/agent-talk";
+import { APP_BRANDS } from "@zemagent/client/lib/apps";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { channelRefsOf } from "@zemagent/client/lib/channel-refs";
+import { type RunPosition, runAround } from "@zemagent/client/lib/chat";
+import { mineOnRight } from "@zemagent/client/lib/chat-look";
+import { choiceReplyLine } from "@zemagent/client/lib/choices";
+import { agentsByAnyHandle } from "@zemagent/client/lib/directory";
 import {
   CONTINUE_ERRORS,
   errorCode,
@@ -37,32 +38,31 @@ import {
   runErrorText,
   sendFailureText,
   sendNeedsEdit,
-} from "@agenteschat/client/lib/errors";
-import { mentionsReader } from "@agenteschat/client/lib/everyone";
-import { feedbackOfferOf } from "@agenteschat/client/lib/feedback-offer";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { issueWorkOf } from "@agenteschat/client/lib/issues";
-import { workAnchorBody, workContinuable, workIsOver } from "@agenteschat/client/lib/long-work";
-import { brainUnavailableOf, messageToolOff } from "@agenteschat/client/lib/machine-outages";
-import { isMediaAfterReply, messageMediaOf } from "@agenteschat/client/lib/media";
-import { memberRoleColor } from "@agenteschat/client/lib/member-groups";
-import { serverBody } from "@agenteschat/client/lib/message-body";
-import { missionSetupOf } from "@agenteschat/client/lib/missions";
-import { isStandInLine, noAiCardOf } from "@agenteschat/client/lib/no-ai";
-import { isTalkerReply, routineReportText, talkerWaited } from "@agenteschat/client/lib/notices";
-import { modelStandInText } from "@agenteschat/client/lib/plan-usage";
-import { reachHandoffs } from "@agenteschat/client/lib/reach";
-import { replyOf } from "@agenteschat/client/lib/reply";
-import { isReminderMessage, reminderBody, routineReplyOf } from "@agenteschat/client/lib/routines";
-import { replyChipsOf } from "@agenteschat/client/lib/team-plan";
-import { usagePauseCardOf, usageWaitOf } from "@agenteschat/client/lib/usage-pause";
-import { appVia } from "@agenteschat/client/lib/via";
-import { listedText, voiceOf } from "@agenteschat/client/lib/voice";
-import { type ReplyStop, splitCanceled } from "@agenteschat/client/lib/work";
-import { useShowsWork } from "@agenteschat/client/lib/work-context";
-import { type AgentColorName, mixHex } from "@agenteschat/ui/agent/engine";
-import { WALLPAPER_LIFT } from "@agenteschat/ui/sky/wallpaper";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/errors";
+import { mentionsReader } from "@zemagent/client/lib/everyone";
+import { feedbackOfferOf } from "@zemagent/client/lib/feedback-offer";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { issueWorkOf } from "@zemagent/client/lib/issues";
+import { workAnchorBody, workContinuable, workIsOver } from "@zemagent/client/lib/long-work";
+import { brainUnavailableOf, messageToolOff } from "@zemagent/client/lib/machine-outages";
+import { isMediaAfterReply, messageMediaOf } from "@zemagent/client/lib/media";
+import { memberRoleColor } from "@zemagent/client/lib/member-groups";
+import { serverBody } from "@zemagent/client/lib/message-body";
+import { missionSetupOf } from "@zemagent/client/lib/missions";
+import { isStandInLine, noAiCardOf } from "@zemagent/client/lib/no-ai";
+import { isTalkerReply, routineReportText, talkerWaited } from "@zemagent/client/lib/notices";
+import { modelStandInText } from "@zemagent/client/lib/plan-usage";
+import { reachHandoffs } from "@zemagent/client/lib/reach";
+import { replyOf } from "@zemagent/client/lib/reply";
+import { isReminderMessage, reminderBody, routineReplyOf } from "@zemagent/client/lib/routines";
+import { replyChipsOf } from "@zemagent/client/lib/team-plan";
+import { usagePauseCardOf, usageWaitOf } from "@zemagent/client/lib/usage-pause";
+import { appVia } from "@zemagent/client/lib/via";
+import { listedText, voiceOf } from "@zemagent/client/lib/voice";
+import { type ReplyStop, splitCanceled } from "@zemagent/client/lib/work";
+import { useShowsWork } from "@zemagent/client/lib/work-context";
+import { type AgentColorName, mixHex } from "@zemagent/ui/agent/engine";
+import { WALLPAPER_LIFT } from "@zemagent/ui/sky/wallpaper";
 import { memo, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type GestureResponderEvent, Keyboard, Pressable, StyleSheet, View } from "react-native";

@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { createMemoryRateLimiter } from "@agenteschat/adapters";
-import { eq, schema, sql } from "@agenteschat/db";
+import { createMemoryRateLimiter } from "@zemagent/adapters";
+import { eq, schema, sql } from "@zemagent/db";
 import { type AppPrincipal, CONFIDENTIAL_STUB, createAppsMcpHandler } from "../src";
 import { closeWorlds } from "./autonomy/harness";
 import { CANARY, type VaultWorld, vaultWorld } from "./confidential-fixtures";

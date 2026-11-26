@@ -1,4 +1,5 @@
-import type { Agent, AppNotification, Channel, IssueProject, Mission, Routine } from "@agenteschat/client";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { Agent, AppNotification, Channel, IssueProject, Mission, Routine } from "@zemagent/client";
 import {
   useAiStatus,
   useChannels,
@@ -11,10 +12,10 @@ import {
   useSendDm,
   useSetStart,
   useWorkingRuns,
-} from "@agenteschat/client";
-import { canTalk, listsAgent } from "@agenteschat/client/lib/audience";
-import { firstName, relativeTime, timeLeft, upcomingAt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+} from "@zemagent/client";
+import { canTalk, listsAgent } from "@zemagent/client/lib/audience";
+import { firstName, relativeTime, timeLeft, upcomingAt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   HOME_ROWS,
   homeDone,
@@ -22,16 +23,15 @@ import {
   homeWaiting,
   homeWidgetFailures,
   upcomingRoutines,
-} from "@agenteschat/client/lib/home";
-import { latestText } from "@agenteschat/client/lib/message-body";
-import { waitingParts, waitingText } from "@agenteschat/client/lib/missions";
-import { allItems, waitingCardOf, widgetNoticeOf } from "@agenteschat/client/lib/notifications";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { dayPart } from "@agenteschat/client/lib/welcome";
-import { WORKING_POLL_MS, type WorkItem, workByAgent, workingNow } from "@agenteschat/client/lib/working";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { ColorDot, Composer, EmptyState, GroupHeading, Icon, PageHeader, Select } from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/home";
+import { latestText } from "@zemagent/client/lib/message-body";
+import { waitingParts, waitingText } from "@zemagent/client/lib/missions";
+import { allItems, waitingCardOf, widgetNoticeOf } from "@zemagent/client/lib/notifications";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { dayPart } from "@zemagent/client/lib/welcome";
+import { WORKING_POLL_MS, type WorkItem, workByAgent, workingNow } from "@zemagent/client/lib/working";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
+import { ColorDot, Composer, EmptyState, GroupHeading, Icon, PageHeader, Select } from "@zemagent/ui";
 import { type ReactNode, type RefObject, useMemo, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { type ShapeView, shapeIndex } from "@agenteschat/live/canvas";
+import { type ShapeView, shapeIndex } from "@zemagent/live/canvas";
 import { arrowDraws, shapesIn } from "../../src/features/live-files/canvas/logic";
 
 /**

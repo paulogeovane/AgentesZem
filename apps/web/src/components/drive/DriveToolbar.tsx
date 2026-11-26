@@ -1,5 +1,5 @@
-import type { ArtifactKind } from "@agenteschat/client";
-import { KIND_ICON } from "@agenteschat/client/lib/artifacts";
+import type { ArtifactKind } from "@zemagent/client";
+import { KIND_ICON } from "@zemagent/client/lib/artifacts";
 import {
   DRIVE_GROUPS,
   DRIVE_SORTS,
@@ -7,7 +7,7 @@ import {
   type DriveSort,
   type DriveView,
   type DriveWho,
-} from "@agenteschat/client/lib/drive";
+} from "@zemagent/client/lib/drive";
 import {
   FilterMenu,
   type FilterMenuChip,
@@ -16,7 +16,7 @@ import {
   MenuHeading,
   MenuSeparator,
   Segmented,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { LayoutCards, ViewOptions } from "@/components/ViewOptions";
 

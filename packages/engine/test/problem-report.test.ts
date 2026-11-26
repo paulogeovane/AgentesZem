@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { capProblemReport, PROBLEM_REPORT_TARGET_BYTES } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+import { capProblemReport, PROBLEM_REPORT_TARGET_BYTES } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import { createChannel } from "../src/channels";
 import { postPersonMessage } from "../src/messages";
 import {

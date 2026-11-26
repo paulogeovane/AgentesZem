@@ -1,5 +1,5 @@
-import { type AgentScope, DESKTOP_PROTOCOL, type PubSub } from "@agenteschat/adapters";
-import { and, type Database, type Executor, eq, gte, inArray, schema, sql } from "@agenteschat/db";
+import { type AgentScope, DESKTOP_PROTOCOL, type PubSub } from "@zemagent/adapters";
+import { and, type Database, type Executor, eq, gte, inArray, schema, sql } from "@zemagent/db";
 import { announceAgentStatus } from "./agent-status";
 import { publishApproval } from "./approvals";
 import { managesAgent, ownsAgent, REACH_COLUMNS } from "./audience";

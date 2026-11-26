@@ -1,5 +1,5 @@
-import { useCodeSession } from "@agenteschat/client";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+import { useCodeSession } from "@zemagent/client";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

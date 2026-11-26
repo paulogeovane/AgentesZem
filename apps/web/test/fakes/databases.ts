@@ -9,9 +9,9 @@ import type {
   DatabaseConnectError,
   DatabaseConnection,
   DatabaseTable,
-} from "@agenteschat/client";
-import { ApiError } from "@agenteschat/client";
-import { defaultDatabasePolicy } from "@agenteschat/client/lib/databases";
+} from "@zemagent/client";
+import { ApiError } from "@zemagent/client";
+import { defaultDatabasePolicy } from "@zemagent/client/lib/databases";
 import { clone, MockNotFoundError } from "./context";
 
 export interface FakeDatabases {

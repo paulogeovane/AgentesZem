@@ -1,5 +1,5 @@
-import { type SearchHit, useSearch } from "@agenteschat/client";
-import { hitText } from "@agenteschat/client/lib/media";
+import { type SearchHit, useSearch } from "@zemagent/client";
+import { hitText } from "@zemagent/client/lib/media";
 import {
   groupHitsByPlace,
   SEARCH_HAS,
@@ -17,7 +17,7 @@ import {
   suggestActors,
   suggestPlaces,
   typingOperator,
-} from "@agenteschat/client/lib/search-filters";
+} from "@zemagent/client/lib/search-filters";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import Animated, { FadeOut, LayoutAnimationConfig, LinearTransition } from "react-native-reanimated";

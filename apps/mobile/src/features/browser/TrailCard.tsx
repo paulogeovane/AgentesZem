@@ -11,13 +11,13 @@ import {
   type ScreenKind,
   trailProfile,
   useAgentBrowserHandoff,
-} from "@agenteschat/client";
-import { screenT } from "@agenteschat/client/lib/browser-card";
-import { lowerFirst } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { stopperName, stopperOf } from "@agenteschat/client/lib/notices";
-import { siteName } from "@agenteschat/client/lib/sites";
-import { formatDuration } from "@agenteschat/client/lib/work";
+} from "@zemagent/client";
+import { screenT } from "@zemagent/client/lib/browser-card";
+import { lowerFirst } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { stopperName, stopperOf } from "@zemagent/client/lib/notices";
+import { siteName } from "@zemagent/client/lib/sites";
+import { formatDuration } from "@zemagent/client/lib/work";
 import type { TFunction } from "i18next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

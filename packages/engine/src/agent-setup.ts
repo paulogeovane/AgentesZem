@@ -1,7 +1,7 @@
-import { type BrainSpeed, isBrainSpeed } from "@agenteschat/adapters";
-import { and, type Database, eq, inArray, isNull, schema, sql } from "@agenteschat/db";
-import { AUTO_MODEL, type ContextLimit, isAutoModel, isContextLimit } from "@agenteschat/providers";
-import { type CodingPlan, planOf } from "@agenteschat/providers/plans";
+import { type BrainSpeed, isBrainSpeed } from "@zemagent/adapters";
+import { and, type Database, eq, inArray, isNull, schema, sql } from "@zemagent/db";
+import { AUTO_MODEL, type ContextLimit, isAutoModel, isContextLimit } from "@zemagent/providers";
+import { type CodingPlan, planOf } from "@zemagent/providers/plans";
 import {
   type Agent,
   type AgentInput,

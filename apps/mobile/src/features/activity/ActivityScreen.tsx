@@ -9,14 +9,14 @@ import {
   useNotificationBulkPending,
   useNotifications,
   useRoutines,
-} from "@agenteschat/client";
-import { approvalTitle } from "@agenteschat/client/lib/approval-words";
-import { errorText, restrictionLine } from "@agenteschat/client/lib/errors";
-import { dateFormat, timeLeft, upperFirst } from "@agenteschat/client/lib/format";
-import { mediaWord } from "@agenteschat/client/lib/media";
-import { latestText } from "@agenteschat/client/lib/message-body";
-import { canClearAll, teamWatchOf } from "@agenteschat/client/lib/notifications";
-import { usageLimitLine } from "@agenteschat/client/lib/person-usage";
+} from "@zemagent/client";
+import { approvalTitle } from "@zemagent/client/lib/approval-words";
+import { errorText, restrictionLine } from "@zemagent/client/lib/errors";
+import { dateFormat, timeLeft, upperFirst } from "@zemagent/client/lib/format";
+import { mediaWord } from "@zemagent/client/lib/media";
+import { latestText } from "@zemagent/client/lib/message-body";
+import { canClearAll, teamWatchOf } from "@zemagent/client/lib/notifications";
+import { usageLimitLine } from "@zemagent/client/lib/person-usage";
 import { useLocalSearchParams } from "expo-router";
 import type { TFunction } from "i18next";
 import { memo, useEffect, useMemo, useRef, useState } from "react";

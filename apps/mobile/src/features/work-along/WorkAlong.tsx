@@ -1,7 +1,7 @@
-import { useTaskManager } from "@agenteschat/client";
-import { markedPieces, markInk } from "@agenteschat/client/lib/activity";
-import { taskTitle, todayStart } from "@agenteschat/client/lib/task-manager";
-import type { WorkItem } from "@agenteschat/client/lib/working";
+import { useTaskManager } from "@zemagent/client";
+import { markedPieces, markInk } from "@zemagent/client/lib/activity";
+import { taskTitle, todayStart } from "@zemagent/client/lib/task-manager";
+import type { WorkItem } from "@zemagent/client/lib/working";
 import { useIsFocused } from "expo-router";
 import { NativeTabs } from "expo-router/native-tabs";
 import { useMemo, useSyncExternalStore } from "react";

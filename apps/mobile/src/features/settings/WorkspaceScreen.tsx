@@ -8,10 +8,10 @@ import {
   useSkills,
   useStorage,
   useWorkspaceUsesApi,
-} from "@agenteschat/client";
-import { computerEdition } from "@agenteschat/client/lib/computer";
-import { can } from "@agenteschat/client/lib/permissions";
-import { settingsSectionNameKey } from "@agenteschat/client/lib/personal-view";
+} from "@zemagent/client";
+import { computerEdition } from "@zemagent/client/lib/computer";
+import { can } from "@zemagent/client/lib/permissions";
+import { settingsSectionNameKey } from "@zemagent/client/lib/personal-view";
 import type { TFunction } from "i18next";
 import { Fragment, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";

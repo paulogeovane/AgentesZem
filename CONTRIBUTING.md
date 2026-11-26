@@ -1,4 +1,4 @@
-# Contributing to agentes.chat
+# Contributing to ZemAgent
 
 Thanks for your interest. This document covers running the code, the checks a pull request must
 pass, the conventions that matter, and how contributions are licensed.
@@ -69,7 +69,7 @@ app, a package or the Docker files also boots the image with `docker-compose.yml
   concurrently on a partitioned table.
 - **Environment variables** are declared only in `packages/config/src/schema.ts`. Then run
   `bun run docs:env`, which regenerates `.env.example`.
-- **Drizzle operators** come from `@agenteschat/db`, never from `drizzle-orm` directly.
+- **Drizzle operators** come from `@zemagent/db`, never from `drizzle-orm` directly.
 - **The edition boundary:** `apps/` and `packages/` never import `ee` or Cloud code. Cloud-only
   behavior plugs in through `AgentesModule` and adapters
   ([ADR 0002](docs/adr/0002-editions-and-modules.md)).
@@ -89,9 +89,9 @@ app, a package or the Docker files also boots the image with `docker-compose.yml
 
 ## Licensing of your contribution
 
-- agentes.chat is AGPL-3.0-only ([LICENSE](LICENSE)). A package published under MIT says so in
+- ZemAgent is AGPL-3.0-only ([LICENSE](LICENSE)). A package published under MIT says so in
   its own LICENSE, and contributions to it are MIT: today that is the setup CLI, `packages/setup`
-  (`@agenteschat/setup`).
+  (`@zemagent/setup`).
 - Contributions require accepting our [Contributor License Agreement](CLA.md) (CLA). The CLA bot
   asks in a comment on your first pull request, and you accept by commenting with the sentence it
   gives; after that it covers your later contributions too. There is no DCO sign-off. The bot goes
@@ -101,7 +101,7 @@ app, a package or the Docker files also boots the image with `docker-compose.yml
   code it goes into: here AGPL-3.0-only together with the additional permission under section 7
   for app stores (at the top of [NOTICE](NOTICE)), so your code ships in the phone and desktop
   apps like the rest. Through the CLA you also grant AGENTESCHAT, LLC, which maintains
-  agentes.chat, the right to license it on other terms, commercial ones included
+  ZemAgent, the right to license it on other terms, commercial ones included
   ([COMMERCIAL.md](COMMERCIAL.md), [ADR 0180](docs/adr/0180-dual-licensing-and-cla.md)).
 - Contributing for your employer: make sure it allows you to. If you accept the CLA on behalf of a
   company, you need to be able to bind it, and it then covers the company's contributions.

@@ -1,3 +1,4 @@
+import { createRoute, z } from "@hono/zod-openapi";
 import {
   buildTelemetryReport,
   isAgentesCloud,
@@ -5,8 +6,7 @@ import {
   pinnedOwner,
   setTelemetryEnabled,
   telemetryState,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { ClientVitalsReport, clientVitals } from "../../client-vitals";
 import { telemetryFacts } from "../../telemetry";
 import { type AppDeps, body, createAppRouter, errors, json, noContent, requireSession, security } from "./context";
@@ -104,7 +104,7 @@ const Telemetry = z
   })
   .openapi("ServerTelemetry");
 
-/** The usage report's switch (ADR 0060 §5): only the installation's pinned owner, never on agentes.chat itself. */
+/** The usage report's switch (ADR 0060 §5): only the installation's pinned owner, never on ZemAgent itself. */
 export function telemetryRoutes(deps: AppDeps) {
   const { db, config } = deps;
   const app = createAppRouter(deps);
@@ -126,7 +126,7 @@ export function telemetryRoutes(deps: AppDeps) {
       tags,
       summary: "The usage report's switch, and the next report",
       description:
-        "404 for everyone but the installation's owner (its first account, kept once it is gone), and on agentes.chat itself.",
+        "404 for everyone but the installation's owner (its first account, kept once it is gone), and on ZemAgent itself.",
       security,
       responses: { 200: json(Telemetry), 401: errors[401], 404: errors[404] },
     }),

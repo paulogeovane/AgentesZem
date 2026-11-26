@@ -1,10 +1,10 @@
-import type { ConnectorCategory, ConnectorDef } from "@agenteschat/client";
-import { type BrandLook, brandLook } from "@agenteschat/client/lib/brand-look";
-import { composioOffText, hiddenWithoutComposio } from "@agenteschat/client/lib/composio";
-import { POSTGRES_MARK } from "@agenteschat/client/lib/databases";
-import { MAIL_BRANDS, type MailChoice } from "@agenteschat/client/lib/mail";
-import { can } from "@agenteschat/client/lib/permissions";
-import { connectorDescription, connectorName, scopeText } from "@agenteschat/client/lib/scopes";
+import type { ConnectorCategory, ConnectorDef } from "@zemagent/client";
+import { type BrandLook, brandLook } from "@zemagent/client/lib/brand-look";
+import { composioOffText, hiddenWithoutComposio } from "@zemagent/client/lib/composio";
+import { POSTGRES_MARK } from "@zemagent/client/lib/databases";
+import { MAIL_BRANDS, type MailChoice } from "@zemagent/client/lib/mail";
+import { can } from "@zemagent/client/lib/permissions";
+import { connectorDescription, connectorName, scopeText } from "@zemagent/client/lib/scopes";
 import {
   AgentSearching,
   Button,
@@ -16,7 +16,7 @@ import {
   Icon,
   Skeleton,
   SkeletonGroup,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import type { ReactNode } from "react";
 import { ConnectorIcon } from "./ConnectorIcon";
@@ -67,7 +67,7 @@ export interface CatalogEntry {
   category: ConnectorCategory | "email";
   connected: boolean;
   available: boolean;
-  /** Not connected, and the vendor hasn't approved agentes.chat yet: greyed out with a lock, its row opens nothing. */
+  /** Not connected, and the vendor hasn't approved ZemAgent yet: greyed out with a lock, its row opens nothing. */
   soon: boolean;
   icon: (size: "md" | "lg") => ReactNode;
   brandColor: string | null;

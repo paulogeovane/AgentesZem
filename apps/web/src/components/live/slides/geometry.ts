@@ -1,5 +1,5 @@
-import { type Box, type Guide, type Point, rectsIntersect, rotatedBounds, snapLines, union } from "@agenteschat/live";
-import type { ElementView } from "@agenteschat/live/slides";
+import { type Box, type Guide, type Point, rectsIntersect, rotatedBounds, snapLines, union } from "@zemagent/live";
+import type { ElementView } from "@zemagent/live/slides";
 
 /**
  * The stage's geometry (ADR 0196 §2), in slide units with y down and rotation in degrees clockwise around a box's

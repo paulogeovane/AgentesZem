@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { ACCOUNTS_PROTOCOL } from "@agenteschat/adapters";
-import { and, eq, inArray, schema, sql } from "@agenteschat/db";
+import { ACCOUNTS_PROTOCOL } from "@zemagent/adapters";
+import { and, eq, inArray, schema, sql } from "@zemagent/db";
 import {
   ACCOUNT_OPENED_JOB,
   type AgentSetupInput,

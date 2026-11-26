@@ -1,6 +1,6 @@
-import { type UsageQueueClosedRow, type UsageQueueRow, useCancelUsageQueue, useUsageQueue } from "@agenteschat/client";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+import { type UsageQueueClosedRow, type UsageQueueRow, useCancelUsageQueue, useUsageQueue } from "@zemagent/client";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   usageQueueChain,
   usageQueueResuming,
@@ -11,7 +11,7 @@ import {
   usageQueueTitle,
   usageQueueWhere,
   usageQueueWho,
-} from "@agenteschat/client/lib/usage-queue";
+} from "@zemagent/client/lib/usage-queue";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";

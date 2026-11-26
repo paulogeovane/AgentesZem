@@ -1,6 +1,6 @@
-import type { PubSub } from "@agenteschat/adapters";
-import type { Executor } from "@agenteschat/db";
-import { modelInfo } from "@agenteschat/providers";
+import type { PubSub } from "@zemagent/adapters";
+import type { Executor } from "@zemagent/db";
+import { modelInfo } from "@zemagent/providers";
 import { caches } from "./cache";
 import { publishChannelEvent } from "./events";
 import { cutText } from "./format";

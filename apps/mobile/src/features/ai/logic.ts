@@ -8,8 +8,8 @@ import type {
   MachineAccount,
   MachineAccountKind,
   PlanUsage,
-} from "@agenteschat/client";
-import { autonomyWords, type NewAgentStart } from "@agenteschat/client/lib/agent-setup";
+} from "@zemagent/client";
+import { autonomyWords, type NewAgentStart } from "@zemagent/client/lib/agent-setup";
 import {
   type AccountChoice,
   accountAbout,
@@ -30,10 +30,10 @@ import {
   pickable,
   signInOf,
   unnamedAccount,
-} from "@agenteschat/client/lib/ai-accounts";
-import { type AiChoice, aiChoiceBrainInput } from "@agenteschat/client/lib/ai-choice";
-import { thinksWith } from "@agenteschat/client/lib/brain";
-import { type Advanced, advancedDefaults, advancedParts } from "@agenteschat/client/lib/brain-advanced";
+} from "@zemagent/client/lib/ai-accounts";
+import { type AiChoice, aiChoiceBrainInput } from "@zemagent/client/lib/ai-choice";
+import { thinksWith } from "@zemagent/client/lib/brain";
+import { type Advanced, advancedDefaults, advancedParts } from "@zemagent/client/lib/brain-advanced";
 import {
   type BrainPick,
   brainPickInput,
@@ -41,8 +41,8 @@ import {
   modelInput,
   modelRows,
   needsOwnSignIn,
-} from "@agenteschat/client/lib/brain-picker";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+} from "@zemagent/client/lib/brain-picker";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   aiChoiceOf,
   gateRechecks,
@@ -50,11 +50,11 @@ import {
   type PlanGate,
   planOfAccount,
   planOfKind,
-} from "@agenteschat/client/lib/no-ai";
-import { planWord, roomWord } from "@agenteschat/client/lib/plan-usage";
-import { brainPlan } from "@agenteschat/client/lib/plans";
-import { AUTO, isAuto, keyLine } from "@agenteschat/client/lib/providers";
-import { planState, sortHave } from "@agenteschat/ui/plan-state";
+} from "@zemagent/client/lib/no-ai";
+import { planWord, roomWord } from "@zemagent/client/lib/plan-usage";
+import { brainPlan } from "@zemagent/client/lib/plans";
+import { AUTO, isAuto, keyLine } from "@zemagent/client/lib/providers";
+import { planState, sortHave } from "@zemagent/ui/plan-state";
 import type { TFunction } from "i18next";
 
 /*

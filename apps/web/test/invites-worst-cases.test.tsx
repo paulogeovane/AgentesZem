@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { Agent, Channel, InvitationWithStatus, InviteLink, JoinRequest, OrgRole } from "@agenteschat/client";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { Agent, Channel, InvitationWithStatus, InviteLink, JoinRequest, OrgRole } from "@zemagent/client";
 import { ADA_ID, createFakeApi, ORG_ID, seedRoles, seedState, withRightHand } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
 

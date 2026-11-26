@@ -1,5 +1,7 @@
-import type { AccessTool, Agent } from "@agenteschat/client";
-import { keys, useAgents, useCatalog, useConnections, useCustomServers } from "@agenteschat/client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import type { AccessTool, Agent } from "@zemagent/client";
+import { keys, useAgents, useCatalog, useConnections, useCustomServers } from "@zemagent/client";
 import {
   type AccessResource,
   asksAt,
@@ -10,14 +12,14 @@ import {
   resourcesOf,
   saveLevels,
   toolsAt,
-} from "@agenteschat/client/lib/access-levels";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { type ConnectedItem, connectedItems, itemName } from "@agenteschat/client/lib/connected";
-import type { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { addsConnectors, can, makesAgents } from "@agenteschat/client/lib/permissions";
-import { builtinToolText } from "@agenteschat/client/lib/scopes";
-import { labelIsName } from "@agenteschat/client/lib/tool-labels";
-import { partsOf, toolName } from "@agenteschat/client/lib/tool-review";
+} from "@zemagent/client/lib/access-levels";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { type ConnectedItem, connectedItems, itemName } from "@zemagent/client/lib/connected";
+import type { agentGrammar } from "@zemagent/client/lib/grammar";
+import { addsConnectors, can, makesAgents } from "@zemagent/client/lib/permissions";
+import { builtinToolText } from "@zemagent/client/lib/scopes";
+import { labelIsName } from "@zemagent/client/lib/tool-labels";
+import { partsOf, toolName } from "@zemagent/client/lib/tool-review";
 import {
   type AgentAppearance,
   Button,
@@ -31,9 +33,7 @@ import {
   type IconName,
   InfoHint,
   Segmented,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";

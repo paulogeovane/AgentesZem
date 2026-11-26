@@ -1,4 +1,4 @@
-import { normalizeRich, type RichParagraph, richText } from "@agenteschat/live/rich";
+import { normalizeRich, type RichParagraph, richText } from "@zemagent/live/rich";
 import {
   cleanChart,
   cleanStyle,
@@ -7,7 +7,7 @@ import {
   isElementType,
   isSlideRole,
   type NewElement,
-} from "@agenteschat/live/slides";
+} from "@zemagent/live/slides";
 import { elementSeed } from "./actions";
 
 /**

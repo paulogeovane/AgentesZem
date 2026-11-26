@@ -1,8 +1,8 @@
-import type { AppNotification } from "@agenteschat/client";
-import { useNotificationAction, useNotificationReply } from "@agenteschat/client";
-import { type IslandItem, islandLead, noticeLine } from "@agenteschat/client/lib/island";
-import { mediaWord } from "@agenteschat/client/lib/media";
-import { quickReply, waitingCardOf } from "@agenteschat/client/lib/notifications";
+import type { AppNotification } from "@zemagent/client";
+import { useNotificationAction, useNotificationReply } from "@zemagent/client";
+import { type IslandItem, islandLead, noticeLine } from "@zemagent/client/lib/island";
+import { mediaWord } from "@zemagent/client/lib/media";
+import { quickReply, waitingCardOf } from "@zemagent/client/lib/notifications";
 import { StatusBar } from "expo-status-bar";
 import {
   Fragment,

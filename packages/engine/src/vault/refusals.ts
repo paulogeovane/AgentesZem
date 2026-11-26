@@ -1,4 +1,4 @@
-import { SECRET_NAME, vaultRule, vaultRuleLabel } from "@agenteschat/adapters";
+import { SECRET_NAME, vaultRule, vaultRuleLabel } from "@zemagent/adapters";
 import { cutText } from "../format";
 import type { ToolOutput } from "../tools/types";
 import { neutralizeUntrusted } from "../untrusted";

@@ -29,9 +29,9 @@ import {
   createPostgresBlobStore,
   createPostgresSearchResolver,
   envPlatformCredentials,
-} from "@agenteschat/adapters";
-import { loadConfig } from "@agenteschat/config";
-import { createDatabase, type Database, ensureMessagePartitions, eq, schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { loadConfig } from "@zemagent/config";
+import { createDatabase, type Database, ensureMessagePartitions, eq, schema } from "@zemagent/db";
 import {
   APP_SCOPES,
   addChannelMember,
@@ -43,8 +43,8 @@ import {
   drainOutbox,
   enableCaches,
   postPersonMessage,
-} from "@agenteschat/engine";
-import { createAnthropicProvider } from "@agenteschat/providers";
+} from "@zemagent/engine";
+import { createAnthropicProvider } from "@zemagent/providers";
 import { createAuth } from "../src/auth";
 import { buildEngine } from "../src/engine";
 import { createLogger } from "../src/logger";
@@ -105,7 +105,7 @@ async function modelSmoke(db: Database) {
   await db.insert(schema.users).values({ id: userId, name: "Smoke", email: `${userId}@smoke.invalid` });
   const { organization, general } = await createOrganization(db, userId, {
     name: `smoke ${new Date().toISOString()}`,
-    context: "This is an automated smoke test of agentes.chat.",
+    context: "This is an automated smoke test of ZemAgent.",
   });
   orgId = organization.id;
   const credential = orgKey

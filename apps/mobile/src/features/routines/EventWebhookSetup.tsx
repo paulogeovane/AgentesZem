@@ -5,9 +5,9 @@ import {
   useWebhookSetupAction,
   type WebhookProvider,
   type WebhookSetup,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { githubHookLink, SENTRY_NEW_INTEGRATION, webhookTestState } from "@agenteschat/client/lib/routine-webhooks";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { githubHookLink, SENTRY_NEW_INTEGRATION, webhookTestState } from "@zemagent/client/lib/routine-webhooks";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, StyleSheet, TextInput, View } from "react-native";

@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { costNanoUsd } from "@agenteschat/providers";
+import { eq, schema } from "@zemagent/db";
+import { costNanoUsd } from "@zemagent/providers";
 import {
   agentBudgetState,
   agentBudgetsThisMonth,

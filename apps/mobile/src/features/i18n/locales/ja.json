@@ -1080,7 +1080,7 @@
     "notificationsKindsHint": "アクティビティにはすべてが残ります。この設定はこのワークスペースの、すべてのデバイスに適用されます。",
     "liveActivity": "Dynamic Islandのエージェント",
     "liveActivityHint": "頼んだことにエージェントが取り組んでいる間、どのアプリでも画面上部とロック画面に表示されます。アプリを閉じているときは iOS 17.2 以降が必要です。",
-    "version": "agentes.chat · バージョン {{version}}",
+    "version": "ZemAgent · バージョン {{version}}",
     "updateCheck": "アップデートを確認",
     "updateChecking": "確認中…",
     "updateLatest": "アプリは最新です",
@@ -1102,11 +1102,11 @@
     "workspacesUnreachable": "今は応答がありません",
     "addWorkspace": "ワークスペースを追加",
     "addWorkspaceCreate": "新しいワークスペースを作成",
-    "addWorkspaceCreateSub": "agentes.chat で",
+    "addWorkspaceCreateSub": "ZemAgent で",
     "addWorkspaceTeam": "チームのサーバーに参加",
     "addWorkspaceTeamSub": "アドレスか、コンピューターに表示される QR コードで",
     "teamServer": "チームのサーバー",
-    "teamServerLead": "チームの agentes.chat のアドレス(ブラウザに表示されるものと同じ)。",
+    "teamServerLead": "チームの ZemAgent のアドレス(ブラウザに表示されるものと同じ)。",
     "teamServerFoot": "どのワークスペースからも抜けません。チームのサーバーがリストに加わり、そこでのアカウントで使えます。",
     "workspacesHoldHint": "長押しでワークスペースを切り替え",
     "workspacesSheetFoot": "すべてにログインしたままです。それぞれの通知がここに届きます。",
@@ -1167,7 +1167,7 @@
     "blocked": "あなたは{{names}}の唯一のオーナーです。ウェブサイトの「人」で別の人をオーナーにしてから、戻ってきてください。",
     "addPasswordFirst": "まずウェブサイトでアカウントにパスワードを追加してから、ここに入力してください。",
     "addPasswordWeb": "ウェブサイトでパスワードを追加",
-    "onThisComputer": "このサーバーを動かしているコンピューターの agentes.chat アプリで削除してください。",
+    "onThisComputer": "このサーバーを動かしているコンピューターの ZemAgent アプリで削除してください。",
     "otherAccount": "別のアカウントでログインしました。何も削除されていません。",
     "hold": "長押しして削除"
   },
@@ -1864,8 +1864,8 @@
       "serverText": "ターミナルに1行貼り付けるだけ",
       "computer": "ほかのコンピューター",
       "computerText": "アプリをインストール",
-      "appNote": "普段使っているMacやPCなら、agentes.chatのデスクトップアプリからも接続できます。",
-      "appStep1": "そのコンピューターにagentes.chatアプリを入れます",
+      "appNote": "普段使っているMacやPCなら、ZemAgentのデスクトップアプリからも接続できます。",
+      "appStep1": "そのコンピューターにZemAgentアプリを入れます",
       "appStep2": "アプリを開いて、自分のアカウントでログインします",
       "appStep3": "{{org}}のエージェントに使わせるか聞かれたら「許可」をクリックします",
       "appShows": "ここに自動で表示されます。共有するまではあなただけが使えます。",
@@ -1888,7 +1888,7 @@
       "connecting": "{{host}}に接続中",
       "computer": "コンピューター",
       "noHost": "このスマートフォンは、あなたのコンピューター経由で使います。先にコンピューターを接続してください。",
-      "hostOffline": "{{host}}はオフラインです。電源を入れて、そこでagentes.chatを開いてください。",
+      "hostOffline": "{{host}}はオフラインです。電源を入れて、そこでZemAgentを開いてください。",
       "step1": "開発者向けオプションをオンにする",
       "step1Text": "「ビルド番号」を7回タップしてから、PINを入力します。Samsungでは「ソフトウェア情報 › ビルド番号」です。",
       "openAbout": "「デバイス情報」を開く",
@@ -1913,9 +1913,9 @@
       "wifi1Text": "「このネットワークで常に許可する」にチェックを入れて「許可」をタップします。",
       "wifi2": "コンピューターでコードをスキャン",
       "wifi2Text": "ワイヤレス デバッグ › QR コードによるデバイスのペア設定 から。カメラは使わないでください。コードを Wi-Fi ネットワークとして読み取り、スマートフォンがいまの Wi-Fi から外れます。",
-      "wifi2Hint": "コンピューターの agentes.chat で デバイスを接続 › Androidスマートフォン › Wi-Fiで を開き、{{host}}を選びます。",
+      "wifi2Hint": "コンピューターの ZemAgent で デバイスを接続 › Androidスマートフォン › Wi-Fiで を開き、{{host}}を選びます。",
       "codeHead": "ペア設定コードでペア設定",
-      "codeNote": "ワイヤレス デバッグ › ペア設定コードによるデバイスのペア設定 から。コードが画面に残るよう、設定と agentes.chat を分割画面で並べて開いてください。",
+      "codeNote": "ワイヤレス デバッグ › ペア設定コードによるデバイスのペア設定 から。コードが画面に残るよう、設定と ZemAgent を分割画面で並べて開いてください。",
       "wifiNote": "Wi-Fi接続は再起動後に切れることがあります。ケーブルのほうが安定しています。",
       "done": "{{name}}を接続しました",
       "openFailed": "このスマートフォンではその画面を開けませんでした。設定から探してください。"
@@ -1972,7 +1972,7 @@
         "openXcode": "Xcodeを開く",
         "opened": "{{host}}でXcodeが開きました。設定をもう一度確認し、あとでそのMacのXcodeを閉じてください。",
         "unlock": "オンにして再起動しましたか？「オンにする」の通知は、このiPhoneのロックを解除すると表示されます。",
-        "outdated": "{{host}}のagentes.chatアプリが古くなっています。そのMacでアップデートしてください。"
+        "outdated": "{{host}}のZemAgentアプリが古くなっています。そのMacでアップデートしてください。"
       }
     },
     "notice": {
@@ -2088,7 +2088,7 @@
     },
     "fromAgent": "サービスを接続",
     "githubApp": {
-      "useApp": "agentes.chat アプリを使う",
+      "useApp": "ZemAgent アプリを使う",
       "useAccount": "GitHubアカウントを使う",
       "createInBrowser": "ブラウザで作成"
     },
@@ -2181,11 +2181,11 @@
     "zoneTitle": "タイムゾーン",
     "anotherTitle": "新しいワークスペースの名前は？",
     "anotherPurpose": "新しいワークスペースは何に使いますか？",
-    "anotherLead": "agentes.chatに作成します。{{org}}からは抜けず、いつでも切り替えられます。",
+    "anotherLead": "ZemAgentに作成します。{{org}}からは抜けず、いつでも切り替えられます。",
     "suggested": "{{domain}}のメールアドレスから、{{org}}を提案しました。",
     "create": "作成",
     "enter": "ワークスペースへ",
-    "shareMessage": "agentes.chatで{{org}}に参加しましょう: {{url}}",
+    "shareMessage": "ZemAgentで{{org}}に参加しましょう: {{url}}",
     "failed": "保存できませんでした。もう一度お試しください。"
   },
   "ai": {

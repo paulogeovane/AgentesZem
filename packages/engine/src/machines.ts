@@ -12,21 +12,9 @@ import {
   type PubSub,
   REMOTE_PAUSE_PROTOCOL,
   RUNNER_STOPPED_CLOSE,
-} from "@agenteschat/adapters";
-import {
-  and,
-  type Database,
-  desc,
-  type Executor,
-  eq,
-  inArray,
-  isNotNull,
-  isNull,
-  or,
-  schema,
-  sql,
-} from "@agenteschat/db";
-import { appLocale } from "@agenteschat/i18n/locale";
+} from "@zemagent/adapters";
+import { and, type Database, desc, type Executor, eq, inArray, isNotNull, isNull, or, schema, sql } from "@zemagent/db";
+import { appLocale } from "@zemagent/i18n/locale";
 import { getAgent, workspaceHomeId } from "./agents";
 import { agentOwnerIds, listsAgentSql, managesAgent, managesAgentSql, ownsAgent, REACH_COLUMNS } from "./audience";
 import { type AuditEntry, recordAudit } from "./audit";
@@ -1024,7 +1012,7 @@ export async function computerTarget(db: Database, orgId: string, agentId: strin
 let workspaceComputers = false;
 
 /**
- * With external provisioning (agentes.chat Cloud) the workspace's computer is every agent's home: a computer someone
+ * With external provisioning (ZemAgent Cloud) the workspace's computer is every agent's home: a computer someone
  * brought is a target an agent names for a call or a task, never where it lives.
  */
 export function setWorkspaceComputers(on: boolean) {

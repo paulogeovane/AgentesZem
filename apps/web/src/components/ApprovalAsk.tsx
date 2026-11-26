@@ -1,5 +1,5 @@
-import { type Agent, type Approval, type Member, useApprovalsDeciding, useRoles } from "@agenteschat/client";
-import { ownerNameOf } from "@agenteschat/client/lib/agent-owner";
+import { type Agent, type Approval, type Member, useApprovalsDeciding, useRoles } from "@zemagent/client";
+import { ownerNameOf } from "@zemagent/client/lib/agent-owner";
 import {
   approvalLine,
   approvalRuns,
@@ -10,9 +10,9 @@ import {
   itemOwnWords,
   type LinePlace,
   runKeys,
-} from "@agenteschat/client/lib/approval-card";
-import { aheadPhase } from "@agenteschat/client/lib/approval-kind";
-import { approvalOriginShort, approvalWords } from "@agenteschat/client/lib/approval-origin";
+} from "@zemagent/client/lib/approval-card";
+import { aheadPhase } from "@zemagent/client/lib/approval-kind";
+import { approvalOriginShort, approvalWords } from "@zemagent/client/lib/approval-origin";
 import {
   aheadEndLine,
   approvalAskLine,
@@ -25,10 +25,10 @@ import {
   approvalWaitsFor,
   decisionOutcome,
   requesterDecidesLine,
-} from "@agenteschat/client/lib/approval-words";
-import { changesWhenAsks } from "@agenteschat/client/lib/approvals-level";
-import { formatTime, nextLabel, whenAt } from "@agenteschat/client/lib/format";
-import { Button } from "@agenteschat/ui";
+} from "@zemagent/client/lib/approval-words";
+import { changesWhenAsks } from "@zemagent/client/lib/approvals-level";
+import { formatTime, nextLabel, whenAt } from "@zemagent/client/lib/format";
+import { Button } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";

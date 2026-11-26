@@ -6,17 +6,20 @@ import type { AuthConfig } from "../api/types";
  */
 export const LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
 
+/** The work this one is based on, as NOTICE's section 7(b) attribution names it: kept, as the license requires. */
+export const ATTRIBUTION_URL = "https://agentes.chat";
+
 /** Mirror of `SOURCE_URL`'s default (packages/config/src/schema.ts), for a server too old to send `sourceUrl`. */
 export const PUBLIC_SOURCE_URL = "https://github.com/agentes-chat/agentes-chat";
 
 /**
- * A self-hosted server: never agentes.chat Cloud, nor before the server's config arrives, so the Cloud never shows
+ * A self-hosted server: never ZemAgent Cloud, nor before the server's config arrives, so the Cloud never shows
  * what is only for self-hosting for a moment.
  */
 export const selfHosted = (server: AuthConfig | undefined) => server !== undefined && server.cloud !== true;
 
 /**
- * Whether the About screen shows: on every self-hosted server, for everyone; never on agentes.chat Cloud, which is
- * agentes.chat itself.
+ * Whether the About screen shows: on every self-hosted server, for everyone; never on ZemAgent Cloud, which is
+ * ZemAgent itself.
  */
 export const showsAbout = selfHosted;

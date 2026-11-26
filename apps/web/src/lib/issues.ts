@@ -1,11 +1,11 @@
-import type { Issue, IssueColumn, IssueStatus } from "@agenteschat/client";
-import { BOARD, STATUSES, taskAgentId } from "@agenteschat/client/lib/issues";
-import { stepPhrase } from "@agenteschat/client/lib/work";
+import type { Issue, IssueColumn, IssueStatus } from "@zemagent/client";
+import { BOARD, STATUSES, taskAgentId } from "@zemagent/client/lib/issues";
+import { stepPhrase } from "@zemagent/client/lib/work";
 import { useTranslation } from "react-i18next";
 import { useActors } from "@/components/actors";
 import { lookOf } from "@/lib/look";
 
-export * from "@agenteschat/client/lib/issues";
+export * from "@zemagent/client/lib/issues";
 
 /** The color for the pixel pieces: the working agent's, else the first agent's (people and nobody: neutral). */
 export function useAssigneeColor() {

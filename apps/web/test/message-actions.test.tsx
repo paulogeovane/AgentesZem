@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, spyOn, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Message } from "@agenteschat/client";
-import { TIP_HOLD_MS } from "@agenteschat/ui";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { Message } from "@zemagent/client";
+import { TIP_HOLD_MS } from "@zemagent/ui";
 import { messageLink } from "@/components/MessageMore";
 import { ADA_ID, ATLAS_ID, createFakeApi, ENG_ID, NOW, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
@@ -349,7 +349,7 @@ describe("message action bars", () => {
       const state = withoutAi();
       state.messages = [
         said("w1", "Mando os arquivos para a gráfica na sexta.", 20, noAi),
-        said("w2", "O briefing está em https://agentes.chat/help/who-answers, confere?", 19),
+        said("w2", "O briefing está em https://zemagent.invalid/help/who-answers, confere?", 19),
         said("w3", "Os rótulos ficam com o verde antigo?", 18),
       ];
       await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api: createFakeApi(state) });

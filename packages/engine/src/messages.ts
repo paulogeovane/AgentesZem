@@ -1,4 +1,4 @@
-import { GIF_ID_PATTERN, type GifProvider, type PubSub } from "@agenteschat/adapters";
+import { GIF_ID_PATTERN, type GifProvider, type PubSub } from "@zemagent/adapters";
 import {
   and,
   asc,
@@ -16,10 +16,10 @@ import {
   type SQL,
   schema,
   sql,
-} from "@agenteschat/db";
-import { mentionsEveryone } from "@agenteschat/i18n/everyone";
-import { CHANNEL_REF } from "@agenteschat/ui/channel-refs";
-import { plainLine } from "@agenteschat/ui/markdown";
+} from "@zemagent/db";
+import { mentionsEveryone } from "@zemagent/i18n/everyone";
+import { CHANNEL_REF } from "@zemagent/ui/channel-refs";
+import { plainLine } from "@zemagent/ui/markdown";
 import { type AgentActionView, actionsFor } from "./agent-actions";
 import { currentHandles } from "./agents";
 import { fileFacts, withDeletedArtifacts } from "./artifacts";

@@ -5,9 +5,9 @@ import {
   type LiveRoom,
   useArtifact,
   useLivePeers,
-} from "@agenteschat/client";
-import { LOCAL } from "@agenteschat/live";
-import type { Peer } from "@agenteschat/live/awareness";
+} from "@zemagent/client";
+import { LOCAL } from "@zemagent/live";
+import type { Peer } from "@zemagent/live/awareness";
 import {
   deleteSlides,
   duplicateSlide,
@@ -16,7 +16,7 @@ import {
   setHidden,
   setTheme,
   type ThemeId,
-} from "@agenteschat/live/slides";
+} from "@zemagent/live/slides";
 import { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { FlatList, type FlatListInstance, StyleSheet, useWindowDimensions, View } from "react-native";

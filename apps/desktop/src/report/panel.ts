@@ -3,9 +3,10 @@
  * for what's missing, the note and reply address, everything that's sent behind a disclosure, then Cancel, Copy report
  * and Send. Sent, it shows the report's code.
  */
-import { redactCommon } from "@agenteschat/adapters/redact";
-import { replyAddressOk } from "@agenteschat/client/lib/problem-report";
+
 import { invoke } from "@tauri-apps/api/core";
+import { redactCommon } from "@zemagent/adapters/redact";
+import { replyAddressOk } from "@zemagent/client/lib/problem-report";
 import type { DesktopTranslations } from "../i18n/keys.en";
 import { fillIn } from "../ui/time";
 import { type DesktopReport, reportText, type SendAnswer } from "./report";

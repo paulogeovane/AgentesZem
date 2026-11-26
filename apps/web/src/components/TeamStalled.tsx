@@ -1,8 +1,8 @@
-import { useAgentStatuses } from "@agenteschat/client";
-import { can } from "@agenteschat/client/lib/permissions";
-import { budgetPausedIds, budgetStalledText } from "@agenteschat/client/lib/team-watch";
-import { Button, Icon } from "@agenteschat/ui";
 import { useNavigate } from "@tanstack/react-router";
+import { useAgentStatuses } from "@zemagent/client";
+import { can } from "@zemagent/client/lib/permissions";
+import { budgetPausedIds, budgetStalledText } from "@zemagent/client/lib/team-watch";
+import { Button, Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { useDirectory } from "@/hooks/useDirectory";

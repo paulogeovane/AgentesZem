@@ -1,4 +1,4 @@
-import type { DocRun } from "@agenteschat/live/document";
+import type { DocRun } from "@zemagent/live/document";
 import * as Y from "yjs";
 
 /**

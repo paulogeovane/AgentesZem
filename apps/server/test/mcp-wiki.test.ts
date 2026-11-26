@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { and, eq, inArray, schema } from "@agenteschat/db";
-import { APP_WIKI_TOOL_NAMES, wikiNoteDetail } from "@agenteschat/engine";
+import { and, eq, inArray, schema } from "@zemagent/db";
+import { APP_WIKI_TOOL_NAMES, wikiNoteDetail } from "@zemagent/engine";
 import { callTool, connectApp, mcp } from "./ai-apps";
 import { type Browser, browser, createTestServer, joinByInvitation, seedOrg, signUp, type TestServer } from "./harness";
 

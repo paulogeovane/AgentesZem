@@ -6,19 +6,19 @@ import {
   useJoinRequests,
   useRoles,
   useWorkspaceLimits,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { joinNames } from "@agenteschat/client/lib/format";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { joinNames } from "@zemagent/client/lib/format";
 import {
   approvalCargos,
   changedLists,
   inviteRefusal,
   inviteRefusalText,
   type RefusedPick,
-} from "@agenteschat/client/lib/invite-start";
-import { approvalNews, JOIN_REASON_MAX, waitsForRoom } from "@agenteschat/client/lib/join-requests";
-import { membersFull } from "@agenteschat/client/lib/limits";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client/lib/invite-start";
+import { approvalNews, JOIN_REASON_MAX, waitsForRoom } from "@zemagent/client/lib/join-requests";
+import { membersFull } from "@zemagent/client/lib/limits";
+import { can } from "@zemagent/client/lib/permissions";
 import { Fragment, type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Share, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
@@ -51,7 +51,7 @@ const REASON_LIMIT = { max: JOIN_REASON_MAX };
 /**
  * Requests to join through an invitation link (ADR 0068, 0184), a screen pushed with the system's bar (the workspace
  * under its title): the web's Convites › Esperando você on the phone, opened by the push, Atividade's card and
- * `agenteschat://join-requests`. Each is approved with what its link gives (Cargo, Canais, Agentes, changed here first
+ * `zemagent://join-requests`. Each is approved with what its link gives (Cargo, Canais, Agentes, changed here first
  * if need be, each on its pushed choice over this screen; a suggestion starts on nothing past Todos), or denied with a
  * reason the person reads in the email. On a server that sends no email, approving hands the approver the invitation's
  * link to share. `focus`: the request tapped on Convites, on top. With no room left nobody can be approved, as on the

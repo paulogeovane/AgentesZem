@@ -1,6 +1,6 @@
 import { createHmac, randomUUID } from "node:crypto";
-import { type Database, eq, schema, sql } from "@agenteschat/db";
-import { appLocale } from "@agenteschat/i18n/locale";
+import { type Database, eq, schema, sql } from "@zemagent/db";
+import { appLocale } from "@zemagent/i18n/locale";
 import { operatorOrg } from "./operator";
 import { requirePermission, type UserLocale } from "./organizations";
 

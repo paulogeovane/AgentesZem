@@ -10,11 +10,11 @@ import {
   noPlatformCredentials,
   type PlatformCredentials,
   type RealtimeEvent,
-} from "@agenteschat/adapters";
-import { and, arrayContains, type Database, eq, schema, sql } from "@agenteschat/db";
-import { createTestDatabase } from "@agenteschat/db/testing";
-import { PROVIDER_IDS } from "@agenteschat/providers";
-import { createFakeEmbeddings, createFakeProvider, type FakeProvider } from "@agenteschat/providers/testing";
+} from "@zemagent/adapters";
+import { and, arrayContains, type Database, eq, schema, sql } from "@zemagent/db";
+import { createTestDatabase } from "@zemagent/db/testing";
+import { PROVIDER_IDS } from "@zemagent/providers";
+import { createFakeEmbeddings, createFakeProvider, type FakeProvider } from "@zemagent/providers/testing";
 import {
   type AgentRun,
   type ArtifactDeps,

@@ -1,6 +1,6 @@
-import { type CodeSession, useCodeFile, useSaveCodeFile } from "@agenteschat/client";
-import { errorCode, errorText } from "@agenteschat/client/lib/errors";
-import { Button, isApple } from "@agenteschat/ui";
+import { type CodeSession, useCodeFile, useSaveCodeFile } from "@zemagent/client";
+import { errorCode, errorText } from "@zemagent/client/lib/errors";
+import { Button, isApple } from "@zemagent/ui";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatBytes } from "@/components/LiveCode";

@@ -1,4 +1,5 @@
-import type { Agent, Channel } from "@agenteschat/client";
+import { useNavigate, useRouter } from "@tanstack/react-router";
+import type { Agent, Channel } from "@zemagent/client";
 import {
   useArchiveChannel,
   useDms,
@@ -7,15 +8,14 @@ import {
   usePeople,
   useRoles,
   useUnarchiveChannel,
-} from "@agenteschat/client";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { editsAgent, managesAgent, opensDm } from "@agenteschat/client/lib/audience";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { leavesChannel, managesChannel } from "@agenteschat/client/lib/permissions";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { leaves, removes } from "@agenteschat/client/lib/roles";
-import { useNavigate, useRouter } from "@tanstack/react-router";
+} from "@zemagent/client";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { editsAgent, managesAgent, opensDm } from "@zemagent/client/lib/audience";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { leavesChannel, managesChannel } from "@zemagent/client/lib/permissions";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { leaves, removes } from "@zemagent/client/lib/roles";
 import { useTranslation } from "react-i18next";
 import { useMyRoleIds } from "@/hooks/useMyRoleIds";
 import { useSidebarPins } from "@/hooks/useSidebarPins";

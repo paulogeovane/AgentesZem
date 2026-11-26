@@ -1,7 +1,7 @@
-import type { ArtifactKind } from "@agenteschat/client";
-import { isLiveFileKind, keys } from "@agenteschat/client";
 import type { QueryClient } from "@tanstack/react-query";
 import type { useNavigate } from "@tanstack/react-router";
+import type { ArtifactKind } from "@zemagent/client";
+import { isLiveFileKind, keys } from "@zemagent/client";
 
 type Navigate = ReturnType<typeof useNavigate>;
 

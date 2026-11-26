@@ -1,5 +1,5 @@
-import { SLIDE_H, SLIDE_W, type SlideTheme, type SlideView, type ThemeId } from "@agenteschat/live/slides";
-import { cx } from "@agenteschat/ui";
+import { SLIDE_H, SLIDE_W, type SlideTheme, type SlideView, type ThemeId } from "@zemagent/live/slides";
+import { cx } from "@zemagent/ui";
 import { memo } from "react";
 import { Scaled, SlideBody, SlideImages, type SlideImageUrl, themeFrom } from "./render";
 

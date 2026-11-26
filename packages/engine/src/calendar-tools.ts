@@ -1,4 +1,4 @@
-import { eq, schema } from "@agenteschat/db";
+import { eq, schema } from "@zemagent/db";
 import {
   agentEvents,
   type CalendarDeps,

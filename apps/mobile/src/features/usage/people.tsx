@@ -1,4 +1,5 @@
-import type { AppNotification, PersonLimitCard, UsagePlace } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import type { AppNotification, PersonLimitCard, UsagePlace } from "@zemagent/client";
 import {
   keys,
   useApi,
@@ -6,11 +7,10 @@ import {
   usePersonUsage,
   useRaisePersonLimit,
   useRefuseMoreUsage,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { formatDecimal, formatShortDate, formatUsd, relativeTime } from "@agenteschat/client/lib/format";
-import { type PersonRow, personAmount } from "@agenteschat/client/lib/person-usage";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatDecimal, formatShortDate, formatUsd, relativeTime } from "@zemagent/client/lib/format";
+import { type PersonRow, personAmount } from "@zemagent/client/lib/person-usage";
 import type { TFunction } from "i18next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

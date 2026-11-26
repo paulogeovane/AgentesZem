@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { randomBytes } from "node:crypto";
-import { setSignupMode } from "@agenteschat/engine";
+import { setSignupMode } from "@zemagent/engine";
 import { desktopChallenge } from "../src/desktop-sign-in";
 import { phoneFlowStarted } from "../src/phone-browser-sign-in";
 import { type Browser, browser, createTestServer, fakeGoogle, ORIGIN, signUp, type TestServer } from "./harness";
@@ -25,8 +25,8 @@ beforeEach(async () => {
 afterEach(() => t.close());
 
 /** What the app's requests carry (no `Origin`, the app header, the Expo plugin's `expo-origin`). */
-const PHONE = { origin: null, headers: { "expo-origin": "agenteschat://", "x-agentes-client": "mobile" } };
-const APP = "agenteschat:///";
+const PHONE = { origin: null, headers: { "expo-origin": "zemagent://", "x-agentes-client": "mobile" } };
+const APP = "zemagent:///";
 
 const pair = () => {
   const verifier = randomBytes(32).toString("base64url");

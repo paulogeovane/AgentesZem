@@ -1,6 +1,6 @@
-import { can } from "@agenteschat/client/lib/permissions";
-import { Icon } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import { can } from "@zemagent/client/lib/permissions";
+import { Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { MyUsage, PeopleTab } from "@/components/PeopleUsage";

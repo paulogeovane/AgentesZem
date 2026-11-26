@@ -1,4 +1,5 @@
-import { createMemoryRateLimiter } from "@agenteschat/adapters";
+import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+import { createMemoryRateLimiter } from "@zemagent/adapters";
 import {
   CASE_REF_MAX,
   CONTENT_ITEM_MAX_CHARS,
@@ -30,8 +31,7 @@ import {
   SUPPORT_WORDS_KEEP_DAYS,
   TooManyError,
   WITHHELD,
-} from "@agenteschat/engine";
-import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { apiError, errorResponse } from "../http/errors";
 import { body, iso, json, OrgParams } from "../routes/app/context";
 import type { OperatorDeps } from "./app";

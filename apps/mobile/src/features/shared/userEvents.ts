@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   type Approval,
   applyCodeSessionEvent,
@@ -17,9 +18,8 @@ import {
   refreshProposals,
   type ThreadFollowEvent,
   type ThreadInfo,
-} from "@agenteschat/client";
-import { playSound, soundForEvent } from "@agenteschat/client/lib/sounds";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { playSound, soundForEvent } from "@zemagent/client/lib/sounds";
 import { useEffect } from "react";
 import { AppState } from "react-native";
 import { countReconnect } from "@/lib/perf";

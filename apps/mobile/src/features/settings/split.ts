@@ -1,4 +1,4 @@
-import type { OrgSummary } from "@agenteschat/client";
+import type { OrgSummary } from "@zemagent/client";
 import { createSplitStore, type SplitStore } from "../shared/split-store";
 import { SETTINGS_SECTIONS, visibleSections } from "./logic";
 

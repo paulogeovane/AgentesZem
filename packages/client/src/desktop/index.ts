@@ -474,7 +474,7 @@ export function useBrowserScreen(
 
 // ── A terminal on the agent's computer (ADR 0058 §6) ─────────────────────────
 
-/** A terminal's size, inclusive (mirror of `STREAM_LIMITS.cols` and `.rows` in `@agenteschat/adapters`). */
+/** A terminal's size, inclusive (mirror of `STREAM_LIMITS.cols` and `.rows` in `@zemagent/adapters`). */
 export const TERMINAL_SIZE = { cols: [20, 400], rows: [5, 200] } as const;
 
 /** A size the server takes: it refuses a terminal of any other, and closes one resized out of it. */

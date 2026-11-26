@@ -1,5 +1,5 @@
-import { ZOOM_STEPS } from "@agenteschat/client/lib/zoom";
-import type { Box, Point } from "@agenteschat/live/canvas";
+import { ZOOM_STEPS } from "@zemagent/client/lib/zoom";
+import type { Box, Point } from "@zemagent/live/canvas";
 
 /**
  * Where a canvas is looked at from (ADR 0196 §2): the world (shapes in world units) drawn at `z` screen pixels per

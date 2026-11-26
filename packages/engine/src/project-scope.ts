@@ -1,4 +1,4 @@
-import { type SQL, schema, sql } from "@agenteschat/db";
+import { type SQL, schema, sql } from "@zemagent/db";
 import { UUID } from "./authority";
 
 const { issueProjects } = schema;

@@ -1,7 +1,7 @@
-import type { Me } from "@agenteschat/client";
-import { authConfigQuery, instanceQuery, meQuery } from "@agenteschat/client";
-import type { LegalKind } from "@agenteschat/i18n/legal";
 import { redirect } from "@tanstack/react-router";
+import type { Me } from "@zemagent/client";
+import { authConfigQuery, instanceQuery, meQuery } from "@zemagent/client";
+import type { LegalKind } from "@zemagent/i18n/legal";
 import type { RouterContext } from "./router-context";
 
 /** Route guard: the signed-in person, or a redirect to /login that comes back afterwards. */
@@ -25,7 +25,7 @@ export async function requireUserIn(context: RouterContext, href: string, orgId:
 }
 
 /**
- * `/terms` and `/privacy`: agentes.chat Cloud's documents where the server says it is the Cloud (true). Any other
+ * `/terms` and `/privacy`: ZemAgent Cloud's documents where the server says it is the Cloud (true). Any other
  * server sends them to its own page (`TERMS_URL`, `PRIVACY_URL`), or has none (false).
  */
 export async function legalPage(context: RouterContext, kind: LegalKind): Promise<boolean> {

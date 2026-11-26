@@ -1,3 +1,4 @@
+import { Canvas } from "@shopify/react-native-skia";
 import {
   type Dashboard,
   type DashboardSummary,
@@ -7,9 +8,8 @@ import {
   type WidgetFormat,
   type WidgetSchedule,
   withEditRoles,
-} from "@agenteschat/client";
-import { WIDGET_SCHEDULES, WIDGET_SIZES, type WidgetSize } from "@agenteschat/ui/widgets/spec";
-import { Canvas } from "@shopify/react-native-skia";
+} from "@zemagent/client";
+import { WIDGET_SCHEDULES, WIDGET_SIZES, type WidgetSize } from "@zemagent/ui/widgets/spec";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";

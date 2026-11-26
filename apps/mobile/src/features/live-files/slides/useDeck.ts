@@ -1,5 +1,5 @@
-import { type LiveRoom, nextFrame, useLiveDocVersion } from "@agenteschat/client";
-import { type DeckView, readDeck } from "@agenteschat/live/slides";
+import { type LiveRoom, nextFrame, useLiveDocVersion } from "@zemagent/client";
+import { type DeckView, readDeck } from "@zemagent/live/slides";
 import { useMemo } from "react";
 
 /**

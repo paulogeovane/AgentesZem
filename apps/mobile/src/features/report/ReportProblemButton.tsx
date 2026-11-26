@@ -1,4 +1,4 @@
-import { useHealth } from "@agenteschat/client";
+import { useHealth } from "@zemagent/client";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Sheet } from "@/ui";

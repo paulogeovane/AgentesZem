@@ -1,6 +1,6 @@
-import { instanceQuery } from "@agenteschat/client";
-import { type ServerPlace, serverPlace } from "@agenteschat/client/lib/server";
 import { useQuery } from "@tanstack/react-query";
+import { instanceQuery } from "@zemagent/client";
+import { type ServerPlace, serverPlace } from "@zemagent/client/lib/server";
 import { useApi } from "@/api/context";
 import { inDesktopApp, thisMac } from "@/lib/desktop";
 

@@ -1,5 +1,5 @@
-import type { ErrorReporter, PubSub } from "@agenteschat/adapters";
-import { type Database, ensureMessagePartitions } from "@agenteschat/db";
+import type { ErrorReporter, PubSub } from "@zemagent/adapters";
+import { type Database, ensureMessagePartitions } from "@zemagent/db";
 import {
   type ArtifactDeps,
   type BrowserLive,
@@ -75,7 +75,7 @@ import {
   type VoiceDeps,
   wakeSnoozedNotifications,
   workerLive,
-} from "@agenteschat/engine";
+} from "@zemagent/engine";
 import { isExpectedError } from "./http/errors";
 import type { Logger } from "./logger";
 

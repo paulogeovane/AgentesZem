@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { OrgPlanUsage, PlanAccountUsage } from "@agenteschat/client";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { OrgPlanUsage, PlanAccountUsage } from "@zemagent/client";
 import { ADA_ID, ATLAS_ID, createFakeApi, LODI_ID, ORG_ID, seedState, withRightHand } from "./fake-api";
 import { shareLabel, shareRow } from "./plan-rows";
 import { renderApp, screen, settle, showIn } from "./render";

@@ -1,23 +1,12 @@
-import type { Machine } from "@agenteschat/client";
-import { ApiError, useConfirmDevice, useDenyDevice, useMachineDevice, useMe } from "@agenteschat/client";
-import { workspaceLabel, workspaceNotes } from "@agenteschat/client/lib/deletion";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { computerKind, formatUserCode, locationText } from "@agenteschat/client/lib/machines";
-import { can } from "@agenteschat/client/lib/permissions";
-import {
-  Alert,
-  Button,
-  Card,
-  ComputerPortrait,
-  EmptyState,
-  Field,
-  Input,
-  Locked,
-  Select,
-  Switch,
-} from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import type { Machine } from "@zemagent/client";
+import { ApiError, useConfirmDevice, useDenyDevice, useMachineDevice, useMe } from "@zemagent/client";
+import { workspaceLabel, workspaceNotes } from "@zemagent/client/lib/deletion";
+import { errorText } from "@zemagent/client/lib/errors";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { computerKind, formatUserCode, locationText } from "@zemagent/client/lib/machines";
+import { can } from "@zemagent/client/lib/permissions";
+import { Alert, Button, Card, ComputerPortrait, EmptyState, Field, Input, Locked, Select, Switch } from "@zemagent/ui";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CenteredLayout } from "@/components/AuthLayout";

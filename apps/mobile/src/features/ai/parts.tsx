@@ -1,10 +1,10 @@
-import type { OrgSummary } from "@agenteschat/client";
-import { useComputerSetup } from "@agenteschat/client";
-import { computerEdition } from "@agenteschat/client/lib/computer";
-import type { keyRefusal } from "@agenteschat/client/lib/errors";
-import { planHoldOf, planHoldPhoneLine } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { type CodingPlan, planReplies } from "@agenteschat/client/lib/plans";
+import type { OrgSummary } from "@zemagent/client";
+import { useComputerSetup } from "@zemagent/client";
+import { computerEdition } from "@zemagent/client/lib/computer";
+import type { keyRefusal } from "@zemagent/client/lib/errors";
+import { planHoldOf, planHoldPhoneLine } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { type CodingPlan, planReplies } from "@zemagent/client/lib/plans";
 import * as Clipboard from "expo-clipboard";
 import { openBrowserAsync } from "expo-web-browser";
 import type { TFunction } from "i18next";

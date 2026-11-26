@@ -1,8 +1,8 @@
-import { type AgentMailbox, useAgentMail, useMailAccounts, useSetAgentMail } from "@agenteschat/client";
-import type { Level } from "@agenteschat/client/lib/access-levels";
-import { canTalk, managesAgent } from "@agenteschat/client/lib/audience";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { defaultPolicy, mailAccessOf, mailboxName, onlyForOwner, toMailLevel } from "@agenteschat/client/lib/mail";
+import { type AgentMailbox, useAgentMail, useMailAccounts, useSetAgentMail } from "@zemagent/client";
+import type { Level } from "@zemagent/client/lib/access-levels";
+import { canTalk, managesAgent } from "@zemagent/client/lib/audience";
+import { errorText } from "@zemagent/client/lib/errors";
+import { defaultPolicy, mailAccessOf, mailboxName, onlyForOwner, toMailLevel } from "@zemagent/client/lib/mail";
 import { useTranslation } from "react-i18next";
 import { useToast } from "@/ui";
 import { pickLevel } from "../connectors/pick-level";

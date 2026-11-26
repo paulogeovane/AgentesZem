@@ -7,9 +7,9 @@ import type {
   BrainTurnTimings,
   ProviderFailureCause,
   WireWorkflowAgent,
-} from "@agenteschat/adapters";
-import type { ToolImage } from "@agenteschat/providers";
-import { planOf } from "@agenteschat/providers/plans";
+} from "@zemagent/adapters";
+import type { ToolImage } from "@zemagent/providers";
+import { planOf } from "@zemagent/providers/plans";
 import type { CodeSetup } from "../git/machine";
 
 export type BrainKind = "model" | "claude_code" | "codex" | "cursor" | "opencode" | "grok" | "antigravity";

@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { resources } from "@agenteschat/i18n";
-import { LOCALES } from "@agenteschat/i18n/locale";
-import { checkLocale } from "@agenteschat/i18n/testing";
+import { resources } from "@zemagent/i18n";
+import { LOCALES } from "@zemagent/i18n/locale";
+import { checkLocale } from "@zemagent/i18n/testing";
 import { uncodedCommands } from "../../../packages/i18n/test/command-code";
 import identical from "../../../packages/i18n/test/identical.json";
 import { leaves as entries } from "../../../packages/i18n/test/leaves";

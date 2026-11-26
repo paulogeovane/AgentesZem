@@ -1,4 +1,5 @@
-import type { Agent } from "@agenteschat/client";
+import { useNavigate } from "@tanstack/react-router";
+import type { Agent } from "@zemagent/client";
 import {
   useAgentBrain,
   useAiStatus,
@@ -12,14 +13,14 @@ import {
   useMessages,
   useSettings,
   useUpdateSettings,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { emailName, joinNames } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { aiStateOf } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { connectorName } from "@agenteschat/client/lib/scopes";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { emailName, joinNames } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { aiStateOf } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { connectorName } from "@zemagent/client/lib/scopes";
 import {
   beatRow,
   type FirstRunFacts,
@@ -34,7 +35,7 @@ import {
   firstRunRowState,
   firstRunSayKey,
   firstRunSteps,
-} from "@agenteschat/client/lib/setup-checklist";
+} from "@zemagent/client/lib/setup-checklist";
 import {
   aboutYouContext,
   answerAfter,
@@ -42,10 +43,9 @@ import {
   type LifeArea,
   lifeAreaTemplate,
   readAboutYou,
-} from "@agenteschat/client/lib/team-plan";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Button, Field, Icon, type IconName, Input, Locked } from "@agenteschat/ui";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/team-plan";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
+import { Button, Field, Icon, type IconName, Input, Locked } from "@zemagent/ui";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SetupAsks, SetupCardView, StepDialog, useDoneSay } from "@/components/AgentSetup";

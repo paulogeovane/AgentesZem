@@ -6,7 +6,7 @@ import {
   modelProvider,
   type SystemBlock,
   type ToolSpec,
-} from "@agenteschat/providers";
+} from "@zemagent/providers";
 import type { Agent } from "../agents";
 import { turnNotes } from "../context";
 import { sentToolSteps } from "../context-budget";

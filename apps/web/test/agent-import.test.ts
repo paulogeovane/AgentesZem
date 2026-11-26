@@ -2,9 +2,9 @@ import { describe, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import type { MigrationBundle } from "@agenteschat/client";
-import { cronOf, everyMinutes, sha256, splitNote } from "@agenteschat/client/lib/import/shared";
-import { en } from "@agenteschat/i18n/en";
+import type { MigrationBundle } from "@zemagent/client";
+import { cronOf, everyMinutes, sha256, splitNote } from "@zemagent/client/lib/import/shared";
+import { en } from "@zemagent/i18n/en";
 import {
   detectSource,
   EXPORT_PROMPT,
@@ -1170,7 +1170,7 @@ const ourBundle = {
   leftOut: [{ kind: "projects", label: "Q4 planning" }],
 };
 
-describe("agentes.chat bundle", () => {
+describe("ZemAgent bundle", () => {
   test("our own shape is read like any other source: nothing in it is trusted", () => {
     const b = parseImport([{ name: "agentes-chat-export.json", text: JSON.stringify(ourBundle) }], { models: MODELS });
     expect(b.source).toEqual({

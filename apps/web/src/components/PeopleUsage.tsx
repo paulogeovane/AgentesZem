@@ -1,3 +1,5 @@
+import { useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import type {
   AppNotification,
   Message,
@@ -6,7 +8,7 @@ import type {
   PersonLimits,
   PersonUsage,
   UsagePlace,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   keys,
   useApi,
@@ -17,8 +19,8 @@ import {
   useRefuseMoreUsage,
   useRoles,
   useSetPersonLimits,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
 import {
   capitalize,
   formatDecimal,
@@ -27,8 +29,8 @@ import {
   formatShortDate,
   formatUsd,
   relativeTime,
-} from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   chipCounts,
   filterPeople,
@@ -41,9 +43,9 @@ import {
   USAGE_PERIODS,
   type UsagePeriodKind,
   usagePeriod,
-} from "@agenteschat/client/lib/person-usage";
-import { rolePicksInSight, settingsSectionNameKey } from "@agenteschat/client/lib/personal-view";
-import { parseAmount } from "@agenteschat/client/lib/text";
+} from "@zemagent/client/lib/person-usage";
+import { rolePicksInSight, settingsSectionNameKey } from "@zemagent/client/lib/personal-view";
+import { parseAmount } from "@zemagent/client/lib/text";
 import {
   AvatarStack,
   agentGradient,
@@ -71,10 +73,7 @@ import {
   Toolbar,
   UsageDays,
   UsageSwatch,
-} from "@agenteschat/ui";
-
-import { useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type CSSProperties, Fragment, type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";

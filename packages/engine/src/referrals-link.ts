@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { type Database, eq, schema } from "@agenteschat/db";
-import { appLocale } from "@agenteschat/i18n/locale";
+import { type Database, eq, schema } from "@zemagent/db";
+import { appLocale } from "@zemagent/i18n/locale";
 import { BILLING_LINK_SECONDS, linkReturnPath, linkUrl, signLinkToken } from "./billing-link";
 import { can, listMemberships, type UserLocale } from "./organizations";
 import { closedRefusal } from "./standing";

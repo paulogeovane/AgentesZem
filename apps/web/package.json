@@ -1,5 +1,5 @@
 {
-  "name": "@agenteschat/web",
+  "name": "@zemagent/web",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -27,11 +27,11 @@
     "vite": "^8.3.0"
   },
   "dependencies": {
-    "@agenteschat/adapters": "workspace:*",
-    "@agenteschat/client": "workspace:*",
-    "@agenteschat/i18n": "workspace:*",
-    "@agenteschat/live": "workspace:*",
-    "@agenteschat/ui": "workspace:*",
+    "@zemagent/adapters": "workspace:*",
+    "@zemagent/client": "workspace:*",
+    "@zemagent/i18n": "workspace:*",
+    "@zemagent/live": "workspace:*",
+    "@zemagent/ui": "workspace:*",
     "@codemirror/commands": "6.11.1",
     "@codemirror/language": "6.13.1",
     "@codemirror/language-data": "6.5.2",

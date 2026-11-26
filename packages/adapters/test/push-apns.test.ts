@@ -14,8 +14,8 @@ import {
   type Http2Client,
 } from "../src/push-apns";
 
-const APP = "chat.agentes.app";
-const PREVIEW = "chat.agentes.app.preview";
+const APP = "br.com.datazam";
+const PREVIEW = "br.com.datazam.preview";
 
 /** An iPhone's APNs device token. */
 const token = (n: number) => String(n).padStart(64, "0");
@@ -87,7 +87,7 @@ describe("APNs request", () => {
     expect(APNS_PUSH_TOKEN.test(`phone-0001:APA91b${"x".repeat(140)}`)).toBe(false);
     expect(apnsAppIdValid(PREVIEW)).toBe(true);
     expect(apnsAppIdValid("app")).toBe(false);
-    expect(apnsAppIdValid("chat.agentes/app")).toBe(false);
+    expect(apnsAppIdValid("br.com.datazam/app")).toBe(false);
     expect(apnsAppIdValid(`a.${"b".repeat(160)}`)).toBe(false);
   });
 });

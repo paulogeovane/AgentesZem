@@ -1,5 +1,5 @@
-import { useNotificationAction, useNotificationReply, useNotifications } from "@agenteschat/client";
-import { quickReply } from "@agenteschat/client/lib/notifications";
+import { useNotificationAction, useNotificationReply, useNotifications } from "@zemagent/client";
+import { quickReply } from "@zemagent/client/lib/notifications";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { fakeImagePng } from "@agenteschat/providers/testing";
+import { fakeImagePng } from "@zemagent/providers/testing";
 import { apiBodyMax } from "../src/http/body-limit";
 import { type Browser, browser, createTestServer, joinByInvitation, seedOrg, signUp, type TestServer } from "./harness";
 

@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { applyWorkspaceEvent, keys } from "@agenteschat/client";
 import { QueryClient } from "@tanstack/react-query";
+import { applyWorkspaceEvent, keys } from "@zemagent/client";
 
 const src = (f: string) => readFileSync(new URL(`../../src/${f}`, import.meta.url), "utf8");
 

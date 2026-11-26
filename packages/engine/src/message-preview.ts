@@ -1,4 +1,4 @@
-import { plainLine } from "@agenteschat/ui/markdown";
+import { plainLine } from "@zemagent/ui/markdown";
 import { cutText } from "./format";
 import { type MessageMedia, mediaOf } from "./media";
 

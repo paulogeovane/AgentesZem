@@ -1,4 +1,5 @@
-import { keys, useAgentAccess, useApi, useCustomServerAction, useDisconnect, useGitHubApp } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { keys, useAgentAccess, useApi, useCustomServerAction, useDisconnect, useGitHubApp } from "@zemagent/client";
 import {
   type Level,
   type LevelState,
@@ -6,11 +7,10 @@ import {
   levelOf,
   resourcesOf,
   saveLevels,
-} from "@agenteschat/client/lib/access-levels";
-import { canEditAudience, managesAgent } from "@agenteschat/client/lib/audience";
-import type { ConnectedItem } from "@agenteschat/client/lib/connected";
-import { githubDisconnectNote } from "@agenteschat/client/lib/github-app";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/access-levels";
+import { canEditAudience, managesAgent } from "@zemagent/client/lib/audience";
+import type { ConnectedItem } from "@zemagent/client/lib/connected";
+import { githubDisconnectNote } from "@zemagent/client/lib/github-app";
 import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
@@ -157,7 +157,7 @@ export function DisconnectRow({ item, name, onDone }: { item: ConnectedItem; nam
   const disconnect = useDisconnect(orgId);
   const { disconnect: disconnectServer } = useCustomServerAction(orgId);
   const users = dir.agents.filter((a) => levelIn(access.byAgent.get(a.id), `connector:${item.id}`) !== "none").length;
-  // GitHub and the agentes.chat app: the app alone is uninstalled with it, an account goes and the app stays.
+  // GitHub and the ZemAgent app: the app alone is uninstalled with it, an account goes and the app stays.
   const installations = useGitHubApp(orgId, item.def?.id === "github").data?.installations ?? [];
   const githubNote = githubDisconnectNote(t, item, installations);
   const run = () => {

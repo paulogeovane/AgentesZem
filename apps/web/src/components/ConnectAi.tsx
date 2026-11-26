@@ -1,4 +1,6 @@
-import type { Credential, MachineAccount } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import type { Credential, MachineAccount } from "@zemagent/client";
 import {
   keys,
   useAddCredential,
@@ -8,13 +10,13 @@ import {
   useCredentials,
   useMachines,
   useModels,
-} from "@agenteschat/client";
-import { accountInLine, listsExisting } from "@agenteschat/client/lib/ai-accounts";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { CUSTOM_PROVIDER } from "@agenteschat/client/lib/endpoints";
-import { errorText, keyRefusal } from "@agenteschat/client/lib/errors";
-import { namesText, rosterText } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+} from "@zemagent/client";
+import { accountInLine, listsExisting } from "@zemagent/client/lib/ai-accounts";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { CUSTOM_PROVIDER } from "@zemagent/client/lib/endpoints";
+import { errorText, keyRefusal } from "@zemagent/client/lib/errors";
+import { namesText, rosterText } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   type AgentAi,
   type AiChoice,
@@ -38,10 +40,10 @@ import {
   planTitle,
   signsInOnce,
   signsInPerAgent,
-} from "@agenteschat/client/lib/no-ai";
-import { can, makesAgents } from "@agenteschat/client/lib/permissions";
-import { isPlanId, planOf } from "@agenteschat/client/lib/plans";
-import { keyThinks, providerGuess, providerLabel } from "@agenteschat/client/lib/providers";
+} from "@zemagent/client/lib/no-ai";
+import { can, makesAgents } from "@zemagent/client/lib/permissions";
+import { isPlanId, planOf } from "@zemagent/client/lib/plans";
+import { keyThinks, providerGuess, providerLabel } from "@zemagent/client/lib/providers";
 import {
   isRightHand,
   rightHandOf,
@@ -51,8 +53,8 @@ import {
   sceneTeam,
   settleSavedKey,
   thinksWithLine,
-} from "@agenteschat/client/lib/right-hand";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/right-hand";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   AvatarStack,
   Button,
@@ -65,9 +67,7 @@ import {
   ProviderLogo,
   SettingNote,
   Spinner,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

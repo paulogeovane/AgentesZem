@@ -1,5 +1,5 @@
-import { useOwnOAuthClient } from "@agenteschat/client";
-import { knownErrorText } from "@agenteschat/client/lib/errors";
+import { useOwnOAuthClient } from "@zemagent/client";
+import { knownErrorText } from "@zemagent/client/lib/errors";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput, View } from "react-native";

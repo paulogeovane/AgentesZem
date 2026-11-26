@@ -1,4 +1,4 @@
-import type { LiveRoom } from "@agenteschat/client";
+import type { LiveRoom } from "@zemagent/client";
 import { createContext, useContext } from "react";
 
 /**

@@ -1,10 +1,10 @@
 import { afterEach, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { toYmd } from "@agenteschat/client/lib/format";
 import { cleanup } from "@testing-library/react";
+import { toYmd } from "@zemagent/client/lib/format";
 import { pinFileClock } from "./clock";
 import { createFakeApi, ORG_ID, seedState } from "./fake-api";
 import { renderApp, settle } from "./render";

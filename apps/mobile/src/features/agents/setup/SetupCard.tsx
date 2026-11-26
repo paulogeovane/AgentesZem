@@ -1,12 +1,12 @@
-import type { Agent, AgentSetupStep } from "@agenteschat/client";
-import { useAgentAccess, useAgentDetail, useAiStatus, useMe } from "@agenteschat/client";
-import { levelOf, resourcesOf } from "@agenteschat/client/lib/access-levels";
-import { audienceOf, editsAgent, managesAgent } from "@agenteschat/client/lib/audience";
-import { firstName, joinNames } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { aiStateOf, planHoldPhoneLine } from "@agenteschat/client/lib/no-ai";
-import { addsAgentsTo, can } from "@agenteschat/client/lib/permissions";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
+import type { Agent, AgentSetupStep } from "@zemagent/client";
+import { useAgentAccess, useAgentDetail, useAiStatus, useMe } from "@zemagent/client";
+import { levelOf, resourcesOf } from "@zemagent/client/lib/access-levels";
+import { audienceOf, editsAgent, managesAgent } from "@zemagent/client/lib/audience";
+import { firstName, joinNames } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { aiStateOf, planHoldPhoneLine } from "@zemagent/client/lib/no-ai";
+import { addsAgentsTo, can } from "@zemagent/client/lib/permissions";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
 import {
   askedLine,
   nextStep,
@@ -17,8 +17,8 @@ import {
   setupTaskKeys,
   suggestedChannels,
   suggestedLevels,
-} from "@agenteschat/client/lib/setup-checklist";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/setup-checklist";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AccessibilityInfo, StyleSheet, View } from "react-native";

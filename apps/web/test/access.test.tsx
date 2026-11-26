@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { AccessInput } from "@agenteschat/client";
+import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { AccessInput } from "@zemagent/client";
 import {
   asksAt,
   inputWithLevels,
@@ -13,8 +14,7 @@ import {
   nextLevel,
   resourcesOf,
   toolsAt,
-} from "@agenteschat/client/lib/access-levels";
-import { act, cleanup, fireEvent, within } from "@testing-library/react";
+} from "@zemagent/client/lib/access-levels";
 import { ADA_ID, ATLAS_ID, createFakeApi, ORG_ID, seedState } from "./fake-api";
 import { fakeAccessTree } from "./fakes/access";
 import { proceed, startAs } from "./new-agent-flow";

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { channelTopic } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
-import { type ModelRequest, textOf } from "@agenteschat/providers";
+import { channelTopic } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
+import { type ModelRequest, textOf } from "@zemagent/providers";
 import {
   activeRunsIn,
   addChannelMember,

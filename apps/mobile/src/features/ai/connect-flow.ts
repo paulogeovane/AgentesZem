@@ -1,6 +1,6 @@
-import { CUSTOM_PROVIDER } from "@agenteschat/client/lib/endpoints";
-import type { ExistingSignIn } from "@agenteschat/client/lib/no-ai";
-import { type ProviderId, providerGuess } from "@agenteschat/client/lib/providers";
+import { CUSTOM_PROVIDER } from "@zemagent/client/lib/endpoints";
+import type { ExistingSignIn } from "@zemagent/client/lib/no-ai";
+import { type ProviderId, providerGuess } from "@zemagent/client/lib/providers";
 import { useSyncExternalStore } from "react";
 import type { FlowView } from "./logic";
 

@@ -1,6 +1,6 @@
 # agentes (phone app)
 
-Expo + React Native app for agentes.chat (ADR 0035).
+Expo + React Native app for ZemAgent (ADR 0035).
 
 Code is checked in CI (`.github/workflows/ci.yml`: lint, typecheck,
 unit tests of the pure logic in `apps/mobile/test`). Android builds on the **Android build** workflow
@@ -37,7 +37,7 @@ One time, in GitHub → Settings → Secrets and variables → Actions:
    `ANDROID_KEY_PASSWORD` (a PKCS12 keystore uses the same password for both). Without them the workflow stops at
    its first step.
 2. Optional: `GOOGLE_SERVICES_JSON_BASE64`, Firebase's `google-services.json` in base64, for push on Android. The
-   file must list the variant's package (`chat.agentes.app`, `chat.agentes.app.preview`); otherwise that build is
+   file must list the variant's package (`br.com.datazam`, `br.com.datazam.preview`); otherwise that build is
    made without push and the run says so. The server sends those pushes to Firebase itself, with a service account of
    the same Firebase project (`FIREBASE_SERVICE_ACCOUNT`); other servers send through its push relay (ADR 0152).
 3. The variable `ANDROID_VERSION_CODE_BASE` (Variables tab, not Secrets), added to the run number: the last version
@@ -53,11 +53,11 @@ Run **iOS build** (Actions → Run workflow): production only, sent to TestFligh
 an `.ipa` kept as the run's artifact). It runs `expo prebuild --platform ios --clean`, `pod install`, then
 `xcodebuild archive` and `-exportArchive` on a macOS runner. Signing is automatic: with the App Store Connect API
 key, Xcode asks Apple for the certificate and the profiles of the app and its share extension
-(`chat.agentes.app.share-extension`, app group `group.chat.agentes.app`); only the development certificate the archive
+(`br.com.datazam.share-extension`, app group `group.br.com.datazam`); only the development certificate the archive
 is signed with is kept, as a secret (step 3). Nothing goes through EAS.
 
 One time:
-1. In App Store Connect: the app exists for `chat.agentes.app` (an upload is refused before that), and an API key
+1. In App Store Connect: the app exists for `br.com.datazam` (an upload is refused before that), and an API key
    with the **Admin** role (Users and Access → Integrations → App Store Connect API); automatic signing takes no
    lesser role.
 2. In GitHub → Settings → Secrets and variables → Actions: `APPLE_TEAM_ID` (the team's id), `ASC_API_KEY_ID` (the
@@ -73,7 +73,7 @@ One time:
 4. Optional: the variable `IOS_BUILD_NUMBER_BASE` (added to the run number) above the last build number in App
    Store Connect, if any.
 
-A build made by your own team needs your own bundle id: Apple gives `chat.agentes.app` to one team only.
+A build made by your own team needs your own bundle id: Apple gives `br.com.datazam` to one team only.
 
 ## Get a build on a phone with EAS
 
@@ -96,7 +96,7 @@ on expo.dev (EAS environment variables) for EAS:
 
 | Variable | What | Default |
 | --- | --- | --- |
-| `EXPO_PUBLIC_API_URL` | The default server. **Must be the server's `PUBLIC_URL` host** (see below). | `https://app.agentes.chat` |
+| `EXPO_PUBLIC_API_URL` | The default server. **Must be the server's `PUBLIC_URL` host** (see below). | `https://app.zemagent.invalid` |
 | `EAS_PROJECT_ID` | EAS project, for those who build with EAS. | ours (`8514d5b3-…`) |
 | `GOOGLE_SERVICES_JSON` | Path to Firebase's `google-services.json` (the Android workflow writes it from a secret): push on Android (FCM). | none |
 | `ANDROID_VERSION_CODE` | The build's version code (the Android workflow's run). | from the config |
@@ -109,11 +109,11 @@ Why the API URL must equal the public URL: React Native's WebSocket adds an `Ori
 `X-Agentes-Client: mobile`, and refuses a foreign `Origin` even with the header. So the app's host must be the
 one the server considers its own.
 
-People can point the app at their own server ("Servidor: agentes.chat · Trocar" on sign-in, a QR code from the web
-app's "Abrir no celular", or an `agenteschat://connect?server=…` link). The app checks `GET /api/instance` first and,
+People can point the app at their own server ("Servidor: ZemAgent · Trocar" on sign-in, a QR code from the web
+app's "Abrir no celular", or an `zemagent://connect?server=…` link). The app checks `GET /api/instance` first and,
 for the same reason, uses the address the server gives there (its `PUBLIC_URL`); when that address doesn't answer from
 the phone, the server is refused with that host in the message. Switching signs out of the previous server. Pushes from
-a self-hosted server reach the app from the stores, on Android and on the iPhone, through agentes.chat's push relay
+a self-hosted server reach the app from the stores, on Android and on the iPhone, through ZemAgent's push relay
 (`PUSH_SENDER`, ADR 0152, ADR 0178).
 
 Push on the iPhone comes straight from Apple (APNs), with no Expo service in between: the app registers the system's
@@ -122,30 +122,30 @@ that signs it (`src/lib/push.ts`). The server sends with an APNs auth key of the
 `APNS_KEY_ID`, `APNS_TEAM_ID`, and the bundle ids in `APNS_APP_IDS`); the bundle id needs the Push Notifications
 capability, and a build made by your own team is pushed by your own server's key.
 
-Server side (not in this folder): Better Auth's Expo plugin trusts `agenteschat://`; Sign in with Apple needs
+Server side (not in this folder): Better Auth's Expo plugin trusts `zemagent://`; Sign in with Apple needs
 `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`, and the native iOS button sends an ID
-token whose audience is the bundle id `chat.agentes.app` (the server's Apple provider must accept it).
+token whose audience is the bundle id `br.com.datazam` (the server's Apple provider must accept it).
 
 ## How it fits together
 
 - `app/_layout.tsx`: providers + the session gate (signed out → `app/(auth)`, signed in with an organization →
   `app/(app)`). `app/(auth)`: sign in and sign up (forgot password in place), your server and the QR scanner.
-  `app/connect.tsx`: the `agenteschat://connect` confirmation, in either state. The current server: `src/lib/server.ts`.
-- `src/providers`: theme, i18n (`@agenteschat/i18n` + `src/i18n/keys.*.ts` under `mobile.*`), React Query, API
-  (`useApi()` from `@agenteschat/client`), session (`useSession`), organization (`useOrg`), realtime
+  `app/connect.tsx`: the `zemagent://connect` confirmation, in either state. The current server: `src/lib/server.ts`.
+- `src/providers`: theme, i18n (`@zemagent/i18n` + `src/i18n/keys.*.ts` under `mobile.*`), React Query, API
+  (`useApi()` from `@zemagent/client`), session (`useSession`), organization (`useOrg`), realtime
   (`useRealtime` → `{ connection, status }`), push (`usePush().ask()`), fonts.
 - `src/lib`: auth client (session cookie in SecureStore), API client, WebSocket factory, push registration.
 - `src/ui`: the design system for React Native (`import { … } from "@/ui"`).
 - `src/features`: the screens and their pure logic (`logic.ts`, tested in `test/features`). Everything comes from the
-  API through `@agenteschat/client` hooks, with no workarounds: unread counts and last lines from `GET …/channels` (and
+  API through `@zemagent/client` hooks, with no workarounds: unread counts and last lines from `GET …/channels` (and
   `useMarkChannelRead` on open), "Trabalhando agora" from `GET …/active-runs` (everyone, not only admins), "Seguir" in a
   thread (`useFollowThread`, live via the `thread.follow` person event), "Fixar" and "Fixadas" (`usePinMessage`,
   `usePins`, live via `message.pinned`/`message.unpinned`), "Lembrar" (`useReminderAction`, time with the device's
   offset and time zone) and "Copiar" (`expo-clipboard`).
-- `src/agent`: agents drawn by the single engine (`@agenteschat/ui/agent/engine`) through a recorder + Skia
+- `src/agent`: agents drawn by the single engine (`@zemagent/ui/agent/engine`) through a recorder + Skia
   replay (`recorder.ts`, `skia-ctx.ts`); one shared ~25 fps clock.
 - `src/sky`: sky, fuse, spend bar and plan track as Skia shaders; `math.ts` mirrors the shader and is tested
-  against the web's math (`@agenteschat/ui/sky/math`).
+  against the web's math (`@zemagent/ui/sky/math`).
 
 ## Fonts
 

@@ -4,14 +4,8 @@
  * done / snooze, and "Marcar tudo como lido". Same rules as the contract:
  * done and snoozed ones are hidden, waiting ones first, then the newest.
  */
-import type {
-  ApiClient,
-  AppNotification,
-  NoticePrefs,
-  NotificationCounts,
-  NotificationFilter,
-} from "@agenteschat/client";
-import { compareNotifications, matchesFilter, NOTIFICATION_FILTERS } from "@agenteschat/client/lib/notifications";
+import type { ApiClient, AppNotification, NoticePrefs, NotificationCounts, NotificationFilter } from "@zemagent/client";
+import { compareNotifications, matchesFilter, NOTIFICATION_FILTERS } from "@zemagent/client/lib/notifications";
 import { MockNotFoundError } from "./context";
 
 export interface FakeInbox {

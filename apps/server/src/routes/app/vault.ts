@@ -1,4 +1,5 @@
-import { MAX_SECRET_BYTES, SECRET_NAME, VaultSourceError } from "@agenteschat/adapters";
+import { createRoute, z } from "@hono/zod-openapi";
+import { MAX_SECRET_BYTES, SECRET_NAME, VaultSourceError } from "@zemagent/adapters";
 import {
   connectVaultSource,
   createVaultItem,
@@ -18,8 +19,7 @@ import {
   ValidationError,
   type VaultDeps,
   VaultRefusal,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import type { Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { apiError, errorResponse } from "../../http/errors";

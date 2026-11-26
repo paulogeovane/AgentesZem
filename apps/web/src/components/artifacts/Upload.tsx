@@ -1,7 +1,7 @@
-import type { ArtifactDetail } from "@agenteschat/client";
-import { useUploadFile } from "@agenteschat/client";
-import { fitsUpload, MAX_UPLOAD_MB } from "@agenteschat/client/lib/files";
-import { Button, type ButtonProps } from "@agenteschat/ui";
+import type { ArtifactDetail } from "@zemagent/client";
+import { useUploadFile } from "@zemagent/client";
+import { fitsUpload, MAX_UPLOAD_MB } from "@zemagent/client/lib/files";
+import { Button, type ButtonProps } from "@zemagent/ui";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useUploadFailed } from "@/components/Limits";

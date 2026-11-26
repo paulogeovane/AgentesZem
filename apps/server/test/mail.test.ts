@@ -6,8 +6,8 @@ import {
   createFakeMailTester,
   FAKE_COMPOSIO_SIGNATURE,
   type MailAdapters,
-} from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import { browser, createTestServer, joinByInvitation, seedOrg, signUp, type TestServer } from "./harness";
 
 let t: TestServer;
@@ -294,7 +294,7 @@ test("Gmail started in the desktop app: the browser without our session hands th
   const back = await callback(gmail.accountId);
   expect(back.status).toBe(302);
   expect(back.headers.get("location")).toBe(
-    `agenteschat://desktop/connectors/oauth?org=${orgId}&state=mail&code=connected`,
+    `zemagent://desktop/connectors/oauth?org=${orgId}&state=mail&code=connected`,
   );
   const { accounts } = (await (await api("/mail/accounts")).json()) as {
     accounts: { id: string; address: string; status: string }[];
@@ -311,10 +311,10 @@ test("Gmail started in the desktop app: the browser without our session hands th
   const remote = fake.composio.state.accounts.get(refused.ca);
   if (remote) remote.status = "failed";
   expect((await callback(refused.accountId)).headers.get("location")).toBe(
-    `agenteschat://desktop/connectors/oauth?org=${orgId}&state=mail&code=failed`,
+    `zemagent://desktop/connectors/oauth?org=${orgId}&state=mail&code=failed`,
   );
   expect((await callback(crypto.randomUUID())).headers.get("location")).toBe(
-    "agenteschat://desktop/connectors/oauth?state=mail&code=failed",
+    "zemagent://desktop/connectors/oauth?state=mail&code=failed",
   );
 
   // Started on the web, back in a browser that isn't signed in: it connects all the same.

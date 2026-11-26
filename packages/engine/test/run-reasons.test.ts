@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { ProviderError } from "@agenteschat/providers";
+import { ProviderError } from "@zemagent/providers";
 import { SYSTEM_REFUSED } from "../src/brains/types";
 import { routineFailureCode } from "../src/routine-ledger";
 import {

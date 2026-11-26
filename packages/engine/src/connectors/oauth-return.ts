@@ -10,7 +10,7 @@
 export const APP_OAUTH_RETURN = "app:connectors";
 
 /** The phone app's deep link (its scheme in apps/mobile/app.config.ts) that receives `state` and `code`. */
-export const APP_OAUTH_REDIRECT = "agenteschat://connectors/oauth";
+export const APP_OAUTH_REDIRECT = "zemagent://connectors/oauth";
 
 /**
  * The start of the state's `returnTo` when the desktop app's window started the authorization (ADR 0036): the
@@ -22,7 +22,7 @@ export const DESKTOP_OAUTH_RETURN = "desktop:";
  * The desktop app's deep link (its scheme in apps/desktop tauri.conf.json, read by deep_link.rs) that receives
  * `org`, `state` and `code`: the app opens them in its window, which finishes with the window's session.
  */
-export const DESKTOP_OAUTH_REDIRECT = "agenteschat://desktop/connectors/oauth";
+export const DESKTOP_OAUTH_REDIRECT = "zemagent://desktop/connectors/oauth";
 
 const sitePath = (input: string | undefined): input is string =>
   Boolean(input?.startsWith("/") && !input.startsWith("//") && !input.startsWith("/\\"));

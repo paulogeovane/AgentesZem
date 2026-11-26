@@ -1,7 +1,7 @@
-import type { AgentProposal } from "@agenteschat/client";
-import type { Level } from "@agenteschat/client/lib/access-levels";
-import type { AiChoice } from "@agenteschat/client/lib/ai-choice";
-import { handleForName, type PersonalStarter, ROLE_DEFAULTS, type RoleId } from "@agenteschat/client/lib/new-agent";
+import type { AgentProposal } from "@zemagent/client";
+import type { Level } from "@zemagent/client/lib/access-levels";
+import type { AiChoice } from "@zemagent/client/lib/ai-choice";
+import { handleForName, type PersonalStarter, ROLE_DEFAULTS, type RoleId } from "@zemagent/client/lib/new-agent";
 import { useSyncExternalStore } from "react";
 import { type FullLook, fullLook } from "./edit";
 import type { PhoneStep } from "./new-agent";

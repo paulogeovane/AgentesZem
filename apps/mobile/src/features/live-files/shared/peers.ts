@@ -1,6 +1,6 @@
-import { peerColor } from "@agenteschat/live";
-import type { Peer } from "@agenteschat/live/awareness";
-import { gradientOf } from "@agenteschat/ui/agent/engine";
+import { peerColor } from "@zemagent/live";
+import type { Peer } from "@zemagent/live/awareness";
+import { gradientOf } from "@zemagent/ui/agent/engine";
 import type { TFunction } from "i18next";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";

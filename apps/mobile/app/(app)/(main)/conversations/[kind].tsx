@@ -1,4 +1,4 @@
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { useLocalSearchParams } from "expo-router";
 import { ConversationListScreen } from "@/features/chats/ConversationListScreen";
 import { isListKind } from "@/features/chats/logic";

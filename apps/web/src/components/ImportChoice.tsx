@@ -1,8 +1,8 @@
-import type { BundleRoutine, ImportItemKind, ImportItemResult, ImportSkipReason } from "@agenteschat/client";
-import { formatBytes } from "@agenteschat/client/lib/files";
-import { joinNames, toYmd } from "@agenteschat/client/lib/format";
-import { cronRule } from "@agenteschat/client/lib/routine-view";
-import { Alert, Button, Checkbox, DialogFooter, Icon, type IconName, normalizeAppearance } from "@agenteschat/ui";
+import type { BundleRoutine, ImportItemKind, ImportItemResult, ImportSkipReason } from "@zemagent/client";
+import { formatBytes } from "@zemagent/client/lib/files";
+import { joinNames, toYmd } from "@zemagent/client/lib/format";
+import { cronRule } from "@zemagent/client/lib/routine-view";
+import { Alert, Button, Checkbox, DialogFooter, Icon, type IconName, normalizeAppearance } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type ReactNode, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";

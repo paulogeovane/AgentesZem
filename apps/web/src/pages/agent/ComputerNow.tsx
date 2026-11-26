@@ -1,8 +1,8 @@
-import { isWaitingHandoff, useBrowserHandoffMutations } from "@agenteschat/client";
-import { entryButton, entryLine, entryState } from "@agenteschat/client/lib/agent-computer";
-import { computerName } from "@agenteschat/client/lib/computer";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { Button, Icon } from "@agenteschat/ui";
+import { isWaitingHandoff, useBrowserHandoffMutations } from "@zemagent/client";
+import { entryButton, entryLine, entryState } from "@zemagent/client/lib/agent-computer";
+import { computerName } from "@zemagent/client/lib/computer";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { Button, Icon } from "@zemagent/ui";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { stepText } from "@/components/browser/BrowserCard";

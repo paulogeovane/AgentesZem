@@ -1,5 +1,5 @@
-import { type ConnectionStatus, keys, type Me, RealtimeConnection, realtimeUrl } from "@agenteschat/client";
 import { useQueryClient } from "@tanstack/react-query";
+import { type ConnectionStatus, keys, type Me, RealtimeConnection, realtimeUrl } from "@zemagent/client";
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";

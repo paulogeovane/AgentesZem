@@ -7,7 +7,7 @@ import {
   useWifiIphones,
   useXcodeFix,
   type XcodeFix,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   ANDROID_SLOW_MS,
   ANDROID_TICKABLE,
@@ -43,10 +43,10 @@ import {
   type XcodeFixStage,
   xcodeBlockedOf,
   xcodeFixStage,
-} from "@agenteschat/client/lib/devices";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { computerKind } from "@agenteschat/client/lib/machines";
-import { DOWNLOAD_URL } from "@agenteschat/i18n/docs";
+} from "@zemagent/client/lib/devices";
+import { errorText } from "@zemagent/client/lib/errors";
+import { computerKind } from "@zemagent/client/lib/machines";
+import { DOWNLOAD_URL } from "@zemagent/i18n/docs";
 import {
   Button,
   Card,
@@ -64,7 +64,7 @@ import {
   Select,
   SettingsPath,
   useNow,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CommandBlock } from "@/components/machine-bits";

@@ -1,4 +1,4 @@
-import { normalizeServer, originOf } from "@agenteschat/client/lib/server";
+import { normalizeServer, originOf } from "@zemagent/client/lib/server";
 
 /**
  * A place is one account's sign-in on a server (ADR 0183): the server's address for the first account there, as
@@ -142,7 +142,7 @@ export const withServer = (list: readonly string[], server: string) =>
 export const withoutServer = (list: readonly string[], server: string) => list.filter((s) => s !== server);
 
 /**
- * Choosing a server or following a connect link (a QR code or `agenteschat://connect`): the app moves to it and every
+ * Choosing a server or following a connect link (a QR code or `zemagent://connect`): the app moves to it and every
  * other server stays signed in (ADR 0154). Only a one-time sign-in on a server someone is already signed in to signs
  * them out there first: one account per server.
  */

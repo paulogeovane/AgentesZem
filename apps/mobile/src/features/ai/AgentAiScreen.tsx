@@ -1,19 +1,19 @@
-import type { AgentBrain, BrainScope, MachineAccount } from "@agenteschat/client";
-import { useAgentBrain, useAiAccounts, useApi, useMachines, useModels } from "@agenteschat/client";
+import type { AgentBrain, BrainScope, MachineAccount } from "@zemagent/client";
+import { useAgentBrain, useAiAccounts, useApi, useMachines, useModels } from "@zemagent/client";
 import {
   accountChoices,
   offersSignInAgain,
   ownSignInListed,
   ownSignInName,
   signInOf,
-} from "@agenteschat/client/lib/ai-accounts";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { brainLine, thinksWith } from "@agenteschat/client/lib/brain";
-import { advancedContents, viewSpeedFits } from "@agenteschat/client/lib/brain-advanced";
-import { computerNameOf } from "@agenteschat/client/lib/computer";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { aiChoiceOf, planOfKind } from "@agenteschat/client/lib/no-ai";
-import { modelLimitText } from "@agenteschat/client/lib/plan-usage";
+} from "@zemagent/client/lib/ai-accounts";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { brainLine, thinksWith } from "@zemagent/client/lib/brain";
+import { advancedContents, viewSpeedFits } from "@zemagent/client/lib/brain-advanced";
+import { computerNameOf } from "@zemagent/client/lib/computer";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { aiChoiceOf, planOfKind } from "@zemagent/client/lib/no-ai";
+import { modelLimitText } from "@zemagent/client/lib/plan-usage";
 import {
   brainMissingHint,
   brainPlan,
@@ -21,10 +21,10 @@ import {
   isPlanId,
   planFreeHint,
   planOf,
-} from "@agenteschat/client/lib/plans";
-import { apiProviderOf, isAuto, providerLabel } from "@agenteschat/client/lib/providers";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { limitOffers, planState } from "@agenteschat/ui/plan-state";
+} from "@zemagent/client/lib/plans";
+import { apiProviderOf, isAuto, providerLabel } from "@zemagent/client/lib/providers";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { limitOffers, planState } from "@zemagent/ui/plan-state";
 import { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, RefreshControl, ScrollView, StyleSheet, View } from "react-native";

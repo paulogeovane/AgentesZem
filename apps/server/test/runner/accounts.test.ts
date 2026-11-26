@@ -20,8 +20,8 @@ import {
   type MachineRequest,
   parseBrainEvent,
   parseRunnerFrame,
-} from "@agenteschat/adapters/machine-protocol";
-import { sealSecret } from "@agenteschat/adapters/secret-box";
+} from "@zemagent/adapters/machine-protocol";
+import { sealSecret } from "@zemagent/adapters/secret-box";
 import {
   AccountManager,
   type AccountManagerOptions,

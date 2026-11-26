@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { AGENT_GRADIENTS, mixHex } from "@agenteschat/ui/agent/engine";
-import { FORMING_LOOP_S, formingField } from "@agenteschat/ui/sky/forming";
-import { phoneField } from "@agenteschat/ui/sky/workspace";
+import { AGENT_GRADIENTS, mixHex } from "@zemagent/ui/agent/engine";
+import { FORMING_LOOP_S, formingField } from "@zemagent/ui/sky/forming";
+import { phoneField } from "@zemagent/ui/sky/workspace";
 import {
   BAYER,
   barField,

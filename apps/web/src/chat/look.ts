@@ -1,14 +1,14 @@
-import { type ChatPrefs, chatLookOf, facesShown, textSizeOf } from "@agenteschat/client/lib/chat-look";
+import { type ChatPrefs, chatLookOf, facesShown, textSizeOf } from "@zemagent/client/lib/chat-look";
 import {
   hasWallpaper,
   NO_WALLPAPER,
   resolveWallpaper,
   wallpaperFor,
   wallpaperHueOf,
-} from "@agenteschat/client/lib/wallpaper";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { type AgentColor, agentGradient, MessageLookContext, useDarkTheme } from "@agenteschat/ui";
-import { wallpaperStrength } from "@agenteschat/ui/sky/wallpaper";
+} from "@zemagent/client/lib/wallpaper";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { type AgentColor, agentGradient, MessageLookContext, useDarkTheme } from "@zemagent/ui";
+import { wallpaperStrength } from "@zemagent/ui/sky/wallpaper";
 import { useContext, useLayoutEffect, useMemo } from "react";
 import { useOrg } from "@/components/org-context";
 import { wallpaperVars } from "@/lib/wallpaper-paint";

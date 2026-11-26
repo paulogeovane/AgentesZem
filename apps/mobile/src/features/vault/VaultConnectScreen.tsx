@@ -6,8 +6,8 @@ import {
   type VaultConnection,
   type VaultScope,
   type VaultSourceInfo,
-} from "@agenteschat/client";
-import { vaultConnectRefusal } from "@agenteschat/client/lib/errors";
+} from "@zemagent/client";
+import { vaultConnectRefusal } from "@zemagent/client/lib/errors";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

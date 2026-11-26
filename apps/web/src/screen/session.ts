@@ -1,7 +1,7 @@
-import type { DesktopMode, DesktopViewState } from "@agenteschat/client";
-import { DESKTOP_CLOSE, desktopCloseState, desktopRetryMs, desktopSocketUrl } from "@agenteschat/client";
 import type RFB from "@novnc/novnc";
 import type { RfbChannel } from "@novnc/novnc";
+import type { DesktopMode, DesktopViewState } from "@zemagent/client";
+import { DESKTOP_CLOSE, desktopCloseState, desktopRetryMs, desktopSocketUrl } from "@zemagent/client";
 import { type DesktopChannel, DesktopLink } from "../components/desktop/link";
 import { INSERT, PASTE_MAX_BYTES, pasteBytes, SHIFT } from "../components/desktop/paste";
 import { heldPicture, holdPicture, liveCanvas, showsPicture } from "../lib/canvas";

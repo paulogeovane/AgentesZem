@@ -1,9 +1,10 @@
-import type { ManagedTask } from "@agenteschat/client";
-import { useCatalog, useContinueTasks, useStopReason, useStopTasks } from "@agenteschat/client";
-import { activityVerb, appLabel } from "@agenteschat/client/lib/activity";
-import { capitalize, joinNames } from "@agenteschat/client/lib/format";
-import { brainName } from "@agenteschat/client/lib/outages";
-import { playSound } from "@agenteschat/client/lib/sounds";
+import { useNavigate } from "@tanstack/react-router";
+import type { ManagedTask } from "@zemagent/client";
+import { useCatalog, useContinueTasks, useStopReason, useStopTasks } from "@zemagent/client";
+import { activityVerb, appLabel } from "@zemagent/client/lib/activity";
+import { capitalize, joinNames } from "@zemagent/client/lib/format";
+import { brainName } from "@zemagent/client/lib/outages";
+import { playSound } from "@zemagent/client/lib/sounds";
 import {
   linePlace,
   programKey,
@@ -16,10 +17,9 @@ import {
   taskWaitGroupText,
   taskWaitWords,
   waitsOnPerson,
-} from "@agenteschat/client/lib/task-manager";
-import { callLogo } from "@agenteschat/client/lib/work";
-import { Button, Chip, cx, Icon, Input, Locked, PixelStop, Popover, ProviderLogo, Spinner, Tip } from "@agenteschat/ui";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/task-manager";
+import { callLogo } from "@zemagent/client/lib/work";
+import { Button, Chip, cx, Icon, Input, Locked, PixelStop, Popover, ProviderLogo, Spinner, Tip } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";

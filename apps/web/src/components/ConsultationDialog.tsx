@@ -1,4 +1,4 @@
-import { type Message, useConsultations, useExchangeConversation } from "@agenteschat/client";
+import { type Message, useConsultations, useExchangeConversation } from "@zemagent/client";
 import {
   type ConsultLineState,
   type ConsultPairItem,
@@ -7,11 +7,11 @@ import {
   consultChoices,
   consultLineState,
   openableConsultation,
-} from "@agenteschat/client/lib/consult-group";
-import { dayLabel, joinNames, namesText } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { buildTimeline } from "@agenteschat/client/lib/timeline";
-import { AvatarStack, Button, DayDivider, Dialog, DialogFooter, Icon, PixelSpinner, Segmented } from "@agenteschat/ui";
+} from "@zemagent/client/lib/consult-group";
+import { dayLabel, joinNames, namesText } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { buildTimeline } from "@zemagent/client/lib/timeline";
+import { AvatarStack, Button, DayDivider, Dialog, DialogFooter, Icon, PixelSpinner, Segmented } from "@zemagent/ui";
 import { Fragment, type ReactNode, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MessageBody } from "@/chat/MessageBody";

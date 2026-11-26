@@ -1,8 +1,9 @@
-import type { Channel, OrgRole, OrgRoles, Person } from "@agenteschat/client";
-import { channelMembersQuery, keys, useApi, useChannelCategories, useChannels } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { edit, optimistic, patchIn } from "@agenteschat/client/lib/optimistic";
-import { managesChannel } from "@agenteschat/client/lib/permissions";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { Channel, OrgRole, OrgRoles, Person } from "@zemagent/client";
+import { channelMembersQuery, keys, useApi, useChannelCategories, useChannels } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { edit, optimistic, patchIn } from "@zemagent/client/lib/optimistic";
+import { managesChannel } from "@zemagent/client/lib/permissions";
 import {
   channelLeavers,
   channelReach,
@@ -12,7 +13,7 @@ import {
   roleName,
   roleSees,
   sortRoles,
-} from "@agenteschat/client/lib/roles";
+} from "@zemagent/client/lib/roles";
 import {
   Button,
   Checkbox,
@@ -28,8 +29,7 @@ import {
   SearchField,
   Tip,
   Toolbar,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NewChannelDialog } from "@/components/NewChannelDialog";

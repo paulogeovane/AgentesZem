@@ -1,5 +1,5 @@
-import { endpointPricesFromUsd, endpointPricesToUsd, type listCredentials } from "@agenteschat/engine";
 import type { z } from "@hono/zod-openapi";
+import { endpointPricesFromUsd, endpointPricesToUsd, type listCredentials } from "@zemagent/engine";
 import { iso } from "./context";
 import type { EndpointModel } from "./schemas";
 

@@ -1,5 +1,5 @@
-import { CURSOR_IDLE_MS, glideMs, glidePoint } from "@agenteschat/client";
-import { gradientOf, idlePose } from "@agenteschat/ui";
+import { CURSOR_IDLE_MS, glideMs, glidePoint } from "@zemagent/client";
+import { gradientOf, idlePose } from "@zemagent/ui";
 import { type CSSProperties, type RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { CursorMark } from "@/components/browser/AgentCursor";

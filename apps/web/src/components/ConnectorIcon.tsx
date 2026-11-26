@@ -1,6 +1,6 @@
-import type { ConnectorDef } from "@agenteschat/client";
-import { CONNECTOR_MARK, OWN_MARK, SERVER_ICON } from "@agenteschat/client/lib/connected";
-import { initialsOf } from "@agenteschat/ui";
+import type { ConnectorDef } from "@zemagent/client";
+import { CONNECTOR_MARK, OWN_MARK, SERVER_ICON } from "@zemagent/client/lib/connected";
+import { initialsOf } from "@zemagent/ui";
 import { type CSSProperties, useState } from "react";
 
 // A module of its own: the cards that show a service's mark (the Home's first steps, a run's tools) don't bring the

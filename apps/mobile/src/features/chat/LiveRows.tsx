@@ -1,4 +1,4 @@
-import { elapsedClock, type LiveRun, type TypingWho, usesBrowser } from "@agenteschat/client";
+import { elapsedClock, type LiveRun, type TypingWho, usesBrowser } from "@zemagent/client";
 import {
   type ActivityEntry,
   activitySentence,
@@ -14,9 +14,9 @@ import {
   listNames,
   peopleGroups,
   someoneTypes,
-} from "@agenteschat/client/lib/activity";
-import { barStep } from "@agenteschat/client/lib/work";
-import { type AgentColorName, gradientOf } from "@agenteschat/ui/agent/engine";
+} from "@zemagent/client/lib/activity";
+import { barStep } from "@zemagent/client/lib/work";
+import { type AgentColorName, gradientOf } from "@zemagent/ui/agent/engine";
 import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {

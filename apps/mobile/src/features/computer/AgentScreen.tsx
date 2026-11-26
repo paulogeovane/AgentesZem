@@ -1,3 +1,4 @@
+import { Canvas, Fill, Shader, Skia } from "@shopify/react-native-skia";
 import {
   askControlWords,
   type DesktopMode,
@@ -13,14 +14,13 @@ import {
   screenSteps,
   useApi,
   useBrowserHandoffActions,
-} from "@agenteschat/client";
-import { liveSubLine } from "@agenteschat/client/lib/agent-computer";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { computerName } from "@agenteschat/client/lib/computer";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { type AgentColorName, bodyTones } from "@agenteschat/ui/agent/engine";
-import { Canvas, Fill, Shader, Skia } from "@shopify/react-native-skia";
+} from "@zemagent/client";
+import { liveSubLine } from "@zemagent/client/lib/agent-computer";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { computerName } from "@zemagent/client/lib/computer";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { type AgentColorName, bodyTones } from "@zemagent/ui/agent/engine";
 import * as Clipboard from "expo-clipboard";
 import { Stack, useIsFocused } from "expo-router";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";

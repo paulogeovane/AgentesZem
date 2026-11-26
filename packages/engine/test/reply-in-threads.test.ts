@@ -1,7 +1,7 @@
 import { afterEach, expect, setDefaultTimeout, test } from "bun:test";
-import { eq, schema, sql } from "@agenteschat/db";
-import { runMigration } from "@agenteschat/db/testing";
-import { type ModelRequest, ProviderError } from "@agenteschat/providers";
+import { eq, schema, sql } from "@zemagent/db";
+import { runMigration } from "@zemagent/db/testing";
+import { type ModelRequest, ProviderError } from "@zemagent/providers";
 import {
   activeRunsIn,
   addChannelMember,

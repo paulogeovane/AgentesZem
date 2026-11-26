@@ -1,11 +1,11 @@
-import type { Artifact, ArtifactContent, ArtifactKind } from "@agenteschat/client";
-import { ApiError, isLiveFileKind, keys } from "@agenteschat/client";
-import { fileName } from "@agenteschat/client/lib/artifacts";
-import { artifactPlace } from "@agenteschat/client/lib/drive";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { Button, Dialog, DialogFooter, type IconName, Menu } from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import type { Artifact, ArtifactContent, ArtifactKind } from "@zemagent/client";
+import { ApiError, isLiveFileKind, keys } from "@zemagent/client";
+import { fileName } from "@zemagent/client/lib/artifacts";
+import { artifactPlace } from "@zemagent/client/lib/drive";
+import { errorText } from "@zemagent/client/lib/errors";
+import { Button, Dialog, DialogFooter, type IconName, Menu } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

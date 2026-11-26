@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { resources } from "@agenteschat/i18n";
+import { resources } from "@zemagent/i18n";
 import i18next, { type TFunction } from "i18next";
 import { withHandedWork } from "../src/api/queries";
 import type { Message, WorkView } from "../src/api/types";

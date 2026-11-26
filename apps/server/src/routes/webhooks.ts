@@ -1,5 +1,6 @@
-import { ComposioSignatureError } from "@agenteschat/adapters";
-import { connectorOAuthApps } from "@agenteschat/config";
+import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+import { ComposioSignatureError } from "@zemagent/adapters";
+import { connectorOAuthApps } from "@zemagent/config";
 import {
   addGitHubRepoHook,
   createWebhookEndpoint,
@@ -18,8 +19,7 @@ import {
   WEBHOOK_PROVIDERS,
   type WebhookProvider,
   webhookSetup,
-} from "@agenteschat/engine";
-import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { storedResponse } from "../http/byte-range";
 import { requestLimitIp } from "../http/client-ip";
 import { apiError } from "../http/errors";

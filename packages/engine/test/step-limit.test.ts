@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, setDefaultTimeout, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import type { ContentBlock, ModelRequest } from "@agenteschat/providers";
+import { eq, schema } from "@zemagent/db";
+import type { ContentBlock, ModelRequest } from "@zemagent/providers";
 import {
   ConflictError,
   cancelRun,

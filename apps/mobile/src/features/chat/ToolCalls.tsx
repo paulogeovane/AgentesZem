@@ -1,7 +1,7 @@
-import { isScreenTool, type ScreenKind, useCatalog, useRun, useTaskSteps } from "@agenteschat/client";
-import type { Activity, ActivityKind } from "@agenteschat/client/lib/activity";
-import { formatBytes } from "@agenteschat/client/lib/files";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+import { isScreenTool, type ScreenKind, useCatalog, useRun, useTaskSteps } from "@zemagent/client";
+import type { Activity, ActivityKind } from "@zemagent/client/lib/activity";
+import { formatBytes } from "@zemagent/client/lib/files";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   appKey,
   callLogo,
@@ -26,9 +26,9 @@ import {
   workFromSteps,
   workMeta,
   workSteps,
-} from "@agenteschat/client/lib/work";
-import { useShowsWork } from "@agenteschat/client/lib/work-context";
-import type { AgentColorName } from "@agenteschat/ui/agent/engine";
+} from "@zemagent/client/lib/work";
+import { useShowsWork } from "@zemagent/client/lib/work-context";
+import type { AgentColorName } from "@zemagent/ui/agent/engine";
 import type { TFunction } from "i18next";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -74,7 +74,7 @@ import { outputTail } from "./turn";
  * flat card that stays one line while the agent works (the apps' logos, what it does now, the pixel mark)
  * and opens on a tap into every call, each opening again into what it ran or was given and answered. What
  * the agent said between calls sits inside, muted. The words come from the shared model
- * (`@agenteschat/client/lib/work`).
+ * (`@zemagent/client/lib/work`).
  */
 
 /** Our own tools by what they do: their icon on the tile (a connector's call shows its mark). */

@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { planState, planWindows, windowReadAt } from "@agenteschat/ui/plan-state";
+import type { PubSub } from "@zemagent/adapters";
+import { planState, planWindows, windowReadAt } from "@zemagent/ui/plan-state";
 import { ago, zoneOf } from "./context";
 import { defaultAccountLabel } from "./machine-accounts";
 import { type AgentPlanUsageView, type ApiAgentUsage, agentUsageFor, type PlanAccountUsage } from "./plan-usage";

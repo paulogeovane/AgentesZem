@@ -1,4 +1,4 @@
-import type { BrainStallPhase } from "@agenteschat/adapters/machine-protocol";
+import type { BrainStallPhase } from "@zemagent/adapters/machine-protocol";
 
 /**
  * A Claude Code turn that stopped answering (`brain.ts`, "Silence"): how long the CLI may print nothing in each

@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { sql } from "@agenteschat/db";
-import { createTestDatabase } from "@agenteschat/db/testing";
+import { sql } from "@zemagent/db";
+import { createTestDatabase } from "@zemagent/db/testing";
 import { enableCaches, TtlCache } from "../src";
 
 afterEach(() => enableCaches(false));

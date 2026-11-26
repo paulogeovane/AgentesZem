@@ -34,8 +34,8 @@ import type {
   ScheduleParse,
   WebhookProvider,
   WebhookSetup,
-} from "@agenteschat/client";
-import { nextOccurrences } from "@agenteschat/ui";
+} from "@zemagent/client";
+import { nextOccurrences } from "@zemagent/ui";
 import { fromApiRule } from "@/lib/recurrence";
 import { clone, type MockContext, MockNotFoundError, minutesAgo, mockId, perOrg } from "./context";
 

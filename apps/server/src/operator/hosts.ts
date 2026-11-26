@@ -1,4 +1,5 @@
-import type { Config } from "@agenteschat/config";
+import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+import type { Config } from "@zemagent/config";
 import {
   ConflictError,
   deleteHost,
@@ -7,8 +8,7 @@ import {
   listHosts,
   normalizeHost,
   putHost,
-} from "@agenteschat/engine";
-import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { apiError, errorResponse } from "../http/errors";
 import { body, json, noContent } from "../routes/app/context";
 import { AccentColor } from "../routes/app/schemas";

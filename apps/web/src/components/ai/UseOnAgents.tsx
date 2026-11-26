@@ -1,5 +1,6 @@
-import type { Agent, AgentSetup, CommandApproval } from "@agenteschat/client";
-import { keys, useAgents, useAiChoice, useApi, useModels, useSetupPreview } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import type { Agent, AgentSetup, CommandApproval } from "@zemagent/client";
+import { keys, useAgents, useAiChoice, useApi, useModels, useSetupPreview } from "@zemagent/client";
 import {
   autonomyName,
   changes,
@@ -7,13 +8,12 @@ import {
   setupResultLine,
   sortedResults,
   takers,
-} from "@agenteschat/client/lib/agent-setup";
-import { type AiChoice, aiChoiceSetup } from "@agenteschat/client/lib/ai-choice";
-import { brainLine } from "@agenteschat/client/lib/brain";
-import { firstName } from "@agenteschat/client/lib/format";
-import { isAuto } from "@agenteschat/client/lib/providers";
-import { Button, Checkbox, Dialog, DialogFooter, DialogSearchList, Locked, Switch } from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/agent-setup";
+import { type AiChoice, aiChoiceSetup } from "@zemagent/client/lib/ai-choice";
+import { brainLine } from "@zemagent/client/lib/brain";
+import { firstName } from "@zemagent/client/lib/format";
+import { isAuto } from "@zemagent/client/lib/providers";
+import { Button, Checkbox, Dialog, DialogFooter, DialogSearchList, Locked, Switch } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

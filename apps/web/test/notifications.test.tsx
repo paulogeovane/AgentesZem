@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { type AgentQuestion, ApiError, type AppNotification } from "@agenteschat/client";
-import { type SoundName, setSoundPlayer } from "@agenteschat/client/lib/sounds";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { type AgentQuestion, ApiError, type AppNotification } from "@zemagent/client";
+import { type SoundName, setSoundPlayer } from "@zemagent/client/lib/sounds";
 import { dispatchPushOpen, pushOpenPath } from "../src/lib/push-open";
 import { ADA_ID, ATLAS_ID, createFakeApi, ENG_ID, type FakeState, fakeMachinesOf, ORG_ID, seedState } from "./fake-api";
 import { notification } from "./fakes/notifications";
@@ -962,7 +962,7 @@ describe("what the workspace itself tells: nobody's face, its own", () => {
     expect(css).toMatch(/\.ib-row:not\(\.is-unread\)[^{}]*:not\(:has\(b\)\)[^{}]*\{[^}]*font-weight: 500/);
   });
 
-  test("an agent held on agentes.chat Cloud: its name, then the hold's whole line, never its reason", async () => {
+  test("an agent held on ZemAgent Cloud: its name, then the hold's whole line, never its reason", async () => {
     const held = notification({
       id: "n-held",
       kind: "org_standing",
@@ -973,7 +973,7 @@ describe("what the workspace itself tells: nobody's face, its own", () => {
     await go(seed([held]));
     expect(row("n-held").querySelector(".nt-what")?.textContent).toBe("Ada está em pausa");
     const line =
-      "Este agente está pausado. As nossas regras de rede viram sinais de abuso no tráfego dele (Termos, seção 5). Para contestar, escreva para legal@agentes.chat.";
+      "Este agente está pausado. As nossas regras de rede viram sinais de abuso no tráfego dele (Termos, seção 5). Para contestar, escreva para legal@zemagent.invalid.";
     expect(row("n-held").querySelector(".ib-row__sub")?.textContent).toBe(line);
     // How to contest it is never cut off: the row keeps one line, the open item says it whole.
     expect(read().querySelector(".ib-read__say")?.textContent).toBe(line);
@@ -983,8 +983,8 @@ describe("what the workspace itself tells: nobody's face, its own", () => {
     expect(row("n-held").getAttribute("aria-label")).toBe("Ada está em pausa, não lida");
   });
 
-  test("the workspace held or suspended on agentes.chat Cloud reads as the restriction, never 'review'", async () => {
-    const contest = "Para contestar, escreva para legal@agentes.chat.";
+  test("the workspace held or suspended on ZemAgent Cloud reads as the restriction, never 'review'", async () => {
+    const contest = "Para contestar, escreva para legal@zemagent.invalid.";
     const standing = (id: string, latest: AppNotification["latest"]) =>
       notification({ id, kind: "org_standing", latest, updatedAt: ago(2) });
     await go(

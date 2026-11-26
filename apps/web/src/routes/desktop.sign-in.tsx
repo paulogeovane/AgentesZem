@@ -1,6 +1,6 @@
-import type { SignInProvider } from "@agenteschat/client";
-import { earlyAccessToken } from "@agenteschat/client/lib/guards";
 import { createFileRoute } from "@tanstack/react-router";
+import type { SignInProvider } from "@zemagent/client";
+import { earlyAccessToken } from "@zemagent/client/lib/guards";
 import { DesktopSignInPage } from "@/pages/DesktopSignInPage";
 
 const PROVIDERS: SignInProvider[] = ["google", "github", "apple"];

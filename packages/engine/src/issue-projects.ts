@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, asc, type Database, eq, inArray, isNull, or, schema, sql } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, asc, type Database, eq, inArray, isNull, or, schema, sql } from "@zemagent/db";
 import {
   CATEGORY_NAME_MAX,
   createChannelCategory,

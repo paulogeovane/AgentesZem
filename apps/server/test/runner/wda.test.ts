@@ -82,7 +82,7 @@ test("signing: the Personal Team first, under a bundle id of its own, built for 
   });
   expect(teams).toEqual([TEAM, { id: "Z9Y8X7W6V5", name: "Acme", free: false }]);
   expect(teamLabel(TEAM)).toBe("Sam Rivera (Personal Team)");
-  expect(helperBundleId(TEAM.id)).toBe("chat.agentes.wda.a1b2c3d4e5");
+  expect(helperBundleId(TEAM.id)).toBe("br.com.datazam.wda.a1b2c3d4e5");
   const device = buildArgs("/w/WebDriverAgent.xcodeproj", "/w/d", { kind: "device", udid: IPHONE, team: TEAM.id });
   expect(device.slice(0, 2)).toEqual(["xcodebuild", "build-for-testing"]);
   expect(device).toContain(`id=${IPHONE}`);
@@ -91,7 +91,7 @@ test("signing: the Personal Team first, under a bundle id of its own, built for 
     "-allowProvisioningDeviceRegistration",
     "CODE_SIGN_STYLE=Automatic",
     `DEVELOPMENT_TEAM=${TEAM.id}`,
-    "PRODUCT_BUNDLE_IDENTIFIER=chat.agentes.wda.a1b2c3d4e5",
+    "PRODUCT_BUNDLE_IDENTIFIER=br.com.datazam.wda.a1b2c3d4e5",
   ])
     expect(device).toContain(a);
   const sim = buildArgs("/w/WebDriverAgent.xcodeproj", "/w/s", { kind: "simulator" });
@@ -119,7 +119,7 @@ const profile = (team: string, name: string, days: number, over: { platform?: st
 	<key>DeveloperCertificates</key>	<array><data>MIIB</data></array>
 	<key>Entitlements</key>	<dict><key>get-task-allow</key><${over.dev === false ? "false" : "true"}/></dict>
 	<key>ExpirationDate</key>	<date>${new Date(made + days * 24 * 3600_000).toISOString().replace(".000", "")}</date>
-	<key>Name</key>	<string>iOS Team Provisioning Profile: chat.agentes.wda</string>
+	<key>Name</key>	<string>iOS Team Provisioning Profile: br.com.datazam.wda</string>
 	<key>Platform</key>	<array><string>${over.platform ?? "iOS"}</string></array>
 	<key>TeamIdentifier</key>	<array><string>${team}</string></array>
 	<key>TeamName</key>	<string>${name}</string>

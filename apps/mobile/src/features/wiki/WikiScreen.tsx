@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   keys,
   useApi,
@@ -9,14 +10,13 @@ import {
   type WikiBacklink,
   type WikiPageSummary,
   type WikiVersion,
-} from "@agenteschat/client";
-import { capitalize, relativeTime } from "@agenteschat/client/lib/format";
-import { NO_PROJECT } from "@agenteschat/client/lib/issue-projects";
-import { can } from "@agenteschat/client/lib/permissions";
-import { itemsOfProject, projectOfNew } from "@agenteschat/client/lib/projects";
-import { titleOfSlug, toggleTask, wikiImportOf } from "@agenteschat/client/lib/wiki";
-import { type DiffLine, diffLines } from "@agenteschat/ui/diff";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { capitalize, relativeTime } from "@zemagent/client/lib/format";
+import { NO_PROJECT } from "@zemagent/client/lib/issue-projects";
+import { can } from "@zemagent/client/lib/permissions";
+import { itemsOfProject, projectOfNew } from "@zemagent/client/lib/projects";
+import { titleOfSlug, toggleTask, wikiImportOf } from "@zemagent/client/lib/wiki";
+import { type DiffLine, diffLines } from "@zemagent/ui/diff";
 import { useFocusEffect } from "expo-router";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";

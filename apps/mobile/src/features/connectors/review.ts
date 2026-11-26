@@ -1,7 +1,7 @@
-import type { ConnectorDef, CustomServer, ToolDecision } from "@agenteschat/client";
-import { catalogToolClass } from "@agenteschat/client/lib/access-levels";
-import { type ConnectedItem, connectedSummary } from "@agenteschat/client/lib/connected";
-import { humanize, toolsToReview } from "@agenteschat/client/lib/custom-tools";
+import type { ConnectorDef, CustomServer, ToolDecision } from "@zemagent/client";
+import { catalogToolClass } from "@zemagent/client/lib/access-levels";
+import { type ConnectedItem, connectedSummary } from "@zemagent/client/lib/connected";
+import { humanize, toolsToReview } from "@zemagent/client/lib/custom-tools";
 import {
   bySubject,
   matchTool,
@@ -10,7 +10,7 @@ import {
   type ReviewTool,
   SENSITIVE_LEVELS,
   toolName,
-} from "@agenteschat/client/lib/tool-review";
+} from "@zemagent/client/lib/tool-review";
 import type { TFunction } from "i18next";
 
 /**

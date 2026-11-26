@@ -9,7 +9,7 @@ import {
   MenuSeparator,
   Popover,
   useScrollSides,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { type FormEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useRoving } from "../spreadsheet/Toolbar";

@@ -195,7 +195,7 @@ describe("a workspace's accent is its default agent color (ADR 0193)", () => {
       setSkyColors,
       spriteBody,
     } = await import("../src/agent/engine.js");
-    const { accentSky, contrastRatio } = await import("@agenteschat/tokens/accent");
+    const { accentSky, contrastRatio } = await import("@zemagent/tokens/accent");
     const sky = gradientOf("sky");
     const rose = gradientOf("rose");
     const custom = gradientOf("#123456");

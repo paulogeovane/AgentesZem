@@ -1,6 +1,6 @@
-import { type AgentBrakes, BRAKES_DEFAULTS, useAgents, useUpdateAgent } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { Button, Card, CheckboxPill, Input, Segmented, Select, SettingNote, SettingRow, Switch } from "@agenteschat/ui";
+import { type AgentBrakes, BRAKES_DEFAULTS, useAgents, useUpdateAgent } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { Button, Card, CheckboxPill, Input, Segmented, Select, SettingNote, SettingRow, Switch } from "@zemagent/ui";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

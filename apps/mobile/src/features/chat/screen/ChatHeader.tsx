@@ -6,10 +6,10 @@ import {
   type LiveRun,
   useArtifact,
   useCodeSession,
-} from "@agenteschat/client";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { issueWorkOf, taskConversationOf } from "@agenteschat/client/lib/issues";
-import { textOrMedia } from "@agenteschat/client/lib/media";
+} from "@zemagent/client";
+import { joinNames } from "@zemagent/client/lib/format";
+import { issueWorkOf, taskConversationOf } from "@zemagent/client/lib/issues";
+import { textOrMedia } from "@zemagent/client/lib/media";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

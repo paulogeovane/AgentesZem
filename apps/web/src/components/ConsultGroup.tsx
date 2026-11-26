@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   keys,
   type Message,
@@ -5,7 +6,7 @@ import {
   type RunConsultation,
   useConsultationConversation,
   useConsultations,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   asExchanges,
   type ConsultLineState,
@@ -21,12 +22,11 @@ import {
   groupsByRun,
   openableConsultation,
   pairItemOf,
-} from "@agenteschat/client/lib/consult-group";
-import { consultSubject, consultTimeText, previewOf, withoutRelayLine } from "@agenteschat/client/lib/consultations";
-import { joinNames, namesText } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { cx, Icon, Tip } from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/consult-group";
+import { consultSubject, consultTimeText, previewOf, withoutRelayLine } from "@zemagent/client/lib/consultations";
+import { joinNames, namesText } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { cx, Icon, Tip } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { createContext, useContext, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";

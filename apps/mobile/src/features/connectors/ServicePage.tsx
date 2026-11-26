@@ -1,8 +1,8 @@
-import type { ConnectorDef } from "@agenteschat/client";
-import { brandLook } from "@agenteschat/client/lib/brand-look";
-import { personalAllowed } from "@agenteschat/client/lib/connected";
-import { connectorDescription, connectorName, scopeText } from "@agenteschat/client/lib/scopes";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+import type { ConnectorDef } from "@zemagent/client";
+import { brandLook } from "@zemagent/client/lib/brand-look";
+import { personalAllowed } from "@zemagent/client/lib/connected";
+import { connectorDescription, connectorName, scopeText } from "@zemagent/client/lib/scopes";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import Animated from "react-native-reanimated";

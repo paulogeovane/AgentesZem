@@ -1,10 +1,10 @@
-import type { ConnectIntent } from "@agenteschat/client";
-import { useApi } from "@agenteschat/client";
-import { errorCode, errorText } from "@agenteschat/client/lib/errors";
-import { stepPermissions } from "@agenteschat/client/lib/home";
-import { type AiChoice, mayConnectAi, type PlanChoice } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
+import type { ConnectIntent } from "@zemagent/client";
+import { useApi } from "@zemagent/client";
+import { errorCode, errorText } from "@zemagent/client/lib/errors";
+import { stepPermissions } from "@zemagent/client/lib/home";
+import { type AiChoice, mayConnectAi, type PlanChoice } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
 import { createContext, type ReactNode, Suspense, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ConnectStart } from "@/components/devices/ConnectDialog";

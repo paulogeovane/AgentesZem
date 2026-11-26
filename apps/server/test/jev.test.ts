@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { monthStartUtc, sealSecret } from "@agenteschat/engine";
+import { eq, schema } from "@zemagent/db";
+import { monthStartUtc, sealSecret } from "@zemagent/engine";
 import {
   type Browser,
   browser,
@@ -81,8 +81,8 @@ test("only the installation's first account reaches it: signed out 401, anyone e
   });
 });
 
-test("on agentes.chat itself nobody has it", async () => {
-  const origin = "https://app.agentes.chat";
+test("on ZemAgent itself nobody has it", async () => {
+  const origin = "https://app.zemagent.invalid";
   t = await createTestServer({ env: { ALLOW_SIGNUP: "true", PUBLIC_URL: origin } });
   const first = browser(t);
   const signedUp = await first("/api/auth/sign-up/email", {

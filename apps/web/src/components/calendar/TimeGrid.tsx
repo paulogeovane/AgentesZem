@@ -16,9 +16,9 @@ import {
   shiftDays,
   uses12h,
   yToMinutes,
-} from "@agenteschat/client/lib/calendar";
-import { toYmd } from "@agenteschat/client/lib/format";
-import { Icon, Skeleton } from "@agenteschat/ui";
+} from "@zemagent/client/lib/calendar";
+import { toYmd } from "@zemagent/client/lib/format";
+import { Icon, Skeleton } from "@zemagent/ui";
 import {
   type CSSProperties,
   type ReactNode,

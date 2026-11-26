@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { InvitationPreview } from "@agenteschat/client";
+import type { InvitationPreview } from "@zemagent/client";
 import {
   endInviteFlow,
   type InviteFlow,

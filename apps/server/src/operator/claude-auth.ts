@@ -1,3 +1,4 @@
+import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
 import {
   CLAUDE_AUTH_ORGS_MAX,
   CLAUDE_AUTH_ROLLOUTS,
@@ -5,8 +6,7 @@ import {
   operatorClaudeAuth,
   operatorOrgClaudeAuth,
   setClaudeAuthPolicy,
-} from "@agenteschat/engine";
-import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { apiError, errorResponse } from "../http/errors";
 import { body, iso, json, OrgParams } from "../routes/app/context";
 import type { OperatorDeps } from "./app";

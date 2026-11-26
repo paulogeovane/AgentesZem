@@ -1,4 +1,4 @@
-import { and, gte, lt, type SQL, type schema, sql } from "@agenteschat/db";
+import { and, gte, lt, type SQL, type schema, sql } from "@zemagent/db";
 
 /**
  * How far before its post a message's `created_at` can be: the lead a brain wrote right before its question card, and

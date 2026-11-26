@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ApiError, type SurfaceLink, type SurfaceLinks } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { RENEW_BEFORE_MS, surfaceRowOf } from "@agenteschat/client/lib/surface-links";
+import { ApiError, type SurfaceLink, type SurfaceLinks } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { RENEW_BEFORE_MS, surfaceRowOf } from "@zemagent/client/lib/surface-links";
 import {
   codeIsStale,
   codeLeftText,
@@ -154,7 +154,7 @@ describe("the sheet", () => {
     expect(src.slice(consent, confirm)).not.toMatch(/<Text/);
     const en = await translator("en");
     expect(en("surface.link.consent", { assistant: "Lodi", surface: SURFACE })).toBe(
-      "Lodi by agentes.chat may message you on Example Chat about your workspaces, and call you only when something is urgent and you allow it. Write stop to turn this off.",
+      "Lodi by ZemAgent may message you on Example Chat about your workspaces, and call you only when something is urgent and you allow it. Write stop to turn this off.",
     );
     const pt = await translator("pt-BR");
     expect(pt("surface.link.consent", { assistant: "Lodi", surface: SURFACE })).toContain("Escreva parar");

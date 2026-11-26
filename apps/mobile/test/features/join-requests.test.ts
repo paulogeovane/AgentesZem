@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { ApiError } from "@agenteschat/client";
-import { invitedErrorText } from "@agenteschat/client/lib/errors";
-import { waitsForRoom } from "@agenteschat/client/lib/join-requests";
-import { ownerCandidates } from "@agenteschat/client/lib/roles";
+import { ApiError } from "@zemagent/client";
+import { invitedErrorText } from "@zemagent/client/lib/errors";
+import { waitsForRoom } from "@zemagent/client/lib/join-requests";
+import { ownerCandidates } from "@zemagent/client/lib/roles";
 import { joinRequestLine, subtitleOf } from "../../src/features/activity/logic";
 import { afterSignIn, boldParts, signInPurpose, storedInvite, storedInviteOf } from "../../src/features/auth/links";
 import { membersByName, outsideLine, requestChips, requestLine, roleLine } from "../../src/features/members/logic";

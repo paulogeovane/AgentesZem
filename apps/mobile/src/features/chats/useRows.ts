@@ -1,5 +1,5 @@
-import { useChannels } from "@agenteschat/client";
-import { WORK_TICK_MS } from "@agenteschat/client/lib/agent-work";
+import { useChannels } from "@zemagent/client";
+import { WORK_TICK_MS } from "@zemagent/client/lib/agent-work";
 import { useCallback, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";

@@ -1,14 +1,14 @@
-import { useConsultations, useExchangeConversation } from "@agenteschat/client";
+import { useConsultations, useExchangeConversation } from "@zemagent/client";
 import {
   consultChoiceKey,
   consultChoiceOf,
   consultChoices,
   consultLineState,
   openableConsultation,
-} from "@agenteschat/client/lib/consult-group";
-import { namesText } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { groupsWith } from "@agenteschat/client/lib/timeline";
+} from "@zemagent/client/lib/consult-group";
+import { namesText } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { groupsWith } from "@zemagent/client/lib/timeline";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, type ScrollViewInstance, StyleSheet, View } from "react-native";

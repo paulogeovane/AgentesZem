@@ -1,8 +1,9 @@
-import type { AgentMailbox, MailAccount, MailPolicy } from "@agenteschat/client";
-import { ApiError, useAgentMail, useMailAccounts, useSetAgentMail } from "@agenteschat/client";
-import { LEVELS, type Level } from "@agenteschat/client/lib/access-levels";
-import { canTalk } from "@agenteschat/client/lib/audience";
-import { forbiddenText, knownErrorText } from "@agenteschat/client/lib/errors";
+import { Link } from "@tanstack/react-router";
+import type { AgentMailbox, MailAccount, MailPolicy } from "@zemagent/client";
+import { ApiError, useAgentMail, useMailAccounts, useSetAgentMail } from "@zemagent/client";
+import { LEVELS, type Level } from "@zemagent/client/lib/access-levels";
+import { canTalk } from "@zemagent/client/lib/audience";
+import { forbiddenText, knownErrorText } from "@zemagent/client/lib/errors";
 import {
   choiceOf,
   defaultPolicy,
@@ -13,9 +14,8 @@ import {
   normalizePolicy,
   onlyForOwner,
   toMailLevel,
-} from "@agenteschat/client/lib/mail";
-import { Alert, Button, Card, Chip, InfoHint, Switch } from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/client/lib/mail";
+import { Alert, Button, Card, Chip, InfoHint, Switch } from "@zemagent/ui";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LevelRow, RulesToggle } from "@/components/AccessLevels";

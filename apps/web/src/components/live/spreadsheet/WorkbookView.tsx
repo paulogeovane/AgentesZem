@@ -6,8 +6,8 @@ import {
   toHtml,
   toTsv,
   type WorkbookData,
-} from "@agenteschat/live/spreadsheet";
-import { cx, isApple } from "@agenteschat/ui";
+} from "@zemagent/live/spreadsheet";
+import { cx, isApple } from "@zemagent/ui";
 import {
   type ClipboardEvent,
   type KeyboardEvent,

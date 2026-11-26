@@ -1,3 +1,4 @@
+import { Canvas, createPicture, Picture } from "@shopify/react-native-skia";
 import {
   APP_ICONS,
   type AppIconId,
@@ -13,9 +14,8 @@ import {
   type MadeIcon,
   type MadeIconLook,
   PHONE_APP_ICON,
-} from "@agenteschat/client/lib/app-icons";
-import { drawAccessory, drawAgent, drawnKey, gradientOf } from "@agenteschat/ui/agent/engine";
-import { Canvas, createPicture, Picture } from "@shopify/react-native-skia";
+} from "@zemagent/client/lib/app-icons";
+import { drawAccessory, drawAgent, drawnKey, gradientOf } from "@zemagent/ui/agent/engine";
 import { LinearGradient } from "expo-linear-gradient";
 import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,11 +1,11 @@
-import type { Channel, IssueProject, ProjectTeamChange } from "@agenteschat/client";
-import { useProjectTeamAction } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { can } from "@agenteschat/client/lib/permissions";
-import { teamOf } from "@agenteschat/client/lib/projects";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { Button, Chip, Dialog, DialogBody, DialogFooter, GroupHeading, Locked } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import type { Channel, IssueProject, ProjectTeamChange } from "@zemagent/client";
+import { useProjectTeamAction } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { can } from "@zemagent/client/lib/permissions";
+import { teamOf } from "@zemagent/client/lib/projects";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { Button, Chip, Dialog, DialogBody, DialogFooter, GroupHeading, Locked } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDirectory } from "@/hooks/useDirectory";
@@ -21,7 +21,7 @@ import "@/pages/projects.css";
  * project shown draw the same panel.
  */
 
-/** A project's team as I see it (shared with the phone: `@agenteschat/client/lib/projects`). */
+/** A project's team as I see it (shared with the phone: `@zemagent/client/lib/projects`). */
 export { teamOf };
 
 export type Team = ReturnType<typeof teamOf<Channel>>;

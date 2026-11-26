@@ -1,4 +1,4 @@
-import { useRoles, type VaultAccess, type VaultScope } from "@agenteschat/client";
+import { useRoles, type VaultAccess, type VaultScope } from "@zemagent/client";
 import { type Ref, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput, type TextInputInstance, type TextInputProps, View } from "react-native";

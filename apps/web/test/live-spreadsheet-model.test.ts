@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { initLiveDoc, LOCAL } from "@agenteschat/live";
+import { initLiveDoc, LOCAL } from "@zemagent/live";
 import {
   formatRange,
   type SheetData,
@@ -8,7 +8,7 @@ import {
   setValues,
   sheetIds,
   sheetLocale,
-} from "@agenteschat/live/spreadsheet";
+} from "@zemagent/live/spreadsheet";
 import * as Y from "yjs";
 import {
   alignOf,

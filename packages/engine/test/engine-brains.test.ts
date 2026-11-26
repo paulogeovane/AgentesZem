@@ -1,4 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
   ACCOUNTS_PROTOCOL,
   CODEX_WINDOWS_PROTOCOL,
@@ -6,10 +8,8 @@ import {
   MACHINE_PROTOCOL_VERSION,
   OPENCODE_ACP_PROTOCOL,
   orgTopic,
-} from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+} from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
 import {
   activeRunsIn,
   addChannelMember,
@@ -131,7 +131,7 @@ const statusOf = (machineId: string, over: Partial<MachineStatus> = {}): Machine
 
 /** Pairs a computer and makes it the agent's, thinking with Claude Code. */
 async function computerAgent(fx: Fixture, over: Partial<typeof schema.agents.$inferInsert> = {}) {
-  const deps = { db: fx.db, pubsub: fx.pubsub, publicUrl: "https://agentes.chat" };
+  const deps = { db: fx.db, pubsub: fx.pubsub, publicUrl: "https://zemagent.invalid" };
   const paired = await pairMachine(deps, fx.owner.id, fx.org.id, { name: "MacBook", ...RUNNER, exec: true });
   await fx.db
     .update(schema.agents)

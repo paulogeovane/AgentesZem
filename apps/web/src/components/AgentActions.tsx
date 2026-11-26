@@ -1,6 +1,7 @@
-import type { AgentAction, Message } from "@agenteschat/client";
-import { ApiError, useApi } from "@agenteschat/client";
-import { actionCardOf } from "@agenteschat/client/lib/action-cards";
+import { Link } from "@tanstack/react-router";
+import type { AgentAction, Message } from "@zemagent/client";
+import { ApiError, useApi } from "@zemagent/client";
+import { actionCardOf } from "@zemagent/client/lib/action-cards";
 import {
   actionErrorKey,
   hookToCopy,
@@ -10,14 +11,13 @@ import {
   receiptRows,
   receiptTip,
   receiptUnder,
-} from "@agenteschat/client/lib/actions";
-import { managesRoutinesOf } from "@agenteschat/client/lib/audience";
-import { relativeTime, toYmd } from "@agenteschat/client/lib/format";
-import { handedTasksOf } from "@agenteschat/client/lib/issues";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { cx, HOVERLESS, Icon, type IconName, Popover, useMatchMedia } from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/client/lib/actions";
+import { managesRoutinesOf } from "@zemagent/client/lib/audience";
+import { relativeTime, toYmd } from "@zemagent/client/lib/format";
+import { handedTasksOf } from "@zemagent/client/lib/issues";
+import { can } from "@zemagent/client/lib/permissions";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { cx, HOVERLESS, Icon, type IconName, Popover, useMatchMedia } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type KeyboardEvent, type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";

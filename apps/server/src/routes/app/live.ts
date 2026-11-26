@@ -1,4 +1,5 @@
-import { and, eq, inArray, isNull, schema, sql } from "@agenteschat/db";
+import { createRoute, z } from "@hono/zod-openapi";
+import { and, eq, inArray, isNull, schema, sql } from "@zemagent/db";
 import {
   type ArtifactDeps,
   copyAssetFrom,
@@ -20,8 +21,7 @@ import {
   requireLiveFile,
   resolveComment,
   withPersonFacts,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { bodyLimit } from "hono/body-limit";
 import { apiError, errorResponse } from "../../http/errors";
 import { Artifact } from "./artifacts";

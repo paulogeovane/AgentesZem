@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { LiveRef, LiveSelection, Message } from "@agenteschat/client";
+import type { LiveRef, LiveSelection, Message } from "@zemagent/client";
 import type { TFunction } from "i18next";
 import { cropRect, markOf, mediaPinsOf, pinAt } from "@/components/live/media/marks";
 import { aboutParts, aboutWords, clockOf, selectionKey } from "@/components/live/talk";

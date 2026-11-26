@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import type { Database } from "@agenteschat/db";
-import { createTestDatabase } from "@agenteschat/db/testing";
-import { recordProcessVitals } from "@agenteschat/engine";
+import type { Database } from "@zemagent/db";
+import { createTestDatabase } from "@zemagent/db/testing";
+import { recordProcessVitals } from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { type BootTask, runBootTasks } from "../src/workers";
 

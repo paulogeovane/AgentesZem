@@ -9,7 +9,7 @@ import {
   useTasksUnread,
   useThreadList,
   useWorkingRuns,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import * as Notifications from "expo-notifications";
 import { useEffect, useMemo, useRef } from "react";
 import { useOrg } from "@/providers/org";

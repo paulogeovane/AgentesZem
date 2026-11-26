@@ -1,4 +1,5 @@
-import { keys } from "@agenteschat/client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { keys } from "@zemagent/client";
 import {
   Avatar,
   type AvatarProps,
@@ -11,8 +12,7 @@ import {
   LogoMark,
   transferFiles,
   workspaceSky,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

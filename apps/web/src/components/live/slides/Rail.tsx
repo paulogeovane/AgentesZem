@@ -1,6 +1,6 @@
-import type { Peer, PeerUser } from "@agenteschat/live/awareness";
-import type { DeckView, SlideTheme } from "@agenteschat/live/slides";
-import { Button, cx, Icon, Menu, MenuItem, MenuSeparator, useMatchMedia } from "@agenteschat/ui";
+import type { Peer, PeerUser } from "@zemagent/live/awareness";
+import type { DeckView, SlideTheme } from "@zemagent/live/slides";
+import { Button, cx, Icon, Menu, MenuItem, MenuSeparator, useMatchMedia } from "@zemagent/ui";
 import {
   type KeyboardEvent,
   type MouseEvent,

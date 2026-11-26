@@ -1,8 +1,8 @@
-import { cachePinned, type MessagePin, usePinMessage, usePins } from "@agenteschat/client";
-import { textOrMedia } from "@agenteschat/client/lib/media";
-import { can } from "@agenteschat/client/lib/permissions";
-import { pinsIn } from "@agenteschat/client/lib/pins";
 import { useQueryClient } from "@tanstack/react-query";
+import { cachePinned, type MessagePin, usePinMessage, usePins } from "@zemagent/client";
+import { textOrMedia } from "@zemagent/client/lib/media";
+import { can } from "@zemagent/client/lib/permissions";
+import { pinsIn } from "@zemagent/client/lib/pins";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";

@@ -1,5 +1,5 @@
-import { audioExtensionOf, type RateLimiter, retryInSeconds } from "@agenteschat/adapters";
-import { and, type Database, eq, isNull, schema } from "@agenteschat/db";
+import { audioExtensionOf, type RateLimiter, retryInSeconds } from "@zemagent/adapters";
+import { and, type Database, eq, isNull, schema } from "@zemagent/db";
 import { type ArtifactDeps, createFileArtifact, deleteArtifact } from "../artifacts";
 import { sha256 } from "../crypto";
 import { markChannelRead, openPersonAgentDm } from "../dms";

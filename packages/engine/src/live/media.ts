@@ -1,4 +1,4 @@
-import { and, type Executor, eq, schema } from "@agenteschat/db";
+import { and, type Executor, eq, schema } from "@zemagent/db";
 import { isLiveArtifactKind, type LiveArtifactKind } from "../artifacts";
 
 const { artifactVersions } = schema;

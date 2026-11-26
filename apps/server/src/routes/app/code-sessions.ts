@@ -1,3 +1,4 @@
+import { createRoute, z } from "@hono/zod-openapi";
 import {
   archiveCodeSession,
   type CodeSessionDeps,
@@ -17,8 +18,7 @@ import {
   renameCodeSession,
   retryCodeSession,
   saveCodeSessionFile,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { type AppDeps, createAppRouter, errors, json, OrgParams, requireSession, security } from "./context";
 
 const tags = ["Code"];

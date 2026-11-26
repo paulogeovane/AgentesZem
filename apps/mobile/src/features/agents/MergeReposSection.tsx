@@ -1,7 +1,7 @@
-import { useAgentMergeRepos, useAgentRepos, useGitHubRepos, useSetAgentMergeRepos } from "@agenteschat/client";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { mergeChoices } from "@agenteschat/client/lib/repos";
-import { matchesWords } from "@agenteschat/ui/search";
+import { useAgentMergeRepos, useAgentRepos, useGitHubRepos, useSetAgentMergeRepos } from "@zemagent/client";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { mergeChoices } from "@zemagent/client/lib/repos";
+import { matchesWords } from "@zemagent/ui/search";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

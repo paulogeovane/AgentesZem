@@ -5,16 +5,16 @@ import {
   handoffScreen,
   screenSteps,
   useBrowserHandoffActions,
-} from "@agenteschat/client";
-import { cantShow, cantShowLine, liveSubLine } from "@agenteschat/client/lib/agent-computer";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { computerName, READY_FLASH_MS, WORKSPACE_COMPUTER_KIND } from "@agenteschat/client/lib/computer";
-import { clockAt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { computerKind, isPaused } from "@agenteschat/client/lib/machines";
-import { can } from "@agenteschat/client/lib/permissions";
-import { useSeat } from "@agenteschat/client/lib/seat-context";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { cantShow, cantShowLine, liveSubLine } from "@zemagent/client/lib/agent-computer";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { computerName, READY_FLASH_MS, WORKSPACE_COMPUTER_KIND } from "@zemagent/client/lib/computer";
+import { clockAt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { computerKind, isPaused } from "@zemagent/client/lib/machines";
+import { can } from "@zemagent/client/lib/permissions";
+import { useSeat } from "@zemagent/client/lib/seat-context";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { Stack, useNavigation } from "expo-router";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

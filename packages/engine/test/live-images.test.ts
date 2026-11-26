@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { and, eq, schema } from "@agenteschat/db";
-import { readShapes, type ShapeView } from "@agenteschat/live/canvas";
-import { PROVIDER_IDS, ProviderError } from "@agenteschat/providers";
-import { createFakeProvider, type FakeImageReply } from "@agenteschat/providers/testing";
+import { and, eq, schema } from "@zemagent/db";
+import { readShapes, type ShapeView } from "@zemagent/live/canvas";
+import { PROVIDER_IDS, ProviderError } from "@zemagent/providers";
+import { createFakeProvider, type FakeImageReply } from "@zemagent/providers/testing";
 import {
   createCredential,
   createFileArtifact,

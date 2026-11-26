@@ -8,13 +8,13 @@ import {
   browserTrailSpanMs,
   type ScreenKind,
   trailProfile,
-} from "@agenteschat/client";
-import { formatTime, lowerFirst } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { stopperName, stopperOf } from "@agenteschat/client/lib/notices";
-import { siteName } from "@agenteschat/client/lib/sites";
-import { formatDuration } from "@agenteschat/client/lib/work";
-import { agentGradient, BrowserMark, BrowserStrip, Chip, Icon } from "@agenteschat/ui";
+} from "@zemagent/client";
+import { formatTime, lowerFirst } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { stopperName, stopperOf } from "@zemagent/client/lib/notices";
+import { siteName } from "@zemagent/client/lib/sites";
+import { formatDuration } from "@zemagent/client/lib/work";
+import { agentGradient, BrowserMark, BrowserStrip, Chip, Icon } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type CSSProperties, useContext, useState } from "react";
 import { useTranslation } from "react-i18next";

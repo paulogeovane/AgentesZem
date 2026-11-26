@@ -1,5 +1,5 @@
-import type { ApiClient, ClientVitalsReport } from "@agenteschat/client";
 import type { QueryClient } from "@tanstack/react-query";
+import type { ApiClient, ClientVitalsReport } from "@zemagent/client";
 import { AppState, type AppStateStatus, Platform } from "react-native";
 
 /**

@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import {
   ApiError,
   isOpenHandoff,
@@ -10,10 +11,9 @@ import {
   useDesktopStatus,
   useMachines,
   useWorkingRuns,
-} from "@agenteschat/client";
-import type { AgentComputerFacts } from "@agenteschat/client/lib/agent-computer";
-import { computerEdition, setupView } from "@agenteschat/client/lib/computer";
-import { useQuery } from "@tanstack/react-query";
+} from "@zemagent/client";
+import type { AgentComputerFacts } from "@zemagent/client/lib/agent-computer";
+import { computerEdition, setupView } from "@zemagent/client/lib/computer";
 import { useOrg } from "@/providers/org";
 import { browserGranted } from "../browser/logic";
 import { useChatLive } from "../chat/live";

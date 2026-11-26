@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import type { KeyWrapper } from "@agenteschat/adapters";
-import { and, asc, type Database, type Executor, eq, inArray, isNull, lt, ne, or, schema, sql } from "@agenteschat/db";
 import { StreamableHTTPError } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import type { KeyWrapper } from "@zemagent/adapters";
+import { and, asc, type Database, type Executor, eq, inArray, isNull, lt, ne, or, schema, sql } from "@zemagent/db";
 import { reachableFromInternet } from "../apps/urls";
 import { type AuditEntry, recordAudit } from "../audit";
 import { caches } from "../cache";

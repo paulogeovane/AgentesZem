@@ -14,7 +14,7 @@ export function ErrorBoundary(props: ErrorBoundaryProps) {
 }
 
 /**
- * A conversation (deep link `agenteschat://chat/<channelId>?thread=<rootId>`). `handoff=<id>`: an agent's
+ * A conversation (deep link `zemagent://chat/<channelId>?thread=<rootId>`). `handoff=<id>`: an agent's
  * request for help in its browser, whose card opens in place, in control. `m=<id>`: open at that message. `still=1`:
  * opened in place at launch (the start screen, ADR 0108), without its slide.
  */

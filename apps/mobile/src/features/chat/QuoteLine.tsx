@@ -1,5 +1,5 @@
-import type { ReplyRef } from "@agenteschat/client";
-import { quoteText } from "@agenteschat/client/lib/media";
+import type { ReplyRef } from "@zemagent/client";
+import { quoteText } from "@zemagent/client/lib/media";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";
 import { Icon, Text, TOUCH } from "@/ui";

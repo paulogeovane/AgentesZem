@@ -1,4 +1,5 @@
-import { currentOf, keys, useAgentBrain, useAiAccounts, useApi, useModels, useSetupPreview } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { currentOf, keys, useAgentBrain, useAiAccounts, useApi, useModels, useSetupPreview } from "@zemagent/client";
 import {
   autonomyName,
   changes,
@@ -7,14 +8,13 @@ import {
   setupResultLine,
   sortedResults,
   takers,
-} from "@agenteschat/client/lib/agent-setup";
-import { type AiChoice, aiChoiceRows, aiChoiceSetup } from "@agenteschat/client/lib/ai-choice";
-import { setupPlanOpens, setupPlanQuestion } from "@agenteschat/client/lib/audience";
-import { brainLine } from "@agenteschat/client/lib/brain";
-import { firstName } from "@agenteschat/client/lib/format";
-import { accountPlan } from "@agenteschat/client/lib/plans";
-import { isAuto } from "@agenteschat/client/lib/providers";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/agent-setup";
+import { type AiChoice, aiChoiceRows, aiChoiceSetup } from "@zemagent/client/lib/ai-choice";
+import { setupPlanOpens, setupPlanQuestion } from "@zemagent/client/lib/audience";
+import { brainLine } from "@zemagent/client/lib/brain";
+import { firstName } from "@zemagent/client/lib/format";
+import { accountPlan } from "@zemagent/client/lib/plans";
+import { isAuto } from "@zemagent/client/lib/providers";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";

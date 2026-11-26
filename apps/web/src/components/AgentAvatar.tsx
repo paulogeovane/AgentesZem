@@ -1,7 +1,7 @@
-import type { Actor } from "@agenteschat/client";
-import { agentStateIn } from "@agenteschat/client";
-import { type AgentFace, agentFaceWord, isOutOfOffice } from "@agenteschat/client/lib/presence";
-import { splitAtNames } from "@agenteschat/client/lib/text";
+import type { Actor } from "@zemagent/client";
+import { agentStateIn } from "@zemagent/client";
+import { type AgentFace, agentFaceWord, isOutOfOffice } from "@zemagent/client/lib/presence";
+import { splitAtNames } from "@zemagent/client/lib/text";
 import {
   type AgentAppearance,
   type AgentState,
@@ -9,7 +9,7 @@ import {
   type AvatarProps,
   PixelSpinner,
   type PixelSpinnerSize,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

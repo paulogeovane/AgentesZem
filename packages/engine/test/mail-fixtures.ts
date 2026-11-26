@@ -5,8 +5,8 @@ import {
   createFakeMailTester,
   type MailAdapters,
   type MailPreset,
-} from "@agenteschat/adapters";
-import { schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { schema } from "@zemagent/db";
 import {
   createImapAccount,
   createLocalKeyWrapper,

@@ -6,12 +6,12 @@ import {
   useArtifact,
   useRoles,
   useSetArtifactAccess,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { filePath } from "@agenteschat/client/lib/message-links";
-import { isEveryone, sortRoles } from "@agenteschat/client/lib/roles";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { joinNames } from "@zemagent/client/lib/format";
+import { filePath } from "@zemagent/client/lib/message-links";
+import { isEveryone, sortRoles } from "@zemagent/client/lib/roles";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

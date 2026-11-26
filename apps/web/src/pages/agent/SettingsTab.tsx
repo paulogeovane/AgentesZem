@@ -1,19 +1,12 @@
-import {
-  type AgentAudience,
-  useAgentDetail,
-  useAgentGroups,
-  useModels,
-  useSettings,
-  useUsage,
-} from "@agenteschat/client";
-import { groupOf, NO_GROUP } from "@agenteschat/client/lib/agent-groups";
-import { ownerPatchOf, roleOfOwnerValue } from "@agenteschat/client/lib/agent-owner";
-import { audienceSummary, editorsSummary } from "@agenteschat/client/lib/audience";
-import { engineOfBrain } from "@agenteschat/client/lib/brain";
-import { modelUnpriced } from "@agenteschat/client/lib/endpoints";
-import { formatMonth, formatPercent, formatTokensShort, formatUsd } from "@agenteschat/client/lib/format";
-import { addsAgentsTo } from "@agenteschat/client/lib/permissions";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
+import { type AgentAudience, useAgentDetail, useAgentGroups, useModels, useSettings, useUsage } from "@zemagent/client";
+import { groupOf, NO_GROUP } from "@zemagent/client/lib/agent-groups";
+import { ownerPatchOf, roleOfOwnerValue } from "@zemagent/client/lib/agent-owner";
+import { audienceSummary, editorsSummary } from "@zemagent/client/lib/audience";
+import { engineOfBrain } from "@zemagent/client/lib/brain";
+import { modelUnpriced } from "@zemagent/client/lib/endpoints";
+import { formatMonth, formatPercent, formatTokensShort, formatUsd } from "@zemagent/client/lib/format";
+import { addsAgentsTo } from "@zemagent/client/lib/permissions";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
 import {
   type AgentAppearance,
   agentGradient,
@@ -29,7 +22,7 @@ import {
   randomAppearance,
   Select,
   SettingNote,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import type { CSSProperties, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { AudienceChoice, EditorsChoice } from "@/components/AgentAudience";

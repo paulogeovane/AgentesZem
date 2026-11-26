@@ -1,5 +1,5 @@
-import type { AgentScope } from "@agenteschat/adapters";
-import { and, type Database, desc, type Executor, eq, isNotNull, isNull, schema, sql } from "@agenteschat/db";
+import type { AgentScope } from "@zemagent/adapters";
+import { and, type Database, desc, type Executor, eq, isNotNull, isNull, schema, sql } from "@zemagent/db";
 import { getAgentCached, workspaceHomeId } from "./agents";
 import { UUID } from "./authority";
 import { BROWSER_SCOPE, DESKTOP_SCOPE } from "./browser/types";

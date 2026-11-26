@@ -1,18 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import {
-  type ApiClient,
-  keys,
-  type Mission,
-  type Routine,
-  type StartChoice,
-  type WorkingRun,
-} from "@agenteschat/client";
-import { WORKING_POLL_MS } from "@agenteschat/client/lib/working";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { type ApiClient, keys, type Mission, type Routine, type StartChoice, type WorkingRun } from "@zemagent/client";
+import { WORKING_POLL_MS } from "@zemagent/client/lib/working";
 import { showWorkspace } from "@/lib/start";
 import {
   ADA_ID,

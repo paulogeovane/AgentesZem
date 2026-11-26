@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "bun:test";
-import { MACHINE_PROTOCOL_VERSION, type PlanUsage, type PlanWindowKind, type ServerFrame } from "@agenteschat/adapters";
-import { testConfig } from "@agenteschat/config";
-import { and, eq, schema } from "@agenteschat/db";
+import { MACHINE_PROTOCOL_VERSION, type PlanUsage, type PlanWindowKind, type ServerFrame } from "@zemagent/adapters";
+import { testConfig } from "@zemagent/config";
+import { and, eq, schema } from "@zemagent/db";
 import { applyBootSwitches } from "../src/start";
 import { browser, createTestServer, pairComputer, seedOrg, signUp, type TestServer } from "./harness";
 

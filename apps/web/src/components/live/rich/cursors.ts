@@ -1,4 +1,4 @@
-import { readPeerState } from "@agenteschat/live/awareness";
+import { readPeerState } from "@zemagent/live/awareness";
 import { type EditorState, Plugin, PluginKey } from "prosemirror-state";
 import { Decoration, DecorationSet, type EditorView } from "prosemirror-view";
 import { absolutePositionToRelativePosition, relativePositionToAbsolutePosition, ySyncPluginKey } from "y-prosemirror";

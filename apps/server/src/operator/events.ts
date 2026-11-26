@@ -1,5 +1,5 @@
-import { listOperatorEvents, OPERATOR_EVENTS_PAGE_MAX, operatorReview, REVIEW_MAX_BYTES } from "@agenteschat/engine";
 import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+import { listOperatorEvents, OPERATOR_EVENTS_PAGE_MAX, operatorReview, REVIEW_MAX_BYTES } from "@zemagent/engine";
 import { apiError, errorResponse } from "../http/errors";
 import { json } from "../routes/app/context";
 import type { OperatorDeps } from "./app";

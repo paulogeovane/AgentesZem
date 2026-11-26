@@ -1,5 +1,5 @@
-import { consentErrorParam } from "@agenteschat/client/lib/apps";
 import { createFileRoute } from "@tanstack/react-router";
+import { consentErrorParam } from "@zemagent/client/lib/apps";
 import { requireUser } from "@/app/guards";
 import { AuthorizePage } from "@/pages/AuthorizePage";
 

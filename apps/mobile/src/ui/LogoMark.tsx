@@ -1,4 +1,4 @@
-import { bodyPath, bodyTones, eyeShapes, gradientOf, type SkyPair, toneAt } from "@agenteschat/ui/agent/engine";
+import { bodyPath, bodyTones, eyeShapes, gradientOf, type SkyPair, toneAt } from "@zemagent/ui/agent/engine";
 import { useId, useMemo } from "react";
 import Svg, { ClipPath, Defs, G, Path, Rect } from "react-native-svg";
 import { useTheme } from "./theme";

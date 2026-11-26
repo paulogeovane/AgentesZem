@@ -1,10 +1,10 @@
-import type { CostlyDecision, Message } from "@agenteschat/client";
-import { useApi } from "@agenteschat/client";
-import { type CostlyProposalCard, mayDecideCostly, mayRememberCostly } from "@agenteschat/client/lib/action-cards";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { EventPillAction, Locked } from "@agenteschat/ui";
+import type { CostlyDecision, Message } from "@zemagent/client";
+import { useApi } from "@zemagent/client";
+import { type CostlyProposalCard, mayDecideCostly, mayRememberCostly } from "@zemagent/client/lib/action-cards";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { errorText } from "@zemagent/client/lib/errors";
+import { EventPillAction, Locked } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

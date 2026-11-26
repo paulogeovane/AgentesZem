@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { createWriteStream, existsSync } from "node:fs";
 import { chmod, mkdir, readdir, rename, rm } from "node:fs/promises";
 import path from "node:path";
-import { cliVersionAtLeast } from "@agenteschat/providers/plans";
+import { cliVersionAtLeast } from "@zemagent/providers/plans";
 import { RunnerError } from "./errors";
 import { isExecutable, ownCommand, setAgyPick } from "./executors";
 

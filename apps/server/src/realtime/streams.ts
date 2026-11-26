@@ -1,6 +1,6 @@
-import { isTerminalSize, STREAM_CLOSE, type StreamRequest } from "@agenteschat/adapters";
-import type { Config } from "@agenteschat/config";
-import type { Database } from "@agenteschat/db";
+import { isTerminalSize, STREAM_CLOSE, type StreamRequest } from "@zemagent/adapters";
+import type { Config } from "@zemagent/config";
+import type { Database } from "@zemagent/db";
 import {
   ForbiddenError,
   NotFoundError,
@@ -11,7 +11,7 @@ import {
   type StreamBroker,
   type StreamInput,
   type StreamSocket,
-} from "@agenteschat/engine";
+} from "@zemagent/engine";
 import type { Auth } from "../auth";
 import { allowedOrigins } from "../routes/app/context";
 import { personUpgrade, UUID } from "./ws";

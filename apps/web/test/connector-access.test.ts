@@ -1,13 +1,13 @@
 import { describe, expect, test } from "bun:test";
-import type { AgentAccess, Connection, CustomServer, ToolDecision } from "@agenteschat/client";
+import type { AgentAccess, Connection, CustomServer, ToolDecision } from "@zemagent/client";
 import {
   catalogToolClass,
   inputFromAccess,
   inputWithLevels,
   levelIn,
   resourcesOf,
-} from "@agenteschat/client/lib/access-levels";
-import { connectedIds, connectedItems } from "@agenteschat/client/lib/connected";
+} from "@zemagent/client/lib/access-levels";
+import { connectedIds, connectedItems } from "@zemagent/client/lib/connected";
 import {
   decisionsOf,
   defaultAccess,
@@ -15,8 +15,8 @@ import {
   exposedTools,
   humanize,
   toolsToReview,
-} from "@agenteschat/client/lib/custom-tools";
-import { connectorName } from "@agenteschat/client/lib/scopes";
+} from "@zemagent/client/lib/custom-tools";
+import { connectorName } from "@zemagent/client/lib/scopes";
 import { createI18n } from "@/i18n";
 import { CATALOG } from "./fake-api";
 

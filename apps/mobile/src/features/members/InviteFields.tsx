@@ -1,8 +1,8 @@
-import { useChannels, useRoles } from "@agenteschat/client";
-import type { InviteLists, RefusedPick } from "@agenteschat/client/lib/invite-start";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { everyoneOf, sortRoles } from "@agenteschat/client/lib/roles";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+import { useChannels, useRoles } from "@zemagent/client";
+import type { InviteLists, RefusedPick } from "@zemagent/client/lib/invite-start";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { everyoneOf, sortRoles } from "@zemagent/client/lib/roles";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

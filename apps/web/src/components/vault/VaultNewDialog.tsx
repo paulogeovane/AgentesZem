@@ -1,5 +1,5 @@
-import type { VaultAccess, VaultItem, VaultItemKind, VaultScope } from "@agenteschat/client";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+import type { VaultAccess, VaultItem, VaultItemKind, VaultScope } from "@zemagent/client";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   Button,
   DetailsDialog,
@@ -11,7 +11,7 @@ import {
   Segmented,
   Select,
   SettingNote,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

@@ -1,6 +1,6 @@
-import { type HostLook, useAuthConfig } from "@agenteschat/client";
-import { DOCS_SITE } from "@agenteschat/i18n/docs";
-import { Logo } from "@agenteschat/ui";
+import { type HostLook, useAuthConfig } from "@zemagent/client";
+import { DOCS_SITE } from "@zemagent/i18n/docs";
+import { Logo } from "@zemagent/ui";
 import { type ReactNode, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { AuthHorizon } from "@/components/Sky";

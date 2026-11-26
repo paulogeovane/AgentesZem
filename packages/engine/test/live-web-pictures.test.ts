@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { OutboundAddressError } from "@agenteschat/adapters";
-import { fakeImagePng } from "@agenteschat/providers/testing";
+import { OutboundAddressError } from "@zemagent/adapters";
+import { fakeImagePng } from "@zemagent/providers/testing";
 import {
   createWebToolSource,
   fetchWebPicture,

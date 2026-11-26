@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
+import { eq, schema } from "@zemagent/db";
 import { addRunStep, createAgent, getAgent, getSkill, insertMessage, saveSkill, type ToolContext } from "../src";
 import { addMember, type Fixture, setup } from "./fixtures";
 

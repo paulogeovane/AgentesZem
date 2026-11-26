@@ -1,4 +1,4 @@
-import { bytesToBase64, type ToolImage } from "@agenteschat/providers";
+import { bytesToBase64, type ToolImage } from "@zemagent/providers";
 import type { ArtifactActor, ArtifactDeps } from "../artifacts";
 import { MODEL_IMAGE_BYTES } from "../avatars";
 import { ValidationError } from "../errors";

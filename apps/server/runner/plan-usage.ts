@@ -6,8 +6,8 @@ import {
   type PlanUsage,
   type PlanWindow,
   type PlanWindowKind,
-} from "@agenteschat/adapters/machine-protocol";
-import { type PlanId, planOf } from "@agenteschat/providers/plans";
+} from "@zemagent/adapters/machine-protocol";
+import { type PlanId, planOf } from "@zemagent/providers/plans";
 import { killTree } from "./exec";
 import { cliSpawn } from "./executors";
 

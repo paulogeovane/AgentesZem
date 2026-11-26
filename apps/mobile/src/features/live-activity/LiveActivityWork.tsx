@@ -1,4 +1,4 @@
-import { useApi } from "@agenteschat/client";
+import { useApi } from "@zemagent/client";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useDirectory } from "../shared/hooks";

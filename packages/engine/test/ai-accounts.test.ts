@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { ACCOUNTS_PROTOCOL } from "@agenteschat/adapters";
-import { and, eq, schema, sql } from "@agenteschat/db";
-import { compareInOrder } from "@agenteschat/providers/plans";
+import { ACCOUNTS_PROTOCOL } from "@zemagent/adapters";
+import { and, eq, schema, sql } from "@zemagent/db";
+import { compareInOrder } from "@zemagent/providers/plans";
 import {
   ACCOUNT_OPENED_JOB,
   accountAudienceAllows,

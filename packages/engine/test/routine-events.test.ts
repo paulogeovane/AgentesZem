@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import type { MailSummary } from "@agenteschat/adapters";
-import { asc, eq, schema } from "@agenteschat/db";
+import type { MailSummary } from "@zemagent/adapters";
+import { asc, eq, schema } from "@zemagent/db";
 import {
   addChannelMember,
   closeRoutineRun,

@@ -1,5 +1,5 @@
-import { useMe } from "@agenteschat/client";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+import { useMe } from "@zemagent/client";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";

@@ -1,4 +1,4 @@
-import type { PubSub } from "@agenteschat/adapters";
+import type { PubSub } from "@zemagent/adapters";
 import { getAgentCached } from "../agents";
 import { recordCodeSessionPr } from "../code-sessions";
 import { connectorScope } from "../connectors/catalog";

@@ -102,9 +102,9 @@ async function main() {
   if (!host || !canvas) return;
   host.append(logo());
   const faces = [`300 ${LOGO.size}px "Funnel Display"`, `900 ${LOGO.size}px "Doto"`];
-  await Promise.all(faces.map((face) => document.fonts.load(face, "agentes.chat")));
+  await Promise.all(faces.map((face) => document.fonts.load(face, "ZemAgent")));
   // Without the brand's fonts the logo would come out in a fallback face: the image stays black instead.
-  if (!faces.every((face) => document.fonts.check(face, "agentes.chat"))) return;
+  if (!faces.every((face) => document.fonts.check(face, "ZemAgent"))) return;
   // The engine starts at a random time and spawns its own agents at random: a fixed seed keeps one frame.
   Math.random = seeded(7);
   const levels = SKY_TONES.length - 1;

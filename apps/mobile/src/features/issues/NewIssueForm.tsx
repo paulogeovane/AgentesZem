@@ -6,12 +6,12 @@ import {
   useIssueAction,
   useIssueColumns,
   useIssueProjects,
-} from "@agenteschat/client";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { pickableProjects } from "@agenteschat/client/lib/issue-projects";
-import { assigneeNames, PRIORITIES } from "@agenteschat/client/lib/issues";
-import { aiStateOf } from "@agenteschat/client/lib/no-ai";
-import { type AudienceChoice, EVERYONE } from "@agenteschat/client/lib/who-sees";
+} from "@zemagent/client";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { pickableProjects } from "@zemagent/client/lib/issue-projects";
+import { assigneeNames, PRIORITIES } from "@zemagent/client/lib/issues";
+import { aiStateOf } from "@zemagent/client/lib/no-ai";
+import { type AudienceChoice, EVERYONE } from "@zemagent/client/lib/who-sees";
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,5 +1,5 @@
-import type { SignInProvider } from "@agenteschat/client";
 import { expoClient } from "@better-auth/expo/client";
+import type { SignInProvider } from "@zemagent/client";
 import { createAuthClient } from "better-auth/react";
 import { getRandomBytes } from "expo-crypto";
 import * as SecureStore from "expo-secure-store";
@@ -11,7 +11,7 @@ import { challengeOf, newVerifier } from "./sign-in-proof";
 
 /**
  * Better Auth for the app (ADR 0035 §3): the session cookie lives in SecureStore (Expo plugin), social
- * sign-in goes through the system browser and comes back on `agenteschat://`. Every request says the app's
+ * sign-in goes through the system browser and comes back on `zemagent://`. Every request says the app's
  * language in `Accept-Language`, as the web's does: an account made here keeps it, and its first emails come in it.
  */
 const createClient = (server: string, storagePrefix: string) =>

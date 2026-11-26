@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { channelTopic } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { channelTopic } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import { z } from "zod";
 import {
   AHEAD_GRACE_MS,

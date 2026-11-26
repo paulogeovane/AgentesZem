@@ -1,9 +1,9 @@
-import { requestLocale } from "@agenteschat/engine";
-import { serverText } from "@agenteschat/i18n";
-import { type AppLocale, appLocale } from "@agenteschat/i18n/locale";
-import { dark, light, type ThemeColors } from "@agenteschat/tokens";
-import { filePath } from "@agenteschat/tokens/message-links";
-import { bodyPath, bodySvg, eyeShapes } from "@agenteschat/ui/agent/engine";
+import { requestLocale } from "@zemagent/engine";
+import { serverText } from "@zemagent/i18n";
+import { type AppLocale, appLocale } from "@zemagent/i18n/locale";
+import { dark, light, type ThemeColors } from "@zemagent/tokens";
+import { filePath } from "@zemagent/tokens/message-links";
+import { bodyPath, bodySvg, eyeShapes } from "@zemagent/ui/agent/engine";
 import type { Context, MiddlewareHandler } from "hono";
 import { signInPage } from "../routes/app/context";
 
@@ -55,7 +55,7 @@ const EYES = eyeShapes("round")
   })
   .join("");
 /** The app's logo (`Logo` in packages/ui): the agent mark in the sky's dither and its white eyes, then the word. */
-const LOGO = `<span class="logo" role="img" aria-label="agentes"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="m"><path d="${BODY}"/></clipPath></defs><path class="body" d="${BODY}"/><image href="data:image/svg+xml,${encodeURIComponent(bodySvg("sky", 12))}" x="2" y="2" width="28" height="28" preserveAspectRatio="none" clip-path="url(#m)"/><g fill="#fff">${EYES}</g></svg><span aria-hidden="true">agentes</span></span>`;
+const LOGO = `<span class="logo" role="img" aria-label="ZemAgent"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="m"><path d="${BODY}"/></clipPath></defs><path class="body" d="${BODY}"/><image href="data:image/svg+xml,${encodeURIComponent(bodySvg("sky", 12))}" x="2" y="2" width="28" height="28" preserveAspectRatio="none" clip-path="url(#m)"/><g fill="#fff">${EYES}</g></svg><span aria-hidden="true">ZemAgent</span></span>`;
 
 const vars = (t: ThemeColors) =>
   `--bg:${t.bg};--raised:${t.raised};--ink:${t.ink};--muted:${t.muted};--faint:${t.faint};--line:${t.line};--agent:${t.agent};--agent2:${t.agent2};--agent-soft:${t.agentSoft}`;

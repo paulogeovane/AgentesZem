@@ -91,10 +91,10 @@ export const APP_LINK_PATTERNS = [
   "/org/*/settings/devices/*",
 ];
 /** The native side's revision (`runtimeVersion` below): raise it with every build whose native code changed. */
-const NATIVE = 1;
+const NATIVE = 2;
 /** The app icons (ADR 0179), one folder each: packages/ui/scripts/app-icons.mjs writes them. */
 const ICONS = "./assets/app-icons";
-// An EAS project on expo.dev only when one is named (builds here run on GitHub Actions, not agentes.chat's EAS).
+// An EAS project on expo.dev only when one is named (builds here run on GitHub Actions, not ZemAgent's EAS).
 const projectId = process.env.EAS_PROJECT_ID;
 // expo-image-picker and expo-camera both set iOS's camera text: one text for both uses.
 const CAMERA_USE = "To take pictures for your conversations and scan QR codes.";
@@ -111,9 +111,9 @@ export const LEGACY_REDIRECTS = [
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: variant === "production" ? "agentes" : `agentes ${variant}`,
-  slug: "agentes",
-  scheme: "agenteschat",
+  name: variant === "production" ? "ZemAgent" : `ZemAgent ${variant}`,
+  slug: "zemagent",
+  scheme: "zemagent",
   version,
   // Upright everywhere (the plugin below); only the agent's screen, in control, lies down (`useSideways`).
   orientation: "default",
@@ -123,7 +123,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   icon: `${ICONS}/peekNight/ios.png`,
   userInterfaceStyle: "automatic",
   ios: {
-    bundleIdentifier: `chat.agentes.app${suffix}`,
+    bundleIdentifier: `br.com.datazam${suffix}`,
     ...(process.env.APPLE_TEAM_ID ? { appleTeamId: process.env.APPLE_TEAM_ID } : {}),
     ...(process.env.IOS_BUILD_NUMBER ? { buildNumber: process.env.IOS_BUILD_NUMBER } : {}),
     // Light, dark and tinted (iOS 18).
@@ -139,7 +139,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     config: { usesNonExemptEncryption: false },
   },
   android: {
-    package: `chat.agentes.app${suffix}`,
+    package: `br.com.datazam${suffix}`,
     // Firebase's config comes from the build's environment, so the public repo carries none and a self-built app
     // brings its own Firebase project.
     ...(process.env.GOOGLE_SERVICES_JSON ? { googleServicesFile: process.env.GOOGLE_SERVICES_JSON } : {}),
@@ -177,7 +177,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
   },
   // Native permission texts (the OS shows them before the app's i18n runs). Only ready languages
-  // (@agenteschat/i18n/locale), here and in `supportedLocales`: the stores list these as the app's languages.
+  // (@zemagent/i18n/locale), here and in `supportedLocales`: the stores list these as the app's languages.
   locales: {
     en: "./assets/locales/en.json",
     "pt-BR": "./assets/locales/pt-BR.json",

@@ -4,11 +4,11 @@ import {
   useIphoneDevMode,
   useIphoneRepair,
   useWifiIphones,
-} from "@agenteschat/client";
-import { computerName } from "@agenteschat/client/lib/computer";
-import { iosMajor, iphoneOverWifi, tooOldVersion, useIphoneRestart, useStalled } from "@agenteschat/client/lib/devices";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { computerName } from "@zemagent/client/lib/computer";
+import { iosMajor, iphoneOverWifi, tooOldVersion, useIphoneRestart, useStalled } from "@zemagent/client/lib/devices";
+import { errorText } from "@zemagent/client/lib/errors";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import * as Device from "expo-device";
 import { Fragment, type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";

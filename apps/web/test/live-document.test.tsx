@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { type Artifact, type ArtifactDetail, closeAllLiveRooms, type LiveRoomView } from "@agenteschat/client";
-import { agentClientId, SYSTEM } from "@agenteschat/live";
+import { act, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+import { type Artifact, type ArtifactDetail, closeAllLiveRooms, type LiveRoomView } from "@zemagent/client";
+import { agentClientId, SYSTEM } from "@zemagent/live";
 import {
   DOC_BODY,
   type DocBlock,
@@ -12,8 +13,7 @@ import {
   insertBlocks,
   readDocument,
   writeDocument,
-} from "@agenteschat/live/document";
-import { act, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+} from "@zemagent/live/document";
 import { TextSelection } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 import { useState } from "react";

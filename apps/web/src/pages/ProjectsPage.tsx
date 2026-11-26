@@ -1,4 +1,5 @@
-import type { Channel, IssueProject } from "@agenteschat/client";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { Channel, IssueProject } from "@zemagent/client";
 import {
   useChannels,
   useIssueProjectAction,
@@ -6,9 +7,9 @@ import {
   useIssues,
   usePlaceChannel,
   useProjectTeams,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { can, managesChannel } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { can, managesChannel } from "@zemagent/client/lib/permissions";
 import {
   Button,
   Chip,
@@ -26,8 +27,7 @@ import {
   Select,
   TabPanel,
   Tabs,
-} from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorState, LoadingCards } from "@/components/Loading";

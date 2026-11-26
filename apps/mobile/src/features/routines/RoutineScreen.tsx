@@ -5,12 +5,12 @@ import {
   useRoutineRuns,
   useRoutines,
   useRuleDescribe,
-} from "@agenteschat/client";
-import { ownActionName, routineVaultKey, splitOwnActions } from "@agenteschat/client/lib/approval-words";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { formatTokensShort, formatUsd, whenAt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client";
+import { ownActionName, routineVaultKey, splitOwnActions } from "@zemagent/client/lib/approval-words";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { formatTokensShort, formatUsd, whenAt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   busyOnComputer,
   eventWebhook,
@@ -29,7 +29,7 @@ import {
   usageContinueOffered,
   usageParts,
   whereItRuns,
-} from "@agenteschat/client/lib/routine-view";
+} from "@zemagent/client/lib/routine-view";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";

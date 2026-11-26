@@ -1,6 +1,6 @@
-import { REPORT_OPTIONS, scrubEvent } from "@agenteschat/adapters/error-scrub";
-import type { ErrorReportsConfig } from "@agenteschat/client";
 import { captureException, init, setTags, setUser } from "@sentry/browser";
+import { REPORT_OPTIONS, scrubEvent } from "@zemagent/adapters/error-scrub";
+import type { ErrorReportsConfig } from "@zemagent/client";
 import { reloadingForNewVersion } from "./app-version";
 import { desktopReportTags } from "./desktop";
 import { type ErrorSdk, shortErrorId } from "./error-reports";

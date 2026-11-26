@@ -5,8 +5,8 @@ import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
 import { createInterface } from "node:readline";
-import type { CommandProfile, CommandScope } from "@agenteschat/adapters/command-policy";
-import { type BrainSteerReply, type BrainSteerRequest, isBrainEffort } from "@agenteschat/adapters/machine-protocol";
+import type { CommandProfile, CommandScope } from "@zemagent/adapters/command-policy";
+import { type BrainSteerReply, type BrainSteerRequest, isBrainEffort } from "@zemagent/adapters/machine-protocol";
 import { accountEnv, withoutContainers, yieldRoute } from "./accounts";
 import { awakeClock } from "./awake";
 import {
@@ -653,7 +653,7 @@ export class CodexAppMapper {
 // ── Approvals (ADR 0053 §3) ──────────────────────────────────────────────────
 
 /** How the reason of a declined command or change starts, steered to Codex: from the computer, not a person. */
-export const DECLINED_PREFIX = "[agentes.chat, not the person] The computer declined that command or change: ";
+export const DECLINED_PREFIX = "[ZemAgent, not the person] The computer declined that command or change: ";
 
 /** A call as the command policy reads it (Claude Code's permission prompt arguments). */
 export type PolicyCall = { tool_name: string; input: Record<string, unknown> };
@@ -1022,7 +1022,7 @@ export class CodexAppServers implements CodexAppRunner {
       await client.request(
         "initialize",
         {
-          clientInfo: { name: "agentes_runner", title: "agentes.chat runner", version: "1" },
+          clientInfo: { name: "agentes_runner", title: "ZemAgent runner", version: "1" },
           capabilities: {
             experimentalApi: false,
             requestAttestation: false,
@@ -1474,7 +1474,7 @@ export class CodexAppServers implements CodexAppRunner {
     return (tool: string, args: Record<string, unknown>): Promise<IpcReply> =>
       socketPath
         ? ipcCall(socketPath, { taskId: live.id, token, tool, args })
-        : Promise.resolve({ ok: false, error: "This computer can't ask agentes.chat (no local endpoint)." });
+        : Promise.resolve({ ok: false, error: "This computer can't ask ZemAgent (no local endpoint)." });
   }
 
   private armIdle(live: AppLive) {

@@ -1,5 +1,5 @@
-import { listsAgent } from "@agenteschat/client/lib/audience";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
+import { listsAgent } from "@zemagent/client/lib/audience";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";
 import { EmptyState, LIST_AVATAR, ListRow, SkeletonList, Text } from "@/ui";

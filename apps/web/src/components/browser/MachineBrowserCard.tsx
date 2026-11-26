@@ -1,4 +1,5 @@
-import type { BrowserHandoff, Machine, ScopeGrant } from "@agenteschat/client";
+import { useQueries } from "@tanstack/react-query";
+import type { BrowserHandoff, Machine, ScopeGrant } from "@zemagent/client";
 import {
   agentStateOfRun,
   BROWSER_TOOL_SCOPE,
@@ -7,11 +8,10 @@ import {
   useApi,
   useBrowserHandoffMutations,
   usesBrowser,
-} from "@agenteschat/client";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { canReduceAccess, commandInReason, machineReasonText } from "@agenteschat/client/lib/machines";
-import { Button, Card, CardHeader, Chip, Icon } from "@agenteschat/ui";
-import { useQueries } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { canReduceAccess, commandInReason, machineReasonText } from "@zemagent/client/lib/machines";
+import { Button, Card, CardHeader, Chip, Icon } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useToast } from "@/lib/toast";

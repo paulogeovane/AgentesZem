@@ -5,9 +5,9 @@
  * anyone sees it. `problem_report_send` (Rust) posts exactly what was shown.
  */
 
-import { type KnownLabel, scrubLogLine } from "@agenteschat/adapters/error-scrub";
-import type { RunnerReportParts } from "@agenteschat/adapters/machine-protocol";
-import { capProblemReport, type ProblemLogName } from "@agenteschat/adapters/problem-report";
+import { type KnownLabel, scrubLogLine } from "@zemagent/adapters/error-scrub";
+import type { RunnerReportParts } from "@zemagent/adapters/machine-protocol";
+import { capProblemReport, type ProblemLogName } from "@zemagent/adapters/problem-report";
 
 /** What `problem_report_parts` answers (local_server.rs). */
 export interface CoverParts {
@@ -152,5 +152,5 @@ export function computerReport(
 /** The report as shown and copied, with the note and address as typed. */
 export function reportText(report: DesktopReport, note: string, replyTo: string) {
   const sent = { ...report, note: note.trim() || null, replyTo: replyTo.trim() || null };
-  return `agentes.chat problem report (format 1)\n\n${JSON.stringify(sent, null, 2)}`;
+  return `ZemAgent problem report (format 1)\n\n${JSON.stringify(sent, null, 2)}`;
 }

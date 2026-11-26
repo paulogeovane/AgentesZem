@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { and, eq, schema } from "@agenteschat/db";
-import { systemText } from "@agenteschat/providers";
+import { and, eq, schema } from "@zemagent/db";
+import { systemText } from "@zemagent/providers";
 import {
   addChannelMember,
   addRunStep,

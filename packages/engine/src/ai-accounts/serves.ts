@@ -1,4 +1,4 @@
-import { and, type Executor, eq, inArray, type SQL, schema, sql } from "@agenteschat/db";
+import { and, type Executor, eq, inArray, type SQL, schema, sql } from "@zemagent/db";
 import { can, type Membership } from "../organizations";
 import { maySql } from "../permissions";
 

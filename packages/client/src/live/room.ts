@@ -1,5 +1,5 @@
-import { type LiveKind, LOCAL, liveKindOf, SheetEngine } from "@agenteschat/live";
-import { type Peer, type PeerState, type PeerUser, peersOf } from "@agenteschat/live/awareness";
+import { type LiveKind, LOCAL, liveKindOf, SheetEngine } from "@zemagent/live";
+import { type Peer, type PeerState, type PeerUser, peersOf } from "@zemagent/live/awareness";
 import { Awareness } from "y-protocols/awareness";
 import * as Y from "yjs";
 import type { SocketFactory, Timers } from "../realtime/connection";
@@ -12,7 +12,7 @@ import type { LiveFileStatus, LiveMode, LiveRoomError } from "./types";
  * One open live file in an app (ADR 0196): its document, everyone's presence in it, the person's own undo, and the
  * connection that keeps them in step with the server. The web, the desktop app and the phone open it the same way
  * (`useLiveRoom`, or `acquireLiveRoom` with `new LiveRoom`), and their editors read and write `doc` with
- * `@agenteschat/live`'s functions, always with the `LOCAL` origin, which is what `undo` takes back.
+ * `@zemagent/live`'s functions, always with the `LOCAL` origin, which is what `undo` takes back.
  */
 
 /** The top-level types each kind keeps its content in (ADR 0196 §2): what the person's undo covers. */

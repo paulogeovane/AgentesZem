@@ -1,5 +1,6 @@
-import { retryInSeconds } from "@agenteschat/adapters";
-import { schema } from "@agenteschat/db";
+import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
+import { retryInSeconds } from "@zemagent/adapters";
+import { schema } from "@zemagent/db";
 import {
   ARTIFACT_LIMITS,
   activeLink,
@@ -17,8 +18,7 @@ import {
   takeDeliveries,
   takeSurfaceCap,
   unlinkExternal,
-} from "@agenteschat/engine";
-import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { bodyLimit } from "hono/body-limit";
 import { apiError, domainErrorResponse, errorResponse, routeOf, validationHook } from "../http/errors";
 import { type AppDeps, json } from "../routes/app/context";
@@ -476,7 +476,7 @@ export function createSurfaceApp(deps: AppDeps, token: string, version: string) 
   api.doc31("/openapi.json", {
     openapi: "3.1.0",
     info: {
-      title: "agentes.chat chat surface bridge",
+      title: "ZemAgent chat surface bridge",
       version,
       description:
         "For the separate service that carries linked people's messages between an outside chat surface and their DM with the workspace's right hand (ADR 0187). Every call is recorded (route, answer, whom it touched; never content).",

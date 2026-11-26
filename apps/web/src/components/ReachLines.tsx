@@ -6,7 +6,7 @@ import {
   useAddChannelMember,
   useChannelName,
   useWidenAudience,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   audienceWith,
   audienceWithMe,
@@ -14,12 +14,12 @@ import {
   modeOf,
   opensOthersPlan,
   widenQuestion,
-} from "@agenteschat/client/lib/audience";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { can } from "@agenteschat/client/lib/permissions";
-import { type ReachEntry, reachKey, reachOf, reachOpens } from "@agenteschat/client/lib/reach";
-import { joinsChannels } from "@agenteschat/client/lib/right-hand";
-import { Button, Dialog, DialogFooter, Icon } from "@agenteschat/ui";
+} from "@zemagent/client/lib/audience";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { can } from "@zemagent/client/lib/permissions";
+import { type ReachEntry, reachKey, reachOf, reachOpens } from "@zemagent/client/lib/reach";
+import { joinsChannels } from "@zemagent/client/lib/right-hand";
+import { Button, Dialog, DialogFooter, Icon } from "@zemagent/ui";
 import { type SyntheticEvent, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ConsultPairRow, useConsultById } from "@/components/ConsultGroup";

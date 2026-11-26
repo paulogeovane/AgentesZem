@@ -10,8 +10,8 @@ import {
   type GitSyncRequest,
   gitCheckoutDir,
   isGitRepoName,
-} from "@agenteschat/adapters";
-import { and, type Database, eq, isNull, schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, type Database, eq, isNull, schema } from "@zemagent/db";
 import { getAgentCached } from "../agents";
 import { recordAudit } from "../audit";
 import { activeConnections } from "../connectors/connections";
@@ -117,7 +117,7 @@ export async function machineGitSetup(
   return {
     proxy: { base: gitProxyBase(deps.git.publicUrl, orgId, connection.id), token },
     author: bot
-      ? { name: `${agent.name} (agentes.chat)`, email: bot.email }
+      ? { name: `${agent.name} (ZemAgent)`, email: bot.email }
       : { name: `${agent.name} (agentes)`, email: agentCommitEmail(deps.git.publicUrl, agent.handle) },
     agent: scope ?? { id: agent.id, handle: agent.handle, name: agent.name },
   };

@@ -1,5 +1,5 @@
-import type { KeyWrapper } from "@agenteschat/adapters";
-import { and, type Database, type Executor, eq, gte, schema, sql } from "@agenteschat/db";
+import type { KeyWrapper } from "@zemagent/adapters";
+import { and, type Database, type Executor, eq, gte, schema, sql } from "@zemagent/db";
 import { type AuditEntry, auditEveryOrg } from "./audit";
 import { openSecret, sealSecret } from "./crypto";
 import { ConflictError, ValidationError } from "./errors";
@@ -35,7 +35,7 @@ export const openRouterJevModel = (model: string) =>
 
 const OPENROUTER_URL = "https://openrouter.ai";
 /** OpenRouter's attribution: the product, never a self-hosted server's own address (as for its models, ADR 0087 §5). */
-const OPENROUTER_HEADERS = { "HTTP-Referer": "https://agentes.chat", "X-OpenRouter-Title": "agentes.chat" };
+const OPENROUTER_HEADERS = { "HTTP-Referer": "https://zemagent.invalid", "X-OpenRouter-Title": "ZemAgent" };
 
 export interface JevKeyView {
   source: "env" | "settings" | null;

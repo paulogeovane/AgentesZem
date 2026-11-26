@@ -1,7 +1,7 @@
-import { invitationQuery, type SignInOptions, type SignInProvider, useApi, useAuthConfig } from "@agenteschat/client";
-import { withHumanCheck } from "@agenteschat/client/lib/human-check";
-import { emailTypoFix, isEmail, looksLikePassword } from "@agenteschat/client/lib/text";
 import { useQuery } from "@tanstack/react-query";
+import { invitationQuery, type SignInOptions, type SignInProvider, useApi, useAuthConfig } from "@zemagent/client";
+import { withHumanCheck } from "@zemagent/client/lib/human-check";
+import { emailTypoFix, isEmail, looksLikePassword } from "@zemagent/client/lib/text";
 import { useIsFocused } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { type ComponentRef, type ReactNode, useEffect, useRef, useState } from "react";

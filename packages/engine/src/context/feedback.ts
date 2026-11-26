@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, asc, type Database, eq, inArray, schema, sql } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, asc, type Database, eq, inArray, schema, sql } from "@zemagent/db";
 import { requireChannelAccess } from "../channels";
 import { threadIsConfidential } from "../confidential";
 import { NotFoundError, ValidationError } from "../errors";

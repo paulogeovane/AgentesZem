@@ -1,5 +1,5 @@
-import { tooLongText } from "@agenteschat/client/lib/message-length";
-import { Icon } from "@agenteschat/ui";
+import { tooLongText } from "@zemagent/client/lib/message-length";
+import { Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 
 /**

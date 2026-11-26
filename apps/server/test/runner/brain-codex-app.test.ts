@@ -1,9 +1,9 @@
 import { afterEach, expect, test } from "bun:test";
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { ASK_IN_CHAT, approvalMessage, PLAN_MESSAGE } from "@agenteschat/adapters/command-policy";
-import { type MachineRequest, parseBrainEvent } from "@agenteschat/adapters/machine-protocol";
-import { sealSecret, secretAad } from "@agenteschat/adapters/secret-box";
+import { ASK_IN_CHAT, approvalMessage, PLAN_MESSAGE } from "@zemagent/adapters/command-policy";
+import { type MachineRequest, parseBrainEvent } from "@zemagent/adapters/machine-protocol";
+import { sealSecret, secretAad } from "@zemagent/adapters/secret-box";
 import {
   type CodexBrainEvent,
   CodexEventMapper,

@@ -1,8 +1,8 @@
-import { channelsQuery, keys } from "@agenteschat/client";
-import { noAnswer } from "@agenteschat/client/lib/errors";
-import { startPlace } from "@agenteschat/client/lib/home";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { channelsQuery, keys } from "@zemagent/client";
+import { noAnswer } from "@zemagent/client/lib/errors";
+import { startPlace } from "@zemagent/client/lib/home";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
 import { channelOfPath, isChatPath, lastPlace, opensWorkspace } from "@/lib/start";
 
 /**

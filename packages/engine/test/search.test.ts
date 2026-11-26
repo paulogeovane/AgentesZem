@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { createPostgresSearchResolver } from "@agenteschat/adapters";
-import { schema } from "@agenteschat/db";
+import { createPostgresSearchResolver } from "@zemagent/adapters";
+import { schema } from "@zemagent/db";
 import {
   agentVisibleChannels,
   archiveThread,

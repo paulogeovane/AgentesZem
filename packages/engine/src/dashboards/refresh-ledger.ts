@@ -1,6 +1,6 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, type Database, desc, type Executor, eq, isNull, notInArray, schema, sql } from "@agenteschat/db";
-import { WIDGET_HISTORY_KEPT } from "@agenteschat/ui/widgets/spec";
+import type { PubSub } from "@zemagent/adapters";
+import { and, type Database, desc, type Executor, eq, isNull, notInArray, schema, sql } from "@zemagent/db";
+import { WIDGET_HISTORY_KEPT } from "@zemagent/ui/widgets/spec";
 import { agentOwnerIds, OWNER_COLUMNS } from "../audience";
 import { notifyWidgetFailed, resolveWidgetNotices } from "../notification-producers";
 import { getMembership } from "../organizations";

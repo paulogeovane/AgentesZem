@@ -1,5 +1,5 @@
-import { and, type Executor, eq, schema } from "@agenteschat/db";
-import type { LiveOrigin } from "@agenteschat/live";
+import { and, type Executor, eq, schema } from "@zemagent/db";
+import type { LiveOrigin } from "@zemagent/live";
 import type { ArtifactActor, ArtifactAuthor } from "../artifacts";
 import { availabilityNow } from "../member-status";
 import type { LiveChangeActor } from "./store";

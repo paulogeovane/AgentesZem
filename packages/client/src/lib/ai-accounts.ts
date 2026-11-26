@@ -1,6 +1,6 @@
-import { compareInOrder, NEXT_ACCOUNT_KINDS } from "@agenteschat/providers/plans";
+import { compareInOrder, NEXT_ACCOUNT_KINDS } from "@zemagent/providers/plans";
 
-/** The one order of use (`@agenteschat/providers/plans`), for apps that read it through the client. */
+/** The one order of use (`@zemagent/providers/plans`), for apps that read it through the client. */
 export { compareInOrder };
 
 import type { TFunction } from "i18next";

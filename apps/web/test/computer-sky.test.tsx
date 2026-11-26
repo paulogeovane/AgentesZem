@@ -1,10 +1,10 @@
 import { expect, spyOn, test } from "bun:test";
-import { canvasPage, setupDom } from "@agenteschat/ui/testing";
+import { canvasPage, setupDom } from "@zemagent/ui/testing";
 
 setupDom();
 
-import { agentTones, EYE, pixelOf, SKY_TONES, softTones, spriteTone } from "@agenteschat/ui";
 import { act, render } from "@testing-library/react";
+import { agentTones, EYE, pixelOf, SKY_TONES, softTones, spriteTone } from "@zemagent/ui";
 import { ComputerSky } from "../src/components/Sky";
 
 const W = 320;

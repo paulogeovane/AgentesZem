@@ -4,7 +4,7 @@ import {
   MISSION_WORKTREE_PROTOCOL,
   type PubSub,
   parseMissionWorktreeEnsured,
-} from "@agenteschat/adapters";
+} from "@zemagent/adapters";
 import {
   and,
   type Database,
@@ -17,7 +17,7 @@ import {
   type SQL,
   schema,
   sql,
-} from "@agenteschat/db";
+} from "@zemagent/db";
 import { getAgentCached } from "./agents";
 import { audienceError, audienceSql, canTalkTo, REACH_COLUMNS, type Speaker, speakerOf } from "./audience";
 import { isComputerBrain } from "./brains/types";

@@ -5,10 +5,10 @@ import {
   useDms,
   useSetSidebarView,
   useSidebarView,
-} from "@agenteschat/client";
-import { listsAgent } from "@agenteschat/client/lib/audience";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { dayOnePins, type PinKind, pinsOf, togglePin } from "@agenteschat/client/lib/sidebar-view";
+} from "@zemagent/client";
+import { listsAgent } from "@zemagent/client/lib/audience";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { dayOnePins, type PinKind, pinsOf, togglePin } from "@zemagent/client/lib/sidebar-view";
 import { useCallback, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";

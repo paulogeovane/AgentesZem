@@ -4,8 +4,8 @@ import {
   useChannels,
   useIssueProjects,
   useProjectTeams,
-} from "@agenteschat/client";
-import { orderedProjects, teamOf } from "@agenteschat/client/lib/projects";
+} from "@zemagent/client";
+import { orderedProjects, teamOf } from "@zemagent/client/lib/projects";
 import { useTranslation } from "react-i18next";
 import { RefreshControl } from "react-native";
 import { useOrg } from "@/providers/org";

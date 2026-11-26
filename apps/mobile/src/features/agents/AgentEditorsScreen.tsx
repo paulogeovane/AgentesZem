@@ -1,5 +1,5 @@
-import { type Agent, useRoles, useUpdateAgent } from "@agenteschat/client";
-import { sameEditors } from "@agenteschat/client/lib/agent-edit";
+import { type Agent, useRoles, useUpdateAgent } from "@zemagent/client";
+import { sameEditors } from "@zemagent/client/lib/agent-edit";
 import {
   canEditAudience,
   type EditorsMode,
@@ -8,10 +8,10 @@ import {
   editorsSummary,
   editorsValueOf,
   seesDetails,
-} from "@agenteschat/client/lib/audience";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { isEveryone, sortRoles } from "@agenteschat/client/lib/roles";
+} from "@zemagent/client/lib/audience";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { isEveryone, sortRoles } from "@zemagent/client/lib/roles";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";

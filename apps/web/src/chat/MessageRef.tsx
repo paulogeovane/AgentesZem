@@ -1,7 +1,7 @@
-import { useMessageCard } from "@agenteschat/client";
-import { type MessageLink, messageRefLabel } from "@agenteschat/client/lib/message-links";
-import { Icon } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import { useMessageCard } from "@zemagent/client";
+import { type MessageLink, messageRefLabel } from "@zemagent/client/lib/message-links";
+import { Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 
 /**

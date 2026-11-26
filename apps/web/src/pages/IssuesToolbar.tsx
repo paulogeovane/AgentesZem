@@ -1,4 +1,4 @@
-import type { Actor, Issue, IssuePriority, IssuesView } from "@agenteschat/client";
+import type { Actor, Issue, IssuePriority, IssuesView } from "@zemagent/client";
 import {
   DONE_RECENT_DAYS,
   ISSUE_CARD_FIELDS,
@@ -9,7 +9,7 @@ import {
   isDefaultIssuesView,
   issueAssigneeKeys,
   PRIORITY_ORDER,
-} from "@agenteschat/client/lib/issues-view";
+} from "@zemagent/client/lib/issues-view";
 import {
   Button,
   FilterMenu,
@@ -20,7 +20,7 @@ import {
   MenuSeparator,
   Segmented,
   Switch,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar } from "@/components/AgentAvatar";

@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, count, type Database, desc, eq, or, schema } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, count, type Database, desc, eq, or, schema } from "@zemagent/db";
 import { requireChannelAccess } from "./channels";
 import { ForbiddenError, NotFoundError, ValidationError } from "./errors";
 import { publishChannelEvent } from "./events";

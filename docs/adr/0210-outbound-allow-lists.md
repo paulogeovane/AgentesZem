@@ -34,7 +34,7 @@ it. A server open to sign-up had no way to allow one network without opening all
    through every typed-address guard: `assertPublicHttpsUrl`, `publicHttpsFetch` (checked and pinned at every
    connection as before) and `publicHostAddress` (also the mail server's check at every IMAP connection, in
    `start.ts`). A host on the list may resolve to any private address; a range lets
-   its addresses through whatever the name. Unset, nothing changes. agentes.chat Cloud ignores both, with a warning
+   its addresses through whatever the name. Unset, nothing changes. ZemAgent Cloud ignores both, with a warning
    at boot.
 3. **Checked at connect time.** With either list set, `outboundFetch` is always the pinned `publicHttpsFetch`,
    also with the private switch on (where it is otherwise the plain `fetch`): a name that passed the check and then

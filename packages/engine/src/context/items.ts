@@ -13,8 +13,8 @@ import {
   or,
   schema,
   sql,
-} from "@agenteschat/db";
-import { setsCredential } from "@agenteschat/ui/names";
+} from "@zemagent/db";
+import { setsCredential } from "@zemagent/ui/names";
 import { getAgent } from "../agents";
 import { agentIdsSeen, isPlaybook, ownsAgent, readsPlaybook, seesAgentDetails } from "../audience";
 import { caches, rulesPresenceKey } from "../cache";

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { ARTIFACT_LIMITS, IMPORT_LIMITS } from "@agenteschat/engine";
-import { SKILL_ZIP_BASE64_CHARS } from "@agenteschat/tokens/skills";
+import { ARTIFACT_LIMITS, IMPORT_LIMITS } from "@zemagent/engine";
+import { SKILL_ZIP_BASE64_CHARS } from "@zemagent/tokens/skills";
 import { Hono } from "hono";
 import { API_BODY_BYTES, apiBodyMax, uploadRoom } from "../src/http/body-limit";
 import { createTestServer, ORIGIN, type TestServer } from "./harness";

@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "bun:test";
-import { schema, sql } from "@agenteschat/db";
+import { schema, sql } from "@zemagent/db";
 import {
   agentOwnerIds,
   approverIds,

@@ -1,8 +1,7 @@
-import { instanceQuery, useApi } from "@agenteschat/client";
-import { LICENSE_URL, PUBLIC_SOURCE_URL } from "@agenteschat/client/lib/about";
-import { shownAddress } from "@agenteschat/client/lib/sites";
-import { DOCS_SITE } from "@agenteschat/i18n/docs";
 import { useQuery } from "@tanstack/react-query";
+import { instanceQuery, useApi } from "@zemagent/client";
+import { ATTRIBUTION_URL, LICENSE_URL, PUBLIC_SOURCE_URL } from "@zemagent/client/lib/about";
+import { shownAddress } from "@zemagent/client/lib/sites";
 import { Trans, useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { GroupedFooter, GroupedList, GroupedRow, Text } from "@/ui";
@@ -14,7 +13,7 @@ const link = (href: string) => (
 );
 
 /**
- * Sobre o agentes.chat, pushed from Você: AGPL-3.0's Appropriate Legal Notices and the attribution the license's
+ * Sobre o ZemAgent, pushed from Você: AGPL-3.0's Appropriate Legal Notices and the attribution the license's
  * section 7(b) term in NOTICE requires. Shown on every self-hosted server, with no setting that hides it (`showsAbout`).
  */
 export function AboutPage() {
@@ -34,7 +33,7 @@ export function AboutPage() {
         />
       </GroupedList>
       <GroupedFooter>
-        <Trans i18nKey="settings.about.basedOn" components={{ site: link(DOCS_SITE) }} />
+        <Trans i18nKey="settings.about.basedOn" components={{ site: link(ATTRIBUTION_URL) }} />
         {"\n\n"}
         <Trans i18nKey="settings.about.license" components={{ license: link(LICENSE_URL) }} />
         {"\n\n"}

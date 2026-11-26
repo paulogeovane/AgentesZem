@@ -1,5 +1,5 @@
-import type { LiveRoom } from "@agenteschat/client";
-import { nextFrame, useLiveDocVersion } from "@agenteschat/client";
+import type { LiveRoom } from "@zemagent/client";
+import { nextFrame, useLiveDocVersion } from "@zemagent/client";
 import {
   type DeckView,
   deckTheme,
@@ -8,7 +8,7 @@ import {
   SLIDE_W,
   type SlideView,
   slideIdsOf,
-} from "@agenteschat/live/slides";
+} from "@zemagent/live/slides";
 import { useEffect, useMemo } from "react";
 import type * as Y from "yjs";
 

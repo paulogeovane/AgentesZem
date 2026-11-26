@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { type DashboardList, type DashboardSummary, frozenBoard } from "@agenteschat/client";
-import { type OpenTarget, targetPath } from "@agenteschat/client/lib/notifications";
-import { chartAreaTones, chartInk } from "@agenteschat/ui/sky/chart";
+import { type DashboardList, type DashboardSummary, frozenBoard } from "@zemagent/client";
+import { type OpenTarget, targetPath } from "@zemagent/client/lib/notifications";
+import { chartAreaTones, chartInk } from "@zemagent/ui/sky/chart";
 import { agentPickNow, chooseAgent, closeAgentPick, openAgentPick } from "../../src/features/dashboards/agent-pick";
 import {
   AGENT_SEARCH_FROM,
@@ -513,17 +513,17 @@ describe("dashboards in links, notifications and routines", () => {
     expect(widgetHref("../x", null)).toBe("/dashboards");
   });
 
-  test("agenteschat:// links to dashboards and widgets", () => {
-    expect(hrefFromUrl("agenteschat://dashboards")).toBe("/dashboards");
-    expect(hrefFromUrl("agenteschat://board/d1")).toBe("/board/d1");
-    expect(hrefFromUrl("agenteschat://widget/w1")).toBe("/widget/w1");
-    expect(hrefFromUrl("agenteschat://board")).toBeNull();
-    expect(hrefFromUrl("agenteschat://widget/../x")).toBeNull();
+  test("zemagent:// links to dashboards and widgets", () => {
+    expect(hrefFromUrl("zemagent://dashboards")).toBe("/dashboards");
+    expect(hrefFromUrl("zemagent://board/d1")).toBe("/board/d1");
+    expect(hrefFromUrl("zemagent://widget/w1")).toBe("/widget/w1");
+    expect(hrefFromUrl("zemagent://board")).toBeNull();
+    expect(hrefFromUrl("zemagent://widget/../x")).toBeNull();
   });
 
   test("the web's dashboards, a board and a widget open on Home or a board, as the app's screens", () => {
     const to = (path: string) => {
-      const link = appLinkFromUrl(`https://app.agentes.chat/org/org-1${path}`);
+      const link = appLinkFromUrl(`https://app.zemagent.invalid/org/org-1${path}`);
       const href = link && "href" in link ? link.href : "";
       return new URLSearchParams(href.slice("/link?".length)).get("to");
     };
@@ -537,7 +537,7 @@ describe("dashboards in links, notifications and routines", () => {
 
   test("every dashboards target the web opens has a screen on the phone", () => {
     const screen = (target: OpenTarget) => {
-      const link = appLinkFromUrl(`https://app.agentes.chat${targetPath("org-1", target)}`);
+      const link = appLinkFromUrl(`https://app.zemagent.invalid${targetPath("org-1", target)}`);
       const href = link && "href" in link ? link.href : "";
       return new URLSearchParams(href.slice("/link?".length)).get("to");
     };

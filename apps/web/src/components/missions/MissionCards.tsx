@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
 import type {
   Message,
   Mission,
@@ -10,7 +12,7 @@ import type {
   MissionReportMeta,
   MissionSetupMeta,
   MissionSuggestionMeta,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   keys,
   useAgentRepos,
@@ -27,11 +29,11 @@ import {
   useSetMissionExecutor,
   useThreadMission,
   useThreadTasks,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { formatTime } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { folderName } from "@agenteschat/client/lib/machines";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatTime } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { folderName } from "@zemagent/client/lib/machines";
 import {
   executorName,
   findingRefUrl,
@@ -47,8 +49,8 @@ import {
   summaryParts,
   taskNoticeOf,
   viaText,
-} from "@agenteschat/client/lib/missions";
-import { edit, patchIn } from "@agenteschat/client/lib/optimistic";
+} from "@zemagent/client/lib/missions";
+import { edit, patchIn } from "@zemagent/client/lib/optimistic";
 import {
   Button,
   Checkbox,
@@ -65,9 +67,7 @@ import {
   Skeleton,
   Switch,
   Textarea,
-} from "@agenteschat/ui";
-import { useQuery } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

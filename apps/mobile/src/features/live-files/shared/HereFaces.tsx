@@ -1,5 +1,5 @@
-import { type LivePresent, type LiveRoom, useLivePeers } from "@agenteschat/client";
-import type { Peer } from "@agenteschat/live/awareness";
+import { type LivePresent, type LiveRoom, useLivePeers } from "@zemagent/client";
+import type { Peer } from "@zemagent/live/awareness";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

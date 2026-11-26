@@ -1,5 +1,5 @@
-import { type AgentColorName, gradientOf } from "@agenteschat/ui/agent/engine";
 import { Canvas, Path, Skia } from "@shopify/react-native-skia";
+import { type AgentColorName, gradientOf } from "@zemagent/ui/agent/engine";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {

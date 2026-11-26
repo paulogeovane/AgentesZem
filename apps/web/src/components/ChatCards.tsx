@@ -1,17 +1,19 @@
-import type { AgentQuestion, MemoryUpdate, Proposal, SecretRequest, SecretToVaultInput } from "@agenteschat/client";
+import { useMutation } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { AgentQuestion, MemoryUpdate, Proposal, SecretRequest, SecretToVaultInput } from "@zemagent/client";
 import {
   useCardProposals,
   useDecideProposal,
   useDecideProposals,
   useModelLabel,
   useSaveSecretToVault,
-} from "@agenteschat/client";
-import { questionWaitsOn } from "@agenteschat/client/lib/agent-questions";
-import { formatTime, whenAt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { MAX_MESSAGE_LENGTH } from "@agenteschat/client/lib/message-length";
-import { messagePath } from "@agenteschat/client/lib/message-links";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client";
+import { questionWaitsOn } from "@zemagent/client/lib/agent-questions";
+import { formatTime, whenAt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { MAX_MESSAGE_LENGTH } from "@zemagent/client/lib/message-length";
+import { messagePath } from "@zemagent/client/lib/message-links";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   appLabel,
   cardDecidedBy,
@@ -28,8 +30,8 @@ import {
   rowStatus,
   settingLineText,
   staleCount,
-} from "@agenteschat/client/lib/proposals";
-import { sealSecret, secretAad } from "@agenteschat/client/lib/secret-box";
+} from "@zemagent/client/lib/proposals";
+import { sealSecret, secretAad } from "@zemagent/client/lib/secret-box";
 import {
   latestSecret,
   secretClosedBy,
@@ -37,11 +39,9 @@ import {
   secretRefusalKey,
   secretValueProblem,
   secretWhere,
-} from "@agenteschat/client/lib/secret-requests";
-import { secretEndedAt, secretOutcome } from "@agenteschat/client/lib/secret-words";
-import { Button, Chip, CodeInput, diffLines, Field, Icon, Input, overLimit, Switch, Textarea } from "@agenteschat/ui";
-import { useMutation } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/secret-requests";
+import { secretEndedAt, secretOutcome } from "@zemagent/client/lib/secret-words";
+import { Button, Chip, CodeInput, diffLines, Field, Icon, Input, overLimit, Switch, Textarea } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";

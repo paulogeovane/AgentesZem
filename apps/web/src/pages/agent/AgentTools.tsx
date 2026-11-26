@@ -1,10 +1,10 @@
-import type { AccessTool } from "@agenteschat/client";
-import { type AccessResource, type LevelState, toolsAt } from "@agenteschat/client/lib/access-levels";
-import type { ConnectedItem } from "@agenteschat/client/lib/connected";
-import { humanize } from "@agenteschat/client/lib/custom-tools";
-import { labelIsName } from "@agenteschat/client/lib/tool-labels";
-import { partsOf, type ReviewTool, reviewTool, toolName } from "@agenteschat/client/lib/tool-review";
-import { Button, DetailsDialog, GroupHeading, Icon } from "@agenteschat/ui";
+import type { AccessTool } from "@zemagent/client";
+import { type AccessResource, type LevelState, toolsAt } from "@zemagent/client/lib/access-levels";
+import type { ConnectedItem } from "@zemagent/client/lib/connected";
+import { humanize } from "@zemagent/client/lib/custom-tools";
+import { labelIsName } from "@zemagent/client/lib/tool-labels";
+import { partsOf, type ReviewTool, reviewTool, toolName } from "@zemagent/client/lib/tool-review";
+import { Button, DetailsDialog, GroupHeading, Icon } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

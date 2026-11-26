@@ -1,5 +1,5 @@
-import { listWaiting, NOTIFICATION_KINDS } from "@agenteschat/engine";
 import { createRoute, z } from "@hono/zod-openapi";
+import { listWaiting, NOTIFICATION_KINDS } from "@zemagent/engine";
 import { type AppDeps, createAppRouter, errors, json, OrgParams, requireSession, security } from "./context";
 import { NotificationSource } from "./notifications";
 

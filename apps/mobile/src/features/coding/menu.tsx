@@ -1,4 +1,4 @@
-import { type CodeSession, useCloseCodeSession } from "@agenteschat/client";
+import { type CodeSession, useCloseCodeSession } from "@zemagent/client";
 import { useTranslation } from "react-i18next";
 import { Linking } from "react-native";
 import type { HeaderAction, HeaderMenuItem } from "@/ui";

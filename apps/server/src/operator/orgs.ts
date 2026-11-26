@@ -1,5 +1,6 @@
-import { isWorkAreaAnswer, WORK_AREA_ANSWERS } from "@agenteschat/client/lib/work-area";
-import { eq, schema } from "@agenteschat/db";
+import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+import { isWorkAreaAnswer, WORK_AREA_ANSWERS } from "@zemagent/client/lib/work-area";
+import { eq, schema } from "@zemagent/db";
 import {
   liveProcesses,
   operatorListOrgs,
@@ -11,8 +12,7 @@ import {
   runClaimWaits,
   setOrgAccent,
   setOrgLogo,
-} from "@agenteschat/engine";
-import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { apiError, errorResponse } from "../http/errors";
 import { body, iso, json, OrgParams } from "../routes/app/context";
 import { AccentColor } from "../routes/app/schemas";

@@ -1,4 +1,4 @@
-import type { AppNotification, Approval, Mission } from "@agenteschat/client";
+import type { AppNotification, Approval, Mission } from "@zemagent/client";
 import { type AppHref, chatHref, notificationHref } from "../links/logic";
 import { minutesLeft } from "../shared/logic";
 import { missionWaitingItems } from "./logic";

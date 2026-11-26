@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "bun:test";
-import { and, eq, schema } from "@agenteschat/db";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { and, eq, schema } from "@zemagent/db";
 import { z } from "zod";
 import {
   acceptCustomSuggestion,

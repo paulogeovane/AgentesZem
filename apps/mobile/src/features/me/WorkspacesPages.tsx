@@ -1,8 +1,8 @@
-import { type Me, type OrgSummary, useApi, useMe } from "@agenteschat/client";
-import { workspaceNotes } from "@agenteschat/client/lib/deletion";
-import { CLOUD_SERVER, checkServer, normalizeServer, serverHost } from "@agenteschat/client/lib/server";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
 import { useQueries, useQueryClient } from "@tanstack/react-query";
+import { type Me, type OrgSummary, useApi, useMe } from "@zemagent/client";
+import { workspaceNotes } from "@zemagent/client/lib/deletion";
+import { CLOUD_SERVER, checkServer, normalizeServer, serverHost } from "@zemagent/client/lib/server";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
@@ -231,7 +231,7 @@ export function WorkspacesPage() {
 
 /**
  * Adicionar workspace, a short sheet (the system's form sheet, sized to its rows): on a server of one's own, a new one
- * there first; a new one on agentes.chat, or the team's own server; one line under them says nothing is lost.
+ * there first; a new one on ZemAgent, or the team's own server; one line under them says nothing is lost.
  */
 export function AddWorkspacePage() {
   const { t } = useTranslation();
@@ -259,7 +259,7 @@ export function AddWorkspacePage() {
         <GroupedRow
           icon="person"
           label={t("mobile.me.addAccount")}
-          sub={t("mobile.me.addAccountSub", { host: server === CLOUD_SERVER ? "agentes.chat" : serverHost(server) })}
+          sub={t("mobile.me.addAccountSub", { host: server === CLOUD_SERVER ? "ZemAgent" : serverHost(server) })}
           chevron
           onPress={() => void addAccount(server)}
         />

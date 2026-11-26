@@ -1,3 +1,4 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   type Actor,
   ApiError,
@@ -14,12 +15,12 @@ import {
   useIssueColumns,
   useIssueProjects,
   useTaskUnread,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { capitalize, dueLabel, relativeTime } from "@agenteschat/client/lib/format";
-import { isGithubLink } from "@agenteschat/client/lib/github-link";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { webUrl } from "@agenteschat/client/lib/guards";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { capitalize, dueLabel, relativeTime } from "@zemagent/client/lib/format";
+import { isGithubLink } from "@zemagent/client/lib/github-link";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { webUrl } from "@zemagent/client/lib/guards";
 import {
   assigneeNames,
   canDeleteIssue,
@@ -28,10 +29,9 @@ import {
   isOpen,
   PRIORITIES,
   STATUSES,
-} from "@agenteschat/client/lib/issues";
-import { aiStateOf } from "@agenteschat/client/lib/no-ai";
-import { shownSteps } from "@agenteschat/client/lib/work";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/issues";
+import { aiStateOf } from "@zemagent/client/lib/no-ai";
+import { shownSteps } from "@zemagent/client/lib/work";
 import type { TFunction } from "i18next";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

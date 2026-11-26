@@ -1,3 +1,4 @@
+import { createRoute, z } from "@hono/zod-openapi";
 import {
   archiveThread,
   closeThread,
@@ -16,8 +17,7 @@ import {
   unreadFileConversations,
   unreadTaskConversations,
   updateThread,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import {
   type AppDeps,
   body,

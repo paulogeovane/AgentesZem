@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { generateKeyPairSync, verify } from "node:crypto";
-import { eq, schema } from "@agenteschat/db";
+import { eq, schema } from "@zemagent/db";
 import { appleClientSecret } from "../src/auth";
 import type { SocketData } from "../src/realtime/ws";
 import {
@@ -167,9 +167,9 @@ describe("push devices", () => {
     const iphone = { token: TOKEN, platform: "ios", locale: "pt-BR" };
     expect((await register(owner, { ...iphone, appId: "not a bundle id" })).status).toBe(400);
     expect((await register(owner, { ...iphone, sandbox: "yes" })).status).toBe(400);
-    expect((await register(owner, { ...iphone, appId: "chat.agentes.app.preview", sandbox: true })).status).toBe(204);
+    expect((await register(owner, { ...iphone, appId: "br.com.datazam.preview", sandbox: true })).status).toBe(204);
     expect((await t.db.select().from(schema.pushDevices)).map((r) => [r.appId, r.apnsSandbox])).toEqual([
-      ["chat.agentes.app.preview", true],
+      ["br.com.datazam.preview", true],
     ]);
     expect((await register(owner, { token: "short:APA91b", platform: "android", locale: "pt-BR" })).status).toBe(400);
     expect((await register(owner, { token: TOKEN, platform: "ios", locale: "pt-BR" })).status).toBe(204);
@@ -326,7 +326,7 @@ describe("Sign in with Apple", () => {
     await t.close();
     t = await createTestServer({
       env: {
-        APPLE_CLIENT_ID: "chat.agentes.signin",
+        APPLE_CLIENT_ID: "br.com.datazam.signin",
         APPLE_TEAM_ID: "TEAM123456",
         APPLE_KEY_ID: "KEY1234567",
         APPLE_PRIVATE_KEY: pem,
@@ -339,7 +339,7 @@ describe("Sign in with Apple", () => {
   test("the client secret is an ES256 JWT Apple accepts", () => {
     const now = Date.UTC(2026, 9, 17);
     const jwt = appleClientSecret({
-      clientId: "chat.agentes.signin",
+      clientId: "br.com.datazam.signin",
       teamId: "TEAM123456",
       keyId: "KEY1234567",
       privateKey: pem,
@@ -349,7 +349,7 @@ describe("Sign in with Apple", () => {
     const decode = (part: string | undefined) => JSON.parse(Buffer.from(part ?? "", "base64url").toString());
     expect(decode(header)).toEqual({ alg: "ES256", kid: "KEY1234567", typ: "JWT" });
     const claims = decode(payload) as { iss: string; sub: string; aud: string; iat: number; exp: number };
-    expect(claims).toMatchObject({ iss: "TEAM123456", sub: "chat.agentes.signin", aud: "https://appleid.apple.com" });
+    expect(claims).toMatchObject({ iss: "TEAM123456", sub: "br.com.datazam.signin", aud: "https://appleid.apple.com" });
     expect(claims.exp - claims.iat).toBeLessThanOrEqual(15_777_000);
     const ok = verify(
       "sha256",

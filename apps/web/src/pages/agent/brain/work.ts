@@ -1,4 +1,5 @@
-import type { BrainKind, BrainOption } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import type { BrainKind, BrainOption } from "@zemagent/client";
 import {
   BROWSER_TOOL_SCOPE,
   keys,
@@ -7,8 +8,7 @@ import {
   useAgentScopes,
   useComputer,
   useMachines,
-} from "@agenteschat/client";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
 import { NO_COMPUTER } from "@/components/AgentComputer";
 import { useOrg } from "@/components/org-context";
 import { ownsOrManages } from "@/lib/agent-edit";

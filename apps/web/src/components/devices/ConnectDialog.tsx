@@ -1,8 +1,9 @@
-import { type DeviceJoinRequest, useMe } from "@agenteschat/client";
-import { joinFacts, linkPhase, newComputerOf } from "@agenteschat/client/lib/devices";
-import { computerKind, isHandheld, platformOf } from "@agenteschat/client/lib/machines";
-import { can } from "@agenteschat/client/lib/permissions";
-import { appPairsWith, pairLink, plainHttpServer } from "@agenteschat/client/lib/server";
+import { Link } from "@tanstack/react-router";
+import { type DeviceJoinRequest, useMe } from "@zemagent/client";
+import { joinFacts, linkPhase, newComputerOf } from "@zemagent/client/lib/devices";
+import { computerKind, isHandheld, platformOf } from "@zemagent/client/lib/machines";
+import { can } from "@zemagent/client/lib/permissions";
+import { appPairsWith, pairLink, plainHttpServer } from "@zemagent/client/lib/server";
 import {
   Button,
   ComputerPortrait,
@@ -16,8 +17,7 @@ import {
   ProviderLogo,
   Segmented,
   useNow,
-} from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { HelpLink } from "@/components/HelpLink";
@@ -512,7 +512,7 @@ function LinkFlow({
 }
 
 /**
- * "Open the agentes.chat app": the link to the app on this computer (`href`; null while the link is made, or once it
+ * "Open the ZemAgent app": the link to the app on this computer (`href`; null while the link is made, or once it
  * ended), offered for as long as the dialog waits, since the person may install the app first. The browser asks
  * before it opens an app, so the words say what to choose.
  */

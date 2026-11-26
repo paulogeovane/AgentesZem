@@ -1,9 +1,9 @@
-import type { Agent, Member, Message, OrgRole } from "@agenteschat/client";
-import { useAllAgents, useFormerAgents, useMembers, useRoles } from "@agenteschat/client";
-import { type AgentOwnerLike, ownerNameOf } from "@agenteschat/client/lib/agent-owner";
-import { agentsByAnyHandle, formerById } from "@agenteschat/client/lib/directory";
-import { memberRoleColor } from "@agenteschat/client/lib/member-groups";
-import { type AgentColor, agentGradient } from "@agenteschat/ui";
+import type { Agent, Member, Message, OrgRole } from "@zemagent/client";
+import { useAllAgents, useFormerAgents, useMembers, useRoles } from "@zemagent/client";
+import { type AgentOwnerLike, ownerNameOf } from "@zemagent/client/lib/agent-owner";
+import { agentsByAnyHandle, formerById } from "@zemagent/client/lib/directory";
+import { memberRoleColor } from "@zemagent/client/lib/member-groups";
+import { type AgentColor, agentGradient } from "@zemagent/ui";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { lookOf } from "@/lib/look";

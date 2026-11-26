@@ -1,5 +1,6 @@
-import type { AiAccounts as AiAccountsView, AiHubAccount } from "@agenteschat/client";
-import { keys, useAiAccounts, useApi, useMachines } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import type { AiAccounts as AiAccountsView, AiHubAccount } from "@zemagent/client";
+import { keys, useAiAccounts, useApi, useMachines } from "@zemagent/client";
 import {
   accountTitle,
   againLogin,
@@ -10,12 +11,12 @@ import {
   type PlanAccount,
   signInNote,
   unusedCopies,
-} from "@agenteschat/client/lib/ai-accounts";
-import { computerNameOf } from "@agenteschat/client/lib/computer";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { isPlanId, planOf, signInProviderOf } from "@agenteschat/client/lib/plans";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/ai-accounts";
+import { computerNameOf } from "@zemagent/client/lib/computer";
+import { errorText } from "@zemagent/client/lib/errors";
+import { joinNames } from "@zemagent/client/lib/format";
+import { isPlanId, planOf, signInProviderOf } from "@zemagent/client/lib/plans";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   Button,
   Dialog,
@@ -27,8 +28,7 @@ import {
   Menu,
   MenuItem,
   SettingNote,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PlanHold, usePlanHold } from "@/components/ai/plan-hold";

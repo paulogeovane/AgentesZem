@@ -4,8 +4,8 @@ import {
   CLAUDE_AUTH_PROTOCOL,
   type ClaudeLoginMethod,
   claudeLoginMethodsOf,
-} from "@agenteschat/adapters";
-import { and, asc, count, type Database, type Executor, eq, inArray, isNull, schema, sql } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, asc, count, type Database, type Executor, eq, inArray, isNull, schema, sql } from "@zemagent/db";
 import { z } from "zod";
 import { ValidationError } from "./errors";
 

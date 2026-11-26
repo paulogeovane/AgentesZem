@@ -1,5 +1,5 @@
-import { splitAtNames } from "@agenteschat/client/lib/text";
-import { type AgentAppearance, codeAndBold, Icon } from "@agenteschat/ui";
+import { splitAtNames } from "@zemagent/client/lib/text";
+import { type AgentAppearance, codeAndBold, Icon } from "@zemagent/ui";
 import {
   createContext,
   type ReactNode,

@@ -1,5 +1,5 @@
-import type { VaultScope } from "@agenteschat/client";
-import type { EnvFile } from "@agenteschat/client/lib/vault";
+import type { VaultScope } from "@zemagent/client";
+import type { EnvFile } from "@zemagent/client/lib/vault";
 
 /**
  * "Import .env" is two pushed screens (ADR 0144 §11, one screen per step with the system's back): the file picked or

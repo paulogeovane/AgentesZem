@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { ASK_AGAIN } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+import { ASK_AGAIN } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import {
   addChannelMember,
   approvalView,

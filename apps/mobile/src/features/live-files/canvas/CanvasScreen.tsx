@@ -8,9 +8,9 @@ import {
   useLiveDocVersion,
   useLivePeers,
   useRetryImages,
-} from "@agenteschat/client";
-import { LOCAL } from "@agenteschat/live";
-import type { PeerUser } from "@agenteschat/live/awareness";
+} from "@zemagent/client";
+import { LOCAL } from "@zemagent/live";
+import type { PeerUser } from "@zemagent/live/awareness";
 import {
   type ArrowRoute,
   addShape,
@@ -26,7 +26,7 @@ import {
   shapeIndex,
   union,
   updateShape,
-} from "@agenteschat/live/canvas";
+} from "@zemagent/live/canvas";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, View } from "react-native";

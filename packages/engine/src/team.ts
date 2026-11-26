@@ -1,4 +1,4 @@
-import { and, asc, type Database, desc, eq, gte, inArray, isNotNull, isNull, or, schema, sql } from "@agenteschat/db";
+import { and, asc, type Database, desc, eq, gte, inArray, isNotNull, isNull, or, schema, sql } from "@zemagent/db";
 import { type AgentStatusView, lineInEnglish, loadAgentStatuses } from "./agent-status";
 import { currentHandles, handleOf } from "./agents";
 import { type AiStatusDeps, agentAiStates } from "./ai-status";

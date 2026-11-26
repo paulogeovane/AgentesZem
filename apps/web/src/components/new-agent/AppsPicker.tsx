@@ -1,8 +1,8 @@
-import type { ConnectorDef } from "@agenteschat/client";
-import { hiddenWithoutComposio } from "@agenteschat/client/lib/composio";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { connectorDescription, connectorName } from "@agenteschat/client/lib/scopes";
-import { Button, Dialog, DialogBody, DialogFooter, GroupHeading, Icon, SearchField } from "@agenteschat/ui";
+import type { ConnectorDef } from "@zemagent/client";
+import { hiddenWithoutComposio } from "@zemagent/client/lib/composio";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { connectorDescription, connectorName } from "@zemagent/client/lib/scopes";
+import { Button, Dialog, DialogBody, DialogFooter, GroupHeading, Icon, SearchField } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { searchCatalog } from "@/components/ConnectorCatalog";

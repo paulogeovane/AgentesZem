@@ -1,4 +1,4 @@
-import { NO_PROJECT } from "@agenteschat/client/lib/issue-projects";
+import { NO_PROJECT } from "@zemagent/client/lib/issue-projects";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

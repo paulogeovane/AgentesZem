@@ -1,6 +1,6 @@
-import { type Routine, useRoutines } from "@agenteschat/client";
-import { createsRoutinesFor } from "@agenteschat/client/lib/audience";
-import { routineStateTime, routineStateWords } from "@agenteschat/client/lib/routine-view";
+import { type Routine, useRoutines } from "@zemagent/client";
+import { createsRoutinesFor } from "@zemagent/client/lib/audience";
+import { routineStateTime, routineStateWords } from "@zemagent/client/lib/routine-view";
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, StyleSheet, View } from "react-native";

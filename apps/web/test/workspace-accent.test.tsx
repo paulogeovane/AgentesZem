@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { accentPalette, accentSky, ditherUrl } from "@agenteschat/ui";
-import { gradientOf } from "@agenteschat/ui/agent/engine";
 import { act, cleanup, fireEvent, render, within } from "@testing-library/react";
+import { accentPalette, accentSky, ditherUrl } from "@zemagent/ui";
+import { gradientOf } from "@zemagent/ui/agent/engine";
 import { ThemeProvider, useTheme, useWorkspaceAccent } from "@/lib/theme";
 import { createFakeApi, type FakeState, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";

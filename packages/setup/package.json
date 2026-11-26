@@ -1,7 +1,7 @@
 {
-  "name": "@agenteschat/setup",
+  "name": "@zemagent/setup",
   "version": "0.1.1",
-  "description": "Sets up a self-hosted agentes.chat with Docker: private HTTPS on your Tailscale network by default, a public domain, or this machine only.",
+  "description": "Sets up a self-hosted ZemAgent with Docker: private HTTPS on your Tailscale network by default, a public domain, or this machine only.",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -17,7 +17,7 @@
     "url": "git+https://github.com/agentes-chat/agentes-chat.git",
     "directory": "packages/setup"
   },
-  "homepage": "https://agentes.chat/docs/install-on-a-server",
+  "homepage": "https://zemagent.invalid/docs/install-on-a-server",
   "bugs": {
     "url": "https://github.com/agentes-chat/agentes-chat/issues"
   },

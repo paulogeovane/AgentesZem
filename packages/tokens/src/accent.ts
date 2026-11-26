@@ -32,7 +32,7 @@ const pick = (t: AccentTokens): AccentTokens => ({
 export const DEFAULT_ACCENT = light.agent;
 export const DEFAULT_ACCENT_PALETTE: AccentPalette = { light: pick(light), dark: pick(dark) };
 
-// WCAG math; mirrors `luminance` and `contrastOf` in packages/ui/src/agent/engine.js, which @agenteschat/ui builds on
+// WCAG math; mirrors `luminance` and `contrastOf` in packages/ui/src/agent/engine.js, which @zemagent/ui builds on
 // this package, so it can't be imported from here.
 const channels = (hex: string) => {
   const n = Number.parseInt(hex.slice(1, 7), 16);

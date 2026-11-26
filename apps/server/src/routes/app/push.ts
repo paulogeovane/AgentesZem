@@ -1,4 +1,5 @@
-import { APNS_ACTIVITY_TOKEN } from "@agenteschat/adapters";
+import { createRoute, z } from "@hono/zod-openapi";
+import { APNS_ACTIVITY_TOKEN } from "@zemagent/adapters";
 import {
   APNS_APP_ID_MAX,
   APNS_PUSH_TOKEN,
@@ -11,8 +12,7 @@ import {
   unregisterLiveActivityDevice,
   unregisterPushDevice,
   vapidKeys,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { deviceAccountsOf, sessionOf } from "../../auth";
 import { apiError, errorResponse } from "../../http/errors";
 import { type AppDeps, body, createAppRouter, errors, json, noContent, requireSession, security } from "./context";
@@ -56,7 +56,7 @@ const IosDevice = z.object({
     .max(APNS_APP_ID_MAX)
     .refine(apnsAppIdValid, "must be a bundle id")
     .optional()
-    .openapi({ description: "The app's bundle id: where Apple delivers its pushes.", example: "chat.agentes.app" }),
+    .openapi({ description: "The app's bundle id: where Apple delivers its pushes.", example: "br.com.datazam" }),
   sandbox: z
     .boolean()
     .optional()
@@ -119,7 +119,7 @@ const LiveActivityDevice = z.object({
     .refine(apnsAppIdValid, "must be a bundle id")
     .nullable()
     .optional()
-    .openapi({ description: "The app's bundle id.", example: "chat.agentes.app" }),
+    .openapi({ description: "The app's bundle id.", example: "br.com.datazam" }),
   sandbox: z.boolean().optional().openapi({ description: "A development build, whose tokens are Apple's sandbox's." }),
   locale: Locale.optional(),
 });

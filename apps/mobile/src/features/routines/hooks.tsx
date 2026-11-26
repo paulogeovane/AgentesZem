@@ -5,13 +5,13 @@ import {
   useDms,
   useMailAccounts,
   useRoutineAction,
-} from "@agenteschat/client";
-import { createsRoutinesFor } from "@agenteschat/client/lib/audience";
-import { knownErrorText } from "@agenteschat/client/lib/errors";
-import { relativeTime, toYmd, whenAt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { type RoutineFix, routineChannelOf, runPixels, type Words } from "@agenteschat/client/lib/routine-view";
-import { browserTimezone, onceParts, routineHookUrl, timezoneName } from "@agenteschat/client/lib/routines";
+} from "@zemagent/client";
+import { createsRoutinesFor } from "@zemagent/client/lib/audience";
+import { knownErrorText } from "@zemagent/client/lib/errors";
+import { relativeTime, toYmd, whenAt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { type RoutineFix, routineChannelOf, runPixels, type Words } from "@zemagent/client/lib/routine-view";
+import { browserTimezone, onceParts, routineHookUrl, timezoneName } from "@zemagent/client/lib/routines";
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";

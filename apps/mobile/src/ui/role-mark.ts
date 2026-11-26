@@ -1,4 +1,4 @@
-import { bodyTones, drawnKey, toneAt } from "@agenteschat/ui/agent/engine";
+import { bodyTones, drawnKey, toneAt } from "@zemagent/ui/agent/engine";
 import { ICON_NAMES, type IconName } from "./icons.data";
 
 /**

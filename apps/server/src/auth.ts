@@ -1,15 +1,10 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { randomBytes, sign as signWithKey } from "node:crypto";
-import {
-  type HumanAction,
-  type HumanCheck,
-  type PubSub,
-  type RateLimiter,
-  retryInSeconds,
-} from "@agenteschat/adapters";
-import { jwtClaims, nameIsPassword } from "@agenteschat/client/lib/text";
-import type { Config } from "@agenteschat/config";
-import { and, type Database, eq, ne, schema } from "@agenteschat/db";
+import { expo } from "@better-auth/expo";
+import { type HumanAction, type HumanCheck, type PubSub, type RateLimiter, retryInSeconds } from "@zemagent/adapters";
+import { jwtClaims, nameIsPassword } from "@zemagent/client/lib/text";
+import type { Config } from "@zemagent/config";
+import { and, type Database, eq, ne, schema } from "@zemagent/db";
 import {
   accountBlock,
   addressHeld,
@@ -58,8 +53,7 @@ import {
   useEarlyAccess,
   ValidationError,
   type WorkspacePolicy,
-} from "@agenteschat/engine";
-import { expo } from "@better-auth/expo";
+} from "@zemagent/engine";
 import { type BetterAuthPlugin, betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import {
@@ -85,15 +79,15 @@ import { phoneBrowserSignIn, phoneFlowStarted } from "./phone-browser-sign-in";
 
 /**
  * Sign-in for people, built on Better Auth (ADR 0006):
- * Better Auth owns users, sessions, passwords and social sign-in; agentes.chat
+ * Better Auth owns users, sessions, passwords and social sign-in; ZemAgent
  * owns organizations, memberships, roles and invitations
- * (`@agenteschat/engine` organizations). Agents are not users.
+ * (`@zemagent/engine` organizations). Agents are not users.
  * See docs/adr/0006-auth-and-tenancy.md.
  *
  * Mounted at `/api/auth/*`. The web app is served from the same origin, so
  * the session is an HttpOnly cookie — no tokens in the browser. The phone
  * app (ADR 0035) signs in through the Expo plugin: its scheme
- * `agenteschat://` is trusted, it keeps the cookie in the device's secure
+ * `zemagent://` is trusted, it keeps the cookie in the device's secure
  * store and sends it back in a `Cookie` header with `X-Agentes-Client: mobile`.
  * The Mac app's window loads the site itself and signs in like the web; for
  * Google and Apple it borrows the browser (`desktop-sign-in.ts`, ADR 0036).
@@ -187,7 +181,7 @@ export function createAuth(deps: {
   };
 
   return betterAuth({
-    appName: "agentes.chat",
+    appName: "ZemAgent",
     baseURL: config.PUBLIC_URL,
     basePath: "/api/auth",
     // Over HTTP each would tell any session whether a password is right, with none of the limit `deletionProof` keeps:
@@ -596,7 +590,7 @@ export function createAuth(deps: {
       session: {
         create: {
           // A blocked account (ADR 0056 §9) gets no session, whatever the sign-in method. The code also
-          // makes a social sign-in's callback send the person back to the sign-in page. On agentes.chat Cloud the
+          // makes a social sign-in's callback send the person back to the sign-in page. On ZemAgent Cloud the
           // body adds the block's kind, never its reason.
           before: async (session) => {
             const block = await accountBlock(db, session.userId);
@@ -1228,7 +1222,7 @@ export async function signupOpen(db: Database, config: Config, users: number) {
   return users === 0 ? !policy.ownerByLink : signupOpenToAll(db, policy);
 }
 
-/** Whether making a workspace needs an account early access allowed (ADR 0078 §4): only on agentes.chat Cloud. */
+/** Whether making a workspace needs an account early access allowed (ADR 0078 §4): only on ZemAgent Cloud. */
 export const workspacePolicy = (config: Config): WorkspacePolicy => ({
   paidMachines: config.MACHINE_PROVISIONING === "external" && isAgentesCloud(config.PUBLIC_URL),
   allowSignup: config.ALLOW_SIGNUP,
@@ -1345,7 +1339,7 @@ const phoneSignIn = {
 } satisfies BetterAuthPlugin;
 
 /** The phone app's URL scheme (deep links back from social sign-in). */
-export const APP_SCHEME = "agenteschat://";
+export const APP_SCHEME = "zemagent://";
 export const APPLE_ORIGIN = "https://appleid.apple.com";
 /** Apple accepts a client secret valid for at most 6 months; we sign one per boot for 150 days. */
 const APPLE_SECRET_TTL_S = 150 * 24 * 3600;

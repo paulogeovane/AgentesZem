@@ -8,8 +8,8 @@ import {
   type ReceiptsState,
   receiptView,
   seedReceipt,
-} from "@agenteschat/client";
-import { deciderOf } from "@agenteschat/client/lib/routing";
+} from "@zemagent/client";
+import { deciderOf } from "@zemagent/client/lib/routing";
 import {
   keepsLine,
   keptLine,

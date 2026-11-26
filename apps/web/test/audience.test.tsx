@@ -1,17 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { Agent, OrgSummary } from "@agenteschat/client";
-import {
-  audienceNotice,
-  audienceSummary,
-  canEditAudience,
-  canTalk,
-  listsAgent,
-} from "@agenteschat/client/lib/audience";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { Agent, OrgSummary } from "@zemagent/client";
+import { audienceNotice, audienceSummary, canEditAudience, canTalk, listsAgent } from "@zemagent/client/lib/audience";
 import { createI18n } from "@/i18n";
 import { ADA_ID, ADMIN_ROLE_ID, createFakeApi, ENG_ID, ORG_ID, seedDm, seedRoles, seedState } from "./fake-api";
 import { hintOf, shownText } from "./hint";

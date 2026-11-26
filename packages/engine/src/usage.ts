@@ -1,4 +1,4 @@
-import { and, type Database, eq, gte, inArray, isNull, schema, sql } from "@agenteschat/db";
+import { and, type Database, eq, gte, inArray, isNull, schema, sql } from "@zemagent/db";
 import { caches } from "./cache";
 import { can, getMembership, requirePermission } from "./organizations";
 import { readRefusal } from "./standing";

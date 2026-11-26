@@ -1,7 +1,7 @@
-import { type Artifact, type DriveFolder, keys, useApi, useDriveArrange, useDriveFolders } from "@agenteschat/client";
-import { folderAndInside, folderOutline } from "@agenteschat/client/lib/drive";
-import { errorText } from "@agenteschat/client/lib/errors";
 import { useQueryClient } from "@tanstack/react-query";
+import { type Artifact, type DriveFolder, keys, useApi, useDriveArrange, useDriveFolders } from "@zemagent/client";
+import { folderAndInside, folderOutline } from "@zemagent/client/lib/drive";
+import { errorText } from "@zemagent/client/lib/errors";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";
 import { GroupedList, GroupedRow, SCREEN_X, Text, useToast } from "@/ui";

@@ -1,6 +1,6 @@
-import type { WorkspaceMode } from "@agenteschat/client";
-import type { RailStep } from "@agenteschat/client/lib/onboarding";
-import type { BusinessType } from "@agenteschat/client/lib/team-plan";
+import type { WorkspaceMode } from "@zemagent/client";
+import type { RailStep } from "@zemagent/client/lib/onboarding";
+import type { BusinessType } from "@zemagent/client/lib/team-plan";
 import { useSyncExternalStore } from "react";
 
 /*

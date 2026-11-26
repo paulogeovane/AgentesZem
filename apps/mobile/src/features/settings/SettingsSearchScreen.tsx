@@ -1,6 +1,6 @@
-import { useAuthConfig } from "@agenteschat/client";
-import { showsAbout } from "@agenteschat/client/lib/about";
-import { markTerms, searchTerms } from "@agenteschat/client/lib/search-filters";
+import { useAuthConfig } from "@zemagent/client";
+import { showsAbout } from "@zemagent/client/lib/about";
+import { markTerms, searchTerms } from "@zemagent/client/lib/search-filters";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";

@@ -16,8 +16,8 @@ import {
   vaultRule,
   vaultRuleLabel,
   vaultRuleMatches,
-} from "@agenteschat/adapters";
-import { and, type Executor, eq, inArray, schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, type Executor, eq, inArray, schema } from "@zemagent/db";
 import { recordAudit } from "../audit";
 import { UUID } from "../authority";
 import { SealedValueError } from "../crypto";

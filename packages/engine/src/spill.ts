@@ -1,7 +1,7 @@
-import type { PlanUsage } from "@agenteschat/adapters";
-import { and, type Executor, eq, isNull, ne, schema, sql } from "@agenteschat/db";
-import { isAutoModel } from "@agenteschat/providers";
-import { autoPlanModel, claudeCodeModel, NEXT_ACCOUNT_KINDS, planOf } from "@agenteschat/providers/plans";
+import type { PlanUsage } from "@zemagent/adapters";
+import { and, type Executor, eq, isNull, ne, schema, sql } from "@zemagent/db";
+import { isAutoModel } from "@zemagent/providers";
+import { autoPlanModel, claudeCodeModel, NEXT_ACCOUNT_KINDS, planOf } from "@zemagent/providers/plans";
 import type { Agent } from "./agents";
 import { accountOrderSql, chainWhereSql } from "./ai-accounts/chain";
 import { type BrainPlan, computerBrainUnavailable, NO_AI_CODES, planIsOwners, storedPlanUsage } from "./brains/select";

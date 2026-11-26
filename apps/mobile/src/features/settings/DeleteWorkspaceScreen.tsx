@@ -6,10 +6,10 @@ import {
   useMe,
   usePlanMove,
   useResetWorkspace,
-} from "@agenteschat/client";
-import { deletionProof, proofToSend } from "@agenteschat/client/lib/deletion";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { typedCode } from "@agenteschat/client/lib/join-requests";
+} from "@zemagent/client";
+import { deletionProof, proofToSend } from "@zemagent/client/lib/deletion";
+import { errorText } from "@zemagent/client/lib/errors";
+import { typedCode } from "@zemagent/client/lib/join-requests";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

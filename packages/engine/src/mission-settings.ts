@@ -1,4 +1,4 @@
-import { and, eq, schema, sql } from "@agenteschat/db";
+import { and, eq, schema, sql } from "@zemagent/db";
 import { getAgent } from "./agents";
 import { managesAgent, ownsAgent } from "./audience";
 import { recordAudit } from "./audit";

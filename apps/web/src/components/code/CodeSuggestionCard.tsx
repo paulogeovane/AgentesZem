@@ -1,14 +1,9 @@
-import {
-  type CodeSuggestion,
-  type Message,
-  useKeepCodeSuggestionHere,
-  useOpenCodeSuggestion,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { whenAt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { Button, Icon } from "@agenteschat/ui";
 import { useNavigate } from "@tanstack/react-router";
+import { type CodeSuggestion, type Message, useKeepCodeSuggestionHere, useOpenCodeSuggestion } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { whenAt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { Button, Icon } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

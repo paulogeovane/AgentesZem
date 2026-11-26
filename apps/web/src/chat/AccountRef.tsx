@@ -1,6 +1,6 @@
-import { type RunAccount, type RunAccountSwitch, useAccountOrder } from "@agenteschat/client";
-import { accountCardFacts, accountInOrder, accountMark, accountTitle } from "@agenteschat/client/lib/ai-accounts";
-import { PlanMeter, Popover, ProviderLogo, useHoverCard } from "@agenteschat/ui";
+import { type RunAccount, type RunAccountSwitch, useAccountOrder } from "@zemagent/client";
+import { accountCardFacts, accountInOrder, accountMark, accountTitle } from "@zemagent/client/lib/ai-accounts";
+import { PlanMeter, Popover, ProviderLogo, useHoverCard } from "@zemagent/ui";
 import { Trans, useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { HOVER_OPEN_MS } from "@/components/ProfileCard";

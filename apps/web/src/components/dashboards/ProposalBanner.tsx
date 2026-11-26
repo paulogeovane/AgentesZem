@@ -1,7 +1,7 @@
-import type { Dashboard, DashboardProposalDecision } from "@agenteschat/client";
-import { useDecideDashboardProposal } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { Button, useDarkTheme, widgetTileVars } from "@agenteschat/ui";
+import type { Dashboard, DashboardProposalDecision } from "@zemagent/client";
+import { useDecideDashboardProposal } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { Button, useDarkTheme, widgetTileVars } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { useOrg } from "@/components/org-context";

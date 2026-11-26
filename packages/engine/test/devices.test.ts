@@ -10,8 +10,8 @@ import {
   type RunnerPhone,
   STREAM_CLOSE,
   XCODE_FIX_PROTOCOL,
-} from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import {
   authorizePhoneStream,
   cancelWifiPairing,

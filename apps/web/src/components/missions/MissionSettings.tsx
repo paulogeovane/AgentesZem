@@ -1,4 +1,5 @@
-import type { CommandApproval, Mission, MissionExecutor } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import type { CommandApproval, Mission, MissionExecutor } from "@zemagent/client";
 import {
   keys,
   useMissionBrain,
@@ -8,11 +9,10 @@ import {
   useSetCommandApproval,
   useSetMissionExecutor,
   useSetResumeTasks,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { whenAt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { whenAt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   AutonomyPixels,
   Button,
@@ -25,8 +25,7 @@ import {
   SettingsMore,
   SettingsSection,
   Switch,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

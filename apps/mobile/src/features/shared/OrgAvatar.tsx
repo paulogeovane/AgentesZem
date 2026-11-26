@@ -1,4 +1,4 @@
-import { workspaceSky } from "@agenteschat/ui/sky/accent";
+import { workspaceSky } from "@zemagent/ui/sky/accent";
 import { Image } from "expo-image";
 import { useMemo } from "react";
 import { appHeaders, lastCookie } from "@/lib/auth";

@@ -1,5 +1,5 @@
-import { pickGroups } from "@agenteschat/client/lib/brain-picker";
-import { matchesWords } from "@agenteschat/ui/search";
+import { pickGroups } from "@zemagent/client/lib/brain-picker";
+import { matchesWords } from "@zemagent/ui/search";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";

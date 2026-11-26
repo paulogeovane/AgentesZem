@@ -18,20 +18,8 @@ import {
   PLAN_KEYS_PROTOCOL,
   type PlanUsage,
   type PubSub,
-} from "@agenteschat/adapters";
-import {
-  and,
-  asc,
-  type Database,
-  type Executor,
-  eq,
-  inArray,
-  isNotNull,
-  isNull,
-  ne,
-  schema,
-  sql,
-} from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, asc, type Database, type Executor, eq, inArray, isNotNull, isNull, ne, schema, sql } from "@zemagent/db";
 import {
   AUTO_MODEL,
   type ContextLimit,
@@ -42,7 +30,7 @@ import {
   MODEL_CATALOG,
   modelProvider,
   parseCustomModel,
-} from "@agenteschat/providers";
+} from "@zemagent/providers";
 import {
   ANTIGRAVITY_MODELS,
   ANTIGRAVITY_NEON_CLI,
@@ -59,7 +47,7 @@ import {
   planModelById,
   planOf,
   speedFits,
-} from "@agenteschat/providers/plans";
+} from "@zemagent/providers/plans";
 import { type Agent, getAgent, rememberAgentSetup, setupOfAgent } from "./agents";
 import { accountServes, accountsServing } from "./ai-accounts/serves";
 import {
@@ -292,7 +280,7 @@ export const codexModels = (): BrainModelOption[] =>
 
 /**
  * The model choices of a brain (none for the model brain: it uses the agent's model). A coding plan's are in its
- * catalog (`@agenteschat/providers/plans`), which the apps read.
+ * catalog (`@zemagent/providers/plans`), which the apps read.
  */
 export function brainModelOptions(
   kind: BrainKind,
@@ -415,7 +403,7 @@ export interface BrainOption {
   models: BrainModelOption[];
   defaultModel: string | null;
   /**
-   * Antigravity: the newest Gemini (`ANTIGRAVITY_NEON`) isn't among its models, and why: the computer's agentes.chat
+   * Antigravity: the newest Gemini (`ANTIGRAVITY_NEON`) isn't among its models, and why: the computer's ZemAgent
    * is too old to bring a CLI that runs it (`app_old`), its CLI predates it where the computer's setup installs it
    * (`cli_old`, system mode), or no account signed in there has a plan that includes it (`plan`).
    */

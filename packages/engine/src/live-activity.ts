@@ -1,7 +1,7 @@
 import { pathToFileURL } from "node:url";
-import { type LiveActivityMessage, PushError, type PushResult, type PushSender } from "@agenteschat/adapters";
-import { and, asc, type Database, desc, eq, inArray, isNull, notInArray, rowsOf, schema, sql } from "@agenteschat/db";
-import { serverText } from "@agenteschat/i18n";
+import { type LiveActivityMessage, PushError, type PushResult, type PushSender } from "@zemagent/adapters";
+import { and, asc, type Database, desc, eq, inArray, isNull, notInArray, rowsOf, schema, sql } from "@zemagent/db";
+import { serverText } from "@zemagent/i18n";
 import { AGENT_HEARTBEAT_FRESH_MS } from "./agent-status";
 import { agentsOnlyIn, anchorsSql, outageIn } from "./agent-work";
 import { runAuthority, runAuthorityById } from "./authority";
@@ -369,7 +369,7 @@ export function liveActivityUrl(item: Pick<LiveActivityItem, "orgId" | "channelI
     if (item.threadId) q.set("thread", item.threadId);
     if (item.messageId) q.set("message", item.messageId);
   }
-  return `agenteschat://island?${q.toString()}`;
+  return `zemagent://island?${q.toString()}`;
 }
 
 /** One item's line, in `locale`. */
@@ -449,7 +449,7 @@ export function liveActivityDoneProps(last: LiveActivityProps | null, locale: Pu
     trailing: done,
     agents: (last?.agents ?? []).map((a) => ({ ...a, step: done, state: "done" })),
     more: 0,
-    url: last?.url ?? "agenteschat://island",
+    url: last?.url ?? "zemagent://island",
   };
 }
 

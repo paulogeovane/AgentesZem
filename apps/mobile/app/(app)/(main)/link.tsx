@@ -1,4 +1,4 @@
-import { NetworkError, useApi } from "@agenteschat/client";
+import { NetworkError, useApi } from "@zemagent/client";
 import { type Href, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef } from "react";
 import { ActivityIndicator, View } from "react-native";

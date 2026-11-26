@@ -1,6 +1,6 @@
-import { useSetChatPrefs, useSetConversationWallpaper, useUploadWallpaperPhoto } from "@agenteschat/client";
-import { chatLookOf, DEFAULT_TEXT_SIZE, facesShown } from "@agenteschat/client/lib/chat-look";
-import { errorText } from "@agenteschat/client/lib/errors";
+import { useSetChatPrefs, useSetConversationWallpaper, useUploadWallpaperPhoto } from "@zemagent/client";
+import { chatLookOf, DEFAULT_TEXT_SIZE, facesShown } from "@zemagent/client/lib/chat-look";
+import { errorText } from "@zemagent/client/lib/errors";
 import {
   conversationWallpaperOf,
   DEFAULT_PHOTO_DIM,
@@ -15,8 +15,8 @@ import {
   type WallpaperHue,
   wallpaperHueOf,
   wallpaperName,
-} from "@agenteschat/client/lib/wallpaper";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/wallpaper";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   type AgentColor,
   agentGradient,
@@ -30,9 +30,9 @@ import {
   OptionList,
   useDarkTheme,
   useUnsavedInDialog,
-} from "@agenteschat/ui";
-import { mix } from "@agenteschat/ui/sky/math";
-import { WALLPAPER_PAGE, wallpaperStrength } from "@agenteschat/ui/sky/wallpaper";
+} from "@zemagent/ui";
+import { mix } from "@zemagent/ui/sky/math";
+import { WALLPAPER_PAGE, wallpaperStrength } from "@zemagent/ui/sky/wallpaper";
 import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SAMPLE_AGENT, type SampleLine, SampleMini, SampleRows } from "@/components/ChatSamples";

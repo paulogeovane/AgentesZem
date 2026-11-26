@@ -4,11 +4,11 @@ plugins {
   id 'expo-module-gradle-plugin'
 }
 
-group = 'chat.agentes'
+group = 'br.com.datazam'
 version = '1.0.0'
 
 android {
-  namespace "chat.agentes.appicon"
+  namespace "br.com.datazam.appicon"
   defaultConfig {
     versionCode 1
     versionName '1.0.0'

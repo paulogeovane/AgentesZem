@@ -5,8 +5,8 @@ import {
   type PushResult,
   type PushSender,
   type RateLimiter,
-} from "@agenteschat/adapters";
-import { type Database, eq, schema, sql } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { type Database, eq, schema, sql } from "@zemagent/db";
 import { randomToken, safeEqual, sha256 } from "./crypto";
 import { ValidationError } from "./errors";
 import { APNS_CATEGORY, APNS_PUSH_TOKEN, apnsAppIdValid, FCM_PUSH_TOKEN } from "./push";

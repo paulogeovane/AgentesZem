@@ -1,4 +1,4 @@
-import { codeAndBoldParts } from "@agenteschat/client/lib/markdown";
+import { codeAndBoldParts } from "@zemagent/client/lib/markdown";
 import { Text as RNText, StyleSheet } from "react-native";
 import { fonts, useTheme } from "./theme";
 

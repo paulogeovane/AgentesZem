@@ -1,8 +1,9 @@
-import { type Channel, channelsQuery, type Issue, type Message, useApi, type WorkView } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { heldBack } from "@agenteschat/client/lib/issues";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { type Channel, channelsQuery, type Issue, type Message, useApi, type WorkView } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { heldBack } from "@zemagent/client/lib/issues";
 import {
   blockedText,
   handedLine,
@@ -10,9 +11,8 @@ import {
   workLine,
   workPlanProgress,
   workWaitsOnPerson,
-} from "@agenteschat/client/lib/long-work";
-import { can } from "@agenteschat/client/lib/permissions";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/long-work";
+import { can } from "@zemagent/client/lib/permissions";
 import { useLocalSearchParams } from "expo-router";
 import { createContext, type ReactNode, useCallback, useContext } from "react";
 import { Trans, useTranslation } from "react-i18next";

@@ -1,7 +1,7 @@
-import { useNotificationCount } from "@agenteschat/client";
-import { workspaceLabel, workspaceNotes } from "@agenteschat/client/lib/deletion";
-import { MenuAt, MenuHeading, MenuItem, MenuReactions, MenuSeparator } from "@agenteschat/ui";
 import { useRouter } from "@tanstack/react-router";
+import { useNotificationCount } from "@zemagent/client";
+import { workspaceLabel, workspaceNotes } from "@zemagent/client/lib/deletion";
+import { MenuAt, MenuHeading, MenuItem, MenuReactions, MenuSeparator } from "@zemagent/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NEW_AGENT_EVENT } from "@/components/new-agent/events";

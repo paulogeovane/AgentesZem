@@ -1,6 +1,6 @@
-import { isPinnedSelection, type Message, messageLiveRef, resolvedOf, useResolveComment } from "@agenteschat/client";
-import { formatTime } from "@agenteschat/client/lib/format";
-import { Button, Icon } from "@agenteschat/ui";
+import { isPinnedSelection, type Message, messageLiveRef, resolvedOf, useResolveComment } from "@zemagent/client";
+import { formatTime } from "@zemagent/client/lib/format";
+import { Button, Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { useDirectory } from "@/hooks/useDirectory";

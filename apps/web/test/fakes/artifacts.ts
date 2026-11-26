@@ -20,8 +20,8 @@ import type {
   ArtifactKind,
   ArtifactVersion,
   DriveFolder,
-} from "@agenteschat/client";
-import { ApiError } from "@agenteschat/client";
+} from "@zemagent/client";
+import { ApiError } from "@zemagent/client";
 import { clone, type MockContext, MockNotFoundError, minutesAgo, mockId, perOrg } from "./context";
 
 interface Stored {

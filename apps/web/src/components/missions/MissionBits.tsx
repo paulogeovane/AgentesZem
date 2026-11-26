@@ -4,11 +4,11 @@ import type {
   MissionExecutor,
   MissionFileName,
   ThreadMissionSummary,
-} from "@agenteschat/client";
-import { engineOfExecutor } from "@agenteschat/client/lib/brain";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { executorOnText, type PlanCell, tickFor } from "@agenteschat/client/lib/missions";
-import { Chip, type IconName, PlanStrip, ProviderLogo, Select, useNow as useClock } from "@agenteschat/ui";
+} from "@zemagent/client";
+import { engineOfExecutor } from "@zemagent/client/lib/brain";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { executorOnText, type PlanCell, tickFor } from "@zemagent/client/lib/missions";
+import { Chip, type IconName, PlanStrip, ProviderLogo, Select, useNow as useClock } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { createContext, type ReactNode, useContext, useState } from "react";
 import { useTranslation } from "react-i18next";

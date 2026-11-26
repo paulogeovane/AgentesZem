@@ -209,7 +209,7 @@ on where it opens.
   the workspace, on a screen of its own right before the team step (a team's after "O que vocês fazem", still that
   step on the rail; a personal workspace's after "Para mim"): "E você, cuida de quê?", the business step's chips one at
   a time, Continuar once one is picked, "Pular esta etapa" under it. It is stored per account in `users.work_area`
-  (an id of `WORK_AREAS`, `@agenteschat/client/lib/work-area`, or `skipped`; migration 0250) through
+  (an id of `WORK_AREAS`, `@zemagent/client/lib/work-area`, or `skipped`; migration 0250) through
   `PUT /me/work-area`, never waited for, and the operator API's account reads it (which kinds of people stay).
 
 ## Amended 2026-11-12: the person's own step, "Sobre você"
@@ -243,13 +243,13 @@ and the wide window's stage.
 
 - **No sky at the window's foot.** On a wide window the stage has no horizon of its own behind the rail and the
   question; Lodi's horizon on the rail and the progress strip stay.
-- **Two rows, no cards.** "What will you use agentes.chat for?" lists its two answers as rows with no card around them,
+- **Two rows, no cards.** "What will you use ZemAgent for?" lists its two answers as rows with no card around them,
   a hairline between them and the kit's radio drawn at each row's end (the row itself is the radio). The drawing stays
   on the left, without its horizon. The cluster of pills is gone: the agents say what they do in a small bubble over
   their face (under it on the drawing's bottom row), the one at work every 2.5 seconds once the answer is chosen, or the
   one pointed at. Each answer's line says what the view is: "A simpler view, with every feature." and "The full view,
   with channels and people."
-- **It can change.** The lead is "Choose how you want to see agentes.chat."; a note under the answers, before
+- **It can change.** The lead is "Choose how you want to see ZemAgent."; a note under the answers, before
   Continue, says "Switch anytime." and that the workspace mode changes in Settings with nothing lost. The phone, which
   has no such note, keeps the longer lead that says the same.
 - **A way out at every step.** Someone who has another workspace set up has a back arrow left of the rail's logo on

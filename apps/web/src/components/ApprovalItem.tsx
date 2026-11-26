@@ -1,5 +1,6 @@
-import type { Agent, Approval, Member } from "@agenteschat/client";
-import { useCancelApproval, useDecideApproval, useDecideApprovals } from "@agenteschat/client";
+import { useNavigate } from "@tanstack/react-router";
+import type { Agent, Approval, Member } from "@zemagent/client";
+import { useCancelApproval, useDecideApproval, useDecideApprovals } from "@zemagent/client";
 import {
   type ApprovalAction,
   aheadPhase,
@@ -7,17 +8,16 @@ import {
   approvalRisk,
   approvalTraits,
   approveAlwaysOffered,
-} from "@agenteschat/client/lib/approval-kind";
+} from "@zemagent/client/lib/approval-kind";
 import {
   alwaysRoutineName,
   approveAlwaysHint,
   approveAlwaysLabel,
   decisionOutcome,
-} from "@agenteschat/client/lib/approval-words";
-import { nextLabel, whenAt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { Button, cx, Icon, Tip } from "@agenteschat/ui";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/approval-words";
+import { nextLabel, whenAt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { Button, cx, Icon, Tip } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { useContext } from "react";
 import { useTranslation } from "react-i18next";
@@ -33,7 +33,7 @@ export {
   approvalReadsOnly,
   approvalTitle,
   approvalValues,
-} from "@agenteschat/client/lib/approval-words";
+} from "@zemagent/client/lib/approval-words";
 export { type ApprovalAction, approvalAction, approvalRisk, approvalTraits };
 
 /** "Aprovado por você · agora" / "Recusado por João · ontem 18:02" / "Expirou · ontem". */

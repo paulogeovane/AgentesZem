@@ -1,6 +1,6 @@
-import { busyRetryDelay, retryBusy } from "@agenteschat/client/lib/busy-retry";
-import { LiveQueryClient } from "@agenteschat/client/lib/live-query-client";
 import { focusManager, onlineManager, type QueryClient } from "@tanstack/react-query";
+import { busyRetryDelay, retryBusy } from "@zemagent/client/lib/busy-retry";
+import { LiveQueryClient } from "@zemagent/client/lib/live-query-client";
 import * as Network from "expo-network";
 import { followAppActive, INACTIVE_GRACE_MS } from "@/lib/useAppActive";
 

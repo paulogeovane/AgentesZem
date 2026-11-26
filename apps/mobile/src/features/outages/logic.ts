@@ -1,5 +1,5 @@
-import type { PlanDropped } from "@agenteschat/client";
-import { joinNames } from "@agenteschat/client/lib/format";
+import type { PlanDropped } from "@zemagent/client";
+import { joinNames } from "@zemagent/client/lib/format";
 import {
   agentWaitingPhrase,
   type ComputerBrain,
@@ -12,15 +12,15 @@ import {
   outageNotice,
   type TargetOption,
   type WaitCardState,
-} from "@agenteschat/client/lib/machine-outages";
-import { computerKind } from "@agenteschat/client/lib/machines";
+} from "@zemagent/client/lib/machine-outages";
+import { computerKind } from "@zemagent/client/lib/machines";
 import type { TFunction } from "i18next";
 
 /**
  * "Computador desconectado" on the phone: the words of the notice under
  * the greeting, the agents' rows, the "Trocar o computador" sheet, its toast and the chat's waiting card.
  * Pure: the screens turn these into views; the counts and the targets come from
- * `@agenteschat/client/lib/machine-outages`.
+ * `@zemagent/client/lib/machine-outages`.
  */
 
 // ── The API (mobile-local until the shared client has it; see queries.ts) ──

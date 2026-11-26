@@ -1,5 +1,5 @@
-import { usePinMessage, useResolveComment, useToggleReaction } from "@agenteschat/client";
 import { useQueryClient } from "@tanstack/react-query";
+import { usePinMessage, useResolveComment, useToggleReaction } from "@zemagent/client";
 import type { Link } from "expo-router";
 import { NativeLinkPreview, NativeLinkPreviewAction } from "expo-router/build/link/preview/native";
 import {

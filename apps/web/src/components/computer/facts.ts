@@ -1,4 +1,5 @@
-import type { Agent, LiveRun } from "@agenteschat/client";
+import { useQuery } from "@tanstack/react-query";
+import type { Agent, LiveRun } from "@zemagent/client";
 import {
   ApiError,
   agentStateOfRun,
@@ -12,13 +13,12 @@ import {
   useDesktopStatus,
   useMachines,
   usesScreen,
-} from "@agenteschat/client";
-import { type AgentComputerFacts, entryState } from "@agenteschat/client/lib/agent-computer";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { computerEdition, setupView } from "@agenteschat/client/lib/computer";
-import { can } from "@agenteschat/client/lib/permissions";
-import { useSeat } from "@agenteschat/client/lib/seat-context";
-import { useQuery } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { type AgentComputerFacts, entryState } from "@zemagent/client/lib/agent-computer";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { computerEdition, setupView } from "@zemagent/client/lib/computer";
+import { can } from "@zemagent/client/lib/permissions";
+import { useSeat } from "@zemagent/client/lib/seat-context";
 import { useOrg } from "@/components/org-context";
 import { useMyRoleIds } from "@/hooks/useMyRoleIds";
 import { useStreams } from "@/realtime/context";

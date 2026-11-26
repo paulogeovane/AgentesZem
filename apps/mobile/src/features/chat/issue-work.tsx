@@ -1,5 +1,5 @@
-import { type Message, useIssue } from "@agenteschat/client";
-import { type HandedTask, handedTasksOf, type IssueWorkRef, issueTakenOf } from "@agenteschat/client/lib/issues";
+import { type Message, useIssue } from "@zemagent/client";
+import { type HandedTask, handedTasksOf, type IssueWorkRef, issueTakenOf } from "@zemagent/client/lib/issues";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

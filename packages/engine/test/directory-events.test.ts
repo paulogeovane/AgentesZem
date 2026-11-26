@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { channelTopic, orgTopic, userTopic } from "@agenteschat/adapters";
-import { and, countQueries, eq, schema } from "@agenteschat/db";
+import { channelTopic, orgTopic, userTopic } from "@zemagent/adapters";
+import { and, countQueries, eq, schema } from "@zemagent/db";
 import {
   addChannelMember,
   archiveAgent,

@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import {
   type AgentStatus,
   type AgentWork,
@@ -14,10 +15,10 @@ import {
   useAiStatus,
   useApi,
   usePeople,
-} from "@agenteschat/client";
-import { WORK_TICK_MS, type WorkLine, workDetail, workLine } from "@agenteschat/client/lib/agent-work";
-import { lowerFirst } from "@agenteschat/client/lib/format";
-import { aiStateOf } from "@agenteschat/client/lib/no-ai";
+} from "@zemagent/client";
+import { WORK_TICK_MS, type WorkLine, workDetail, workLine } from "@zemagent/client/lib/agent-work";
+import { lowerFirst } from "@zemagent/client/lib/format";
+import { aiStateOf } from "@zemagent/client/lib/no-ai";
 import {
   type AgentFace,
   agentFaceOf,
@@ -28,8 +29,7 @@ import {
   clearsText,
   isOutOfOffice,
   type LIMIT_ICON,
-} from "@agenteschat/client/lib/presence";
-import { useQuery } from "@tanstack/react-query";
+} from "@zemagent/client/lib/presence";
 import type { TFunction } from "i18next";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,4 +1,4 @@
-import { sheetLocale, type WorkbookData } from "@agenteschat/live/spreadsheet";
+import { sheetLocale, type WorkbookData } from "@zemagent/live/spreadsheet";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, type TextInputInstance, View } from "react-native";

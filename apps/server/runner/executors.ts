@@ -10,8 +10,8 @@ import {
   parseExecutors,
   type RunnerExecutorInfo,
   type RunnerInfo,
-} from "@agenteschat/adapters/machine-protocol";
-import { isOpencodeFreeModel, OPENCODE_FREE_MODELS } from "@agenteschat/providers/plans";
+} from "@zemagent/adapters/machine-protocol";
+import { isOpencodeFreeModel, OPENCODE_FREE_MODELS } from "@zemagent/providers/plans";
 import { readSmallJson, writeJson } from "./json-file";
 import { usualDirs } from "./login-path";
 import { SHARED_BIN_ENV } from "./shared-folder";

@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { Message } from "@agenteschat/client";
 import { act, cleanup, within } from "@testing-library/react";
+import type { Message } from "@zemagent/client";
 import { ADA_ID, ATLAS_ID, createFakeApi, LODI_ID, ORG_ID, seedDm, seedState, withRightHand } from "./fake-api";
 import { renderApp, screen, settle, showIn } from "./render";
 

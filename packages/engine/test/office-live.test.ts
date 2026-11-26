@@ -9,7 +9,7 @@ import {
   sheetIds,
   sheetLocale,
   type WorkbookData,
-} from "@agenteschat/live";
+} from "@zemagent/live";
 import {
   addFileVersion,
   artifactFile,

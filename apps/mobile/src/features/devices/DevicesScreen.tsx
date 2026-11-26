@@ -1,9 +1,9 @@
-import type { ComputerDevice } from "@agenteschat/client";
-import { useComputerSetup, useMachines } from "@agenteschat/client";
-import { computerName, setupPending, setupView } from "@agenteschat/client/lib/computer";
-import { settingsFrozen } from "@agenteschat/client/lib/deletion";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+import type { ComputerDevice } from "@zemagent/client";
+import { useComputerSetup, useMachines } from "@zemagent/client";
+import { computerName, setupPending, setupView } from "@zemagent/client/lib/computer";
+import { settingsFrozen } from "@zemagent/client/lib/deletion";
+import { can } from "@zemagent/client/lib/permissions";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, View } from "react-native";
 import { useOrg } from "@/providers/org";

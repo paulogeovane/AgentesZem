@@ -1,5 +1,5 @@
-import type { DesktopMode, PhoneDevice, SocketLike } from "@agenteschat/client";
-import { desktopRetryMs } from "@agenteschat/client";
+import type { DesktopMode, PhoneDevice, SocketLike } from "@zemagent/client";
+import { desktopRetryMs } from "@zemagent/client";
 import {
   controlRefusalText,
   mayTakePhone,
@@ -11,9 +11,9 @@ import {
   phoneScreenCover,
   phoneScreenUrl,
   screenGesture,
-} from "@agenteschat/client/lib/devices";
-import { firstName } from "@agenteschat/client/lib/format";
-import { Button, Card, CardHeader, PixelSpinner } from "@agenteschat/ui";
+} from "@zemagent/client/lib/devices";
+import { firstName } from "@zemagent/client/lib/format";
+import { Button, Card, CardHeader, PixelSpinner } from "@zemagent/ui";
 import {
   type CSSProperties,
   type KeyboardEvent,

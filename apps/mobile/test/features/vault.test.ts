@@ -8,9 +8,9 @@ import type {
   VaultItem,
   VaultSourceInfo,
   VaultUse,
-} from "@agenteschat/client";
-import { webSettingsUrl } from "@agenteschat/client/lib/server";
-import { vaultNoAgents } from "@agenteschat/client/lib/vault";
+} from "@zemagent/client";
+import { webSettingsUrl } from "@zemagent/client/lib/server";
+import { vaultNoAgents } from "@zemagent/client/lib/vault";
 import type { TFunction } from "i18next";
 import {
   accessProblem,

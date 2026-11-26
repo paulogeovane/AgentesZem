@@ -1,7 +1,7 @@
-import { useCodeSessions, useCodeStart, useCreateCodeSession } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { Button, cx, Icon, Popover, SearchField, Select } from "@agenteschat/ui";
 import { useNavigate } from "@tanstack/react-router";
+import { useCodeSessions, useCodeStart, useCreateCodeSession } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { Button, cx, Icon, Popover, SearchField, Select } from "@zemagent/ui";
 import { type FormEvent, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

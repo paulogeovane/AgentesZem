@@ -1,8 +1,8 @@
-import { useAgentDetail } from "@agenteschat/client";
-import { opensDm } from "@agenteschat/client/lib/audience";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { type AgentColor, Button, Icon, Menu, MenuItem } from "@agenteschat/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
+import { useAgentDetail } from "@zemagent/client";
+import { opensDm } from "@zemagent/client/lib/audience";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { type AgentColor, Button, Icon, Menu, MenuItem } from "@zemagent/ui";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

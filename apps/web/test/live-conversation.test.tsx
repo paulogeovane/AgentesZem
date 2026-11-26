@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, mock, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
@@ -44,7 +44,7 @@ mock.module("../src/components/live/canvas", () => ({
   CanvasMini: () => <span data-testid="canvas-mini" />,
 }));
 
-const { closeAllLiveRooms } = await import("@agenteschat/client");
+const { closeAllLiveRooms } = await import("@zemagent/client");
 const { act, cleanup, fireEvent, waitFor, within } = await import("@testing-library/react");
 const { ADA_ID, createFakeApi, fakeLiveOf, GENERAL_ID, ORG_ID, seedState } = await import("./fake-api");
 const { renderApp, screen, settle } = await import("./render");

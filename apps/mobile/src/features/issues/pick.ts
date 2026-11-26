@@ -1,5 +1,5 @@
-import type { Actor, IssueColumn, IssueProjectRef } from "@agenteschat/client";
-import type { AudienceChoice } from "@agenteschat/client/lib/who-sees";
+import type { Actor, IssueColumn, IssueProjectRef } from "@zemagent/client";
+import type { AudienceChoice } from "@zemagent/client/lib/who-sees";
 
 /**
  * A task's field picked on its own pushed screen (ADR 0135: screens, never a list opened in place in the form): what is

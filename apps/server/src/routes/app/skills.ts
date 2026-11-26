@@ -1,4 +1,5 @@
-import { connectorOAuthApps } from "@agenteschat/config";
+import { createRoute, z } from "@hono/zod-openapi";
+import { connectorOAuthApps } from "@zemagent/config";
 import {
   agentMadeSkills,
   agentSkillList,
@@ -28,9 +29,8 @@ import {
   updateSkill,
   updateSkillFromSource,
   ValidationError,
-} from "@agenteschat/engine";
-import { SKILL_ZIP_BASE64_CHARS } from "@agenteschat/tokens/skills";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
+import { SKILL_ZIP_BASE64_CHARS } from "@zemagent/tokens/skills";
 import { apiError, errorResponse } from "../../http/errors";
 import { githubAppOf } from "../github-app";
 import {

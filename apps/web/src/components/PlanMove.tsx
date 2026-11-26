@@ -1,5 +1,5 @@
-import type { PlanMove } from "@agenteschat/client";
-import { Button, Icon, InfoHint } from "@agenteschat/ui";
+import type { PlanMove } from "@zemagent/client";
+import { Button, Icon, InfoHint } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 
 /** A button per workspace the plan can go to, the one asked busy and every one disabled meanwhile. */

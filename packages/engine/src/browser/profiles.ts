@@ -1,5 +1,5 @@
-import { ACCESS_ALLOW_PROTOCOL, type AgentScope, BROWSER_PROFILE_PROTOCOL, type PubSub } from "@agenteschat/adapters";
-import { and, asc, type Database, type Executor, eq, inArray, isNull, notInArray, schema, sql } from "@agenteschat/db";
+import { ACCESS_ALLOW_PROTOCOL, type AgentScope, BROWSER_PROFILE_PROTOCOL, type PubSub } from "@zemagent/adapters";
+import { and, asc, type Database, type Executor, eq, inArray, isNull, notInArray, schema, sql } from "@zemagent/db";
 import { managesAgent, ownsAgent, REACH_COLUMNS } from "../audience";
 import { recordAudit } from "../audit";
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from "../errors";

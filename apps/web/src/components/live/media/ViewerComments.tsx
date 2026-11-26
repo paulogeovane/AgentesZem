@@ -1,9 +1,9 @@
-import type { ArtifactDetail, FileMediaKind, LiveSelection } from "@agenteschat/client";
-import { keys, useApi, useFileConversation, useThreadMessages } from "@agenteschat/client";
-import { MAX_PREVIEW_BYTES } from "@agenteschat/client/lib/files";
-import { formatPercent } from "@agenteschat/client/lib/format";
-import { Button, cx } from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
+import type { ArtifactDetail, FileMediaKind, LiveSelection } from "@zemagent/client";
+import { keys, useApi, useFileConversation, useThreadMessages } from "@zemagent/client";
+import { MAX_PREVIEW_BYTES } from "@zemagent/client/lib/files";
+import { formatPercent } from "@zemagent/client/lib/format";
+import { Button, cx } from "@zemagent/ui";
 import { type MouseEvent, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FileView, usePreviewUrl } from "@/components/artifacts/FileView";

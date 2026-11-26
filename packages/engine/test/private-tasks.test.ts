@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { channelTopic, orgTopic, type RealtimeEvent } from "@agenteschat/adapters";
-import { and, eq, inArray, schema, sql } from "@agenteschat/db";
+import { channelTopic, orgTopic, type RealtimeEvent } from "@zemagent/adapters";
+import { and, eq, inArray, schema, sql } from "@zemagent/db";
 import {
   addChannelMember,
   buildTeamWeek,

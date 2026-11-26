@@ -5,8 +5,8 @@ import type {
   SlideLayout,
   SlideView,
   ThemeId,
-} from "@agenteschat/live/slides";
-import { isSlideLayout, isThemeId } from "@agenteschat/live/slides";
+} from "@zemagent/live/slides";
+import { isSlideLayout, isThemeId } from "@zemagent/live/slides";
 import { type CSSProperties, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { objectUrls } from "@/components/artifacts/FileView";

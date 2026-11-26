@@ -5,17 +5,17 @@ import {
   chatLookOf,
   facesShown,
   textSizeOf,
-} from "@agenteschat/client/lib/chat-look";
+} from "@zemagent/client/lib/chat-look";
 import {
   hasWallpaper,
   resolveWallpaper,
   type Wallpaper,
   wallpaperFor,
   wallpaperHueOf,
-} from "@agenteschat/client/lib/wallpaper";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import type { AgentColorName } from "@agenteschat/ui/agent/engine";
-import { wallpaperStrength } from "@agenteschat/ui/sky/wallpaper";
+} from "@zemagent/client/lib/wallpaper";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import type { AgentColorName } from "@zemagent/ui/agent/engine";
+import { wallpaperStrength } from "@zemagent/ui/sky/wallpaper";
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { type LayoutChangeEvent, type StyleProp, StyleSheet, useWindowDimensions, type ViewStyle } from "react-native";
 import { useOrg } from "@/providers/org";

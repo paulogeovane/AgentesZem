@@ -10,7 +10,7 @@ import {
   type ShapeKind,
   type SlideLayout,
   type SlideRole,
-} from "@agenteschat/live";
+} from "@zemagent/live";
 import {
   type ColorContext,
   colorMap,

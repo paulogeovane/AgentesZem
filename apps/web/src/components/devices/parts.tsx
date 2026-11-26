@@ -1,19 +1,9 @@
-import type { ComputerDevice, DeviceStatus, PhoneDevice } from "@agenteschat/client";
-import { useDesktopLatest } from "@agenteschat/client";
-import { type AudienceIcon, audienceWords, portraitOf, statusLook, statusPill } from "@agenteschat/client/lib/devices";
-import { downloadHref } from "@agenteschat/client/lib/machines";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import {
-  Avatar,
-  Button,
-  Chip,
-  ComputerPortrait,
-  Icon,
-  Menu,
-  MenuItem,
-  PixelSpinner,
-  ProviderLogo,
-} from "@agenteschat/ui";
+import type { ComputerDevice, DeviceStatus, PhoneDevice } from "@zemagent/client";
+import { useDesktopLatest } from "@zemagent/client";
+import { type AudienceIcon, audienceWords, portraitOf, statusLook, statusPill } from "@zemagent/client/lib/devices";
+import { downloadHref } from "@zemagent/client/lib/machines";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { Avatar, Button, Chip, ComputerPortrait, Icon, Menu, MenuItem, PixelSpinner, ProviderLogo } from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

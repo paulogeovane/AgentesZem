@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { ArtifactDetail } from "@agenteschat/client";
+import type { ArtifactDetail } from "@zemagent/client";
 import {
   isLocalPdf,
   localPdfPath,

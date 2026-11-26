@@ -1,7 +1,7 @@
-import { MACHINE_PROTOCOL_VERSION, type RealtimeEvent } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
-import { type ModelRequest, ProviderError } from "@agenteschat/providers";
-import type { FakeReply } from "@agenteschat/providers/testing";
+import { MACHINE_PROTOCOL_VERSION, type RealtimeEvent } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
+import { type ModelRequest, ProviderError } from "@zemagent/providers";
+import type { FakeReply } from "@zemagent/providers/testing";
 import {
   type BrainEvent,
   type BrainFactory,

@@ -1,5 +1,6 @@
-import { type ChartSpec, chartShares, chartTable, formatChartValue } from "@agenteschat/client/lib/chart";
-import type { AgentColorName } from "@agenteschat/ui/agent/engine";
+import { Canvas, Circle, Group, Path, Skia } from "@shopify/react-native-skia";
+import { type ChartSpec, chartShares, chartTable, formatChartValue } from "@zemagent/client/lib/chart";
+import type { AgentColorName } from "@zemagent/ui/agent/engine";
 import {
   areaCells,
   barCells,
@@ -13,8 +14,7 @@ import {
   lineTops,
   ringCells,
   smoothPath,
-} from "@agenteschat/ui/sky/chart";
-import { Canvas, Circle, Group, Path, Skia } from "@shopify/react-native-skia";
+} from "@zemagent/ui/sky/chart";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type LayoutChangeEvent, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, View } from "react-native";
@@ -53,7 +53,7 @@ const EASE = motion.easeOut;
 /**
  * A chart in a message: clean shapes (rounded bars, a smooth
  * line, a round ring) with a fine dither inside in the agent's tones, drawn on Skia from the same cells as
- * the web (`@agenteschat/ui/sky/chart`). Tap a bar, a point or a slice for its value; "Tabela" flips the card
+ * the web (`@zemagent/ui/sky/chart`). Tap a bar, a point or a slice for its value; "Tabela" flips the card
  * to the same data as a table; full screen is a native form sheet with the chart big and its table under it.
  */
 export const ChartCard = memo(function ChartCard({

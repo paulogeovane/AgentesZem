@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import type { ComputerQueue, QueueWaiting } from "@agenteschat/client";
-import { queueWhereText, waitingFor } from "@agenteschat/client/lib/computer-queue";
-import { devicePlanName } from "@agenteschat/client/lib/no-ai";
+import type { ComputerQueue, QueueWaiting } from "@zemagent/client";
+import { queueWhereText, waitingFor } from "@zemagent/client/lib/computer-queue";
+import { devicePlanName } from "@zemagent/client/lib/no-ai";
 import { machineOfAgents, queuePlace } from "../../src/features/queue/logic";
 import { translator } from "./fixtures";
 

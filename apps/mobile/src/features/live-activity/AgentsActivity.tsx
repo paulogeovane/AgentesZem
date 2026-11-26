@@ -85,7 +85,7 @@ function AgentsActivityLayout(props: IslandProps, _environment: LiveActivityEnvi
         modifiers={[
           padding({ all: 16 }),
           activityBackgroundTint("#1c1c1ee6"),
-          widgetURL(props?.url ?? "agenteschat://island"),
+          widgetURL(props?.url ?? "zemagent://island"),
         ]}
       >
         {agents.map((agent) => line(agent, 34))}
@@ -105,11 +105,11 @@ function AgentsActivityLayout(props: IslandProps, _environment: LiveActivityEnvi
     expandedTrailing: trailing(15),
     expandedBottom:
       agents.length > 1 ? (
-        <VStack alignment="leading" spacing={8} modifiers={[widgetURL(props?.url ?? "agenteschat://island")]}>
+        <VStack alignment="leading" spacing={8} modifiers={[widgetURL(props?.url ?? "zemagent://island")]}>
           {agents.map((agent) => line(agent, 24))}
         </VStack>
       ) : (
-        <Text modifiers={[font({ size: 15 }), lineLimit(2), widgetURL(props?.url ?? "agenteschat://island")]}>
+        <Text modifiers={[font({ size: 15 }), lineLimit(2), widgetURL(props?.url ?? "zemagent://island")]}>
           {first?.step ?? ""}
         </Text>
       ),

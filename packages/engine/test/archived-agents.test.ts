@@ -1,9 +1,9 @@
 import { afterEach, expect, test } from "bun:test";
-import { MACHINE_PROTOCOL_VERSION } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
-import type { ModelRequest } from "@agenteschat/providers";
-import { systemText } from "@agenteschat/providers";
-import type { FakeReply } from "@agenteschat/providers/testing";
+import { MACHINE_PROTOCOL_VERSION } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
+import type { ModelRequest } from "@zemagent/providers";
+import { systemText } from "@zemagent/providers";
+import type { FakeReply } from "@zemagent/providers/testing";
 import {
   addChannelMember,
   archiveAgent,

@@ -1,5 +1,5 @@
-import type { BlobStore } from "@agenteschat/adapters";
-import { type Database, eq, schema } from "@agenteschat/db";
+import type { BlobStore } from "@zemagent/adapters";
+import { type Database, eq, schema } from "@zemagent/db";
 import { readImage } from "./avatars";
 import { chatPrefsOf, WALLPAPER_PHOTO_PATH, type Wallpaper } from "./chat-prefs";
 import { NotFoundError } from "./errors";

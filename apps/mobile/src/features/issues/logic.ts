@@ -1,8 +1,8 @@
-import type { Issue, IssueColumn, IssueConversationRef, IssueStatus, IssueWork } from "@agenteschat/client";
-import { toYmd } from "@agenteschat/client/lib/format";
-import { BOARD, isAssignee, isOpen, STATUSES } from "@agenteschat/client/lib/issues";
-import { codeAndBoldParts } from "@agenteschat/client/lib/markdown";
-import { foldSteps, stepPhrase } from "@agenteschat/client/lib/work";
+import type { Issue, IssueColumn, IssueConversationRef, IssueStatus, IssueWork } from "@zemagent/client";
+import { toYmd } from "@zemagent/client/lib/format";
+import { BOARD, isAssignee, isOpen, STATUSES } from "@zemagent/client/lib/issues";
+import { codeAndBoldParts } from "@zemagent/client/lib/markdown";
+import { foldSteps, stepPhrase } from "@zemagent/client/lib/work";
 import type { TFunction } from "i18next";
 import { chatHref } from "../links/logic";
 

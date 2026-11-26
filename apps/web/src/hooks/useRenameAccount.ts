@@ -1,5 +1,5 @@
-import { keys, useApi } from "@agenteschat/client";
 import { useQueryClient } from "@tanstack/react-query";
+import { keys, useApi } from "@zemagent/client";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { useToast } from "@/lib/toast";

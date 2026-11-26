@@ -1,5 +1,5 @@
-import type { Agent, LiveRef, LiveSelection, TalkKind } from "@agenteschat/client";
-import { isMediaKind } from "@agenteschat/client";
+import type { Agent, LiveRef, LiveSelection, TalkKind } from "@zemagent/client";
+import { isMediaKind } from "@zemagent/client";
 import type { TFunction } from "i18next";
 import { createContext, useContext } from "react";
 import type { LiveAskRequest } from "./editor";

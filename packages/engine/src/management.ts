@@ -1,6 +1,6 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, asc, type Database, desc, eq, gte, inArray, isNull, lt, schema, sql } from "@agenteschat/db";
-import { MODEL_TIERS, type ModelTier } from "@agenteschat/providers";
+import type { PubSub } from "@zemagent/adapters";
+import { and, asc, type Database, desc, eq, gte, inArray, isNull, lt, schema, sql } from "@zemagent/db";
+import { MODEL_TIERS, type ModelTier } from "@zemagent/providers";
 import { othersPersonalTools } from "./agent-audit";
 import { getAgent } from "./agents";
 import { decidableBySql } from "./approvals";

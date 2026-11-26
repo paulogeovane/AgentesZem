@@ -1,4 +1,4 @@
-import { type LiveKind, useCreateLiveFile } from "@agenteschat/client";
+import { type LiveKind, useCreateLiveFile } from "@zemagent/client";
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { router } from "@/ui/navigation";

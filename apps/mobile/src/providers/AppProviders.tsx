@@ -1,6 +1,6 @@
-import { ApiProvider, createSnapshot, outbox } from "@agenteschat/client";
-import { textSizeOf } from "@agenteschat/client/lib/chat-look";
 import { QueryClientProvider } from "@tanstack/react-query";
+import { ApiProvider, createSnapshot, outbox } from "@zemagent/client";
+import { textSizeOf } from "@zemagent/client/lib/chat-look";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { I18nextProvider } from "react-i18next";
 import { AppState } from "react-native";

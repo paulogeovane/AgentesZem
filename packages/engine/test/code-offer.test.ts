@@ -1,5 +1,5 @@
 import { afterEach, expect, setDefaultTimeout, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
+import { eq, schema } from "@zemagent/db";
 import { insertMessage, orgOverview } from "../src";
 import { addMember, type Fixture, setup } from "./fixtures";
 

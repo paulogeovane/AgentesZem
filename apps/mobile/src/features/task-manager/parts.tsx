@@ -1,6 +1,6 @@
-import { type ManagedTask, useContinueTasks } from "@agenteschat/client";
-import { type TaskWaitGroup, taskTime, taskWaitGroups, taskWaitGroupText } from "@agenteschat/client/lib/task-manager";
-import type { AgentColorName } from "@agenteschat/ui/agent/engine";
+import { type ManagedTask, useContinueTasks } from "@zemagent/client";
+import { type TaskWaitGroup, taskTime, taskWaitGroups, taskWaitGroupText } from "@zemagent/client/lib/task-manager";
+import type { AgentColorName } from "@zemagent/ui/agent/engine";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";

@@ -1,4 +1,6 @@
-import type { Actor, Issue, IssueActivity, IssuePatch, IssuePriority, WorkView } from "@agenteschat/client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { Actor, Issue, IssueActivity, IssuePatch, IssuePriority, WorkView } from "@zemagent/client";
 import {
   ApiError,
   keys,
@@ -8,17 +10,17 @@ import {
   useIssueAction,
   useIssueActivity,
   useIssueColumns,
-} from "@agenteschat/client";
-import { canTalk } from "@agenteschat/client/lib/audience";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { relativeTime, whenAt } from "@agenteschat/client/lib/format";
-import { githubLinkLabel, isGithubLink } from "@agenteschat/client/lib/github-link";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { webUrl } from "@agenteschat/client/lib/guards";
-import { NO_PROJECT } from "@agenteschat/client/lib/issue-projects";
-import { issueEventText } from "@agenteschat/client/lib/issues";
-import { can } from "@agenteschat/client/lib/permissions";
-import { foldSteps, shownSteps } from "@agenteschat/client/lib/work";
+} from "@zemagent/client";
+import { canTalk } from "@zemagent/client/lib/audience";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { relativeTime, whenAt } from "@zemagent/client/lib/format";
+import { githubLinkLabel, isGithubLink } from "@zemagent/client/lib/github-link";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { webUrl } from "@zemagent/client/lib/guards";
+import { NO_PROJECT } from "@zemagent/client/lib/issue-projects";
+import { issueEventText } from "@zemagent/client/lib/issues";
+import { can } from "@zemagent/client/lib/permissions";
+import { foldSteps, shownSteps } from "@zemagent/client/lib/work";
 import {
   Alert,
   Button,
@@ -47,9 +49,7 @@ import {
   Tabs,
   useAutoGrow,
   WorkSweep,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

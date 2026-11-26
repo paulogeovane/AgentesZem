@@ -1,6 +1,6 @@
-import { type CodeChangeStatus, type CodeSession, useCodeFiles } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { Button, CommandPalette, cx, Icon, type PaletteItem } from "@agenteschat/ui";
+import { type CodeChangeStatus, type CodeSession, useCodeFiles } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { Button, CommandPalette, cx, Icon, type PaletteItem } from "@zemagent/ui";
 import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

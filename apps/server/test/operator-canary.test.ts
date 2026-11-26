@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { and, type Database, eq, ne, rowsOf, schema, sql, tracingLogger } from "@agenteschat/db";
+import { and, type Database, eq, ne, rowsOf, schema, sql, tracingLogger } from "@zemagent/db";
 import {
   addRunStep,
   countComposio,
@@ -7,7 +7,7 @@ import {
   enableOperatorEvents,
   grantScopes,
   type ToolSource,
-} from "@agenteschat/engine";
+} from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { createOperatorApp } from "../src/operator/app";
 import { poison } from "./canary";

@@ -1,6 +1,6 @@
-import { type CodeDiffScope, useCodeDiff, useCodeSession } from "@agenteschat/client";
-import { parsePatch } from "@agenteschat/client/lib/artifacts";
-import type { DiffLine } from "@agenteschat/ui/diff";
+import { type CodeDiffScope, useCodeDiff, useCodeSession } from "@zemagent/client";
+import { parsePatch } from "@zemagent/client/lib/artifacts";
+import type { DiffLine } from "@zemagent/ui/diff";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";

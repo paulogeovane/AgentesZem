@@ -1,4 +1,5 @@
-import type { Agent, AgentAudience, AudienceMode, SetupStep } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import type { Agent, AgentAudience, AudienceMode, SetupStep } from "@zemagent/client";
 import {
   keys,
   useAgentAccess,
@@ -14,7 +15,7 @@ import {
   useUpdateAgent,
   useUpdateSettings,
   useWidenAudience,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   type AccessResource,
   asksAt,
@@ -22,34 +23,28 @@ import {
   type LevelState,
   levelOf,
   resourcesOf,
-} from "@agenteschat/client/lib/access-levels";
-import { channelsAfter, sameAudience } from "@agenteschat/client/lib/agent-edit";
-import { hasAgentOwner } from "@agenteschat/client/lib/agent-owner";
-import { audienceOf, audiencePatch, managesAgent } from "@agenteschat/client/lib/audience";
-import { firstName } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { addsAgentsTo } from "@agenteschat/client/lib/permissions";
-import { rolePicksInSight } from "@agenteschat/client/lib/personal-view";
-import { planOf } from "@agenteschat/client/lib/plans";
-import { AUTO } from "@agenteschat/client/lib/providers";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { isEveryone, sortRoles } from "@agenteschat/client/lib/roles";
-import { connectorName } from "@agenteschat/client/lib/scopes";
-import {
-  firstRunAppList,
-  setupRole,
-  suggestedChannels,
-  suggestedLevels,
-} from "@agenteschat/client/lib/setup-checklist";
+} from "@zemagent/client/lib/access-levels";
+import { channelsAfter, sameAudience } from "@zemagent/client/lib/agent-edit";
+import { hasAgentOwner } from "@zemagent/client/lib/agent-owner";
+import { audienceOf, audiencePatch, managesAgent } from "@zemagent/client/lib/audience";
+import { firstName } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { addsAgentsTo } from "@zemagent/client/lib/permissions";
+import { rolePicksInSight } from "@zemagent/client/lib/personal-view";
+import { planOf } from "@zemagent/client/lib/plans";
+import { AUTO } from "@zemagent/client/lib/providers";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { isEveryone, sortRoles } from "@zemagent/client/lib/roles";
+import { connectorName } from "@zemagent/client/lib/scopes";
+import { firstRunAppList, setupRole, suggestedChannels, suggestedLevels } from "@zemagent/client/lib/setup-checklist";
 import {
   aboutYouContext,
   LIFE_AREAS,
   type LifeArea,
   lifeAreaTemplate,
   readAboutYou,
-} from "@agenteschat/client/lib/team-plan";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/team-plan";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "bun:test";
-import { createMemoryBlobStore } from "@agenteschat/adapters";
-import { type Database, schema } from "@agenteschat/db";
-import { createTestDatabase } from "@agenteschat/db/testing";
+import { createMemoryBlobStore } from "@zemagent/adapters";
+import { type Database, schema } from "@zemagent/db";
+import { createTestDatabase } from "@zemagent/db/testing";
 import {
   baseUrlFor,
   ConflictError,

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { orgTopic } from "@agenteschat/adapters";
-import { testConfig } from "@agenteschat/config";
-import { desc, eq, schema, sql } from "@agenteschat/db";
+import { orgTopic } from "@zemagent/adapters";
+import { testConfig } from "@zemagent/config";
+import { desc, eq, schema, sql } from "@zemagent/db";
 import {
   countComposio,
   countToolCall,
@@ -9,7 +9,7 @@ import {
   purgeWorkspace,
   setRestrictionNotices,
   wantMachine,
-} from "@agenteschat/engine";
+} from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { createOperatorApp, type OperatorDeps, serveOperatorApi } from "../src/operator/app";
 import { type Browser, browser, createTestServer, deletionCode, seedOrg, signUp, type TestServer } from "./harness";
@@ -627,8 +627,8 @@ test("user block: signed out at once, refused everywhere, no sign-in; unblocked,
   expect(await body(await op(`/users/${biaId}`))).toMatchObject({ blockedAt: null, blockedReason: null });
 });
 
-test("on agentes.chat Cloud a blocked sign-in says the block's kind, never its reason", async () => {
-  setRestrictionNotices("https://agentes.chat");
+test("on ZemAgent Cloud a blocked sign-in says the block's kind, never its reason", async () => {
+  setRestrictionNotices("https://zemagent.invalid");
   try {
     const cid = browser(t);
     await signUp(cid, "cid@acme.test");

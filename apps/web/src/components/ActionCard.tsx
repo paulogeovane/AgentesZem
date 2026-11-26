@@ -1,4 +1,5 @@
-import type { AgentDraft, AgentProposalCard, Message, SkillSourceUpdate } from "@agenteschat/client";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { AgentDraft, AgentProposalCard, Message, SkillSourceUpdate } from "@zemagent/client";
 import {
   useAiStatus,
   useAllInvitations,
@@ -16,7 +17,7 @@ import {
   useSkillAction,
   useSkills,
   useSkillUsage,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   actionCardOf,
   agentProposalEnd,
@@ -34,23 +35,22 @@ import {
   skillUpdateState,
   suggestedAiText,
   type UpdateSkillsCard,
-} from "@agenteschat/client/lib/action-cards";
-import { delegateUndoLine } from "@agenteschat/client/lib/approval-words";
-import { createsRoutinesFor } from "@agenteschat/client/lib/audience";
-import { connectedItems, itemName, personalAllowed } from "@agenteschat/client/lib/connected";
-import { setDraftFor } from "@agenteschat/client/lib/drafts";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { joinNames, whenAt } from "@agenteschat/client/lib/format";
-import { hostOf } from "@agenteschat/client/lib/import/shared";
-import { choiceOf } from "@agenteschat/client/lib/mail";
-import { can } from "@agenteschat/client/lib/permissions";
-import { sentToText } from "@agenteschat/client/lib/proposals";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { holdersOf } from "@agenteschat/client/lib/roles";
-import { connectorName } from "@agenteschat/client/lib/scopes";
-import { SKILL_UPDATE_TOAST } from "@agenteschat/client/lib/skills";
-import { Button, EventPillAction, Icon } from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/action-cards";
+import { delegateUndoLine } from "@zemagent/client/lib/approval-words";
+import { createsRoutinesFor } from "@zemagent/client/lib/audience";
+import { connectedItems, itemName, personalAllowed } from "@zemagent/client/lib/connected";
+import { setDraftFor } from "@zemagent/client/lib/drafts";
+import { errorText } from "@zemagent/client/lib/errors";
+import { joinNames, whenAt } from "@zemagent/client/lib/format";
+import { hostOf } from "@zemagent/client/lib/import/shared";
+import { choiceOf } from "@zemagent/client/lib/mail";
+import { can } from "@zemagent/client/lib/permissions";
+import { sentToText } from "@zemagent/client/lib/proposals";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { holdersOf } from "@zemagent/client/lib/roles";
+import { connectorName } from "@zemagent/client/lib/scopes";
+import { SKILL_UPDATE_TOAST } from "@zemagent/client/lib/skills";
+import { Button, EventPillAction, Icon } from "@zemagent/ui";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useConnectedById } from "@/components/AccessLevels";

@@ -1,5 +1,5 @@
-import type { PubSub } from "@agenteschat/adapters";
-import { and, type Database, type Executor, eq, inArray, schema } from "@agenteschat/db";
+import type { PubSub } from "@zemagent/adapters";
+import { and, type Database, type Executor, eq, inArray, schema } from "@zemagent/db";
 import { getAgentCached } from "./agents";
 import { type BrowserHandoffRow, finishHandoff } from "./browser/handoff";
 import type { AgentConsultationRow } from "./consultations";

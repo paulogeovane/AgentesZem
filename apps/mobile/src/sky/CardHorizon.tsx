@@ -1,13 +1,13 @@
-import { type AgentColorName, gradientOf } from "@agenteschat/ui/agent/engine";
+import { Canvas, Path, Skia } from "@shopify/react-native-skia";
+import { type AgentColorName, gradientOf } from "@zemagent/ui/agent/engine";
 import {
   HORIZON_CELL as CELL,
   horizonCrest,
   horizonHeight,
   horizonTones,
   HORIZON_WAVE as WAVE,
-} from "@agenteschat/ui/sky/horizon";
-import { bayerAt } from "@agenteschat/ui/sky/math";
-import { Canvas, Path, Skia } from "@shopify/react-native-skia";
+} from "@zemagent/ui/sky/horizon";
+import { bayerAt } from "@zemagent/ui/sky/math";
 import { useMemo } from "react";
 import { type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 import { rectsToSvg } from "@/agent/recorder";

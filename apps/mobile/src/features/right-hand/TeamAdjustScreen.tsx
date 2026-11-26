@@ -1,4 +1,4 @@
-import { type TeamAgentDraft, useTeamCard } from "@agenteschat/client";
+import { type TeamAgentDraft, useTeamCard } from "@zemagent/client";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput } from "react-native";

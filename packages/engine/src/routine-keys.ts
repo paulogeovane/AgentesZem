@@ -1,4 +1,4 @@
-import { and, type Executor, eq, isNull, schema } from "@agenteschat/db";
+import { and, type Executor, eq, isNull, schema } from "@zemagent/db";
 import { decidesAgentApprovals, MAX_OWN_ACTIONS } from "./approval-rules";
 import { OWNER_COLUMNS } from "./audience";
 import { UUID } from "./authority";

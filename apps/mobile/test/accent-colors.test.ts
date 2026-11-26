@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { accentPalette, accentSky } from "@agenteschat/tokens/accent";
-import { bodyTones, gradientOf } from "@agenteschat/ui/agent/engine";
+import { accentPalette, accentSky } from "@zemagent/tokens/accent";
+import { bodyTones, gradientOf } from "@zemagent/ui/agent/engine";
 import { contrastRatio } from "../src/lib/nav";
 import { appColors, paintSky, sheetColors, skyAccent, withAccent } from "../src/ui/palette";
 import { ditherPaths } from "../src/ui/role-mark";

@@ -6,17 +6,17 @@ import {
   type ScreenKind,
   useCatalog,
   useRun,
-} from "@agenteschat/client";
-import type { Activity, ActivityKind } from "@agenteschat/client/lib/activity";
+} from "@zemagent/client";
+import type { Activity, ActivityKind } from "@zemagent/client/lib/activity";
 import {
   type CliLine,
   type CliProgress,
   type CliVerb,
   cliMetaWords,
   cliVerbWord,
-} from "@agenteschat/client/lib/cli-tools";
-import { lowerFirst, shortTarget } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+} from "@zemagent/client/lib/cli-tools";
+import { lowerFirst, shortTarget } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   appKey,
   callLogo,
@@ -41,9 +41,9 @@ import {
   workFromSteps,
   workMeta,
   workSteps,
-} from "@agenteschat/client/lib/work";
-import { useShowsWork } from "@agenteschat/client/lib/work-context";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/work";
+import { useShowsWork } from "@zemagent/client/lib/work-context";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   type AgentColor,
   Icon,
@@ -52,7 +52,7 @@ import {
   ToolBlock,
   type ToolBlockItem,
   type ToolBlockLine,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";

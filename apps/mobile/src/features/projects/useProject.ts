@@ -5,15 +5,9 @@ import {
   useChannels,
   useIssueProjects,
   useProjectTeams,
-} from "@agenteschat/client";
-import {
-  orderedProjects,
-  projectOfChannel,
-  projectUnreads,
-  shownProject,
-  teamOf,
-} from "@agenteschat/client/lib/projects";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { orderedProjects, projectOfChannel, projectUnreads, shownProject, teamOf } from "@zemagent/client/lib/projects";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { readValueSync, STORED, writeValue } from "@/lib/storage";
 import { useOrg } from "@/providers/org";

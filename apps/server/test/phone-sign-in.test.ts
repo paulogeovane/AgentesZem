@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { like, schema } from "@agenteschat/db";
+import { like, schema } from "@zemagent/db";
 import { browser, createTestServer, ORIGIN, signUp, type TestServer } from "./harness";
 
 /**
@@ -21,7 +21,7 @@ const MOBILE = { "x-agentes-client": "mobile" };
 const trade = (token: string) =>
   t.app.request("/api/auth/sign-in/one-time-token", {
     method: "POST",
-    headers: { ...MOBILE, "expo-origin": "agenteschat://", "content-type": "application/json" },
+    headers: { ...MOBILE, "expo-origin": "zemagent://", "content-type": "application/json" },
     body: JSON.stringify({ token }),
   });
 
@@ -120,7 +120,7 @@ describe("GET /api/instance", () => {
     expect(first.status).toBe(200);
     expect(first.headers.get("access-control-allow-origin")).toBe("*");
     expect(await first.json()).toEqual({
-      name: "agentes.chat",
+      name: "ZemAgent",
       version: "test",
       api: 1,
       minApi: 1,
@@ -144,10 +144,10 @@ describe("GET /api/instance", () => {
     });
   });
 
-  test("agentes.chat's own servers say they are the Cloud", async () => {
-    t = await createTestServer({ env: { PUBLIC_URL: "https://app.agentes.chat" } });
+  test("ZemAgent's own servers say they are the Cloud", async () => {
+    t = await createTestServer({ env: { PUBLIC_URL: "https://app.zemagent.invalid" } });
     expect(await (await t.app.request("/api/instance")).json()).toMatchObject({
-      url: "https://app.agentes.chat",
+      url: "https://app.zemagent.invalid",
       cloud: true,
     });
     expect(await (await browser(t)("/api/app/auth-config")).json()).toMatchObject({ cloud: true });

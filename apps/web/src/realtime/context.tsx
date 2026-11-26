@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import type {
   ActiveRun,
   Agent,
@@ -13,7 +14,7 @@ import type {
   SecretRequest,
   ThreadInfo,
   VoiceDroppedEvent,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   ApiError,
   applyBrowserHandoff,
@@ -96,18 +97,17 @@ import {
   unmarkStopping,
   useIssueLive,
   useSendWaiting,
-} from "@agenteschat/client";
-import { type AgentUnavailableEvent, isAgentUnavailable } from "@agenteschat/client/lib/audience";
-import { newerBlockState } from "@agenteschat/client/lib/blocks";
-import { deviceWaitEventOf } from "@agenteschat/client/lib/devices";
-import { knownErrorText } from "@agenteschat/client/lib/errors";
-import { formatPercent } from "@agenteschat/client/lib/format";
-import { isReturnLine } from "@agenteschat/client/lib/notices";
-import { nextMonthIso, usageWhen } from "@agenteschat/client/lib/plan-usage";
-import { useSeat } from "@agenteschat/client/lib/seat-context";
-import { playSound, soundForEvent } from "@agenteschat/client/lib/sounds";
-import { playAgentReaction } from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { type AgentUnavailableEvent, isAgentUnavailable } from "@zemagent/client/lib/audience";
+import { newerBlockState } from "@zemagent/client/lib/blocks";
+import { deviceWaitEventOf } from "@zemagent/client/lib/devices";
+import { knownErrorText } from "@zemagent/client/lib/errors";
+import { formatPercent } from "@zemagent/client/lib/format";
+import { isReturnLine } from "@zemagent/client/lib/notices";
+import { nextMonthIso, usageWhen } from "@zemagent/client/lib/plan-usage";
+import { useSeat } from "@zemagent/client/lib/seat-context";
+import { playSound, soundForEvent } from "@zemagent/client/lib/sounds";
+import { playAgentReaction } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

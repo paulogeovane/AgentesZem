@@ -1,8 +1,8 @@
-import type { DashboardSummary } from "@agenteschat/client";
-import { dashboardGroups, useDashboards, useMembers } from "@agenteschat/client";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { Button, EmptyState, GroupHeading, Icon, PageHeader } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import type { DashboardSummary } from "@zemagent/client";
+import { dashboardGroups, useDashboards, useMembers } from "@zemagent/client";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { Button, EmptyState, GroupHeading, Icon, PageHeader } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AskAgentButton } from "@/components/AskAgentButton";

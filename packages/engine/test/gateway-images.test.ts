@@ -1,8 +1,8 @@
 import { afterEach, expect, test } from "bun:test";
-import { envPlatformCredentials } from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
-import { IMAGE_MODEL_IDS, PROVIDER_IDS, ProviderError } from "@agenteschat/providers";
-import { createFakeProvider } from "@agenteschat/providers/testing";
+import { envPlatformCredentials } from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
+import { IMAGE_MODEL_IDS, PROVIDER_IDS, ProviderError } from "@zemagent/providers";
+import { createFakeProvider } from "@zemagent/providers/testing";
 import {
   agentBudgetState,
   agentSpendThisMonth,

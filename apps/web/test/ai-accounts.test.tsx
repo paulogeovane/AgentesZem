@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import type { AiAccounts, AiComputer } from "@agenteschat/client";
-import { ApiError } from "@agenteschat/client";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import type { AiAccounts, AiComputer } from "@zemagent/client";
+import { ApiError } from "@zemagent/client";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
@@ -222,7 +222,7 @@ describe("IA e uso: the viewer's own accounts", () => {
     try {
       await signIn();
       expect(shownText(dialog)).toContain(
-        "Este computador ainda não conecta o Claude desse jeito. Atualize o programa do agentes.chat nele, ou use uma chave de API.",
+        "Este computador ainda não conecta o Claude desse jeito. Atualize o programa do ZemAgent nele, ou use uma chave de API.",
       );
       expect(shownText(dialog)).not.toContain("não respondeu");
       api.machines.beginAccountLogin = async () => {

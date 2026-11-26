@@ -28,7 +28,7 @@ else's, perhaps only some of them, and whose own log should say which agent aske
 
 2. **A tool call to a listed host carries a signed statement.** For a server connected by address whose host is in
    the list, every `tools/call` the server process sends has, in the request's `params._meta`, the key
-   `chat.agentes/caller` with a compact JWS: header `{"alg":"HS256","typ":"JWT"}`, signed with that host's secret
+   `br.com.datazam/caller` with a compact JWS: header `{"alg":"HS256","typ":"JWT"}`, signed with that host's secret
    (its UTF-8 bytes), and these claims:
 
    | Claim | What it is |
@@ -71,7 +71,7 @@ else's, perhaps only some of them, and whose own log should say which agent aske
 7. **What the server checks.** The signature under its secret, with the algorithm pinned to HS256; `aud` equal to
    its own host and `iss` to the instance it expects; `exp` not passed, with little slack for clocks; a `jti` it
    hasn't seen within the statement's life, so each is used once; then `org` and `agent` against whatever its key is
-   meant to serve. A call it refuses should come back as a tool error: an HTTP 401 tells agentes.chat the
+   meant to serve. A call it refuses should come back as a tool error: an HTTP 401 tells ZemAgent the
    connection's own sign-in stopped working, and it asks a person to reconnect.
 
 ## Consequences

@@ -1,11 +1,11 @@
-import { type ProblemReportPlace, useHealth, useProblemReportPreview, useSendProblemReport } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
+import { type ProblemReportPlace, useHealth, useProblemReportPreview, useSendProblemReport } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
 import {
   browserFamily,
   problemReportCopy,
   problemReportError,
   replyAddressOk,
-} from "@agenteschat/client/lib/problem-report";
+} from "@zemagent/client/lib/problem-report";
 import {
   Button,
   codeAndBold,
@@ -17,7 +17,7 @@ import {
   Input,
   Skeleton,
   Textarea,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
@@ -44,7 +44,7 @@ export const useProblemReports = () => useHealth().data?.edition === "selfhost";
 
 /**
  * "Send a report" on a self-hosted server: a quiet text button after the place's own way out. Its dialog shows
- * everything that's sent before the person sends it to the agentes.chat team, or copies it. Nothing on agentes.chat
+ * everything that's sent before the person sends it to the ZemAgent team, or copies it. Nothing on ZemAgent
  * itself, where the team reads it all already.
  */
 export function ReportProblem(props: ReportProblemProps) {

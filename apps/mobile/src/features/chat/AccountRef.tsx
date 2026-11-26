@@ -1,5 +1,5 @@
-import { type RunAccount, type RunAccountSwitch, useAccountOrder } from "@agenteschat/client";
-import { accountCardFacts, accountInOrder, accountMark, accountTitle } from "@agenteschat/client/lib/ai-accounts";
+import { type RunAccount, type RunAccountSwitch, useAccountOrder } from "@zemagent/client";
+import { accountCardFacts, accountInOrder, accountMark, accountTitle } from "@zemagent/client/lib/ai-accounts";
 import { Trans, useTranslation } from "react-i18next";
 import { Text as RNText, StyleSheet } from "react-native";
 import { ProviderLogo, Text } from "@/ui";

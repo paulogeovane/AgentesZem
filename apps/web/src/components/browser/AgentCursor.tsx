@@ -9,8 +9,8 @@ import {
   glidePoint,
   glideStart,
   pointerAtRest,
-} from "@agenteschat/client";
-import { gradientOf } from "@agenteschat/ui";
+} from "@zemagent/client";
+import { gradientOf } from "@zemagent/ui";
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";

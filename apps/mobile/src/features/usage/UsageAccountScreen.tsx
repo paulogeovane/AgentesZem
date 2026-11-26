@@ -1,7 +1,8 @@
-import type { PlanAccountUsage, PlanServes, PlanUseKind } from "@agenteschat/client";
-import { keys, useAiAccounts, useApi, usePlanUsage } from "@agenteschat/client";
-import { computerNameOf } from "@agenteschat/client/lib/computer";
-import { formatTokensShort, formatUsd } from "@agenteschat/client/lib/format";
+import { useQueryClient } from "@tanstack/react-query";
+import type { PlanAccountUsage, PlanServes, PlanUseKind } from "@zemagent/client";
+import { keys, useAiAccounts, useApi, usePlanUsage } from "@zemagent/client";
+import { computerNameOf } from "@zemagent/client/lib/computer";
+import { formatTokensShort, formatUsd } from "@zemagent/client/lib/format";
 import {
   accountKinds,
   accountName,
@@ -13,12 +14,11 @@ import {
   servesTerms,
   shareCells,
   splitUsage,
-} from "@agenteschat/client/lib/plan-usage";
-import { planName } from "@agenteschat/client/lib/plans";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { gradientOf } from "@agenteschat/ui/agent/engine";
-import { planState } from "@agenteschat/ui/plan-state";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/plan-usage";
+import { planName } from "@zemagent/client/lib/plans";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { gradientOf } from "@zemagent/ui/agent/engine";
+import { planState } from "@zemagent/ui/plan-state";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";

@@ -73,7 +73,7 @@ Lock Screen, which the system draws from the app's layout and which a server can
      }[];
      /** Agents working beyond the three shown. */
      more: number;
-     /** Where a tap goes: agenteschat://island?org=…&channel=…[&thread=…][&message=…]. */
+     /** Where a tap goes: zemagent://island?org=…&channel=…[&thread=…][&message=…]. */
      url: string;
    }
    ```
@@ -84,8 +84,8 @@ Lock Screen, which the system draws from the app's layout and which a server can
 
 ## Consequences
 
-- The iPhone app gains a widget extension (`chat.agentes.app.ExpoWidgetsTarget`, in the app group
-  `group.chat.agentes.app`), so it needs a new native build, and the App Store build signs a third target.
+- The iPhone app gains a widget extension (`br.com.datazam.ExpoWidgetsTarget`, in the app group
+  `group.br.com.datazam`), so it needs a new native build, and the App Store build signs a third target.
 - iOS 17.2 or later to start with the app closed; on older versions the island stays off.
 - The Live Activity push budget is Apple's: updates are coalesced per person and only sent when what shows changes.
   Through the push relay each token gets 720 an hour, counted in the installation's share.

@@ -1,4 +1,4 @@
-import { Button, Dialog, DialogBody, DialogFooter } from "@agenteschat/ui";
+import { Button, Dialog, DialogBody, DialogFooter } from "@zemagent/ui";
 import { type CSSProperties, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CodeHomeSky } from "./CodeSky";

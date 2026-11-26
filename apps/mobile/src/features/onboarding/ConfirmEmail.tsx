@@ -1,7 +1,7 @@
-import { keys, meQuery, useApi } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { isEmail } from "@agenteschat/client/lib/text";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { keys, meQuery, useApi } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { isEmail } from "@zemagent/client/lib/text";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native";

@@ -1,3 +1,5 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import {
   type CodeSession,
   type CodeSessionOrigin,
@@ -8,12 +10,12 @@ import {
   useCodeSession,
   useRetryCodeSession,
   useThreadInfo,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { messagePath } from "@agenteschat/client/lib/message-links";
-import { can } from "@agenteschat/client/lib/permissions";
-import { planMeterText, usageShown } from "@agenteschat/client/lib/plan-usage";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { messagePath } from "@zemagent/client/lib/message-links";
+import { can } from "@zemagent/client/lib/permissions";
+import { planMeterText, usageShown } from "@zemagent/client/lib/plan-usage";
 import {
   AvatarStack,
   Button,
@@ -25,9 +27,7 @@ import {
   Popover,
   planLevel,
   planLine,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useActors } from "@/components/actors";

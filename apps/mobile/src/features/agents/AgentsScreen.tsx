@@ -10,18 +10,18 @@ import {
   useFormerAgents,
   useUnarchiveAgent,
   useWorkingRuns,
-} from "@agenteschat/client";
-import { type WorkLine, workLine, workLineText } from "@agenteschat/client/lib/agent-work";
-import { listsAgent } from "@agenteschat/client/lib/audience";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { waitingComputerByAgent } from "@agenteschat/client/lib/machine-outages";
-import { previewBody } from "@agenteschat/client/lib/message-body";
-import { aiStateOf } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isOutOfOffice } from "@agenteschat/client/lib/presence";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { type WorkLine, workLine, workLineText } from "@zemagent/client/lib/agent-work";
+import { listsAgent } from "@zemagent/client/lib/audience";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { waitingComputerByAgent } from "@zemagent/client/lib/machine-outages";
+import { previewBody } from "@zemagent/client/lib/message-body";
+import { aiStateOf } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { isOutOfOffice } from "@zemagent/client/lib/presence";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import { Stack, useIsFocused } from "expo-router";
 import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

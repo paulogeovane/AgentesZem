@@ -1,4 +1,4 @@
-import { useSetChatPrefs } from "@agenteschat/client";
+import { useSetChatPrefs } from "@zemagent/client";
 import {
   CHAT_RHYTHM,
   CHAT_STYLES,
@@ -13,17 +13,17 @@ import {
   mineOnRight,
   openAtOf,
   textSizeOf,
-} from "@agenteschat/client/lib/chat-look";
+} from "@zemagent/client/lib/chat-look";
 import {
   defaultWallpaperOf,
   hasWallpaper,
   resolveWallpaper,
   type Wallpaper,
   type WallpaperHue,
-} from "@agenteschat/client/lib/wallpaper";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
-import type { AgentColorName } from "@agenteschat/ui/agent/engine";
-import { WALLPAPER_LIFT, wallpaperStrength } from "@agenteschat/ui/sky/wallpaper";
+} from "@zemagent/client/lib/wallpaper";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
+import type { AgentColorName } from "@zemagent/ui/agent/engine";
+import { WALLPAPER_LIFT, wallpaperStrength } from "@zemagent/ui/sky/wallpaper";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

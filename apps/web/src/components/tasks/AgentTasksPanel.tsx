@@ -1,5 +1,6 @@
-import type { EndedTask, ManagedTask } from "@agenteschat/client";
-import { TASK_MANAGER_POLL_MS, useTaskSteps } from "@agenteschat/client";
+import { useNavigate } from "@tanstack/react-router";
+import type { EndedTask, ManagedTask } from "@zemagent/client";
+import { TASK_MANAGER_POLL_MS, useTaskSteps } from "@zemagent/client";
 import {
   agentCardLine,
   agentSummary,
@@ -10,10 +11,9 @@ import {
   taskTitle,
   taskWaitWords,
   waitsOnPerson,
-} from "@agenteschat/client/lib/task-manager";
-import { formatDuration } from "@agenteschat/client/lib/work";
-import { Button, EmptyState, Icon, PixelStop } from "@agenteschat/ui";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/task-manager";
+import { formatDuration } from "@zemagent/client/lib/work";
+import { Button, EmptyState, Icon, PixelStop } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar, AgentSpinner } from "@/components/AgentAvatar";

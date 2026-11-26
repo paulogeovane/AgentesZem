@@ -1,4 +1,4 @@
-import { type ArtifactDetail, useLivePresence } from "@agenteschat/client";
+import { type ArtifactDetail, useLivePresence } from "@zemagent/client";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

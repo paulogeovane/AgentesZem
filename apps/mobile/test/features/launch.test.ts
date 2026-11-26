@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { bayerAt } from "@agenteschat/ui/sky/math";
+import { bayerAt } from "@zemagent/ui/sky/math";
 import {
   burstCells,
   burstDrift,

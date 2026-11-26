@@ -9,11 +9,11 @@ import {
   useMessages,
   usePostMessage,
   useTeamCard,
-} from "@agenteschat/client";
-import { teamProposalOf } from "@agenteschat/client/lib/action-cards";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isRightHand, RIGHT_HAND_DEFAULT } from "@agenteschat/client/lib/right-hand";
+} from "@zemagent/client";
+import { teamProposalOf } from "@zemagent/client/lib/action-cards";
+import { joinNames } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
+import { isRightHand, RIGHT_HAND_DEFAULT } from "@zemagent/client/lib/right-hand";
 import {
   answerAfter,
   answerPicks,
@@ -28,9 +28,9 @@ import {
   teamRoutines,
   teamStatus,
   teamUndoable,
-} from "@agenteschat/client/lib/team-plan";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { WAVE_SECONDS } from "@agenteschat/ui/agent/stickers";
+} from "@zemagent/client/lib/team-plan";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
+import { WAVE_SECONDS } from "@zemagent/ui/agent/stickers";
 import type { TFunction } from "i18next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

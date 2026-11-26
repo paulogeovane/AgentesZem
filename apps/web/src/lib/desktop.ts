@@ -1,15 +1,15 @@
-import type { AppNotification, SignInProvider } from "@agenteschat/client";
-import { deviceNoticeOf } from "@agenteschat/client/lib/devices";
-import { firstName } from "@agenteschat/client/lib/format";
-import { noticeLine } from "@agenteschat/client/lib/island";
-import { mediaWord } from "@agenteschat/client/lib/media";
-import { openTarget, targetPath } from "@agenteschat/client/lib/notifications";
+import type { AppNotification, SignInProvider } from "@zemagent/client";
+import { deviceNoticeOf } from "@zemagent/client/lib/devices";
+import { firstName } from "@zemagent/client/lib/format";
+import { noticeLine } from "@zemagent/client/lib/island";
+import { mediaWord } from "@zemagent/client/lib/media";
+import { openTarget, targetPath } from "@zemagent/client/lib/notifications";
 import type { i18n as I18n, TFunction } from "i18next";
 import { useEffect } from "react";
 import type { DesktopServerWorkspaces } from "./workspaces";
 
 /**
- * The site inside the agentes.chat desktop app (ADR 0036, ADR 0066): the app's main window loads it and
+ * The site inside the ZemAgent desktop app (ADR 0036, ADR 0066): the app's main window loads it and
  * sets `window.__agentesDesktop` before it starts. The site gets nothing of the computer but how it draws
  * (`renderer`, and on Linux `system`: distribution, session, WebKitGTK, graphics card). It draws its own
  * title bar and sends Google/Apple sign-in to the browser (`apps/desktop/src-tauri/src/main_window.rs`).
@@ -146,7 +146,7 @@ export function desktopNotice(
 
 /**
  * A connector's OAuth started in the app's window: the provider opens in the browser, which isn't signed in, so
- * the server hands what it sent back to the app (`agenteschat://desktop/connectors/oauth`), which opens
+ * the server hands what it sent back to the app (`zemagent://desktop/connectors/oauth`), which opens
  * `/desktop/connector` in its window to finish there (packages/engine oauth-return.ts). Apps from before say
  * nothing and keep the web's return.
  */
@@ -307,7 +307,7 @@ export const thisMac = {
    */
   openWorkspace: (server: string, orgId: string, account?: string) =>
     invoke<unknown>({ kind: "openWorkspace", server, orgId, ...(account ? { account } : {}) }),
-  /** The app's own window to add a workspace: a new one on agentes.chat, or the team's server. */
+  /** The app's own window to add a workspace: a new one on ZemAgent, or the team's server. */
   addWorkspace: () => invoke<unknown>({ kind: "addWorkspace" }),
   /**
    * The window goes to a server of the app's list on its own first page (its sign-in when the app has no session

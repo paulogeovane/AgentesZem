@@ -1,9 +1,9 @@
-import type { OrgRole, Person } from "@agenteschat/client";
-import { useChannels } from "@agenteschat/client";
-import { joinNames, namesText } from "@agenteschat/client/lib/format";
-import type { RoleTab } from "@agenteschat/client/lib/roles";
-import { Avatar, Chip, ChipButton, RoleMark, Tip } from "@agenteschat/ui";
 import { useNavigate } from "@tanstack/react-router";
+import type { OrgRole, Person } from "@zemagent/client";
+import { useChannels } from "@zemagent/client";
+import { joinNames, namesText } from "@zemagent/client/lib/format";
+import type { RoleTab } from "@zemagent/client/lib/roles";
+import { Avatar, Chip, ChipButton, RoleMark, Tip } from "@zemagent/ui";
 import type { HTMLAttributes, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

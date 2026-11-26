@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, spyOn, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { AgentStatus, AgentWork, Message, ThreadInfo } from "@agenteschat/client";
-import { formatTime } from "@agenteschat/client/lib/format";
 import { act, cleanup, within } from "@testing-library/react";
+import type { AgentStatus, AgentWork, Message, ThreadInfo } from "@zemagent/client";
+import { formatTime } from "@zemagent/client/lib/format";
 import { DESKTOP_QUERY } from "@/components/NavDrawer";
 import {
   ADA_ID,

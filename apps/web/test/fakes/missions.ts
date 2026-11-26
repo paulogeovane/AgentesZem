@@ -20,8 +20,8 @@ import type {
   MissionPlanVersion,
   MissionReview,
   MissionSettings,
-} from "@agenteschat/client";
-import { ApiError } from "@agenteschat/client";
+} from "@zemagent/client";
+import { ApiError } from "@zemagent/client";
 import { clone, type MockContext, mockId, perOrg } from "./context";
 
 interface Store {

@@ -1,3 +1,4 @@
+import { createRoute, z } from "@hono/zod-openapi";
 import {
   createDatabaseConnection,
   type DatabaseDeps,
@@ -8,8 +9,7 @@ import {
   revokeDatabaseConnection,
   setAgentDatabase,
   updateDatabaseConnection,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import {
   type AppDeps,
   body,

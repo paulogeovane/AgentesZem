@@ -1,6 +1,6 @@
-import type { LiveRoom } from "@agenteschat/client";
-import type { Box, Guide, Point } from "@agenteschat/live";
-import type { Peer, PeerUser } from "@agenteschat/live/awareness";
+import type { LiveRoom } from "@zemagent/client";
+import type { Box, Guide, Point } from "@zemagent/live";
+import type { Peer, PeerUser } from "@zemagent/live/awareness";
 import {
   type DeckView,
   type ElementPatch,
@@ -9,8 +9,8 @@ import {
   type SlideTable,
   type SlideTheme,
   type SlideView,
-} from "@agenteschat/live/slides";
-import { cx, transferFiles } from "@agenteschat/ui";
+} from "@zemagent/live/slides";
+import { cx, transferFiles } from "@zemagent/ui";
 import {
   type ClipboardEvent,
   type CSSProperties,

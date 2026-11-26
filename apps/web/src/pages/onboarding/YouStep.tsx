@@ -1,8 +1,8 @@
-import { keys, type Me, useApi } from "@agenteschat/client";
-import { authErrorText, errorText } from "@agenteschat/client/lib/errors";
-import { WORK_AREAS, type WorkArea, type WorkAreaAnswer } from "@agenteschat/client/lib/work-area";
-import { Avatar, Button, Field, Icon, type IconName, Input, Locked, recipeOfUrl } from "@agenteschat/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { keys, type Me, useApi } from "@zemagent/client";
+import { authErrorText, errorText } from "@zemagent/client/lib/errors";
+import { WORK_AREAS, type WorkArea, type WorkAreaAnswer } from "@zemagent/client/lib/work-area";
+import { Avatar, Button, Field, Icon, type IconName, Input, Locked, recipeOfUrl } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { AuthResult } from "@/auth/client";

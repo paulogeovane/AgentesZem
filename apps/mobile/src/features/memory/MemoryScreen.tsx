@@ -1,9 +1,9 @@
-import { type Memory, useMemoryAction, useOrgMemories } from "@agenteschat/client";
-import { canTalk } from "@agenteschat/client/lib/audience";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
-import { memoryLine } from "@agenteschat/client/lib/proposals";
-import { rightHandOf } from "@agenteschat/client/lib/right-hand";
+import { type Memory, useMemoryAction, useOrgMemories } from "@zemagent/client";
+import { canTalk } from "@zemagent/client/lib/audience";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
+import { memoryLine } from "@zemagent/client/lib/proposals";
+import { rightHandOf } from "@zemagent/client/lib/right-hand";
 import { useDeferredValue, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";

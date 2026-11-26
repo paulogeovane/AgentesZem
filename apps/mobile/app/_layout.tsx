@@ -1,8 +1,8 @@
-import { keys, type Me, meQuery, useApi, useAuthConfig } from "@agenteschat/client";
-import { ErrorBoundary } from "@agenteschat/client/lib/error-boundary";
-import { serverHost } from "@agenteschat/client/lib/server";
-import { skyHourOf } from "@agenteschat/ui/sky/workspace";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { keys, type Me, meQuery, useApi, useAuthConfig } from "@zemagent/client";
+import { ErrorBoundary } from "@zemagent/client/lib/error-boundary";
+import { serverHost } from "@zemagent/client/lib/server";
+import { skyHourOf } from "@zemagent/ui/sky/workspace";
 import {
   type Href,
   type NativeStackNavigationOptions,

@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   type Agent,
   type ArtifactDetail,
@@ -12,20 +13,19 @@ import {
   useMissionControl,
   usePostMessage,
   useSettings,
-} from "@agenteschat/client";
-import { type FoundKey, looksLikeApiKey, withoutApiKeys } from "@agenteschat/client/lib/api-key-text";
-import { canTalk } from "@agenteschat/client/lib/audience";
-import { errorText, sendFailureOf, sendNeedsEdit } from "@agenteschat/client/lib/errors";
-import { offersEveryone } from "@agenteschat/client/lib/everyone";
-import { MAX_UPLOAD_BYTES, MAX_UPLOAD_MB } from "@agenteschat/client/lib/files";
-import { isMediaAlone, mediaTabsOf } from "@agenteschat/client/lib/media";
-import { can } from "@agenteschat/client/lib/permissions";
-import { localMeta } from "@agenteschat/client/lib/reply";
-import { retryAnswer } from "@agenteschat/client/lib/retry-answer";
-import { upsertMessage } from "@agenteschat/client/lib/timeline";
-import { voiceOf } from "@agenteschat/client/lib/voice";
-import { isIdHandle } from "@agenteschat/ui/names";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { type FoundKey, looksLikeApiKey, withoutApiKeys } from "@zemagent/client/lib/api-key-text";
+import { canTalk } from "@zemagent/client/lib/audience";
+import { errorText, sendFailureOf, sendNeedsEdit } from "@zemagent/client/lib/errors";
+import { offersEveryone } from "@zemagent/client/lib/everyone";
+import { MAX_UPLOAD_BYTES, MAX_UPLOAD_MB } from "@zemagent/client/lib/files";
+import { isMediaAlone, mediaTabsOf } from "@zemagent/client/lib/media";
+import { can } from "@zemagent/client/lib/permissions";
+import { localMeta } from "@zemagent/client/lib/reply";
+import { retryAnswer } from "@zemagent/client/lib/retry-answer";
+import { upsertMessage } from "@zemagent/client/lib/timeline";
+import { voiceOf } from "@zemagent/client/lib/voice";
+import { isIdHandle } from "@zemagent/ui/names";
 import * as Clipboard from "expo-clipboard";
 import * as DocumentPicker from "expo-document-picker";
 import { Directory, File, Paths } from "expo-file-system";

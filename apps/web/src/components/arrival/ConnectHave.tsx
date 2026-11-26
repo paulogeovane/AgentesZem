@@ -1,4 +1,4 @@
-import type { MachineAccount, PlanUsage } from "@agenteschat/client";
+import type { MachineAccount, PlanUsage } from "@zemagent/client";
 import {
   accountTitle,
   type ExistingAi,
@@ -8,13 +8,13 @@ import {
   lockedText,
   pickable,
   unnamedAccount,
-} from "@agenteschat/client/lib/ai-accounts";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { type PlanChoice, planOfAccount } from "@agenteschat/client/lib/no-ai";
-import { roomWord } from "@agenteschat/client/lib/plan-usage";
-import { keyLine } from "@agenteschat/client/lib/providers";
-import { Button, Icon, Input, ProviderLogo, planState, Radio, RadioGroup } from "@agenteschat/ui";
-import { sortHave } from "@agenteschat/ui/plan-state";
+} from "@zemagent/client/lib/ai-accounts";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { type PlanChoice, planOfAccount } from "@zemagent/client/lib/no-ai";
+import { roomWord } from "@zemagent/client/lib/plan-usage";
+import { keyLine } from "@zemagent/client/lib/providers";
+import { Button, Icon, Input, ProviderLogo, planState, Radio, RadioGroup } from "@zemagent/ui";
+import { sortHave } from "@zemagent/ui/plan-state";
 import type { TFunction } from "i18next";
 import { type CSSProperties, Fragment, type ReactNode, useId, useState } from "react";
 import { useTranslation } from "react-i18next";

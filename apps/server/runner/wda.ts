@@ -7,7 +7,7 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
-import type { PhoneKind, PhoneReason, RunnerToolchains } from "@agenteschat/adapters/machine-protocol";
+import type { PhoneKind, PhoneReason, RunnerToolchains } from "@zemagent/adapters/machine-protocol";
 import { type AppleTunnels, type Tunnel, TunnelMissing, tunnelForward } from "./apple-tunnel";
 import { jpegSize } from "./browser";
 import { RunnerError } from "./errors";
@@ -360,7 +360,7 @@ export const teamLabel = (t: AppleTeam) => (t.free ? `${t.name} (Personal Team)`
  * The helper's bundle id under this team: WDA's own (`com.facebook.WebDriverAgentRunner`) is taken for every free
  * team ("bundle identifier is not available"), so each team gets one of its own.
  */
-export const helperBundleId = (teamId: string) => `chat.agentes.wda.${teamId.toLowerCase()}`;
+export const helperBundleId = (teamId: string) => `br.com.datazam.wda.${teamId.toLowerCase()}`;
 
 /** `xcodebuild build-for-testing` for one simulator build or one iPhone's. */
 export function buildArgs(

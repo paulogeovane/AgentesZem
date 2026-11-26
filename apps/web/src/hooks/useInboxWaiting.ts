@@ -1,5 +1,5 @@
-import { useNotificationCount, useNotifications, useOverview } from "@agenteschat/client";
-import { allItems } from "@agenteschat/client/lib/notifications";
+import { useNotificationCount, useNotifications, useOverview } from "@zemagent/client";
+import { allItems } from "@zemagent/client/lib/notifications";
 
 /**
  * How many things wait on me in the inbox: what the notifications count, and each proposal I may decide (the inbox

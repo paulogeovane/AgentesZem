@@ -1,4 +1,4 @@
-import { and, type Database, type Executor, eq, rowsOf, schema, sql } from "@agenteschat/db";
+import { and, type Database, type Executor, eq, rowsOf, schema, sql } from "@zemagent/db";
 import { type ArtifactDeps, fileRefOf, type LiveArtifactKind, liveFileAccess } from "../artifacts";
 import { caches } from "../cache";
 import { NotFoundError, ValidationError } from "../errors";

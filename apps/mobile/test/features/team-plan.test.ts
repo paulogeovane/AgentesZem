@@ -6,7 +6,7 @@ import {
   BUSINESS_TYPES,
   managesTeamAgents,
   replyChipsOf,
-} from "@agenteschat/client/lib/team-plan";
+} from "@zemagent/client/lib/team-plan";
 
 const src = (f: string) => readFileSync(new URL(`../../src/features/${f}`, import.meta.url), "utf8");
 

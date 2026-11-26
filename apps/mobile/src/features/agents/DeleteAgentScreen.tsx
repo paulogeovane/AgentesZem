@@ -1,8 +1,8 @@
-import { keys, useApi } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { matchesName } from "@agenteschat/client/lib/text";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { keys, useApi } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { matchesName } from "@zemagent/client/lib/text";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native";

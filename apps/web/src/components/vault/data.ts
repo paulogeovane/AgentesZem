@@ -9,7 +9,7 @@ import type {
   VaultKeysImportInput,
   VaultKeysImportResult,
   VaultScope,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   useConnectVault,
   useCreateVaultItem,
@@ -21,8 +21,8 @@ import {
   useSyncVaultConnection,
   useUpdateVaultConnection,
   useUpdateVaultItem,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
 import { useTranslation } from "react-i18next";
 import { useToast } from "@/lib/toast";
 

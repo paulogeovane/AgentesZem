@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { ApiError } from "@agenteschat/client";
+import { ApiError } from "@zemagent/client";
 import { readDeleteResponse } from "../src/features/account/result";
 import { preflightMissing } from "../src/features/me/logic";
 import {
@@ -45,8 +45,8 @@ describe("push payload", () => {
     });
     // An iPhone says which app it is, and that its pushes come from Apple's sandbox only when they do.
     expect(
-      deviceBody({ token: apns, platform: "ios", locale: "en", appId: "chat.agentes.app.preview", sandbox: true }),
-    ).toEqual({ token: apns, platform: "ios", locale: "en", appId: "chat.agentes.app.preview", sandbox: true });
+      deviceBody({ token: apns, platform: "ios", locale: "en", appId: "br.com.datazam.preview", sandbox: true }),
+    ).toEqual({ token: apns, platform: "ios", locale: "en", appId: "br.com.datazam.preview", sandbox: true });
     expect(deviceBody({ token: apns, platform: "ios", locale: "en", appId: null, sandbox: false })).toEqual({
       token: apns,
       platform: "ios",
@@ -54,7 +54,7 @@ describe("push payload", () => {
     });
     // Android needs neither.
     expect(
-      deviceBody({ token: "t", platform: "android", locale: "en", appId: "chat.agentes.app", sandbox: true }),
+      deviceBody({ token: "t", platform: "android", locale: "en", appId: "br.com.datazam", sandbox: true }),
     ).toEqual({ token: "t", platform: "android", locale: "en" });
     // The phone's other accounts on that server keep the token too (ADR 0183), on either platform.
     expect(deviceBody({ token: "t", platform: "android", locale: "en", sharedWith: ["u2"] })).toEqual({
@@ -69,8 +69,8 @@ describe("push payload", () => {
       locale: "en",
     });
     expect(
-      deviceBody({ token: apns, platform: "ios", locale: "en", appId: "chat.agentes.app", sharedWith: ["u2", "u3"] }),
-    ).toEqual({ token: apns, platform: "ios", locale: "en", appId: "chat.agentes.app", sharedWith: ["u2", "u3"] });
+      deviceBody({ token: apns, platform: "ios", locale: "en", appId: "br.com.datazam", sharedWith: ["u2", "u3"] }),
+    ).toEqual({ token: apns, platform: "ios", locale: "en", appId: "br.com.datazam", sharedWith: ["u2", "u3"] });
     expect(devicePath("fcm:APA91b a")).toBe("/api/app/push/devices/fcm%3AAPA91b%20a");
   });
   test("the iPhone build's profile says its app and Apple's push environment", () => {
@@ -84,20 +84,20 @@ describe("push payload", () => {
       ].join("");
       return new Uint8Array([0x30, 0x82, 0xff, 0x00, ...new TextEncoder().encode(xml), 0xa0, 0x82, 0x80, 0xfe]);
     };
-    const dev = readProfile(latin1(profile("chat.agentes.app.development", "development")));
-    expect(dev).toEqual({ apsEnvironment: "development", appId: "chat.agentes.app.development" });
-    const adHoc = readProfile(latin1(profile("chat.agentes.app.preview", "production")));
-    expect(adHoc).toEqual({ apsEnvironment: "production", appId: "chat.agentes.app.preview" });
+    const dev = readProfile(latin1(profile("br.com.datazam.development", "development")));
+    expect(dev).toEqual({ apsEnvironment: "development", appId: "br.com.datazam.development" });
+    const adHoc = readProfile(latin1(profile("br.com.datazam.preview", "production")));
+    expect(adHoc).toEqual({ apsEnvironment: "production", appId: "br.com.datazam.preview" });
     expect(readProfile(latin1(profile("*", null)))).toEqual({ apsEnvironment: null, appId: null });
     expect(readProfile("")).toEqual({ apsEnvironment: null, appId: null });
     // Long enough to be read in more than one piece.
     expect(latin1(new Uint8Array(20_000).fill(65))).toBe("A".repeat(20_000));
 
-    const config = { ios: { bundleIdentifier: "chat.agentes.app" } };
-    expect(pushTarget("ios", dev, config)).toEqual({ appId: "chat.agentes.app.development", sandbox: true });
-    expect(pushTarget("ios", adHoc, config)).toEqual({ appId: "chat.agentes.app.preview", sandbox: false });
+    const config = { ios: { bundleIdentifier: "br.com.datazam" } };
+    expect(pushTarget("ios", dev, config)).toEqual({ appId: "br.com.datazam.development", sandbox: true });
+    expect(pushTarget("ios", adHoc, config)).toEqual({ appId: "br.com.datazam.preview", sandbox: false });
     // No profile (a store install): the config's app, production.
-    expect(pushTarget("ios", null, config)).toEqual({ appId: "chat.agentes.app", sandbox: false });
+    expect(pushTarget("ios", null, config)).toEqual({ appId: "br.com.datazam", sandbox: false });
     expect(pushTarget("ios", null, null)).toEqual({ appId: null, sandbox: false });
     expect(pushTarget("android", dev, config)).toEqual({ appId: null, sandbox: false });
     expect(fileUri("/var/containers/Bundle/agentes preview.app")).toBe(
@@ -198,9 +198,9 @@ test("the WebSocket carries the cookie and the app header", () => {
     close() {}
   }
   const factory = createSocketFactory(() => "better-auth.session_token=abc", FakeSocket);
-  factory("wss://agentes.chat/api/ws?orgId=o1");
+  factory("wss://zemagent.invalid/api/ws?orgId=o1");
   expect(made[0]).toEqual({
-    url: "wss://agentes.chat/api/ws?orgId=o1",
+    url: "wss://zemagent.invalid/api/ws?orgId=o1",
     protocols: undefined,
     options: { headers: { "X-Agentes-Client": "mobile", Cookie: "better-auth.session_token=abc" } },
   });
@@ -291,14 +291,16 @@ test("every icon of the design is there", () => {
 });
 
 describe("person photo", () => {
-  const base = "https://app.agentes.chat";
+  const base = "https://app.zemagent.invalid";
   const headers = { "X-Agentes-Client": "mobile", Cookie: "s=1" };
   test("a photo uploaded here loads from the API with the session", () => {
     expect(photoSource("/api/app/avatars/u1/a.png", base, headers)).toEqual({
-      uri: "https://app.agentes.chat/api/app/avatars/u1/a.png",
+      uri: "https://app.zemagent.invalid/api/app/avatars/u1/a.png",
       headers,
     });
-    expect(photoSource("https://app.agentes.chat/api/app/avatars/u1/a.png", base, headers)?.headers).toEqual(headers);
+    expect(photoSource("https://app.zemagent.invalid/api/app/avatars/u1/a.png", base, headers)?.headers).toEqual(
+      headers,
+    );
   });
   test("a provider's photo loads without our cookie", () => {
     expect(photoSource("https://lh3.googleusercontent.com/a/x", base, headers)).toEqual({
@@ -314,7 +316,7 @@ describe("person photo", () => {
 });
 
 describe("choosing a server", () => {
-  const cloud = "https://app.agentes.chat";
+  const cloud = "https://app.zemagent.invalid";
   const box = "https://box.tail1234.ts.net";
 
   test("the one chosen, else the build's; nothing kept for the build's own", () => {

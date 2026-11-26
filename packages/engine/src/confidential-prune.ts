@@ -1,5 +1,5 @@
-import type { BlobStoreResolver, PubSub } from "@agenteschat/adapters";
-import { and, type Database, eq, inArray, isNotNull, lt, notInArray, or, schema, sql } from "@agenteschat/db";
+import type { BlobStoreResolver, PubSub } from "@zemagent/adapters";
+import { and, type Database, eq, inArray, isNotNull, lt, notInArray, or, schema, sql } from "@zemagent/db";
 import { ARTIFACT_TRASH_DAYS } from "./artifacts";
 import { UUID } from "./authority";
 import { CONFIDENTIAL_KEEP_DAYS, CONFIDENTIAL_STUB, sealStragglers } from "./confidential";

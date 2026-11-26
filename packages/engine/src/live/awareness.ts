@@ -1,10 +1,10 @@
-import { type PeerState, type PeerUser, readPeerState, sanitizePeerState } from "@agenteschat/live/awareness";
+import { type PeerState, type PeerUser, readPeerState, sanitizePeerState } from "@zemagent/live/awareness";
 import {
   type AwarenessEntry,
   awarenessMessage,
   readAwarenessUpdate,
   writeAwarenessUpdate,
-} from "@agenteschat/live/protocol";
+} from "@zemagent/live/protocol";
 import { Awareness, applyAwarenessUpdate, encodeAwarenessUpdate, removeAwarenessStates } from "y-protocols/awareness";
 import type * as Y from "yjs";
 

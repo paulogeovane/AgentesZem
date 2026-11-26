@@ -4,7 +4,7 @@ import {
   planDroppedText,
   type TargetOption,
   targetOptions,
-} from "@agenteschat/client/lib/machine-outages";
+} from "@zemagent/client/lib/machine-outages";
 import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

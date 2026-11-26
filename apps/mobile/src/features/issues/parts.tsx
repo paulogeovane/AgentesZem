@@ -1,23 +1,10 @@
-import {
-  type Issue,
-  type IssueColumn,
-  type IssueProject,
-  type IssueProjectRef,
-  useChannels,
-} from "@agenteschat/client";
-import { dueLabel, dueTone, joinNames } from "@agenteschat/client/lib/format";
-import { githubLinkLabel } from "@agenteschat/client/lib/github-link";
-import {
-  type CardState,
-  cardState,
-  cardStateText,
-  cardWaits,
-  isOpen,
-  taskAgentId,
-} from "@agenteschat/client/lib/issues";
-import { taskChannelChoices } from "@agenteschat/client/lib/projects";
-import { stepPhrase } from "@agenteschat/client/lib/work";
-import { bodyTones } from "@agenteschat/ui/agent/engine";
+import { type Issue, type IssueColumn, type IssueProject, type IssueProjectRef, useChannels } from "@zemagent/client";
+import { dueLabel, dueTone, joinNames } from "@zemagent/client/lib/format";
+import { githubLinkLabel } from "@zemagent/client/lib/github-link";
+import { type CardState, cardState, cardStateText, cardWaits, isOpen, taskAgentId } from "@zemagent/client/lib/issues";
+import { taskChannelChoices } from "@zemagent/client/lib/projects";
+import { stepPhrase } from "@zemagent/client/lib/work";
+import { bodyTones } from "@zemagent/ui/agent/engine";
 import type { TFunction } from "i18next";
 import { memo, type ReactNode, useCallback } from "react";
 import { Trans, useTranslation } from "react-i18next";

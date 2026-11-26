@@ -1,5 +1,5 @@
-import type { Member, OrgRole } from "@agenteschat/client";
-import { type AgentOwnerLike, hasAgentOwner, ownerNameOf, ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
+import type { Member, OrgRole } from "@zemagent/client";
+import { type AgentOwnerLike, hasAgentOwner, ownerNameOf, ownsAgentAs } from "@zemagent/client/lib/agent-owner";
 
 /**
  * Who answers for an agent on the phone (ADR 0085, addendum of 2026-11-21): a person, a role (whoever holds it at the

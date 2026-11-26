@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Channel, IssueProject } from "@agenteschat/client";
-import { NO_PROJECT } from "@agenteschat/client/lib/issue-projects";
-import { itemsOfProject, projectOfChannel, taskChannelChoices } from "@agenteschat/client/lib/projects";
-import { projectIconTones } from "@agenteschat/ui/sky/project-icon";
+import type { Channel, IssueProject } from "@zemagent/client";
+import { NO_PROJECT } from "@zemagent/client/lib/issue-projects";
+import { itemsOfProject, projectOfChannel, taskChannelChoices } from "@zemagent/client/lib/projects";
+import { projectIconTones } from "@zemagent/ui/sky/project-icon";
 import {
   createProjectChoiceStore,
   PROJECT_SEARCH_FROM,

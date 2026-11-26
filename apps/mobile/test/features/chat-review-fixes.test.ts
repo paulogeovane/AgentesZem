@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Message } from "@agenteschat/client";
+import type { Message } from "@zemagent/client";
 import { INLINE_HEIGHT } from "../../src/features/blocks/logic";
 import { keptHeightAfter } from "../../src/features/chat/kept-sizes";
 import {

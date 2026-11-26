@@ -1,10 +1,11 @@
-import type { Agent, Message } from "@agenteschat/client";
-import { keys, useSurfaceLinks } from "@agenteschat/client";
-import { APP_BRANDS } from "@agenteschat/client/lib/apps";
-import { seesDetails } from "@agenteschat/client/lib/audience";
-import { pairItemOf } from "@agenteschat/client/lib/consult-group";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { formatTime } from "@agenteschat/client/lib/format";
+import { useQueryClient } from "@tanstack/react-query";
+import type { Agent, Message } from "@zemagent/client";
+import { keys, useSurfaceLinks } from "@zemagent/client";
+import { APP_BRANDS } from "@zemagent/client/lib/apps";
+import { seesDetails } from "@zemagent/client/lib/audience";
+import { pairItemOf } from "@zemagent/client/lib/consult-group";
+import { errorText } from "@zemagent/client/lib/errors";
+import { formatTime } from "@zemagent/client/lib/format";
 import {
   consultationOfNotice,
   type NoticeView,
@@ -14,11 +15,11 @@ import {
   stopLine,
   stoppedNoticeOf,
   stopperOf,
-} from "@agenteschat/client/lib/notices";
-import type { RoutineReply } from "@agenteschat/client/lib/routines";
-import { surfaceViaName } from "@agenteschat/client/lib/surface-links";
-import type { AppVia, SurfaceVia } from "@agenteschat/client/lib/via";
-import { stopsMovedOn } from "@agenteschat/client/lib/work";
+} from "@zemagent/client/lib/notices";
+import type { RoutineReply } from "@zemagent/client/lib/routines";
+import { surfaceViaName } from "@zemagent/client/lib/surface-links";
+import type { AppVia, SurfaceVia } from "@zemagent/client/lib/via";
+import { stopsMovedOn } from "@zemagent/client/lib/work";
 import {
   cx,
   EventPill,
@@ -28,8 +29,7 @@ import {
   type IconName,
   PixelStop,
   ProviderLogo,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { createContext, type ReactNode, useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

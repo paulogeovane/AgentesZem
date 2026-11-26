@@ -1,6 +1,6 @@
-import { personalOfParts } from "@agenteschat/client/lib/connected";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Chip, Field, Segmented, SettingNote } from "@agenteschat/ui";
+import { personalOfParts } from "@zemagent/client/lib/connected";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
+import { Chip, Field, Segmented, SettingNote } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 

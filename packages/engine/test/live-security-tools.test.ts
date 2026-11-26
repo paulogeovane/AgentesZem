@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { schema } from "@agenteschat/db";
-import * as ss from "@agenteschat/live/spreadsheet";
+import { schema } from "@zemagent/db";
+import * as ss from "@zemagent/live/spreadsheet";
 import * as Y from "yjs";
 import {
   createLiveFileToolSource,

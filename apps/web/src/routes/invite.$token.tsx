@@ -1,5 +1,5 @@
-import { INVITATION_MAIL_PARAM, invitationMailProof } from "@agenteschat/client/lib/guards";
 import { createFileRoute } from "@tanstack/react-router";
+import { INVITATION_MAIL_PARAM, invitationMailProof } from "@zemagent/client/lib/guards";
 import { InvitePage } from "@/pages/InvitePage";
 
 /**

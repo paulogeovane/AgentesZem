@@ -1,15 +1,11 @@
-import type {
-  BundleTodo,
-  ImportItemKind,
-  ImportItemResult,
-  ImportSkipReason,
-  MigrationBundle,
-} from "@agenteschat/client";
-import { keys, useAgents, useMe } from "@agenteschat/client";
-import { formatBytes, MAX_UPLOAD_MB } from "@agenteschat/client/lib/files";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { frontmatter, PASTED } from "@agenteschat/client/lib/import/shared";
-import { can, makesAgents } from "@agenteschat/client/lib/permissions";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import type { BundleTodo, ImportItemKind, ImportItemResult, ImportSkipReason, MigrationBundle } from "@zemagent/client";
+import { keys, useAgents, useMe } from "@zemagent/client";
+import { formatBytes, MAX_UPLOAD_MB } from "@zemagent/client/lib/files";
+import { joinNames } from "@zemagent/client/lib/format";
+import { frontmatter, PASTED } from "@zemagent/client/lib/import/shared";
+import { can, makesAgents } from "@zemagent/client/lib/permissions";
 import {
   Alert,
   Button,
@@ -27,9 +23,7 @@ import {
   normalizeAppearance,
   OptionCard,
   Switch,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type ComponentProps, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import type { PubSub } from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
-import type { ModelRequest } from "@agenteschat/providers";
-import { systemText, textOf } from "@agenteschat/providers";
+import type { PubSub } from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
+import type { ModelRequest } from "@zemagent/providers";
+import { systemText, textOf } from "@zemagent/providers";
 import {
   addChannelMember,
   addReaction,

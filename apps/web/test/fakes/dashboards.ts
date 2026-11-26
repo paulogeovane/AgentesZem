@@ -21,15 +21,15 @@ import type {
   WidgetStep,
   WidgetSuggestions,
   WidgetUpdate,
-} from "@agenteschat/client";
-import { ApiError } from "@agenteschat/client";
+} from "@zemagent/client";
+import { ApiError } from "@zemagent/client";
 import {
   chartBlockToWidgetSpec,
   type ExampleWords,
   exampleWidgetSpec,
   sizeToLayout,
   type WidgetSpec,
-} from "@agenteschat/ui/widgets/spec";
+} from "@zemagent/ui/widgets/spec";
 import { clone, mockId } from "./context";
 
 export interface FakeDashboards {

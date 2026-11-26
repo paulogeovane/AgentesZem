@@ -1,4 +1,4 @@
-import type { LiveRun, Message } from "@agenteschat/client";
+import type { LiveRun, Message } from "@zemagent/client";
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import { tapHaptic } from "../../shared/parts";

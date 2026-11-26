@@ -1,5 +1,5 @@
 {
-  "name": "@agenteschat/client",
+  "name": "@zemagent/client",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -16,11 +16,11 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@agenteschat/i18n": "workspace:*",
-    "@agenteschat/live": "workspace:*",
-    "@agenteschat/providers": "workspace:*",
-    "@agenteschat/tokens": "workspace:*",
-    "@agenteschat/ui": "workspace:*",
+    "@zemagent/i18n": "workspace:*",
+    "@zemagent/live": "workspace:*",
+    "@zemagent/providers": "workspace:*",
+    "@zemagent/tokens": "workspace:*",
+    "@zemagent/ui": "workspace:*",
     "lib0": "0.2.120",
     "y-protocols": "1.0.7",
     "yaml": "^2.9.1",

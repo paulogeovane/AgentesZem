@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Artifact } from "@agenteschat/client";
+import type { Artifact } from "@zemagent/client";
 import {
   DRIVE_TYPES,
   driveFilters,

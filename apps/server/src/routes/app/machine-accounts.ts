@@ -1,4 +1,5 @@
-import { ACCOUNT_LOGIN_FAILURES } from "@agenteschat/adapters";
+import { createRoute, z } from "@hono/zod-openapi";
+import { ACCOUNT_LOGIN_FAILURES } from "@zemagent/adapters";
 import {
   accountLoginStatus,
   aiHubView,
@@ -21,8 +22,7 @@ import {
   setPlanKeyFallback,
   takeBackPlan,
   ValidationError,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { apiError, errorResponse } from "../../http/errors";
 import {
   type AppDeps,

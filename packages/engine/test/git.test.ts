@@ -1,12 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { createHash, generateKeyPairSync, randomBytes } from "node:crypto";
 import { deflateSync, gzipSync } from "node:zlib";
-import {
-  DELETE_BRANCHES_POINTER,
-  NO_TERMINAL_COMMANDS,
-  otherBranchPointer,
-} from "@agenteschat/adapters/command-policy";
-import { and, eq, schema } from "@agenteschat/db";
+import { DELETE_BRANCHES_POINTER, NO_TERMINAL_COMMANDS, otherBranchPointer } from "@zemagent/adapters/command-policy";
+import { and, eq, schema } from "@zemagent/db";
 import {
   agentCommitEmail,
   type ConnectorDeps,
@@ -71,8 +67,8 @@ function commitObject(parents: string[], message: string, late: string[] = []) {
     [
       `tree ${"4b825dc642cb6eb9a060e54bf8d69288fbee4904"}`,
       ...parents.map((p) => `parent ${p}`),
-      "author Dev (agentes) <dev@agents.agentes.chat> 1760000000 +0000",
-      "committer Dev (agentes) <dev@agents.agentes.chat> 1760000000 +0000",
+      "author Dev (agentes) <dev@agents.zemagent.invalid> 1760000000 +0000",
+      "committer Dev (agentes) <dev@agents.zemagent.invalid> 1760000000 +0000",
       ...late.map((p) => `parent ${p}`),
       "",
       message,
@@ -932,9 +928,9 @@ describe("branches that aren't the agent's own", () => {
 });
 
 describe("the computer", () => {
-  test("agents commit as handle@agents.<our host>: theo@agents.agentes.chat on agentes.chat", () => {
-    expect(agentCommitEmail("https://agentes.chat", "theo")).toBe("theo@agents.agentes.chat");
-    expect(agentCommitEmail("https://agentes.chat/api/git/o/c/", "theo")).toBe("theo@agents.agentes.chat");
+  test("agents commit as handle@agents.<our host>: theo@agents.zemagent.invalid on ZemAgent", () => {
+    expect(agentCommitEmail("https://zemagent.invalid", "theo")).toBe("theo@agents.zemagent.invalid");
+    expect(agentCommitEmail("https://zemagent.invalid/api/git/o/c/", "theo")).toBe("theo@agents.zemagent.invalid");
     expect(agentCommitEmail("http://localhost:3000", "theo")).toBe("theo@agents.localhost");
   });
 
@@ -986,9 +982,7 @@ describe("the computer", () => {
     const post = github.calls.find((c) => c.method === "POST");
     expect(post?.auth).toBe(`Bearer ${GH_TOKEN}`);
     // Signed for the person who asked (ADR 0156), though the model wrote no body.
-    expect(JSON.parse(post?.text ?? "{}").body).toBe(
-      `${SIGNATURE_MARK}\n<sub>Dev, agente de ana no agentes.chat</sub>`,
-    );
+    expect(JSON.parse(post?.text ?? "{}").body).toBe(`${SIGNATURE_MARK}\n<sub>Dev, agente de ana no ZemAgent</sub>`);
   });
 });
 

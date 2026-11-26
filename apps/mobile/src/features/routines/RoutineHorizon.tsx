@@ -1,5 +1,5 @@
-import { type Routine, useCalendar } from "@agenteschat/client";
-import { clockHour, dateFormat, whenAt } from "@agenteschat/client/lib/format";
+import { type Routine, useCalendar } from "@zemagent/client";
+import { clockHour, dateFormat, whenAt } from "@zemagent/client/lib/format";
 import { memo, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

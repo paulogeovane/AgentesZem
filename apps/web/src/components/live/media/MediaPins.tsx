@@ -1,4 +1,4 @@
-import { cx } from "@agenteschat/ui";
+import { cx } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar, PersonAvatar } from "@/components/AgentAvatar";

@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { Message, Mission, MissionDelivery } from "@agenteschat/client";
-import { isOpenMission, waitingText } from "@agenteschat/client/lib/missions";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { Message, Mission, MissionDelivery } from "@zemagent/client";
+import { isOpenMission, waitingText } from "@zemagent/client/lib/missions";
 import { MissionStatusChip, missionStatusKey, missionSummaryStatusKey } from "@/components/missions/MissionBits";
 import { MissionDeliveryCard } from "@/components/missions/MissionCards";
 import { createI18n } from "@/i18n";

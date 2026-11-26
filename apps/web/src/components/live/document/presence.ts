@@ -1,4 +1,4 @@
-import { type PeerUser, readPeerState } from "@agenteschat/live/awareness";
+import { type PeerUser, readPeerState } from "@zemagent/live/awareness";
 import type { Node as PMNode } from "prosemirror-model";
 import { type EditorState, Plugin, PluginKey } from "prosemirror-state";
 import { Decoration, DecorationSet, type EditorView } from "prosemirror-view";

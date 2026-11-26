@@ -1,8 +1,8 @@
-import type { WikiGraph } from "@agenteschat/client";
-import { useWikiGraph } from "@agenteschat/client";
-import { isImportedPage, layoutGraph, type Placed } from "@agenteschat/client/lib/wiki";
-import { appearanceStyle, PageHeader, Segmented } from "@agenteschat/ui";
 import { useNavigate } from "@tanstack/react-router";
+import type { WikiGraph } from "@zemagent/client";
+import { useWikiGraph } from "@zemagent/client";
+import { isImportedPage, layoutGraph, type Placed } from "@zemagent/client/lib/wiki";
+import { appearanceStyle, PageHeader, Segmented } from "@zemagent/ui";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorState, LoadingCards } from "@/components/Loading";

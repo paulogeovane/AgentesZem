@@ -1,5 +1,5 @@
-import { useDashboards, useHomeDashboard, usePinWidget, type WidgetSchedule } from "@agenteschat/client";
-import { chartBlockToWidgetSpec, sizeToLayout, type WidgetSize } from "@agenteschat/ui/widgets/spec";
+import { useDashboards, useHomeDashboard, usePinWidget, type WidgetSchedule } from "@zemagent/client";
+import { chartBlockToWidgetSpec, sizeToLayout, type WidgetSize } from "@zemagent/ui/widgets/spec";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";

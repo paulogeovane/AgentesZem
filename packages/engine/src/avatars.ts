@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import type { BlobStore, PubSub } from "@agenteschat/adapters";
-import { and, type Database, eq, schema, sql } from "@agenteschat/db";
-import { isAccentHex } from "@agenteschat/tokens/accent";
+import type { BlobStore, PubSub } from "@zemagent/adapters";
+import { and, type Database, eq, schema, sql } from "@zemagent/db";
+import { isAccentHex } from "@zemagent/tokens/accent";
 import { type AuditEntry, recordAudit } from "./audit";
 import { caches } from "./cache";
 import { NotFoundError, ValidationError } from "./errors";

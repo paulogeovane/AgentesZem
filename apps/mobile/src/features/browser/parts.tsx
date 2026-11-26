@@ -14,10 +14,10 @@ import {
   PASTE_MAX_BYTES,
   pasteBytes,
   pasteEvents,
-} from "@agenteschat/client";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { openRefusalKey, siteName } from "@agenteschat/client/lib/sites";
-import { type AgentColorName, gradientOf, mixHex } from "@agenteschat/ui/agent/engine";
+} from "@zemagent/client";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { openRefusalKey, siteName } from "@zemagent/client/lib/sites";
+import { type AgentColorName, gradientOf, mixHex } from "@zemagent/ui/agent/engine";
 import * as Clipboard from "expo-clipboard";
 import { Image as SiteImage } from "expo-image";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";

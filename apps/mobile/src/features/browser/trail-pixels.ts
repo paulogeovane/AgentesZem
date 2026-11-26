@@ -1,10 +1,10 @@
-import type { BrowserTrailKind } from "@agenteschat/client";
-import { type AgentColorName, bodyTones, mixHex, type SkyPair } from "@agenteschat/ui/agent/engine";
+import type { BrowserTrailKind } from "@zemagent/client";
+import { type AgentColorName, bodyTones, mixHex, type SkyPair } from "@zemagent/ui/agent/engine";
 import type { CellRun } from "../../computer/cells";
 
 /**
  * The pixels of the band after an agent's run in its browser or on its desktop, the web's drawings
- * (`RunPixels.tsx` in `@agenteschat/ui`: `BrowserStrip`, `BrowserMark`) as cell lists a Skia canvas replays
+ * (`RunPixels.tsx` in `@zemagent/ui`: `BrowserStrip`, `BrowserMark`) as cell lists a Skia canvas replays
  * (./TrailPixels.tsx). Same grid, tones and Bayer order as the web, so both apps draw the same picture. Pure
  * TypeScript: no React Native, no Skia, so it runs in `bun test`.
  */

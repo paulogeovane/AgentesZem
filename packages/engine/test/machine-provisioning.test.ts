@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, setSystemTime, test } from "bun:test";
-import { MACHINE_PROTOCOL_VERSION, orgTopic, type ServerFrame } from "@agenteschat/adapters";
-import { and, type Database, eq, schema, sql } from "@agenteschat/db";
-import { runMigration } from "@agenteschat/db/testing";
+import { MACHINE_PROTOCOL_VERSION, orgTopic, type ServerFrame } from "@zemagent/adapters";
+import { and, type Database, eq, schema, sql } from "@zemagent/db";
+import { runMigration } from "@zemagent/db/testing";
 import {
   agentComputerInfo,
   computerPreparing,

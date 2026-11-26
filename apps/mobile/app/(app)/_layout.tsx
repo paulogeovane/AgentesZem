@@ -1,6 +1,6 @@
-import { RECENT_PREFETCH, usePrefetchRecent, useSendWaiting } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
 import { Sheet } from "@lodev09/react-native-true-sheet/navigation/expo-router";
+import { RECENT_PREFETCH, usePrefetchRecent, useSendWaiting } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
 import type { ErrorBoundaryProps } from "expo-router";
 import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";

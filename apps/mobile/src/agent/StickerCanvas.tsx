@@ -1,6 +1,6 @@
-import { drawnKey } from "@agenteschat/ui/agent/engine";
-import { STICKER_STILL_T, type StickerLook, type StickerMood, stickerSeed } from "@agenteschat/ui/agent/stickers";
 import { Canvas, createPicture, Picture, type SkPicture } from "@shopify/react-native-skia";
+import { drawnKey } from "@zemagent/ui/agent/engine";
+import { STICKER_STILL_T, type StickerLook, type StickerMood, stickerSeed } from "@zemagent/ui/agent/stickers";
 import { createContext, memo, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useReducedMotion } from "@/ui/theme";
 import { frameClock } from "./clock";

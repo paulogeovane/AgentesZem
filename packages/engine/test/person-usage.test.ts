@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { and, eq, schema, sql } from "@agenteschat/db";
-import { costNanoUsd } from "@agenteschat/providers";
+import { and, eq, schema, sql } from "@zemagent/db";
+import { costNanoUsd } from "@zemagent/providers";
 import {
   addChannelMember,
   drainOutbox,

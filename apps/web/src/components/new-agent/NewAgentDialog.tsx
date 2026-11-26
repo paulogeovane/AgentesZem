@@ -1,4 +1,6 @@
-import type { ConnectorDef } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import type { ConnectorDef } from "@zemagent/client";
 import {
   keys,
   useAgentProposal,
@@ -12,20 +14,20 @@ import {
   useMembers,
   useSkill,
   useSkills,
-} from "@agenteschat/client";
-import { type Level, saveLevels } from "@agenteschat/client/lib/access-levels";
-import type { AiChoice } from "@agenteschat/client/lib/ai-choice";
-import { personalAllowed } from "@agenteschat/client/lib/connected";
-import { setDraftFor } from "@agenteschat/client/lib/drafts";
-import { errorText as failureText } from "@agenteschat/client/lib/errors";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { useHeldWhile } from "@agenteschat/client/lib/hold";
-import { choiceOf, defaultPolicy, toMailLevel } from "@agenteschat/client/lib/mail";
-import { addsAgentsTo, can } from "@agenteschat/client/lib/permissions";
-import { connectorName, scopeText } from "@agenteschat/client/lib/scopes";
-import { skillsToGive } from "@agenteschat/client/lib/skills";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { type Level, saveLevels } from "@zemagent/client/lib/access-levels";
+import type { AiChoice } from "@zemagent/client/lib/ai-choice";
+import { personalAllowed } from "@zemagent/client/lib/connected";
+import { setDraftFor } from "@zemagent/client/lib/drafts";
+import { errorText as failureText } from "@zemagent/client/lib/errors";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { useHeldWhile } from "@zemagent/client/lib/hold";
+import { choiceOf, defaultPolicy, toMailLevel } from "@zemagent/client/lib/mail";
+import { addsAgentsTo, can } from "@zemagent/client/lib/permissions";
+import { connectorName, scopeText } from "@zemagent/client/lib/scopes";
+import { skillsToGive } from "@zemagent/client/lib/skills";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   type AgentAppearance,
   type AgentColor,
@@ -47,9 +49,7 @@ import {
   randomAppearance,
   setGaze,
   spriteTone,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import {
   type KeyboardEvent,
   lazy,

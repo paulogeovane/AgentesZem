@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   dedupe,
   formatSearch,
@@ -10,8 +11,7 @@ import {
   searchSortFor,
   searchWords,
   typingOperator,
-} from "@agenteschat/client/lib/search-filters";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/search-filters";
 import { useIsFocused } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

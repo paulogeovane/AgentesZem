@@ -1,6 +1,7 @@
-import type { WidgetSchedule } from "@agenteschat/client";
-import { useDashboards, useHomeDashboard, usePinWidget } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
+import { useNavigate } from "@tanstack/react-router";
+import type { WidgetSchedule } from "@zemagent/client";
+import { useDashboards, useHomeDashboard, usePinWidget } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
 import {
   Alert,
   Button,
@@ -13,9 +14,8 @@ import {
   Select,
   Switch,
   WidgetCard,
-} from "@agenteschat/ui";
-import { chartBlockToWidgetSpec, defaultSize, sizeToLayout } from "@agenteschat/ui/widgets/spec";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
+import { chartBlockToWidgetSpec, defaultSize, sizeToLayout } from "@zemagent/ui/widgets/spec";
 import { useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

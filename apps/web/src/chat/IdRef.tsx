@@ -1,6 +1,6 @@
-import { useIdRef } from "@agenteschat/client";
-import { Icon } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import { useIdRef } from "@zemagent/client";
+import { Icon } from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { FilePill } from "@/chat/FileRef";
 import { MessageRef } from "@/chat/MessageRef";

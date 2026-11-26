@@ -1,7 +1,7 @@
-import { ApiError, useCompleteOAuth } from "@agenteschat/client";
-import { errorCode, oauthReturnText } from "@agenteschat/client/lib/errors";
-import { safeRedirect } from "@agenteschat/client/lib/guards";
 import { useNavigate } from "@tanstack/react-router";
+import { ApiError, useCompleteOAuth } from "@zemagent/client";
+import { errorCode, oauthReturnText } from "@zemagent/client/lib/errors";
+import { safeRedirect } from "@zemagent/client/lib/guards";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
@@ -74,7 +74,7 @@ export function DesktopConnectorPage({
     <AuthShell>
       <div className="auth__form">
         <header className="auth__ask">
-          <AgentAvatar name="agentes.chat" size="lg" state="writing" />
+          <AgentAvatar name="ZemAgent" size="lg" state="writing" />
           <div className="auth__bubble" aria-live="polite">
             <h1 className="auth__title">{t("auth.desktop.connecting")}</h1>
           </div>

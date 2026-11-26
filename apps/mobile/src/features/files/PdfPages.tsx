@@ -1,4 +1,4 @@
-import type { ArtifactDetail } from "@agenteschat/client";
+import type { ArtifactDetail } from "@zemagent/client";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FlatList, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";

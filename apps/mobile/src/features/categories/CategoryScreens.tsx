@@ -7,9 +7,9 @@ import {
   usePlaceChannel,
   usePlaceChannelCategory,
   useRenameChannelCategory,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { useHeldWhile } from "@agenteschat/client/lib/hold";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { useHeldWhile } from "@zemagent/client/lib/hold";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput } from "react-native";

@@ -1,4 +1,4 @@
-import type { PubSub } from "@agenteschat/adapters";
+import type { PubSub } from "@zemagent/adapters";
 import {
   and,
   asc,
@@ -14,7 +14,7 @@ import {
   lt,
   schema,
   sql,
-} from "@agenteschat/db";
+} from "@zemagent/db";
 import { type ArtifactDeps, artifactFile } from "../artifacts";
 import { markChannelRead } from "../dms";
 import { ForbiddenError, NotFoundError } from "../errors";

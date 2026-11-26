@@ -1,6 +1,7 @@
-import type { ComputerDevice, DeviceJoinRequest, PhoneDevice } from "@agenteschat/client";
-import { useComputerSetup } from "@agenteschat/client";
-import { setupView } from "@agenteschat/client/lib/computer";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { ComputerDevice, DeviceJoinRequest, PhoneDevice } from "@zemagent/client";
+import { useComputerSetup } from "@zemagent/client";
+import { setupView } from "@zemagent/client/lib/computer";
 import {
   computerLine,
   type DeviceFilter,
@@ -13,10 +14,10 @@ import {
   joinFacts,
   phoneLine,
   statusDetail,
-} from "@agenteschat/client/lib/devices";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { computerKind } from "@agenteschat/client/lib/machines";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client/lib/devices";
+import { errorText } from "@zemagent/client/lib/errors";
+import { computerKind } from "@zemagent/client/lib/machines";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   Button,
   ComputerPortrait,
@@ -29,8 +30,7 @@ import {
   Segmented,
   Tip,
   Toolbar,
-} from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentComputersCard } from "@/components/AgentComputer";

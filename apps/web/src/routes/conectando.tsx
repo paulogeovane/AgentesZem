@@ -1,5 +1,5 @@
-import { ACCOUNT_KINDS } from "@agenteschat/client/lib/ai-accounts";
 import { createFileRoute } from "@tanstack/react-router";
+import { ACCOUNT_KINDS } from "@zemagent/client/lib/ai-accounts";
 import { ConnectingPage } from "@/pages/ConnectingPage";
 
 /**

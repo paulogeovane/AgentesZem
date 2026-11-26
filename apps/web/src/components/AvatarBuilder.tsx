@@ -1,4 +1,5 @@
-import { keys } from "@agenteschat/client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { keys } from "@zemagent/client";
 import {
   Avatar,
   Button,
@@ -22,8 +23,7 @@ import {
   Segmented,
   TabPanel,
   Tabs,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

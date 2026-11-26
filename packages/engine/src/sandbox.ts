@@ -1,5 +1,5 @@
-import { AGENT_FOLDERS_PROTOCOL, type PubSub, type SandboxProvider } from "@agenteschat/adapters";
-import { type Database, eq, schema } from "@agenteschat/db";
+import { AGENT_FOLDERS_PROTOCOL, type PubSub, type SandboxProvider } from "@zemagent/adapters";
+import { type Database, eq, schema } from "@zemagent/db";
 import { getAgent, getAgentCached } from "./agents";
 import { managesAgent, ownsAgent } from "./audience";
 import { recordAudit } from "./audit";

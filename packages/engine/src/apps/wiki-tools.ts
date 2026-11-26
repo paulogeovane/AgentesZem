@@ -1,4 +1,4 @@
-import { and, type Database, eq, inArray, schema } from "@agenteschat/db";
+import { and, type Database, eq, inArray, schema } from "@zemagent/db";
 import { z } from "zod";
 import { recordAudit } from "../audit";
 import { sha256 } from "../crypto";

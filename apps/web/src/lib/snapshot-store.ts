@@ -1,4 +1,4 @@
-import type { SnapshotStorage } from "@agenteschat/client";
+import type { SnapshotStorage } from "@zemagent/client";
 
 const DB = "agentes";
 const STORE = "snapshot";

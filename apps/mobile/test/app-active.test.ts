@@ -1,6 +1,6 @@
 import { afterEach, expect, jest, mock, test } from "bun:test";
-import { keys, type Message, RealtimeConnection, type SocketLike } from "@agenteschat/client";
 import { focusManager, QueryObserver } from "@tanstack/react-query";
+import { keys, type Message, RealtimeConnection, type SocketLike } from "@zemagent/client";
 import { message } from "./features/fixtures";
 
 // iOS's app states, driven by the test: what React Native's `AppState` tells its listeners.

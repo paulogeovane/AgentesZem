@@ -1,4 +1,5 @@
-import type { Widget, WidgetKind, WidgetWait } from "@agenteschat/client";
+import { Link } from "@tanstack/react-router";
+import type { Widget, WidgetKind, WidgetWait } from "@zemagent/client";
 import {
   useDesktopStatus,
   useWidgetLacksAi,
@@ -7,13 +8,12 @@ import {
   widgetWaitFix,
   widgetWaiting,
   widgetWaitText,
-} from "@agenteschat/client";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { maySetAgentAi, noAiLockedLine, planKeyIntent } from "@agenteschat/client/lib/no-ai";
-import { type AgentColor, Icon, PixelSpinner } from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/client";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { maySetAgentAi, noAiLockedLine, planKeyIntent } from "@zemagent/client/lib/no-ai";
+import { type AgentColor, Icon, PixelSpinner } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import type { MouseEvent } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,19 +1,19 @@
-import type { AppAccess, AppConsent } from "@agenteschat/client";
-import { useAppConsent, useDecideAppConsent } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import type { AppAccess, AppConsent } from "@zemagent/client";
+import { useAppConsent, useDecideAppConsent } from "@zemagent/client";
 import {
   appName,
   type ConsentError,
   consentErrorOf,
   defaultWorkspace,
   requestedAccess,
-} from "@agenteschat/client/lib/apps";
-import { workspaceLabel, workspaceNotes } from "@agenteschat/client/lib/deletion";
-import { signInPath } from "@agenteschat/client/lib/guards";
-import { visibleText } from "@agenteschat/client/lib/text";
-import { isAppLocale } from "@agenteschat/i18n/locale";
-import { Alert, Button, Card, EmptyState, Field, Icon, Locked, OptionList, Select } from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/client/lib/apps";
+import { workspaceLabel, workspaceNotes } from "@zemagent/client/lib/deletion";
+import { signInPath } from "@zemagent/client/lib/guards";
+import { visibleText } from "@zemagent/client/lib/text";
+import { isAppLocale } from "@zemagent/i18n/locale";
+import { Alert, Button, Card, EmptyState, Field, Icon, Locked, OptionList, Select } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { useEffect, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -81,7 +81,7 @@ function ConsentErrorCard({ t, error, onRetry }: { t: TFunction; error: PageErro
           error === "indisponivel" && onRetry ? (
             <Button onClick={onRetry}>{t("common.retry")}</Button>
           ) : (
-            // A stale link or a refused app: a way into agentes.chat itself.
+            // A stale link or a refused app: a way into ZemAgent itself.
             <Link to="/" className="ac-link small">
               {t("apps.consent.goHome")}
             </Link>

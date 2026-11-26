@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { ACCOUNTS_PROTOCOL, MACHINE_PROTOCOL_VERSION } from "@agenteschat/adapters";
-import { and, eq, schema, sql } from "@agenteschat/db";
+import { ACCOUNTS_PROTOCOL, MACHINE_PROTOCOL_VERSION } from "@zemagent/adapters";
+import { and, eq, schema, sql } from "@zemagent/db";
 import {
   type Brain,
   createJobHandlers,

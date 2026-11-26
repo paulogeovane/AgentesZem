@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { LIVE_ACTIVITY_JOB } from "@agenteschat/engine";
+import { eq, schema } from "@zemagent/db";
+import { LIVE_ACTIVITY_JOB } from "@zemagent/engine";
 import { type Browser, browser, createTestServer, signUp, type TestServer } from "./harness";
 
 /** The phone's Live Activity registration (ADR 0210): `POST`/`DELETE /api/app/push/live-activity`. */
@@ -46,7 +46,7 @@ describe("Live Activity registration", () => {
       expect({ bad, status: (await fromApp(ana, { json: bad })).status }).toEqual({ bad, status: 400 });
     }
 
-    expect((await fromApp(ana, { json: { ...device, appId: "chat.agentes.app", sandbox: true } })).status).toBe(204);
+    expect((await fromApp(ana, { json: { ...device, appId: "br.com.datazam", sandbox: true } })).status).toBe(204);
     expect(await rows()).toMatchObject([
       {
         installId: "install-1",
@@ -54,7 +54,7 @@ describe("Live Activity registration", () => {
         activityId: null,
         activityToken: null,
         widgetsDir: WIDGETS,
-        appId: "chat.agentes.app",
+        appId: "br.com.datazam",
         apnsSandbox: true,
         locale: "pt-BR",
       },
@@ -70,7 +70,7 @@ describe("Live Activity registration", () => {
     expect(await rows()).toMatchObject([{ activityId: "act-1", activityToken: ACTIVITY, startedAt: null }]);
     const next = { ...device, activity: { id: "act-2", token: START } };
     expect((await fromApp(ana, { json: next })).status).toBe(204);
-    expect(await rows()).toMatchObject([{ activityId: "act-2", activityToken: START, appId: "chat.agentes.app" }]);
+    expect(await rows()).toMatchObject([{ activityId: "act-2", activityToken: START, appId: "br.com.datazam" }]);
     // Left out, a field stays; null clears it.
     expect((await fromApp(ana, { json: { installId: "install-1", widgetsDir: WIDGETS } })).status).toBe(204);
     expect(await rows()).toMatchObject([{ activityId: "act-2", pushToStartToken: START }]);

@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, setSystemTime, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { connectLink } from "@agenteschat/client/lib/server";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { connectLink } from "@zemagent/client/lib/server";
 import { encode } from "uqr";
 import { createFakeApi, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle, showIn } from "./render";
@@ -15,7 +15,7 @@ afterEach(() => {
 });
 
 const click = (el: Element) => act(async () => fireEvent.click(el));
-/** On agentes.chat's own servers: the iPhone beta and Google Play. */
+/** On ZemAgent's own servers: the iPhone beta and Google Play. */
 const APP_STEP = "Instale o app agentes no celular.TestFlightGoogle Play";
 /** On any other server: Google Play, and the App Store still to come. */
 const APP_STEP_OWN_SERVER = "Instale o app agentes no celular.App StoreEm breveGoogle Play";
@@ -36,7 +36,7 @@ describe("Abrir no celular", () => {
     expect(state.calls.filter((c) => c.method === "account.phoneSignIn")).toHaveLength(1);
 
     const qr = within(dialog).getByRole("img", { name: "QR code para entrar no app agentes" });
-    const expected = encode(connectLink("https://app.agentes.chat", { token: "tok-1" }), { ecc: "M", border: 2 });
+    const expected = encode(connectLink("https://app.zemagent.invalid", { token: "tok-1" }), { ecc: "M", border: 2 });
     expect(qr.getAttribute("viewBox")).toBe(`0 0 ${expected.size} ${expected.size}`);
     const modules = qr.querySelector("path")?.getAttribute("d")?.match(/M/g)?.length;
     expect(modules).toBe(expected.data.flat().filter(Boolean).length);
@@ -55,7 +55,7 @@ describe("Abrir no celular", () => {
         .map((a) => [a.textContent, a.getAttribute("href")]),
     ).toEqual([
       ["TestFlight", "https://testflight.apple.com/join/f5QtGMkg"],
-      ["Google Play", "https://play.google.com/store/apps/details?id=chat.agentes.app"],
+      ["Google Play", "https://play.google.com/store/apps/details?id=br.com.datazam"],
     ]);
     expect(within(app).queryAllByRole("button")).toEqual([]);
     expect(dialog.textContent).toContain("Quem escanear este código entra na sua conta.");
@@ -75,7 +75,7 @@ describe("Abrir no celular", () => {
       "Instale o Tailscale no celular e entre com a mesma conta do Tailscale deste servidor. App Store · Google Play",
       "Aponte a câmera do celular para o código.",
     ]);
-    // No iPhone beta outside agentes.chat's own servers: the App Store disabled, Google Play a link.
+    // No iPhone beta outside ZemAgent's own servers: the App Store disabled, Google Play a link.
     const [app, tailscale] = within(dialog).getAllByRole("listitem") as [HTMLElement, HTMLElement];
     expect(
       within(app)
@@ -83,7 +83,7 @@ describe("Abrir no celular", () => {
         .map((b) => [b.textContent, (b as HTMLButtonElement).disabled]),
     ).toEqual([["App StoreEm breve", true]]);
     expect(within(app).getByRole("link", { name: "Google Play" }).getAttribute("href")).toBe(
-      "https://play.google.com/store/apps/details?id=chat.agentes.app",
+      "https://play.google.com/store/apps/details?id=br.com.datazam",
     );
     expect(within(tailscale).getByRole("link", { name: "Google Play" }).getAttribute("href")).toBe(
       "https://play.google.com/store/apps/details?id=com.tailscale.ipn",

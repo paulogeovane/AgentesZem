@@ -1,4 +1,5 @@
-import type { AiRouting, Credential, JevKey } from "@agenteschat/client";
+import { useRouterState } from "@tanstack/react-router";
+import type { AiRouting, Credential, JevKey } from "@zemagent/client";
 import {
   useAiStatus,
   useCheckJevKey,
@@ -7,12 +8,12 @@ import {
   useModelLabel,
   useRemoveJevKey,
   useSaveJevKey,
-} from "@agenteschat/client";
-import { errorCode, errorText } from "@agenteschat/client/lib/errors";
-import { formatDecimal, formatUsd } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
-import { keyLooksValid } from "@agenteschat/client/lib/providers";
-import { routingLineOf } from "@agenteschat/client/lib/routing";
+} from "@zemagent/client";
+import { errorCode, errorText } from "@zemagent/client/lib/errors";
+import { formatDecimal, formatUsd } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
+import { keyLooksValid } from "@zemagent/client/lib/providers";
+import { routingLineOf } from "@zemagent/client/lib/routing";
 import {
   Button,
   Card,
@@ -31,8 +32,7 @@ import {
   OptionList,
   ProviderLogo,
   SettingNote,
-} from "@agenteschat/ui";
-import { useRouterState } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { Fragment, type ReactNode, type Ref, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { HelpLink } from "@/components/HelpLink";

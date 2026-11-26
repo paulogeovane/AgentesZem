@@ -1,5 +1,5 @@
-import { and, eq, schema } from "@agenteschat/db";
-import { documentToMarkdown, readDocument } from "@agenteschat/live";
+import { and, eq, schema } from "@zemagent/db";
+import { documentToMarkdown, readDocument } from "@zemagent/live";
 import type * as Y from "yjs";
 import type { ArtifactDeps, ArtifactFileFormat, LiveExport } from "../artifacts";
 import { UUID } from "../authority";

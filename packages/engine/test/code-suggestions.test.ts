@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, setDefaultTimeout, test } from "bun:test";
-import type { RealtimeEvent } from "@agenteschat/adapters";
-import { and, asc, eq, schema } from "@agenteschat/db";
+import type { RealtimeEvent } from "@zemagent/adapters";
+import { and, asc, eq, schema } from "@zemagent/db";
 import {
   absorbToolData,
   addChannelMember,

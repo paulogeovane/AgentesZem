@@ -1,4 +1,4 @@
-import type { DeletionProofInput } from "@agenteschat/client";
+import type { DeletionProofInput } from "@zemagent/client";
 import { liveActivitySignOut } from "@/features/live-activity/sign-out";
 import { forgetSuggestions } from "@/features/share/suggestions";
 import { authClient, authedFetch } from "@/lib/auth";

@@ -1,4 +1,4 @@
-import { storedFileOfArtifact } from "@agenteschat/engine";
+import { storedFileOfArtifact } from "@zemagent/engine";
 import { apiError } from "../../http/errors";
 import { imageFile } from "../../http/image-file";
 import { THUMB_WIDTHS, thumbnail } from "../../http/thumbnail";

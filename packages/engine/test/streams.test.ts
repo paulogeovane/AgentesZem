@@ -6,8 +6,8 @@ import {
   STREAM_CLOSE,
   STREAM_LIMITS,
   type StreamRequest,
-} from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
 import {
   AgentHeldError,
   auditStream,

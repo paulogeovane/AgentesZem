@@ -5,11 +5,11 @@ import {
   browserTrailPages,
   type ScreenKind,
   type ScreenStep,
-} from "@agenteschat/client";
-import { screenT } from "@agenteschat/client/lib/browser-card";
-import { lowerFirst } from "@agenteschat/client/lib/format";
-import { formatDuration } from "@agenteschat/client/lib/work";
-import type { AgentColorName } from "@agenteschat/ui/agent/engine";
+} from "@zemagent/client";
+import { screenT } from "@zemagent/client/lib/browser-card";
+import { lowerFirst } from "@zemagent/client/lib/format";
+import { formatDuration } from "@zemagent/client/lib/work";
+import type { AgentColorName } from "@zemagent/ui/agent/engine";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { Icon, PixelOrbit, Text } from "@/ui";

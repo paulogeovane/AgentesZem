@@ -17,14 +17,14 @@ import {
   useBrowserScreen,
   useBrowserStuck,
   useMachines,
-} from "@agenteschat/client";
-import { browserCardLine, hostAndPath, titleKind } from "@agenteschat/client/lib/browser-card";
-import { lowerFirst } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { browserNoAnswerMessage, browserOffMessage, profileRefusalLine } from "@agenteschat/client/lib/machines";
-import { useSeat } from "@agenteschat/client/lib/seat-context";
-import { isBlankPage, siteName } from "@agenteschat/client/lib/sites";
-import { gradientOf } from "@agenteschat/ui/agent/engine";
+} from "@zemagent/client";
+import { browserCardLine, hostAndPath, titleKind } from "@zemagent/client/lib/browser-card";
+import { lowerFirst } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { browserNoAnswerMessage, browserOffMessage, profileRefusalLine } from "@zemagent/client/lib/machines";
+import { useSeat } from "@zemagent/client/lib/seat-context";
+import { isBlankPage, siteName } from "@zemagent/client/lib/sites";
+import { gradientOf } from "@zemagent/ui/agent/engine";
 import { LinearGradient } from "expo-linear-gradient";
 import { useIsFocused } from "expo-router";
 import { memo, useEffect, useRef, useState } from "react";

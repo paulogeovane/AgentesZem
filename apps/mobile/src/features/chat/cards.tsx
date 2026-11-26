@@ -9,15 +9,15 @@ import {
   useCardApprovals,
   useDecideApproval,
   useDecideApprovals,
-} from "@agenteschat/client";
-import { questionWaitsOn } from "@agenteschat/client/lib/agent-questions";
+} from "@zemagent/client";
+import { questionWaitsOn } from "@zemagent/client/lib/agent-questions";
 import {
   threadWorkState,
   threadWorkTone,
   threadWorkWord,
   WORK_TICK_MS,
   workTime,
-} from "@agenteschat/client/lib/agent-work";
+} from "@zemagent/client/lib/agent-work";
 import {
   approvalCardItems,
   approvalLine,
@@ -30,9 +30,9 @@ import {
   itemOwnWords,
   type LinePlace,
   runKeys,
-} from "@agenteschat/client/lib/approval-card";
-import { aheadPhase } from "@agenteschat/client/lib/approval-kind";
-import { approvalWhy } from "@agenteschat/client/lib/approval-origin";
+} from "@zemagent/client/lib/approval-card";
+import { aheadPhase } from "@zemagent/client/lib/approval-kind";
+import { approvalWhy } from "@zemagent/client/lib/approval-origin";
 import {
   alwaysRoutineName,
   approvalAskLine,
@@ -43,11 +43,11 @@ import {
   approvalWaitsFor,
   decisionOutcome,
   requesterDecidesLine,
-} from "@agenteschat/client/lib/approval-words";
-import { joinNames, nextLabel, whenAt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { MAX_MESSAGE_LENGTH } from "@agenteschat/client/lib/message-length";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/approval-words";
+import { joinNames, nextLabel, whenAt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { MAX_MESSAGE_LENGTH } from "@zemagent/client/lib/message-length";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import { type ReactNode, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";

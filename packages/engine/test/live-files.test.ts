@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { SYSTEM } from "@agenteschat/live";
+import { eq, schema } from "@zemagent/db";
+import { SYSTEM } from "@zemagent/live";
 import {
   addChannelMember,
   artifactDownload,

@@ -1,18 +1,12 @@
-import { type Issue, type Message, useChannels, type WorkView } from "@agenteschat/client";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { heldBack } from "@agenteschat/client/lib/issues";
-import {
-  handedLine,
-  workIsOver,
-  workLine,
-  workPlanProgress,
-  workWaitsOnPerson,
-} from "@agenteschat/client/lib/long-work";
-import { can } from "@agenteschat/client/lib/permissions";
-import { WorkLine, WorkLineAction, WorkPlan } from "@agenteschat/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import { type Issue, type Message, useChannels, type WorkView } from "@zemagent/client";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { heldBack } from "@zemagent/client/lib/issues";
+import { handedLine, workIsOver, workLine, workPlanProgress, workWaitsOnPerson } from "@zemagent/client/lib/long-work";
+import { can } from "@zemagent/client/lib/permissions";
+import { WorkLine, WorkLineAction, WorkPlan } from "@zemagent/ui";
 import { Trans, useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import { AgentAvatar } from "@/components/AgentAvatar";

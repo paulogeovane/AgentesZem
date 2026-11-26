@@ -1,4 +1,5 @@
-import type { Agent, Approval, ConnectorDef } from "@agenteschat/client";
+import { Link } from "@tanstack/react-router";
+import type { Agent, Approval, ConnectorDef } from "@zemagent/client";
 import {
   sendHelpers,
   useApprovals,
@@ -10,7 +11,7 @@ import {
   useDecideApprovals,
   usePostMessage,
   useRun,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   APPROVAL_REASON_MAX,
   approvalLines,
@@ -18,9 +19,9 @@ import {
   byAsked,
   type LinePlace,
   RUNNING_FOR_MS,
-} from "@agenteschat/client/lib/approval-card";
-import { aheadPhase, approveAlwaysOffered } from "@agenteschat/client/lib/approval-kind";
-import { approvalWords } from "@agenteschat/client/lib/approval-origin";
+} from "@zemagent/client/lib/approval-card";
+import { aheadPhase, approveAlwaysOffered } from "@zemagent/client/lib/approval-kind";
+import { approvalWords } from "@zemagent/client/lib/approval-origin";
 import {
   type ApprovalEffect,
   type ApprovalUndo,
@@ -28,19 +29,19 @@ import {
   approvalTarget,
   approvalText,
   stepsAround,
-} from "@agenteschat/client/lib/approval-review";
+} from "@zemagent/client/lib/approval-review";
 import {
   aheadEndLine,
   approvalDoing,
   approvalOwnerOf,
   approvalWaitsFor,
   requesterDecidesLine,
-} from "@agenteschat/client/lib/approval-words";
-import { fromServer, itemName } from "@agenteschat/client/lib/connected";
-import { daysBetween, formatTime, nextLabel, relativeTime, timeLeft } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { connectorName } from "@agenteschat/client/lib/scopes";
-import { formatDuration, type ToolItem, toolItemsSaved, toolPhrase, workFromSteps } from "@agenteschat/client/lib/work";
+} from "@zemagent/client/lib/approval-words";
+import { fromServer, itemName } from "@zemagent/client/lib/connected";
+import { daysBetween, formatTime, nextLabel, relativeTime, timeLeft } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { connectorName } from "@zemagent/client/lib/scopes";
+import { formatDuration, type ToolItem, toolItemsSaved, toolPhrase, workFromSteps } from "@zemagent/client/lib/work";
 import {
   Button,
   Card,
@@ -63,8 +64,7 @@ import {
   type StepTrackStep,
   Tip,
   WorkSweep,
-} from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import {
   createContext,

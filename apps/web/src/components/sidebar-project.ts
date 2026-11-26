@@ -1,4 +1,5 @@
-import { useChannelCategories, useChannels, useIssueProjects } from "@agenteschat/client";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { useChannelCategories, useChannels, useIssueProjects } from "@zemagent/client";
 import {
   inProject,
   orderedProjects,
@@ -6,9 +7,8 @@ import {
   projectOfChannel,
   projectUnreads,
   shownProject,
-} from "@agenteschat/client/lib/projects";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { useNavigate, useRouterState } from "@tanstack/react-router";
+} from "@zemagent/client/lib/projects";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { useEffect, useMemo, useState } from "react";
 import { channelOfPath, lastPlace } from "@/lib/start";
 import { STORAGE_KEYS, storage } from "@/lib/storage";
@@ -22,7 +22,7 @@ import { useOrg } from "./org-context";
  * one the sidebar's.
  */
 
-// The shared part (which channels are a project's, the order, what waits in each) is `@agenteschat/client/lib/projects`,
+// The shared part (which channels are a project's, the order, what waits in each) is `@zemagent/client/lib/projects`,
 // which the phone's project switcher reads too.
 export { inProject, type ProjectUnread };
 

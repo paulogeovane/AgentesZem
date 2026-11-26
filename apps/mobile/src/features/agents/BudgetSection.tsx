@@ -1,6 +1,6 @@
-import { type Agent, useUpdateAgent } from "@agenteschat/client";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { readBudget } from "@agenteschat/client/lib/new-agent";
+import { type Agent, useUpdateAgent } from "@zemagent/client";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { readBudget } from "@zemagent/client/lib/new-agent";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput, View } from "react-native";

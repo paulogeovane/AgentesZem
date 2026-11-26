@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { MACHINE_PROTOCOL_VERSION } from "@agenteschat/adapters";
-import { schema } from "@agenteschat/db";
+import { MACHINE_PROTOCOL_VERSION } from "@zemagent/adapters";
+import { schema } from "@zemagent/db";
 import { listMachineAccounts } from "../src";
 import { addMember, type Fixture, setup } from "./fixtures";
 import { pairMachine } from "./machine-fixtures";
@@ -19,7 +19,7 @@ const id = (n: number) => `0193eeee-0000-4000-8000-${String(n).padStart(12, "0")
 async function world() {
   f = await setup();
   const fx = f;
-  const deps = { db: fx.db, pubsub: fx.pubsub, publicUrl: "https://agentes.chat" };
+  const deps = { db: fx.db, pubsub: fx.pubsub, publicUrl: "https://zemagent.invalid" };
   const { machineId } = await pairMachine(deps, fx.owner.id, fx.org.id, {
     name: "MacBook",
     hostname: "mac",

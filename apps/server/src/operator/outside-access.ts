@@ -1,11 +1,11 @@
+import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
 import {
   endOutsideAccess,
   JOIN_NOTE_MAX,
   listOutsideAccess,
   OUTSIDE_OF_MAX,
   requestOutsideAccess,
-} from "@agenteschat/engine";
-import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { apiError, errorResponse } from "../http/errors";
 import { body, json, OrgParams } from "../routes/app/context";
 import type { OperatorDeps } from "./app";

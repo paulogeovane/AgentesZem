@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { ASK_AGAIN } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
-import type { ModelRequest } from "@agenteschat/providers";
-import { systemText } from "@agenteschat/providers";
+import { ASK_AGAIN } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
+import type { ModelRequest } from "@zemagent/providers";
+import { systemText } from "@zemagent/providers";
 import {
   approverIds,
   continueRun,

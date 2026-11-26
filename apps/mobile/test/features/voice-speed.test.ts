@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 // The phone's storage helper over SecureStore, held in memory here: what the app kept when it last closed.
-const kept = new Map<string, string>([["agenteschat.voice-speed", "1.5"]]);
+const kept = new Map<string, string>([["zemagent.voice-speed", "1.5"]]);
 mock.module("expo-secure-store", () => ({
   getItem: (key: string) => kept.get(key) ?? null,
   setItem: (key: string, value: string) => void kept.set(key, value),
@@ -66,7 +66,7 @@ const request = (id: string, from = 0) => ({
 
 describe("voice messages remember the speed picked on this phone", () => {
   test("the speed kept when the app closed is where every voice message starts", () => {
-    expect(`${STORAGE_PREFIX}.${STORED.voiceSpeed}`).toBe("agenteschat.voice-speed");
+    expect(`${STORAGE_PREFIX}.${STORED.voiceSpeed}`).toBe("zemagent.voice-speed");
     expect(voiceSpeed()).toBe(1.5);
   });
 
@@ -78,7 +78,7 @@ describe("voice messages remember the speed picked on this phone", () => {
     expect(voiceSpeed()).toBe(2);
     expect(told).toBe(1);
     await Promise.resolve();
-    expect(kept.get("agenteschat.voice-speed")).toBe("2");
+    expect(kept.get("zemagent.voice-speed")).toBe("2");
   });
 
   test("a new speed reaches only the voice message playing, never the listen-back of a take", async () => {

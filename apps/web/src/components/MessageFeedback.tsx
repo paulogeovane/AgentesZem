@@ -1,8 +1,8 @@
-import type { ReactionCount } from "@agenteschat/client";
-import { useCorrectMessage } from "@agenteschat/client";
-import { formatInt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { Button, Dialog, DialogBody, DialogFooter, Field, Locked, Textarea } from "@agenteschat/ui";
+import type { ReactionCount } from "@zemagent/client";
+import { useCorrectMessage } from "@zemagent/client";
+import { formatInt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { Button, Dialog, DialogBody, DialogFooter, Field, Locked, Textarea } from "@zemagent/ui";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useToast } from "@/lib/toast";

@@ -1,10 +1,5 @@
-import {
-  PROJECT_ICON_CELLS,
-  projectIconRuns,
-  projectIconTones,
-  projectLetters,
-} from "@agenteschat/ui/sky/project-icon";
 import { Canvas, Rect } from "@shopify/react-native-skia";
+import { PROJECT_ICON_CELLS, projectIconRuns, projectIconTones, projectLetters } from "@zemagent/ui/sky/project-icon";
 import { memo, useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 import { useTheme } from "@/ui/theme";
@@ -13,7 +8,7 @@ import { useTheme } from "@/ui/theme";
  * A project's icon (ADR 0171, addendum 2026-12-03), as the web draws it and on the agents' own canvas (`AgentAvatar`:
  * Skia): an agent's tile (radius 30% of the side, the framed avatar's hairline) in its pixel sky of the project's
  * colour, its initials in the 3×5 pixel font where the agent would stand, in the agent body's tones
- * (`@agenteschat/ui/sky/project-icon`, the same grid and tones as the web's). Whole cells: crisp at 20, 30 and 40.
+ * (`@zemagent/ui/sky/project-icon`, the same grid and tones as the web's). Whole cells: crisp at 20, 30 and 40.
  * Decorative: its name is beside it, or its button says it.
  */
 function ProjectIconView({ name, color, size = 30 }: { name: string; color?: string | null; size?: number }) {

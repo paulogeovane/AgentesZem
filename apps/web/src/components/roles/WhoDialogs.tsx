@@ -1,10 +1,11 @@
-import type { Agent, AgentAudience, Channel, OrgRole, OrgRoles, Person } from "@agenteschat/client";
-import { channelMembersQuery, keys, useApi, useRoles, useSetRowHolders, useWidenAudience } from "@agenteschat/client";
-import { audienceAdmits, audienceOf, audiencePatch } from "@agenteschat/client/lib/audience";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { edit, optimistic, patchIn } from "@agenteschat/client/lib/optimistic";
-import type { RolePermission } from "@agenteschat/client/lib/permissions";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { Agent, AgentAudience, Channel, OrgRole, OrgRoles, Person } from "@zemagent/client";
+import { channelMembersQuery, keys, useApi, useRoles, useSetRowHolders, useWidenAudience } from "@zemagent/client";
+import { audienceAdmits, audienceOf, audiencePatch } from "@zemagent/client/lib/audience";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { edit, optimistic, patchIn } from "@zemagent/client/lib/optimistic";
+import type { RolePermission } from "@zemagent/client/lib/permissions";
 import {
   COMPUTERS_ROW,
   channelLeavers,
@@ -16,7 +17,7 @@ import {
   rowHolders,
   sortRoles,
   writableRoles,
-} from "@agenteschat/client/lib/roles";
+} from "@zemagent/client/lib/roles";
 import {
   Alert,
   Button,
@@ -31,8 +32,7 @@ import {
   OptionList,
   RoleMark,
   SearchField,
-} from "@agenteschat/ui";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AudiencePeoplePicker, audienceValid } from "@/components/AgentAudience";

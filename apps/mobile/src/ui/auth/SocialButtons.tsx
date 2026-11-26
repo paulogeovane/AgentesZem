@@ -1,5 +1,5 @@
-import { type SignInProvider, useAuthConfig } from "@agenteschat/client";
-import { jwtEmail } from "@agenteschat/client/lib/text";
+import { type SignInProvider, useAuthConfig } from "@zemagent/client";
+import { jwtEmail } from "@zemagent/client/lib/text";
 import * as AppleAuthentication from "expo-apple-authentication";
 import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -82,7 +82,7 @@ export function useSocialProviders(only?: SignInProvider[]): SignInProvider[] {
  * Apple full width (the system's button on iOS, Apple's rules), then Google and GitHub side by side in one row, each
  * with its mark and only its name: three stacked "Continuar com …" buttons under the e-mail's own were the tallest
  * thing on the screen. On iOS, Apple's native sign-in is sent to the server as an ID token; the others go through the
- * system browser and back on `agenteschat://`. A refusal there shows on the server's sign-in page in that browser
+ * system browser and back on `zemagent://`. A refusal there shows on the server's sign-in page in that browser
  * (apps/server auth.ts `onAPIError`).
  */
 export function SocialButtons({

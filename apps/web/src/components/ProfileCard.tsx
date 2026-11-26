@@ -1,4 +1,5 @@
-import type { Actor, Agent, AgentAudience, DmTarget } from "@agenteschat/client";
+import { useNavigate } from "@tanstack/react-router";
+import type { Actor, Agent, AgentAudience, DmTarget } from "@zemagent/client";
 import {
   agentWorkingIn,
   useAgentDetail,
@@ -11,9 +12,9 @@ import {
   useSetMemberRoles,
   useSettings,
   useUpdateAgent,
-} from "@agenteschat/client";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { type WorkPlaceNames, workDetail } from "@agenteschat/client/lib/agent-work";
+} from "@zemagent/client";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { type WorkPlaceNames, workDetail } from "@zemagent/client/lib/agent-work";
 import {
   audienceLines,
   audienceNotice,
@@ -24,18 +25,18 @@ import {
   canTalk,
   modeOf,
   seesDetails,
-} from "@agenteschat/client/lib/audience";
-import { brainLine, engineOfBrain } from "@agenteschat/client/lib/brain";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { clockHour, formatMonthYear, formatPercent, relativeTime, shortModel } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { can } from "@agenteschat/client/lib/permissions";
-import { agentFaceWord, agentWhyKey, isOutOfOffice, statusEndNote } from "@agenteschat/client/lib/presence";
-import { apiModelName, autoMakerOf } from "@agenteschat/client/lib/providers";
-import { isRightHand, tellsNameStory } from "@agenteschat/client/lib/right-hand";
-import { rolesOf } from "@agenteschat/client/lib/roles";
-import { timezoneName } from "@agenteschat/client/lib/routines";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/audience";
+import { brainLine, engineOfBrain } from "@zemagent/client/lib/brain";
+import { errorText } from "@zemagent/client/lib/errors";
+import { clockHour, formatMonthYear, formatPercent, relativeTime, shortModel } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { can } from "@zemagent/client/lib/permissions";
+import { agentFaceWord, agentWhyKey, isOutOfOffice, statusEndNote } from "@zemagent/client/lib/presence";
+import { apiModelName, autoMakerOf } from "@zemagent/client/lib/providers";
+import { isRightHand, tellsNameStory } from "@zemagent/client/lib/right-hand";
+import { rolesOf } from "@zemagent/client/lib/roles";
+import { timezoneName } from "@zemagent/client/lib/routines";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   Avatar,
   Button,
@@ -51,8 +52,7 @@ import {
   RoleMark,
   Token,
   useHoverCard,
-} from "@agenteschat/ui";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type ReactNode, type RefObject, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { MachineTask } from "@agenteschat/client";
+import type { MachineTask } from "@zemagent/client";
 import {
   approvalCardItems,
   approvalCards,
@@ -14,9 +14,9 @@ import {
   cardDeadline,
   itemOwnWords,
   runKeys,
-} from "@agenteschat/client/lib/approval-card";
-import { approvalEffects } from "@agenteschat/client/lib/approval-review";
-import { approvalRuleWords, approvalTitle } from "@agenteschat/client/lib/approval-words";
+} from "@zemagent/client/lib/approval-card";
+import { approvalEffects } from "@zemagent/client/lib/approval-review";
+import { approvalRuleWords, approvalTitle } from "@zemagent/client/lib/approval-words";
 import {
   approvalAction,
   approvalRisk,
@@ -637,7 +637,7 @@ describe("a request's screen on the phone", () => {
     expect(decision).toMatch(/(decision =|\{)\s*pending \? \(/);
     expect(decision).not.toMatch(/<>\s*pending \?/);
     // What it asks with is imported, as on the conversation's cards.
-    expect(sheet).toMatch(/import \{[^}]*\baheadPhase\b[^}]*\} from "@agenteschat\/client\/lib\/approval-kind";/);
+    expect(sheet).toMatch(/import \{[^}]*\baheadPhase\b[^}]*\} from "@zemagent\/client\/lib\/approval-kind";/);
   });
 
   test("the undo trait it shows: a merge can be undone, a delete can't, and the foot keeps what it touches", () => {

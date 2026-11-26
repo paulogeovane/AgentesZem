@@ -1,7 +1,7 @@
-import { type InvitationPreview, useAuthConfig } from "@agenteschat/client";
-import { INVITATION_MAIL_PARAM } from "@agenteschat/client/lib/guards";
-import { humanCheckHeaders, withHumanCheck } from "@agenteschat/client/lib/human-check";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+import { type InvitationPreview, useAuthConfig } from "@zemagent/client";
+import { INVITATION_MAIL_PARAM } from "@zemagent/client/lib/guards";
+import { humanCheckHeaders, withHumanCheck } from "@zemagent/client/lib/human-check";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import { useIsFocused } from "expo-router";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

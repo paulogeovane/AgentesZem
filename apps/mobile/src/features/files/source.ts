@@ -1,6 +1,6 @@
-import { type ApiClient, type ArtifactDetail, isLiveFileKind, keys, useApi } from "@agenteschat/client";
-import { BoundedMap } from "@agenteschat/ui/bounded-map";
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import { type ApiClient, type ArtifactDetail, isLiveFileKind, keys, useApi } from "@zemagent/client";
+import { BoundedMap } from "@zemagent/ui/bounded-map";
 import { Directory, File, Paths } from "expo-file-system";
 import { Image } from "expo-image";
 import * as MediaLibrary from "expo-media-library";

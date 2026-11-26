@@ -1,7 +1,7 @@
-import { type PendingReturn, useCancelFollowUp, useFollowUps } from "@agenteschat/client";
-import { returnClock, returnFaces, returnSentence, returnsHere, returnWhen } from "@agenteschat/client/lib/agent-work";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+import { type PendingReturn, useCancelFollowUp, useFollowUps } from "@zemagent/client";
+import { returnClock, returnFaces, returnSentence, returnsHere, returnWhen } from "@zemagent/client/lib/agent-work";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {

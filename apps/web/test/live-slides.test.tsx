@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { type Artifact, closeAllLiveRooms, LiveRoom, type LiveRoomView, liveSocketUrl } from "@agenteschat/client";
-import { SYSTEM } from "@agenteschat/live";
-import type { PeerState } from "@agenteschat/live/awareness";
-import { addSlide, deckTheme, deleteSlides, readSlide, slideIdsOf } from "@agenteschat/live/slides";
 import { act, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+import { type Artifact, closeAllLiveRooms, LiveRoom, type LiveRoomView, liveSocketUrl } from "@zemagent/client";
+import { SYSTEM } from "@zemagent/live";
+import type { PeerState } from "@zemagent/live/awareness";
+import { addSlide, deckTheme, deleteSlides, readSlide, slideIdsOf } from "@zemagent/live/slides";
 import { TextSelection } from "prosemirror-state";
 import { useState } from "react";
 import type * as Y from "yjs";

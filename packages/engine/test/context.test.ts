@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { systemText } from "@agenteschat/providers";
+import { eq, schema } from "@zemagent/db";
+import { systemText } from "@zemagent/providers";
 import {
   type AgentRun,
   buildRunContext,

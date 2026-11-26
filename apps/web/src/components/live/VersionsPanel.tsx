@@ -1,6 +1,6 @@
-import type { Artifact, ArtifactVersion, LiveRoom } from "@agenteschat/client";
-import { useArtifactVersions } from "@agenteschat/client";
-import { dayLabel, formatTime } from "@agenteschat/client/lib/format";
+import type { Artifact, ArtifactVersion, LiveRoom } from "@zemagent/client";
+import { useArtifactVersions } from "@zemagent/client";
+import { dayLabel, formatTime } from "@zemagent/client/lib/format";
 import {
   Button,
   cx,
@@ -12,7 +12,7 @@ import {
   Input,
   SkeletonGroup,
   SkeletonRow,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuthorName } from "@/components/artifacts/viewer-context";

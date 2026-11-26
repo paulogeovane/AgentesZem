@@ -1,7 +1,7 @@
-import type { Actor } from "@agenteschat/client";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { assigneeNames } from "@agenteschat/client/lib/issues";
-import { AvatarStack, Button, Dialog, DialogBody, DialogFooter } from "@agenteschat/ui";
+import type { Actor } from "@zemagent/client";
+import { joinNames } from "@zemagent/client/lib/format";
+import { assigneeNames } from "@zemagent/client/lib/issues";
+import { AvatarStack, Button, Dialog, DialogBody, DialogFooter } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

@@ -2,9 +2,9 @@ import { afterEach, expect, test } from "bun:test";
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { accountCodeAad, CLI_HOME_ONLY } from "@agenteschat/adapters/machine-protocol";
-import { cutAtWord } from "@agenteschat/adapters/redact";
-import { sealSecret } from "@agenteschat/adapters/secret-box";
+import { accountCodeAad, CLI_HOME_ONLY } from "@zemagent/adapters/machine-protocol";
+import { cutAtWord } from "@zemagent/adapters/redact";
+import { sealSecret } from "@zemagent/adapters/secret-box";
 import {
   ACCOUNT_SIGNED_OUT,
   type AccountFolders,

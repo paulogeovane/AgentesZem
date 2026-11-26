@@ -1,4 +1,5 @@
-import type { Machine, ScopeGrant } from "@agenteschat/client";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import type { Machine, ScopeGrant } from "@zemagent/client";
 import {
   BROWSER_TOOL_SCOPE,
   isOpenHandoff,
@@ -16,12 +17,12 @@ import {
   useMachinePause,
   useMachines,
   useReduceMachineAccess,
-} from "@agenteschat/client";
-import { computerName, setupView } from "@agenteschat/client/lib/computer";
-import { mayChangeTasks, offlineCauseText, taskLimitLine } from "@agenteschat/client/lib/devices";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { clockAt, firstName, formatTime, joinNames } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+} from "@zemagent/client";
+import { computerName, setupView } from "@zemagent/client/lib/computer";
+import { mayChangeTasks, offlineCauseText, taskLimitLine } from "@zemagent/client/lib/devices";
+import { errorText } from "@zemagent/client/lib/errors";
+import { clockAt, firstName, formatTime, joinNames } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   allowedFolders,
   allowsInApp,
@@ -46,12 +47,11 @@ import {
   sharedFolderOf,
   toolOnCommand,
   toolOneClick,
-} from "@agenteschat/client/lib/machines";
-import { can } from "@agenteschat/client/lib/permissions";
-import { SHARED_SEAT, screenId } from "@agenteschat/client/lib/seat";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { countryFlagSvg } from "@agenteschat/ui/brand/flags";
-import { useQueries, useQuery } from "@tanstack/react-query";
+} from "@zemagent/client/lib/machines";
+import { can } from "@zemagent/client/lib/permissions";
+import { SHARED_SEAT, screenId } from "@zemagent/client/lib/seat";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { countryFlagSvg } from "@zemagent/ui/brand/flags";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

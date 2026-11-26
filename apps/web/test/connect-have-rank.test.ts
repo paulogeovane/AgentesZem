@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import type { PlanUsage } from "@agenteschat/client";
+import type { PlanUsage } from "@zemagent/client";
 import { sortHave } from "@/components/arrival/ConnectHave";
 
 const usage = (used: number): PlanUsage => ({

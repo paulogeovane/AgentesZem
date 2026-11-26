@@ -1,14 +1,14 @@
 /**
  * The menu bar popover. While agents work on this computer: what they are doing now, grouped by
  * organization, folder requests on top, pause for the whole computer, and the way to the app, Preferences and
- * Quit. Otherwise (agentes.chat, or a server whose agents work elsewhere) a small card: what waits for you and
- * the way in. With agentes.chat running on this computer, its card comes first (its state, restart, stop) with
+ * Quit. Otherwise (ZemAgent, or a server whose agents work elsewhere) a small card: what waits for you and
+ * the way in. With ZemAgent running on this computer, its card comes first (its state, restart, stop) with
  * its banners. This window also owns the tray icon's state, answers the site's questions about this computer
  * and raises the notifications for folder requests (it lives, hidden, for as long as the app runs).
  */
-import type { ControlAccessRequest, ControlBrowser, ControlJob } from "@agenteschat/adapters/runner-control";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { Button, Icon, Kbd, normalizeAppearance, PixelSpinner, Segmented } from "@agenteschat/ui";
+import type { ControlAccessRequest, ControlBrowser, ControlJob } from "@zemagent/adapters/runner-control";
+import { joinNames } from "@zemagent/client/lib/format";
+import { Button, Icon, Kbd, normalizeAppearance, PixelSpinner, Segmented } from "@zemagent/ui";
 import {
   type CSSProperties,
   Fragment,
@@ -62,7 +62,7 @@ export function Popover() {
   const store = useStore();
   const snap = useSnapshot();
   const toast = useToast();
-  // No check on its own (self-hosted: nothing goes to agentes.chat); Preferences › About checks when asked.
+  // No check on its own (self-hosted: nothing goes to ZemAgent); Preferences › About checks when asked.
   const update = useUpdateCheck(false);
   const [pauseMenu, setPauseMenu] = useState(false);
   /** Which workspace's choices are open in the pause menu: "all" or a home's id. */
@@ -148,7 +148,7 @@ export function Popover() {
     void host.setTrayState(tray).catch(() => {});
   }, [host, tray]);
 
-  // On a Mac the menu bar icon shows while this computer works for agents or runs agentes.chat, unless the
+  // On a Mac the menu bar icon shows while this computer works for agents or runs ZemAgent, unless the
   // person chose.
   const works = homes.length > 0;
   const busyHere = works || local.run;
@@ -328,7 +328,7 @@ export function Popover() {
     [host],
   );
 
-  /** Asks first only while agents work here or agentes.chat runs here; otherwise quits at once, like any app. */
+  /** Asks first only while agents work here or ZemAgent runs here; otherwise quits at once, like any app. */
   const quit = () => {
     if (busyHere) setConfirmQuit(true);
     else void host.quit().catch(() => {});

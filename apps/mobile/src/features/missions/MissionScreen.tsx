@@ -6,7 +6,7 @@ import {
   useMissionReviews,
   useThreadInfo,
   useThreadTasks,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, FadeOut, LayoutAnimationConfig, LinearTransition } from "react-native-reanimated";

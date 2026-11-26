@@ -1,4 +1,5 @@
-import type { Message, TeamAgentDraft, TeamPlan, TeamProposalCard } from "@agenteschat/client";
+import { useNavigate } from "@tanstack/react-router";
+import type { Message, TeamAgentDraft, TeamPlan, TeamProposalCard } from "@zemagent/client";
 import {
   useAiStatus,
   useApplyTeamTemplate,
@@ -6,12 +7,12 @@ import {
   useMessages,
   useTeamCard,
   useTeamTemplates,
-} from "@agenteschat/client";
-import { setDraftFor } from "@agenteschat/client/lib/drafts";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { joinNames, whenAt } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isRightHand, RIGHT_HAND_DEFAULT } from "@agenteschat/client/lib/right-hand";
+} from "@zemagent/client";
+import { setDraftFor } from "@zemagent/client/lib/drafts";
+import { errorText } from "@zemagent/client/lib/errors";
+import { joinNames, whenAt } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
+import { isRightHand, RIGHT_HAND_DEFAULT } from "@zemagent/client/lib/right-hand";
 import {
   answerAfter,
   answerPicks,
@@ -26,8 +27,8 @@ import {
   teamRoutines,
   teamStatus,
   teamUndoable,
-} from "@agenteschat/client/lib/team-plan";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/team-plan";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   AgentSticker,
   Button,
@@ -41,8 +42,7 @@ import {
   Spinner,
   Textarea,
   WAVE_SECONDS,
-} from "@agenteschat/ui";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";

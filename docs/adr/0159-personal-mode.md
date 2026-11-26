@@ -7,7 +7,7 @@
 
 ## Context
 
-agentes.chat is built for teams: channels, people, roles, approvals, audit, a sidebar and a settings page sized for a
+ZemAgent is built for teams: channels, people, roles, approvals, audit, a sidebar and a settings page sized for a
 company. People who want agents for themselves (their calendar, bills, training, studies) meet all of that on the first
 screen, and most of it means nothing to them. The features are still useful to them, so nothing should go away; what
 they see first, and the words, should fit one person.
@@ -62,7 +62,7 @@ same shape.
   and its built-in areas, databases, rules and skills. Every tab and section keeps its address: one that points into
   Advanced opens it there.
 - **On the phone:** the same, from the same shared numbers and helpers: the first question's two cards side by side
-  with the same drawings (`@agenteschat/client/lib/purpose-scene`); an agent's brakes, who it reports to, its rules
+  with the same drawings (`@zemagent/client/lib/purpose-scene`); an agent's brakes, who it reports to, its rules
   for good, its repositories and deleting it on an Advanced screen of its own, a row away from its edit screen and its
   access; creating one starts from the same personal agents.
 - **Creating an agent by hand:** four steps (role, identity, instructions, review). Its apps, where and who, and its AI

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { and, desc, type Executor, eq, isNull, schema, sql } from "@agenteschat/db";
-import { serverText } from "@agenteschat/i18n";
+import { and, desc, type Executor, eq, isNull, schema, sql } from "@zemagent/db";
+import { serverText } from "@zemagent/i18n";
 import * as Y from "yjs";
 import {
   type ArtifactActor,

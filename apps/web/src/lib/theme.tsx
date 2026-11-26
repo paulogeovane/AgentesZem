@@ -1,5 +1,5 @@
-import { ACCENT_ATTR, type AccentTokens, accentPalette, accentSky, isAccentHex, switchTheme } from "@agenteschat/ui";
-import { setSkyColors } from "@agenteschat/ui/agent/engine";
+import { ACCENT_ATTR, type AccentTokens, accentPalette, accentSky, isAccentHex, switchTheme } from "@zemagent/ui";
+import { setSkyColors } from "@zemagent/ui/agent/engine";
 import {
   createContext,
   type ReactNode,

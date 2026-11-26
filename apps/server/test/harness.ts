@@ -21,10 +21,10 @@ import {
   type S3Fetch,
   TURNSTILE_SCRIPT_URL,
   type WebPushSender,
-} from "@agenteschat/adapters";
-import { testConfig } from "@agenteschat/config";
-import { eq, isNotNull, like, rowsOf, schema, sql, tracingLogger } from "@agenteschat/db";
-import { createTestDatabase } from "@agenteschat/db/testing";
+} from "@zemagent/adapters";
+import { testConfig } from "@zemagent/config";
+import { eq, isNotNull, like, rowsOf, schema, sql, tracingLogger } from "@zemagent/db";
+import { createTestDatabase } from "@zemagent/db/testing";
 import {
   createFakeJudge,
   createFakeScheduleReader,
@@ -38,9 +38,9 @@ import {
   type McpConnect,
   type ResolveHost,
   type ToolSource,
-} from "@agenteschat/engine";
-import { PROVIDER_IDS } from "@agenteschat/providers";
-import { createFakeEmbeddings, createFakeProvider } from "@agenteschat/providers/testing";
+} from "@zemagent/engine";
+import { PROVIDER_IDS } from "@zemagent/providers";
+import { createFakeEmbeddings, createFakeProvider } from "@zemagent/providers/testing";
 import { createApp } from "../src/app";
 import { type AppleTokenRevoker, createAuth } from "../src/auth";
 import { buildEngine } from "../src/engine";
@@ -112,7 +112,7 @@ export async function createTestServer(
     /** GIF search (ADR 0091); absent = the fake provider (`createFakeGifs`), null = none, as without its key. */
     gifs?: GifProvider | null;
     /**
-     * A fake GIPHY: GIFs then come, as on a server that isn't agentes.chat's own, from the provider that follows the
+     * A fake GIPHY: GIFs then come, as on a server that isn't ZemAgent's own, from the provider that follows the
      * installation's key (`GIPHY_API_KEY` or the one saved in Settings), and it answers a key's check before a save.
      * Absent: `gifs` serves them, and a saved key is kept unchecked (tests never reach the network).
      */
@@ -143,7 +143,7 @@ export async function createTestServer(
   const config = testConfig({
     PUBLIC_URL: ORIGIN,
     AGENT_MAX_OUTPUT_TOKENS: "1000",
-    // Off unless a test asks: feedback would otherwise go to the agentes.chat team's inbox, over the network.
+    // Off unless a test asks: feedback would otherwise go to the ZemAgent team's inbox, over the network.
     FEEDBACK_RELAY: "false",
     ...options.env,
   });
@@ -154,7 +154,7 @@ export async function createTestServer(
   const platformBlobs = createMemoryBlobStore({ kind: options.platformKind, sign: options.signedBlobs });
   const keyWrapper = createLocalKeyWrapper(config.AGENTES_SECRET);
   const { giphyFetch } = options;
-  // The installation's GIPHY key, as `start.ts` makes it off agentes.chat (ADR 0091, amended 2026-10-31).
+  // The installation's GIPHY key, as `start.ts` makes it off ZemAgent (ADR 0091, amended 2026-10-31).
   const gifKey = createGifKey({
     db,
     keyWrapper,
@@ -471,7 +471,7 @@ export const turnstileCheck = (fetch: typeof globalThis.fetch, landing: { LANDIN
 export const GOOGLE_BACK = {
   web: "/",
   desktop: `/desktop/sign-in?provider=google&request=${"r".repeat(43)}&done=1`,
-  phone: "agenteschat:///",
+  phone: "zemagent:///",
 } as const;
 
 /**
@@ -492,7 +492,7 @@ export async function googleSignIn(
     ...(options.earlyAccess ? { additionalData: { earlyAccess: options.earlyAccess } } : {}),
   };
   const starter = browser(t);
-  const phone = { origin: null, headers: { "expo-origin": "agenteschat://", "x-agentes-client": "mobile" } };
+  const phone = { origin: null, headers: { "expo-origin": "zemagent://", "x-agentes-client": "mobile" } };
   const start = await starter("/api/auth/sign-in/social", { json: body, ...(app === "phone" ? phone : {}) });
   if (start.status !== 200) throw new Error(`sign-in start: ${start.status} ${await start.text()}`);
   const authorizationURL = ((await start.json()) as { url: string }).url;

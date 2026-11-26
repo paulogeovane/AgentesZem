@@ -1,11 +1,5 @@
 import { createHash } from "node:crypto";
-import {
-  type BlobStore,
-  type BlobStoreResolver,
-  firstWords,
-  type PubSub,
-  type SpeechEngine,
-} from "@agenteschat/adapters";
+import { type BlobStore, type BlobStoreResolver, firstWords, type PubSub, type SpeechEngine } from "@zemagent/adapters";
 import {
   and,
   type Database,
@@ -21,15 +15,9 @@ import {
   type SQL,
   schema,
   sql,
-} from "@agenteschat/db";
-import type { LiveMode } from "@agenteschat/live/protocol";
-import {
-  type BlockSpec,
-  BlockSpecError,
-  blockSpecText,
-  dryRunBlock,
-  parseBlockSpec,
-} from "@agenteschat/ui/blocks/spec";
+} from "@zemagent/db";
+import type { LiveMode } from "@zemagent/live/protocol";
+import { type BlockSpec, BlockSpecError, blockSpecText, dryRunBlock, parseBlockSpec } from "@zemagent/ui/blocks/spec";
 import * as Y from "yjs";
 import { type AgentsDmReads, agentsDmReads, readerOfRun } from "./agents-dm-reads";
 import { ownsAgentSql } from "./audience";
@@ -2351,7 +2339,7 @@ export type ArtifactSort = "recent" | "name" | "kind";
 /** The longest page a list returns. */
 export const ARTIFACT_PAGE_MAX = 200;
 
-/** The order of `sort: "kind"`, as the apps list the kinds (mirror of `ARTIFACT_KINDS` in `@agenteschat/client`). */
+/** The order of `sort: "kind"`, as the apps list the kinds (mirror of `ARTIFACT_KINDS` in `@zemagent/client`). */
 const KIND_ORDER = ["document", "spreadsheet", "slides", "canvas", "table", "diff", "diagram", "html", "file"];
 
 /** The files the actor can see that pass `filters` (all but the kinds), as SQL, and what an agent's DM reads. */
@@ -3582,7 +3570,7 @@ const fileName = (a: ArtifactRow, version: number, ext: string) => {
 
 export const DOWNLOAD_URL_TTL_SECONDS = 300;
 
-export { attachmentDisposition } from "@agenteschat/adapters";
+export { attachmentDisposition } from "@zemagent/adapters";
 
 /** A version's bytes where they are kept, with what they download as: served or linked to, never read whole first. */
 export interface StoredDownload {

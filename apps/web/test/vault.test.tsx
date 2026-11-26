@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
+import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import type {
   ApiClient,
   SecretTarget,
@@ -11,9 +12,8 @@ import type {
   VaultItem,
   VaultItemDetail,
   VaultOverview,
-} from "@agenteschat/client";
-import { ApiError } from "@agenteschat/client";
-import { act, cleanup, fireEvent, within } from "@testing-library/react";
+} from "@zemagent/client";
+import { ApiError } from "@zemagent/client";
 import { generateSecretKeyPair } from "../../../packages/adapters/src/secret-box";
 import { defaultAccess } from "../src/components/vault/lib";
 import { ADA_ID, createFakeApi, ENG_ID, type FakeState, ORG_ID, seedState } from "./fake-api";

@@ -1,5 +1,5 @@
-import type { Peer } from "@agenteschat/live/awareness";
-import type { RichAlign, RichDoc, RichRun } from "@agenteschat/live/rich";
+import type { Peer } from "@zemagent/live/awareness";
+import type { RichAlign, RichDoc, RichRun } from "@zemagent/live/rich";
 import {
   type ElementView,
   SLIDE_H,
@@ -8,7 +8,7 @@ import {
   type SlideLayout,
   type SlideRole,
   type SlideView,
-} from "@agenteschat/live/slides";
+} from "@zemagent/live/slides";
 
 /**
  * Presentations on the phone (ADR 0196 §9): a slide drawn in its own units (the deck's 1920×1080) scaled to the

@@ -1,5 +1,5 @@
-import { keys, useApi } from "@agenteschat/client";
 import { useQueryClient } from "@tanstack/react-query";
+import { keys, useApi } from "@zemagent/client";
 import { useCallback } from "react";
 import { router } from "@/ui/navigation";
 import { requestComposerText } from "../chat/composer-request";

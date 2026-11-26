@@ -1,18 +1,18 @@
-# @agenteschat/setup
+# @zemagent/setup
 
-The self-host setup for [agentes.chat](https://github.com/agentes-chat/agentes-chat), the open-source
+The self-host setup for [ZemAgent](https://github.com/agentes-chat/agentes-chat), the open-source
 workspace for people and AI agents. One command in an empty directory takes you to a running
 instance: by default on your Tailscale network, at `https://agentes.<your-tailnet>.ts.net` with a
 real certificate, no domain and no open port.
 
 ```sh
-npx @agenteschat/setup            # asks for what it needs
-npx @agenteschat/setup --dry-run  # prints the plan, changes nothing
-npx @agenteschat/setup --help     # every option
+npx @zemagent/setup            # asks for what it needs
+npx @zemagent/setup --dry-run  # prints the plan, changes nothing
+npx @zemagent/setup --help     # every option
 ```
 
 It needs Node.js 18 or newer, and Docker with Compose 2.23.1 or newer. Neither on the server?
-`curl -fsSL https://agentes.chat/install | sh` installs what's missing and runs this setup with
+`curl -fsSL https://zemagent.invalid/install | sh` installs what's missing and runs this setup with
 Bun, no Node.js needed (a Bun of its own in the setup's folder, when the computer has none). The
 installer's `--plan` (`--dry-run` too) is its own plan and doesn't run the setup. The setup writes
 and starts nothing until its last question is answered: for its plan, stop it at its first question
@@ -48,12 +48,12 @@ removes the old one's container.
    Then **what the agents need there**: it checks for their browser (Google Chrome, or Chromium on ARM), the
    packages for their screens, Claude Code and Codex, says what's there, and asks about each one missing
    (yes by default; `--requirements all|none|<list>` answers for all).
-7. **Usage statistics:** whether to send anonymous usage statistics to agentes.chat (yes by
+7. **Usage statistics:** whether to send anonymous usage statistics to ZemAgent (yes by
    default), written to `.env` as `TELEMETRY=on|off`.
 8. **Start:** downloads `docker-compose.yml` when the directory has none, runs `docker compose up -d`,
    waits for Tailscale, the HTTPS certificate and `/api/health`, writes `PUBLIC_URL` from the
    address Tailscale gives the server, and sets up the agents' computer.
-9. **The end:** the address, the link that opens the agentes.chat phone or desktop app on it with its QR code
+9. **The end:** the address, the link that opens the ZemAgent phone or desktop app on it with its QR code
    (for an https address), and what to do next.
 
 ## For scripts and AI agents
@@ -68,14 +68,14 @@ input takes the default.
 it. Without it, the app asks the owner after setup.
 
 ```sh
-AGENTES_SETUP_TAILSCALE_KEY='tskey-client-…' npx -y @agenteschat/setup --network tailscale --email skip --json
+AGENTES_SETUP_TAILSCALE_KEY='tskey-client-…' npx -y @zemagent/setup --network tailscale --email skip --json
 ```
 
 Exit code 0: done; 1: a check failed; 2: a wrong option.
 
-The guide, with the phone app, backups and upgrades: https://agentes.chat/docs/install-on-a-server. The full reference, with a
-runbook for agents and troubleshooting, is `SELF_HOSTING.md` in the agentes.chat repository.
+The guide, with the phone app, backups and upgrades: https://zemagent.invalid/docs/install-on-a-server. The full reference, with a
+runbook for agents and troubleshooting, is `SELF_HOSTING.md` in the ZemAgent repository.
 
 ## License
 
-MIT. agentes.chat itself is AGPL-3.0-only.
+MIT. ZemAgent itself is AGPL-3.0-only.

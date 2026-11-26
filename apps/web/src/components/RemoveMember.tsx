@@ -1,8 +1,8 @@
-import { type Person, useRemovalPreview, useRemoveMember } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { removalLines } from "@agenteschat/client/lib/removal";
-import { Alert, Button, Dialog, DialogBody, DialogFooter } from "@agenteschat/ui";
 import { useNavigate } from "@tanstack/react-router";
+import { type Person, useRemovalPreview, useRemoveMember } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { removalLines } from "@zemagent/client/lib/removal";
+import { Alert, Button, Dialog, DialogBody, DialogFooter } from "@zemagent/ui";
 import { createContext, type ReactNode, useContext, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadingList } from "@/components/Loading";

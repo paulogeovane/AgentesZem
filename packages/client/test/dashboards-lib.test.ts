@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { resources } from "@agenteschat/i18n";
 import { QueryClient } from "@tanstack/react-query";
+import { resources } from "@zemagent/i18n";
 import i18next from "i18next";
 import {
   applyDashboardEvent,

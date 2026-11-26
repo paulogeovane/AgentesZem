@@ -1,23 +1,23 @@
-import { docsUrl } from "@agenteschat/i18n/docs";
-import { appLocale } from "@agenteschat/i18n/locale";
+import { docsUrl } from "@zemagent/i18n/docs";
+import { appLocale } from "@zemagent/i18n/locale";
 import type { FetchLike } from "../api/http";
 import type { Instance } from "../api/types";
 
 /**
  * Choosing a server in the phone and desktop apps ("Seu servidor"): the address a person types, the connect
  * link that the web app's QR code and the self-host setup print, and the check that an address is an
- * agentes.chat server these apps can talk to.
+ * ZemAgent server these apps can talk to.
  */
 
-export const CLOUD_SERVER = "https://app.agentes.chat";
+export const CLOUD_SERVER = "https://app.zemagent.invalid";
 
-/** This installation's own server: where the apps' defaults point instead of agentes.chat. */
+/** This installation's own server: where the apps' defaults point instead of ZemAgent. */
 export const SELF_HOSTED_SERVER = "https://chat.pg.dev.br";
 
 /**
  * A help page on the public docs site, in the reader's language, at a section. Every edition and app links there,
  * with only the page, the language and the section: no server, organization or person. Every language has every
- * page (`@agenteschat/i18n` help test), so no English fallback here.
+ * page (`@zemagent/i18n` help test), so no English fallback here.
  */
 export const helpUrl = (slug: string, locale: string, section?: string) =>
   docsUrl(appLocale([locale], true) ?? "en", slug, section);
@@ -40,10 +40,10 @@ export const webSettingsUrl = (server: string, orgId: string, section: string) =
   `${withoutTrailingSlashes(server)}/org/${encodeURIComponent(orgId)}/settings/${section}`;
 
 /**
- * `agenteschat://connect?server=<origin>[&token=<one-time sign-in>][&claim=<owner claim>]` opens the phone or
+ * `zemagent://connect?server=<origin>[&token=<one-time sign-in>][&claim=<owner claim>]` opens the phone or
  * the desktop app on that server.
  */
-const CONNECT_LINK = /^agenteschat:\/\/\/?connect\/?(?:\?(.*))?$/i;
+const CONNECT_LINK = /^zemagent:\/\/\/?connect\/?(?:\?(.*))?$/i;
 /** A one-time sign-in or an owner claim inside a connect link. */
 const LINK_SECRET = /^[A-Za-z0-9_-]{20,200}$/;
 const MAX_LINK = 2048;
@@ -129,14 +129,14 @@ export function connectLink(server: string, { token, claim }: Omit<ConnectLink, 
   const query = new URLSearchParams({ server });
   if (token) query.set("token", token);
   if (claim) query.set("claim", claim);
-  return `agenteschat://connect?${query}`;
+  return `zemagent://connect?${query}`;
 }
 
 /**
  * The desktop app connects this computer with a connect link (`link`, as `ABCD-EFGH`) of `server`, after the
  * person confirms in the app; the link's maker still lets it join on the web.
  */
-export const pairLink = (server: string, link: string) => `agenteschat://pair?${new URLSearchParams({ server, link })}`;
+export const pairLink = (server: string, link: string) => `zemagent://pair?${new URLSearchParams({ server, link })}`;
 
 /**
  * Whether the desktop app takes a `pairLink` of `server`: https, and not on this computer itself. The app drops any
@@ -175,10 +175,10 @@ export type ServerCheck =
   | { ok: true; server: string; instance: Instance }
   | { ok: false; server: string; problem: ServerProblem };
 
-/** What `GET /api/instance` answered: an agentes.chat server these apps can use, or why not. */
+/** What `GET /api/instance` answered: an ZemAgent server these apps can use, or why not. */
 export function readInstance(server: string, body: unknown): ServerCheck {
   const instance = (body ?? {}) as Partial<Instance>;
-  if (instance.name !== "agentes.chat" || typeof instance.api !== "number")
+  if (instance.name !== "ZemAgent" || typeof instance.api !== "number")
     return { ok: false, server, problem: "not-agentes" };
   if (instance.api < APP_API) return { ok: false, server, problem: "server-too-old" };
   if ((instance.minApi ?? 1) > APP_API) return { ok: false, server, problem: "app-too-old" };

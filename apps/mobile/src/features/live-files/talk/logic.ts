@@ -7,8 +7,8 @@ import {
   type ResolvedMark,
   resolvedOf,
   type TalkKind,
-} from "@agenteschat/client";
-import { mediaKindOfArtifact } from "@agenteschat/client/lib/files";
+} from "@zemagent/client";
+import { mediaKindOfArtifact } from "@zemagent/client/lib/files";
 import { decodeFileList, videoClock } from "../../files/logic";
 
 /**

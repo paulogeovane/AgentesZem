@@ -1,8 +1,8 @@
-import { useAuthConfig, usePeople, useRoles, useSuggestPerson } from "@agenteschat/client";
-import { errorCode, knownErrorText } from "@agenteschat/client/lib/errors";
-import { namesText } from "@agenteschat/client/lib/format";
-import { JOIN_NOTE_MAX, sendsEmail } from "@agenteschat/client/lib/join-requests";
-import { isEmail } from "@agenteschat/client/lib/text";
+import { useAuthConfig, usePeople, useRoles, useSuggestPerson } from "@zemagent/client";
+import { errorCode, knownErrorText } from "@zemagent/client/lib/errors";
+import { namesText } from "@zemagent/client/lib/format";
+import { JOIN_NOTE_MAX, sendsEmail } from "@zemagent/client/lib/join-requests";
+import { isEmail } from "@zemagent/client/lib/text";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, TextInput, type TextInputInstance, View } from "react-native";

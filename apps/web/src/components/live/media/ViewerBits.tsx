@@ -1,8 +1,8 @@
-import type { Artifact } from "@agenteschat/client";
-import { useArtifact, useFileUnread } from "@agenteschat/client";
-import { mediaKindOfArtifact } from "@agenteschat/client/lib/files";
-import { badgeCount } from "@agenteschat/client/lib/unread";
-import { Button, CountBadge, CountChip } from "@agenteschat/ui";
+import type { Artifact } from "@zemagent/client";
+import { useArtifact, useFileUnread } from "@zemagent/client";
+import { mediaKindOfArtifact } from "@zemagent/client/lib/files";
+import { badgeCount } from "@zemagent/client/lib/unread";
+import { Button, CountBadge, CountChip } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useMaybeArtifactViewer } from "@/components/artifacts/viewer-context";
 import { useOrg } from "@/components/org-context";

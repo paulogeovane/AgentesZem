@@ -1,6 +1,6 @@
-import type { Agent, ComputerTarget, Machine } from "@agenteschat/client";
-import { useAgents, useComputer, useComputerSetup, useMachines, useSetComputerTarget } from "@agenteschat/client";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
+import type { Agent, ComputerTarget, Machine } from "@zemagent/client";
+import { useAgents, useComputer, useComputerSetup, useMachines, useSetComputerTarget } from "@zemagent/client";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
 import {
   type NoComputer,
   noComputerChoice,
@@ -9,18 +9,12 @@ import {
   setupPortrait,
   setupView,
   WORKSPACE_COMPUTER_KIND,
-} from "@agenteschat/client/lib/computer";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import {
-  computerKind,
-  computerState,
-  folderName,
-  foldersOfAgent,
-  machineTitle,
-} from "@agenteschat/client/lib/machines";
-import { can } from "@agenteschat/client/lib/permissions";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/computer";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { computerKind, computerState, folderName, foldersOfAgent, machineTitle } from "@zemagent/client/lib/machines";
+import { can } from "@zemagent/client/lib/permissions";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   Card,
   CardHeader,
@@ -31,7 +25,7 @@ import {
   List,
   Select,
   type SelectOption,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

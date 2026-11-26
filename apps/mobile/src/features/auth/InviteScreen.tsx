@@ -1,3 +1,4 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ApiError,
   type AskToJoinResult,
@@ -7,10 +8,10 @@ import {
   useApi,
   useAuthConfig,
   useMe,
-} from "@agenteschat/client";
-import { formatTimeLeft } from "@agenteschat/client/lib/actions";
-import { errorCode, invitedErrorText } from "@agenteschat/client/lib/errors";
-import { type HumanCheck, withHumanCheck } from "@agenteschat/client/lib/human-check";
+} from "@zemagent/client";
+import { formatTimeLeft } from "@zemagent/client/lib/actions";
+import { errorCode, invitedErrorText } from "@zemagent/client/lib/errors";
+import { type HumanCheck, withHumanCheck } from "@zemagent/client/lib/human-check";
 import {
   ANSWER_POLL_MS,
   askView,
@@ -19,10 +20,9 @@ import {
   JOIN_NOTE_MAX,
   sendsEmail,
   typedCode,
-} from "@agenteschat/client/lib/join-requests";
-import { emailTypoFix, isEmail } from "@agenteschat/client/lib/text";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/join-requests";
+import { emailTypoFix, isEmail } from "@zemagent/client/lib/text";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import { type ComponentRef, type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AccessibilityInfo, ActivityIndicator, Pressable, StyleSheet, View } from "react-native";

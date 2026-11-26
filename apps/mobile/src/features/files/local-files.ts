@@ -1,4 +1,4 @@
-import type { Message } from "@agenteschat/client";
+import type { Message } from "@zemagent/client";
 
 /**
  * Files of mine on their way up, on the message the conversation shows the moment I send (`meta.localFiles`), before

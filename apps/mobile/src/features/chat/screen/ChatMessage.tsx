@@ -1,5 +1,5 @@
-import type { Message, MessageReceipt, ReplyRef, ThreadInfo } from "@agenteschat/client";
-import { runPosition } from "@agenteschat/client/lib/chat";
+import type { Message, MessageReceipt, ReplyRef, ThreadInfo } from "@zemagent/client";
+import { runPosition } from "@zemagent/client/lib/chat";
 import { memo, useCallback, useMemo } from "react";
 import Animated, { LayoutAnimationConfig } from "react-native-reanimated";
 import { PushOfferLine } from "../../push/PushOfferLine";

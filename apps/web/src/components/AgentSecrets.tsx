@@ -1,11 +1,11 @@
-import type { Agent, AgentSecret } from "@agenteschat/client";
-import { keys } from "@agenteschat/client";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { formatTime } from "@agenteschat/client/lib/format";
-import { edit, optimistic } from "@agenteschat/client/lib/optimistic";
-import { siteHost } from "@agenteschat/client/lib/secret-requests";
-import { Button } from "@agenteschat/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { Agent, AgentSecret } from "@zemagent/client";
+import { keys } from "@zemagent/client";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { formatTime } from "@zemagent/client/lib/format";
+import { edit, optimistic } from "@zemagent/client/lib/optimistic";
+import { siteHost } from "@zemagent/client/lib/secret-requests";
+import { Button } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";
 import { useDirectory } from "@/hooks/useDirectory";

@@ -1,9 +1,9 @@
-import type { Agent, AgentMediaLevel, GifRating, OrgSettings } from "@agenteschat/client";
-import { useAgents, useSettings, useUpdateAgent, useUpdateSettings } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { shownMediaSettings } from "@agenteschat/client/lib/media";
-import { can } from "@agenteschat/client/lib/permissions";
-import { Card, CardFooter, CardHeader, Segmented, Switch } from "@agenteschat/ui";
+import type { Agent, AgentMediaLevel, GifRating, OrgSettings } from "@zemagent/client";
+import { useAgents, useSettings, useUpdateAgent, useUpdateSettings } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { shownMediaSettings } from "@zemagent/client/lib/media";
+import { can } from "@zemagent/client/lib/permissions";
+import { Card, CardFooter, CardHeader, Segmented, Switch } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { GifKeyCard } from "@/components/GifKeyCard";
@@ -104,7 +104,7 @@ export function MediaSettingsSection() {
           />
         </div>
       </Card>
-      {/* The server's own GIPHY key, for its owner on a server that isn't agentes.chat's own (null to anyone else). */}
+      {/* The server's own GIPHY key, for its owner on a server that isn't ZemAgent's own (null to anyone else). */}
       <GifKeyCard jevMissing={!shown.agentMediaAvailable} />
       <Card aria-labelledby="media-agents">
         <CardHeader id="media-agents" icon="agent" title={t("settings.media.agentsTitle")} />

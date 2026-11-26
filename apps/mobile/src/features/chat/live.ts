@@ -1,3 +1,4 @@
+import { type QueryClient, useQueryClient } from "@tanstack/react-query";
 import {
   type AgentQuestion,
   ApiError,
@@ -64,13 +65,12 @@ import {
   typingThrottle,
   unmarkStopping,
   useApi,
-} from "@agenteschat/client";
-import { type AgentUnavailableEvent, isAgentUnavailable } from "@agenteschat/client/lib/audience";
-import { newerBlockState } from "@agenteschat/client/lib/blocks";
-import { deviceWaitEventOf } from "@agenteschat/client/lib/devices";
-import { isReturnLine } from "@agenteschat/client/lib/notices";
-import { playSound } from "@agenteschat/client/lib/sounds";
-import { type QueryClient, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { type AgentUnavailableEvent, isAgentUnavailable } from "@zemagent/client/lib/audience";
+import { newerBlockState } from "@zemagent/client/lib/blocks";
+import { deviceWaitEventOf } from "@zemagent/client/lib/devices";
+import { isReturnLine } from "@zemagent/client/lib/notices";
+import { playSound } from "@zemagent/client/lib/sounds";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useConnection, useMeId } from "../shared/hooks";
 import { withContinued } from "./turn";

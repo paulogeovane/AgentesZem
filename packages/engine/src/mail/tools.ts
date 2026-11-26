@@ -5,8 +5,8 @@ import {
   type MailProvider,
   type MailSummary,
   type OutgoingMail,
-} from "@agenteschat/adapters";
-import { and, type Database, eq, gte, schema, sql } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, type Database, eq, gte, schema, sql } from "@zemagent/db";
 import { type ArtifactDeps, createFileArtifact, fileForModel, fileReach } from "../artifacts";
 import { recordAudit } from "../audit";
 import { fedByRoutine, runAuthorityById } from "../authority";

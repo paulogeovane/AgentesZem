@@ -39,7 +39,7 @@ marks a result: an install with no such result stores, posts and runs as before.
 
 ### 1. The mark
 
-`callTool` passes a result's `_meta` on. A result whose `_meta["chat.agentes/confidential"]` is `true`, from a
+`callTool` passes a result's `_meta` on. A result whose `_meta["br.com.datazam/confidential"]` is `true`, from a
 server by address whose host is in `MCP_CALLER_IDENTITY` (over https, on its own port, never through a connections
 broker), comes back from the connector source with `confidential: true`, and the Tool Gateway writes
 `data.confidential: true` on its step, beside `outside`. From any other server the key changes nothing: a connected

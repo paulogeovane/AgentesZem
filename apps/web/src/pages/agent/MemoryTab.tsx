@@ -1,4 +1,5 @@
-import type { LearnedSkill, Memory, Proposal } from "@agenteschat/client";
+import { Link } from "@tanstack/react-router";
+import type { LearnedSkill, Memory, Proposal } from "@zemagent/client";
 import {
   ApiError,
   useDecideProposal,
@@ -7,14 +8,14 @@ import {
   useMemoryAction,
   useProposals,
   useSkillAction,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { formatShortDate } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { can } from "@agenteschat/client/lib/permissions";
-import { memoryLine, pendingOnAgent, proposalTitle, proposalWhy } from "@agenteschat/client/lib/proposals";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { formatShortDate } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { can } from "@zemagent/client/lib/permissions";
+import { memoryLine, pendingOnAgent, proposalTitle, proposalWhy } from "@zemagent/client/lib/proposals";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
 import {
   Alert,
   Button,
@@ -35,8 +36,7 @@ import {
   Segmented,
   Textarea,
   Toolbar,
-} from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AskAgentButton } from "@/components/AskAgentButton";

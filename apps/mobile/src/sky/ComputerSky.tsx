@@ -1,6 +1,6 @@
-import type { AgentColorName } from "@agenteschat/ui/agent/engine";
-import { agentTones, SPRITE, softTones, spriteTone } from "@agenteschat/ui/sky/math";
 import { Canvas, Group, Path, Skia, type SkPath } from "@shopify/react-native-skia";
+import type { AgentColorName } from "@zemagent/ui/agent/engine";
+import { agentTones, SPRITE, softTones, spriteTone } from "@zemagent/ui/sky/math";
 import { useMemo, useState } from "react";
 import { type LayoutChangeEvent, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 import { type SharedValue, useDerivedValue } from "react-native-reanimated";

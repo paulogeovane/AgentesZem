@@ -1,9 +1,9 @@
-import type { RoutineTarget } from "@agenteschat/client";
-import { useChannels } from "@agenteschat/client";
-import { type CalItem, type RsvpStatus, shortDay } from "@agenteschat/client/lib/calendar";
-import { formatTime } from "@agenteschat/client/lib/format";
-import { appearanceStyle, Button, cx, Icon, Popover } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import type { RoutineTarget } from "@zemagent/client";
+import { useChannels } from "@zemagent/client";
+import { type CalItem, type RsvpStatus, shortDay } from "@zemagent/client/lib/calendar";
+import { formatTime } from "@zemagent/client/lib/format";
+import { appearanceStyle, Button, cx, Icon, Popover } from "@zemagent/ui";
 import type { CSSProperties, ReactNode, PointerEvent as ReactPointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorWho } from "@/components/AgentAvatar";

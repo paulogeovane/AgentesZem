@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { looksLikeApiKey } from "@agenteschat/client/lib/api-key-text";
+import { looksLikeApiKey } from "@zemagent/client/lib/api-key-text";
 import { connectAiNow, handKeyToConnectAi, startConnectAi } from "../../src/features/ai/connect-flow";
 import { handKeyToVault, keyGuardChoices, keyGuardTitle, takeKeyForVault } from "../../src/features/chat/key-guard";
 import { chatScreenSource } from "./chat-screen-source";

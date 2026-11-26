@@ -1,8 +1,8 @@
-import { type ArtifactDetail, isLiveFileKind, useApi, useArtifact } from "@agenteschat/client";
-import { formatJson, highlightCode } from "@agenteschat/client/lib/code";
-import { isJsonFile, mediaKindOfArtifact } from "@agenteschat/client/lib/files";
-import { isolatedPage } from "@agenteschat/client/lib/isolated-page";
 import { useQuery } from "@tanstack/react-query";
+import { type ArtifactDetail, isLiveFileKind, useApi, useArtifact } from "@zemagent/client";
+import { formatJson, highlightCode } from "@zemagent/client/lib/code";
+import { isJsonFile, mediaKindOfArtifact } from "@zemagent/client/lib/files";
+import { isolatedPage } from "@zemagent/client/lib/isolated-page";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Text as RNText, ScrollView, StyleSheet, View } from "react-native";

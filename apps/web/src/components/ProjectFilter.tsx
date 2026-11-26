@@ -1,7 +1,7 @@
-import type { IssueProject } from "@agenteschat/client";
-import { useIssueProjects } from "@agenteschat/client";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { Button, ColorDot, cx, Icon, Menu, MenuRadioGroup } from "@agenteschat/ui";
+import type { IssueProject } from "@zemagent/client";
+import { useIssueProjects } from "@zemagent/client";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { Button, ColorDot, cx, Icon, Menu, MenuRadioGroup } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "./org-context";
 

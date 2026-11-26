@@ -1,6 +1,6 @@
-import { LOCAL } from "@agenteschat/live";
-import type { PeerUser } from "@agenteschat/live/awareness";
-import { cx } from "@agenteschat/ui";
+import { LOCAL } from "@zemagent/live";
+import type { PeerUser } from "@zemagent/live/awareness";
+import { cx } from "@zemagent/ui";
 import type { Node as PMNode } from "prosemirror-model";
 import { type Command, EditorState, Plugin, PluginKey, Selection, TextSelection } from "prosemirror-state";
 import { Decoration, DecorationSet, EditorView } from "prosemirror-view";

@@ -1,4 +1,4 @@
-import { type CodeSession, useCodeSessions } from "@agenteschat/client";
+import { type CodeSession, useCodeSessions } from "@zemagent/client";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, StyleSheet, View } from "react-native";

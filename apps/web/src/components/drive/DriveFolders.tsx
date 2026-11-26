@@ -1,13 +1,14 @@
-import { type Artifact, type DriveFolder, keys, useApi, useDriveArrange, useDriveFolders } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { type Artifact, type DriveFolder, keys, useApi, useDriveArrange, useDriveFolders } from "@zemagent/client";
 import {
   DRIVE_DRAG_TYPE,
   type DriveDrag,
   folderAndInside,
   folderOutline,
   parseDriveDrag,
-} from "@agenteschat/client/lib/drive";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { relativeTime } from "@agenteschat/client/lib/format";
+} from "@zemagent/client/lib/drive";
+import { errorText } from "@zemagent/client/lib/errors";
+import { relativeTime } from "@zemagent/client/lib/format";
 import {
   Button,
   Checkbox,
@@ -22,8 +23,7 @@ import {
   Locked,
   Menu,
   OptionList,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type DragEvent, type MouseEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";

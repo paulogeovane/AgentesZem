@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { type AccessInput, type ConnectorDef, keys } from "@agenteschat/client";
-import { connectedSummary } from "@agenteschat/client/lib/connected";
-import { icons } from "@agenteschat/ui";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { type AccessInput, type ConnectorDef, keys } from "@zemagent/client";
+import { connectedSummary } from "@zemagent/client/lib/connected";
+import { icons } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { authKind, searchCatalog } from "@/components/ConnectorCatalog";
 import { createI18n } from "@/i18n";
@@ -76,7 +76,7 @@ const levels = (inside: HTMLElement, groups: string[]) =>
         .queryAllByRole("radio")
         .find((r) => r.getAttribute("aria-checked") === "true")?.textContent ?? null,
   );
-/** A backend whose catalog also lists Asana as the server does today: its vendor hasn't approved agentes.chat yet. */
+/** A backend whose catalog also lists Asana as the server does today: its vendor hasn't approved ZemAgent yet. */
 const withSoonAsana = (state: FakeState) => {
   const api = createFakeApi(state);
   const asana: ConnectorDef = {
@@ -243,7 +243,7 @@ describe("the connectors store: one page", () => {
     expect(names(store).length).toBeGreaterThan(0);
   });
 
-  test("a vendor that hasn't approved agentes.chat yet: greyed, a lock and 'Coming soon', last, and its line opens nothing", async () => {
+  test("a vendor that hasn't approved ZemAgent yet: greyed, a lock and 'Coming soon', last, and its line opens nothing", async () => {
     const state = seedState({ connections: [] });
     const { store } = await open(state, withSoonAsana(state));
     await click(tab(store, "Produto"));
@@ -576,7 +576,7 @@ describe("the connect flow: conectar → conectado; Ajustar → o que faz → qu
     await settle(4);
     // An admin: their own app is the way in, opened with the refusal on top.
     expect(flow.textContent).toContain(
-      "Linear só deixa entrar apps que aprovou, e o agentes.chat ainda não foi aprovado. Dá para conectar com um app seu lá.",
+      "Linear só deixa entrar apps que aprovou, e o ZemAgent ainda não foi aprovado. Dá para conectar com um app seu lá.",
     );
     // Under our words, the server's: which one refused and why.
     expect(flow.querySelector(".cflow__said")?.textContent).toBe(

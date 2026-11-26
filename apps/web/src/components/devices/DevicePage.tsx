@@ -1,5 +1,6 @@
-import type { ComputerDevice, DeviceAudience, Machine, PhoneDevice } from "@agenteschat/client";
-import { useMachinePause, useMachines } from "@agenteschat/client";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { ComputerDevice, DeviceAudience, Machine, PhoneDevice } from "@zemagent/client";
+import { useMachinePause, useMachines } from "@zemagent/client";
 import {
   deviceName,
   findPhone,
@@ -14,12 +15,12 @@ import {
   statusSentence,
   taskChoices,
   taskLimitLine,
-} from "@agenteschat/client/lib/devices";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { clockAt } from "@agenteschat/client/lib/format";
-import { isPaused, PAUSE_CHOICES, pauseChoiceText, pausedByText, pauseUntil } from "@agenteschat/client/lib/machines";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/devices";
+import { errorText } from "@zemagent/client/lib/errors";
+import { clockAt } from "@zemagent/client/lib/format";
+import { isPaused, PAUSE_CHOICES, pauseChoiceText, pausedByText, pauseUntil } from "@zemagent/client/lib/machines";
+import { can } from "@zemagent/client/lib/permissions";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   Avatar,
   Button,
@@ -37,8 +38,7 @@ import {
   ProviderLogo,
   Select,
   Switch,
-} from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorState, LoadingList } from "@/components/Loading";

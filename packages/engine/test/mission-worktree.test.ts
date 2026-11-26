@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import type { ServerFrame } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+import type { ServerFrame } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import {
   afterMissionRunEnded,
   closeMission,

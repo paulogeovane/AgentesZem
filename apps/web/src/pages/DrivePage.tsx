@@ -1,6 +1,8 @@
-import type { Artifact, ArtifactFilters, ArtifactKind, DriveFolder } from "@agenteschat/client";
-import { isLiveFileKind, keys as queryKeys, useApi, useArtifacts, useChannels } from "@agenteschat/client";
-import { ARTIFACT_KINDS } from "@agenteschat/client/lib/artifacts";
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import type { Artifact, ArtifactFilters, ArtifactKind, DriveFolder } from "@zemagent/client";
+import { isLiveFileKind, keys as queryKeys, useApi, useArtifacts, useChannels } from "@zemagent/client";
+import { ARTIFACT_KINDS } from "@zemagent/client/lib/artifacts";
 import {
   type DriveGroup,
   type DriveSection,
@@ -14,9 +16,9 @@ import {
   onlyItsConversation,
   PRIVATE_SECTION,
   rangeOf,
-} from "@agenteschat/client/lib/drive";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client/lib/drive";
+import { joinNames } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   Button,
   Checkbox,
@@ -29,9 +31,7 @@ import {
   SearchField,
   Toolbar,
   useMatchMedia,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type MouseEvent, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar } from "@/components/AgentAvatar";

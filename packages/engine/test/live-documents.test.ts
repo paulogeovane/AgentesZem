@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { and, eq, schema } from "@agenteschat/db";
-import { type DocBlock, documentSource, readDocument } from "@agenteschat/live";
+import { and, eq, schema } from "@zemagent/db";
+import { type DocBlock, documentSource, readDocument } from "@zemagent/live";
 import * as Y from "yjs";
 import {
   artifactFile,

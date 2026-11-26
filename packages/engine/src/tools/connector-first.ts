@@ -1,4 +1,4 @@
-import { and, desc, eq, gt, isNull, or, schema, sql } from "@agenteschat/db";
+import { and, desc, eq, gt, isNull, or, schema, sql } from "@zemagent/db";
 import { type ConnectorState, connectorStates, type ServerCatalog } from "../connectors/listing";
 import { connectorsForUrl } from "../connectors/sites";
 import { ownerOnlyPerson } from "../personal-use";

@@ -1,5 +1,5 @@
-import type { ApiClient, SocketFactory } from "@agenteschat/client";
 import { type QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ApiClient, SocketFactory } from "@zemagent/client";
 import type { i18n as I18n } from "i18next";
 import type { ReactNode } from "react";
 import { I18nextProvider } from "react-i18next";

@@ -2,6 +2,8 @@
 // memoization is written by hand).
 "use no memo";
 
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link, Navigate, useNavigate, useRouter } from "@tanstack/react-router";
 import type {
   Agent,
   AgentQuestion,
@@ -19,7 +21,7 @@ import type {
   ScreenKind,
   SecretRequest,
   ThreadInfo,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   ApiError,
   agentStateOfRun,
@@ -82,8 +84,8 @@ import {
   useWaitingOnMe,
   useWikiTree,
   type WaitingItem,
-} from "@agenteschat/client";
-import { actionCardOf } from "@agenteschat/client/lib/action-cards";
+} from "@zemagent/client";
+import { actionCardOf } from "@zemagent/client/lib/action-cards";
 import {
   barConsultTime,
   barElapsed,
@@ -95,16 +97,16 @@ import {
   runElapsed,
   someoneTypes,
   waitsForWords,
-} from "@agenteschat/client/lib/activity";
-import type { AgentTab } from "@agenteschat/client/lib/agent-edit";
-import { foldTalk, TALK_LINE_CHARS, talksToAgent } from "@agenteschat/client/lib/agent-talk";
-import { returnsHere } from "@agenteschat/client/lib/agent-work";
-import { type FoundKey, looksLikeApiKey } from "@agenteschat/client/lib/api-key-text";
-import { approvalCardItems, asOfNow, cardDeadline } from "@agenteschat/client/lib/approval-card";
-import { artifactRefs } from "@agenteschat/client/lib/artifacts";
-import { canTalk, unavailableNotice } from "@agenteschat/client/lib/audience";
-import { accessInput, accessOf, accessValid, type ChannelAccess } from "@agenteschat/client/lib/channel-access";
-import { channelRefsOf } from "@agenteschat/client/lib/channel-refs";
+} from "@zemagent/client/lib/activity";
+import type { AgentTab } from "@zemagent/client/lib/agent-edit";
+import { foldTalk, TALK_LINE_CHARS, talksToAgent } from "@zemagent/client/lib/agent-talk";
+import { returnsHere } from "@zemagent/client/lib/agent-work";
+import { type FoundKey, looksLikeApiKey } from "@zemagent/client/lib/api-key-text";
+import { approvalCardItems, asOfNow, cardDeadline } from "@zemagent/client/lib/approval-card";
+import { artifactRefs } from "@zemagent/client/lib/artifacts";
+import { canTalk, unavailableNotice } from "@zemagent/client/lib/audience";
+import { accessInput, accessOf, accessValid, type ChannelAccess } from "@zemagent/client/lib/channel-access";
+import { channelRefsOf } from "@zemagent/client/lib/channel-refs";
 import {
   entersWithMotion,
   greetingSuggestions,
@@ -115,15 +117,15 @@ import {
   runPosition,
   screenAboveEnd,
   usageLine,
-} from "@agenteschat/client/lib/chat";
-import { firstUnreadId, opensAtLastRead, unreadThreadRootId } from "@agenteschat/client/lib/chat-look";
-import { choiceReplyLine } from "@agenteschat/client/lib/choices";
-import { draftKeyOf } from "@agenteschat/client/lib/composer-drafts";
-import { type ConsultPairItem, consultsForLine } from "@agenteschat/client/lib/consult-group";
-import { consultationsOf } from "@agenteschat/client/lib/consultations";
-import { deviceWaitOf } from "@agenteschat/client/lib/devices";
-import { clearDraft, peekDraft } from "@agenteschat/client/lib/drafts";
-import { ErrorBoundary } from "@agenteschat/client/lib/error-boundary";
+} from "@zemagent/client/lib/chat";
+import { firstUnreadId, opensAtLastRead, unreadThreadRootId } from "@zemagent/client/lib/chat-look";
+import { choiceReplyLine } from "@zemagent/client/lib/choices";
+import { draftKeyOf } from "@zemagent/client/lib/composer-drafts";
+import { type ConsultPairItem, consultsForLine } from "@zemagent/client/lib/consult-group";
+import { consultationsOf } from "@zemagent/client/lib/consultations";
+import { deviceWaitOf } from "@zemagent/client/lib/devices";
+import { clearDraft, peekDraft } from "@zemagent/client/lib/drafts";
+import { ErrorBoundary } from "@zemagent/client/lib/error-boundary";
 import {
   errorCode,
   errorText,
@@ -134,19 +136,19 @@ import {
   runFailureLine,
   sendFailureText,
   sendNeedsEdit,
-} from "@agenteschat/client/lib/errors";
-import { everyoneWord, isEveryoneMention, mentionsReader, offersEveryone } from "@agenteschat/client/lib/everyone";
-import { fileIcon, fitsUpload, formatBytes, MAX_UPLOAD_MB, previewKind } from "@agenteschat/client/lib/files";
-import { dayLabel, formatClock, formatFullDate, formatTime } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { useHeldWhile } from "@agenteschat/client/lib/hold";
-import { issueTakenOf, issueWorkOf, taskConversationOf } from "@agenteschat/client/lib/issues";
-import { workAnchorBody, workContinuable, workIsOver } from "@agenteschat/client/lib/long-work";
-import { supersededBrainNotices } from "@agenteschat/client/lib/machine-outages";
-import { hasWideBlock } from "@agenteschat/client/lib/markdown";
-import { isMediaAfterReply, isMediaAlone, messageMediaOf, quoteText } from "@agenteschat/client/lib/media";
-import { serverBody } from "@agenteschat/client/lib/message-body";
-import { answerIds, joinDrafts, tooLongToSend } from "@agenteschat/client/lib/message-length";
+} from "@zemagent/client/lib/errors";
+import { everyoneWord, isEveryoneMention, mentionsReader, offersEveryone } from "@zemagent/client/lib/everyone";
+import { fileIcon, fitsUpload, formatBytes, MAX_UPLOAD_MB, previewKind } from "@zemagent/client/lib/files";
+import { dayLabel, formatClock, formatFullDate, formatTime } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { useHeldWhile } from "@zemagent/client/lib/hold";
+import { issueTakenOf, issueWorkOf, taskConversationOf } from "@zemagent/client/lib/issues";
+import { workAnchorBody, workContinuable, workIsOver } from "@zemagent/client/lib/long-work";
+import { supersededBrainNotices } from "@zemagent/client/lib/machine-outages";
+import { hasWideBlock } from "@zemagent/client/lib/markdown";
+import { isMediaAfterReply, isMediaAlone, messageMediaOf, quoteText } from "@zemagent/client/lib/media";
+import { serverBody } from "@zemagent/client/lib/message-body";
+import { answerIds, joinDrafts, tooLongToSend } from "@zemagent/client/lib/message-length";
 import {
   isOpenMission,
   missionCommandOf,
@@ -158,28 +160,28 @@ import {
   missionSuggestionOf,
   parseMissionCommand,
   taskNoticeOf,
-} from "@agenteschat/client/lib/missions";
-import { noAiCardOf } from "@agenteschat/client/lib/no-ai";
-import { isTalkerReply, noticeOf, routineReportText, talkerWaited } from "@agenteschat/client/lib/notices";
-import { brainUnavailableOf, isOfflineNotice } from "@agenteschat/client/lib/outages";
-import { can, leavesChannel, makesAgents, managesChannel, setsAutoReply } from "@agenteschat/client/lib/permissions";
-import { modelStandInText } from "@agenteschat/client/lib/plan-usage";
-import { reachHandoffs } from "@agenteschat/client/lib/reach";
-import { localMeta, replyOf } from "@agenteschat/client/lib/reply";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { isReminderMessage, reminderBody, routineReplyOf } from "@agenteschat/client/lib/routines";
-import { picksForMe, replyAloneKey } from "@agenteschat/client/lib/routing";
-import { ConversationSeat } from "@agenteschat/client/lib/seat-context";
-import { seenMessageId } from "@agenteschat/client/lib/seen";
-import { hiddenCount, tasksOf, todayStart } from "@agenteschat/client/lib/task-manager";
-import { contextMarks, hiddenByThreads, rangeCandidates, threadStartOf } from "@agenteschat/client/lib/threads";
-import { buildTimeline, lastPostedId, mergeTimeline, type TimelineItem } from "@agenteschat/client/lib/timeline";
-import { usageWaitOf } from "@agenteschat/client/lib/usage-pause";
-import { appVia, surfaceVia } from "@agenteschat/client/lib/via";
-import { listedText, voiceOf } from "@agenteschat/client/lib/voice";
-import { waitingAway, waitingNotification } from "@agenteschat/client/lib/waiting";
-import { barStep, makingImage, splitCanceled } from "@agenteschat/client/lib/work";
-import { CodeConversation, useShowsWork } from "@agenteschat/client/lib/work-context";
+} from "@zemagent/client/lib/missions";
+import { noAiCardOf } from "@zemagent/client/lib/no-ai";
+import { isTalkerReply, noticeOf, routineReportText, talkerWaited } from "@zemagent/client/lib/notices";
+import { brainUnavailableOf, isOfflineNotice } from "@zemagent/client/lib/outages";
+import { can, leavesChannel, makesAgents, managesChannel, setsAutoReply } from "@zemagent/client/lib/permissions";
+import { modelStandInText } from "@zemagent/client/lib/plan-usage";
+import { reachHandoffs } from "@zemagent/client/lib/reach";
+import { localMeta, replyOf } from "@zemagent/client/lib/reply";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { isReminderMessage, reminderBody, routineReplyOf } from "@zemagent/client/lib/routines";
+import { picksForMe, replyAloneKey } from "@zemagent/client/lib/routing";
+import { ConversationSeat } from "@zemagent/client/lib/seat-context";
+import { seenMessageId } from "@zemagent/client/lib/seen";
+import { hiddenCount, tasksOf, todayStart } from "@zemagent/client/lib/task-manager";
+import { contextMarks, hiddenByThreads, rangeCandidates, threadStartOf } from "@zemagent/client/lib/threads";
+import { buildTimeline, lastPostedId, mergeTimeline, type TimelineItem } from "@zemagent/client/lib/timeline";
+import { usageWaitOf } from "@zemagent/client/lib/usage-pause";
+import { appVia, surfaceVia } from "@zemagent/client/lib/via";
+import { listedText, voiceOf } from "@zemagent/client/lib/voice";
+import { waitingAway, waitingNotification } from "@zemagent/client/lib/waiting";
+import { barStep, makingImage, splitCanceled } from "@zemagent/client/lib/work";
+import { CodeConversation, useShowsWork } from "@zemagent/client/lib/work-context";
 import {
   AffixInput,
   Avatar,
@@ -228,9 +230,7 @@ import {
   Switch,
   skeletonOnScreen,
   type VoiceNotice,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link, Navigate, useNavigate, useRouter } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import {
   Children,
   createContext,

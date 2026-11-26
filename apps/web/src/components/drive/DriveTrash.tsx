@@ -1,8 +1,8 @@
-import { type TrashedArtifact, useArtifactTrash } from "@agenteschat/client";
-import { daysLeft } from "@agenteschat/client/lib/drive";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { Button, Chip, Dialog, DialogFooter, EmptyState, Icon } from "@agenteschat/ui";
+import { type TrashedArtifact, useArtifactTrash } from "@zemagent/client";
+import { daysLeft } from "@zemagent/client/lib/drive";
+import { errorText } from "@zemagent/client/lib/errors";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { Button, Chip, Dialog, DialogFooter, EmptyState, Icon } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

@@ -1,6 +1,6 @@
-import { useArtifact } from "@agenteschat/client";
-import { mediaKindOfArtifact } from "@agenteschat/client/lib/files";
-import { keepWhole } from "@agenteschat/client/lib/format";
+import { useArtifact } from "@zemagent/client";
+import { mediaKindOfArtifact } from "@zemagent/client/lib/files";
+import { keepWhole } from "@zemagent/client/lib/format";
 import { LinearGradient } from "expo-linear-gradient";
 import { useNavigation } from "expo-router";
 import { StatusBar } from "expo-status-bar";

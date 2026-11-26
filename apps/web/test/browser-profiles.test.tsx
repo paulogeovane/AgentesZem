@@ -1,11 +1,11 @@
 import { afterEach, expect, test } from "bun:test";
-import type { BrowserProfile } from "@agenteschat/client";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import type { BrowserProfile } from "@zemagent/client";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { ApiError } from "@agenteschat/client";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { ApiError } from "@zemagent/client";
 import { ADA_ID, ATLAS_ID, createFakeApi, fakeBrowserOf, fakeMachinesOf, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
 

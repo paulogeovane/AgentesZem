@@ -12,7 +12,7 @@ import {
   useDenyAgentProposal,
   useMembers,
   useRoles,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   agentProposalEnd,
   agentProposalOf,
@@ -21,14 +21,14 @@ import {
   proposalStatus,
   routineLeft,
   suggestedAiText,
-} from "@agenteschat/client/lib/action-cards";
-import { delegateLine, delegateUndoLine } from "@agenteschat/client/lib/approval-words";
-import { createsRoutinesFor } from "@agenteschat/client/lib/audience";
-import { connectedItems, itemName } from "@agenteschat/client/lib/connected";
-import { can } from "@agenteschat/client/lib/permissions";
-import { sentToText } from "@agenteschat/client/lib/proposals";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { holdersOf } from "@agenteschat/client/lib/roles";
+} from "@zemagent/client/lib/action-cards";
+import { delegateLine, delegateUndoLine } from "@zemagent/client/lib/approval-words";
+import { createsRoutinesFor } from "@zemagent/client/lib/audience";
+import { connectedItems, itemName } from "@zemagent/client/lib/connected";
+import { can } from "@zemagent/client/lib/permissions";
+import { sentToText } from "@zemagent/client/lib/proposals";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { holdersOf } from "@zemagent/client/lib/roles";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

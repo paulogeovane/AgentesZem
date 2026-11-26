@@ -1,6 +1,6 @@
-import { meQuery } from "@agenteschat/client";
-import { landingFor } from "@agenteschat/client/lib/guards";
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { meQuery } from "@zemagent/client";
+import { landingFor } from "@zemagent/client/lib/guards";
 import { showWorkspace } from "@/lib/start";
 import { STORAGE_KEYS, storage } from "@/lib/storage";
 

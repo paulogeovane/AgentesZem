@@ -1,6 +1,6 @@
-import { ApiError, useThreadInfo, useThreadMission } from "@agenteschat/client";
-import { isOpenMission } from "@agenteschat/client/lib/missions";
-import { EmptyState, OPEN_LAYER } from "@agenteschat/ui";
+import { ApiError, useThreadInfo, useThreadMission } from "@zemagent/client";
+import { isOpenMission } from "@zemagent/client/lib/missions";
+import { EmptyState, OPEN_LAYER } from "@zemagent/ui";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorState } from "@/components/Loading";

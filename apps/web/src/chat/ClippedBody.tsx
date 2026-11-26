@@ -1,5 +1,5 @@
-import { LONG_MESSAGE, shownWhole } from "@agenteschat/client/lib/message-length";
-import { Icon } from "@agenteschat/ui";
+import { LONG_MESSAGE, shownWhole } from "@zemagent/client/lib/message-length";
+import { Icon } from "@zemagent/ui";
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChannelActions } from "@/components/channel-actions";

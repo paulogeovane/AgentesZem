@@ -1,5 +1,5 @@
 {
-  "name": "@agenteschat/adapters",
+  "name": "@zemagent/adapters",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@1password/sdk": "0.5.0",
-    "@agenteschat/db": "workspace:*",
+    "@zemagent/db": "workspace:*",
     "@noble/ciphers": "^2.4.0",
     "@noble/hashes": "^2.4.0",
     "@sentry/core": "10.76.2",

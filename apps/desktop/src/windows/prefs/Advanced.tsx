@@ -1,6 +1,6 @@
-import { TASK_LIMIT_BOUNDS } from "@agenteschat/adapters/machine-protocol";
-import type { ControlConfig, ControlConfigPatch } from "@agenteschat/adapters/runner-control";
-import { Button, Segmented } from "@agenteschat/ui";
+import { TASK_LIMIT_BOUNDS } from "@zemagent/adapters/machine-protocol";
+import type { ControlConfig, ControlConfigPatch } from "@zemagent/adapters/runner-control";
+import { Button, Segmented } from "@zemagent/ui";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useHost, useSnapshot, useStore } from "../../app";

@@ -1,14 +1,9 @@
-import type { Agent, SurfaceLink, SurfaceLinks } from "@agenteschat/client";
-import { formatTimeLeft } from "@agenteschat/client/lib/actions";
-import { rightHandName } from "@agenteschat/client/lib/right-hand";
-import {
-  RENEW_BEFORE_MS,
-  type SurfaceRow,
-  surfaceMarkUrl,
-  surfaceViaName,
-} from "@agenteschat/client/lib/surface-links";
-import { surfaceVia } from "@agenteschat/client/lib/via";
-import { formatPhone } from "@agenteschat/i18n/format";
+import type { Agent, SurfaceLink, SurfaceLinks } from "@zemagent/client";
+import { formatTimeLeft } from "@zemagent/client/lib/actions";
+import { rightHandName } from "@zemagent/client/lib/right-hand";
+import { RENEW_BEFORE_MS, type SurfaceRow, surfaceMarkUrl, surfaceViaName } from "@zemagent/client/lib/surface-links";
+import { surfaceVia } from "@zemagent/client/lib/via";
+import { formatPhone } from "@zemagent/i18n/format";
 import type { TFunction } from "i18next";
 
 /** Linking the outside chat surface (ADR 0187) on the phone: the row in Notificações and its sheet. */

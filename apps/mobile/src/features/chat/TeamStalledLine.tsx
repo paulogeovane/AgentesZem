@@ -1,6 +1,6 @@
-import { useAgentStatuses } from "@agenteschat/client";
-import { can } from "@agenteschat/client/lib/permissions";
-import { budgetPausedIds, budgetStalledText } from "@agenteschat/client/lib/team-watch";
+import { useAgentStatuses } from "@zemagent/client";
+import { can } from "@zemagent/client/lib/permissions";
+import { budgetPausedIds, budgetStalledText } from "@zemagent/client/lib/team-watch";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import Animated, { FadeInDown, FadeOut } from "react-native-reanimated";

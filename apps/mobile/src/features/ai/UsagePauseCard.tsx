@@ -1,6 +1,7 @@
-import { type CatchUpClosed, keys, type Message, useApi, useUsageQueue } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { clockAt } from "@agenteschat/client/lib/format";
+import { useQueryClient } from "@tanstack/react-query";
+import { type CatchUpClosed, keys, type Message, useApi, useUsageQueue } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { clockAt } from "@zemagent/client/lib/format";
 import {
   answerAnywayOpen,
   mayAnswerAnyway,
@@ -11,8 +12,7 @@ import {
   usagePauseText,
   usageWaitFix,
   usageWaitOf,
-} from "@agenteschat/client/lib/usage-pause";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/usage-pause";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

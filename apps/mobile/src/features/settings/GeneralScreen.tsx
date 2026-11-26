@@ -1,4 +1,5 @@
-import type { OrgSettings } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import type { OrgSettings } from "@zemagent/client";
 import {
   keys,
   type Memory,
@@ -8,13 +9,12 @@ import {
   useSettings,
   useTeamMemories,
   useUpdateSettings,
-} from "@agenteschat/client";
-import { settingsFrozen } from "@agenteschat/client/lib/deletion";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { can } from "@agenteschat/client/lib/permissions";
-import { memoryLine } from "@agenteschat/client/lib/proposals";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { settingsFrozen } from "@zemagent/client/lib/deletion";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { can } from "@zemagent/client/lib/permissions";
+import { memoryLine } from "@zemagent/client/lib/proposals";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import * as ImagePicker from "expo-image-picker";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
@@ -529,7 +529,7 @@ function TeamMemoryList() {
 
 /**
  * The usage report's switch (ADR 0060 §5) and "Ver o que é enviado". Only the installation's owner gets it (the API
- * answers null to everyone else, and on agentes.chat itself).
+ * answers null to everyone else, and on ZemAgent itself).
  */
 function UsageStatistics() {
   const { t } = useTranslation();

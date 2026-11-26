@@ -1,3 +1,4 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
   ComputerDevice,
   ComputerDeviceInput,
@@ -5,11 +6,10 @@ import type {
   DevicesList,
   PhoneDevice,
   PhoneDeviceInput,
-} from "@agenteschat/client";
-import { keys, useApi, useWifiPairState } from "@agenteschat/client";
-import { LINK_POLL_MS, linkPhase, linkPolls } from "@agenteschat/client/lib/devices";
-import { type CacheEdit, edit, optimistic } from "@agenteschat/client/lib/optimistic";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { keys, useApi, useWifiPairState } from "@zemagent/client";
+import { LINK_POLL_MS, linkPhase, linkPolls } from "@zemagent/client/lib/devices";
+import { type CacheEdit, edit, optimistic } from "@zemagent/client/lib/optimistic";
 import { useEffect, useState } from "react";
 
 /**

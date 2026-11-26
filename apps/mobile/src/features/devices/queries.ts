@@ -1,5 +1,5 @@
-import { type ApiClient, keys, useApi, useWifiPairState } from "@agenteschat/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { type ApiClient, keys, useApi, useWifiPairState } from "@zemagent/client";
 import { useOrgId } from "../shared/hooks";
 
 /**

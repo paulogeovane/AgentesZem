@@ -5,18 +5,18 @@ import {
   useCustomServers,
   useMoveConnectionToTeam,
   useRenameConnection,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   accountUnchecked,
   connectedItems,
   connectionActs,
   itemName,
   reconnectAddsText,
-} from "@agenteschat/client/lib/connected";
-import { knownErrorText } from "@agenteschat/client/lib/errors";
-import { appAccountsText } from "@agenteschat/client/lib/github-app";
-import { can } from "@agenteschat/client/lib/permissions";
-import { connectorBrand } from "@agenteschat/client/lib/scopes";
+} from "@zemagent/client/lib/connected";
+import { knownErrorText } from "@zemagent/client/lib/errors";
+import { appAccountsText } from "@zemagent/client/lib/github-app";
+import { can } from "@zemagent/client/lib/permissions";
+import { connectorBrand } from "@zemagent/client/lib/scopes";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -68,7 +68,7 @@ const openRename = (id: string) => router.push({ pathname: "/connectors/rename",
  * tools as one row (what waits on you under it, in amber; a screen of their own); the account (which, Reconectar,
  * another account of an MCP server, each in a sheet, and under them the request headers a server by address also
  * sends, by name); and Desconectar, alone in red, behind the system's confirmation. GitHub also lists its
- * repositories through the agentes.chat app, under who uses it. Connecting a new service stays in its sheet.
+ * repositories through the ZemAgent app, under who uses it. Connecting a new service stays in its sheet.
  */
 export function ConnectionScreen({ id }: { id: string }) {
   return (

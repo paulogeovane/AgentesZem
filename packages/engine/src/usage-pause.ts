@@ -1,6 +1,6 @@
-import type { PlanUsage, PubSub } from "@agenteschat/adapters";
-import { and, type Database, desc, type Executor, eq, inArray, type SQL, schema, sql } from "@agenteschat/db";
-import { extraUsageLeft, PLAN_PAUSE, planBinding, planState } from "@agenteschat/ui/plan-state";
+import type { PlanUsage, PubSub } from "@zemagent/adapters";
+import { and, type Database, desc, type Executor, eq, inArray, type SQL, schema, sql } from "@zemagent/db";
+import { extraUsageLeft, PLAN_PAUSE, planBinding, planState } from "@zemagent/ui/plan-state";
 import { ACCESS_COLUMNS, type AgentAccessFields, managesRoutinesOf, OWNER_COLUMNS, REACH_COLUMNS } from "./audience";
 import { recordAudit } from "./audit";
 import { UUID } from "./authority";

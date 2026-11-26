@@ -1,11 +1,11 @@
 import { afterEach, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { Machine } from "@agenteschat/client";
-import { SHARED_SEAT } from "@agenteschat/client/lib/seat";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { Machine } from "@zemagent/client";
+import { SHARED_SEAT } from "@zemagent/client/lib/seat";
 import { OpenComputerContext } from "@/components/computer/open";
 import { MachineAgents } from "@/components/Machines";
 import { ADA_ID, createFakeApi, fakeBrowserOf, fakeMachinesOf, ORG_ID, seedState } from "./fake-api";

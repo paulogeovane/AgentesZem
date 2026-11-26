@@ -1,3 +1,4 @@
+import { createRoute, z } from "@hono/zod-openapi";
 import {
   decryptCredential,
   isAgentesCloud,
@@ -8,9 +9,8 @@ import {
   pinnedOwner,
   requirePermission,
   ValidationError,
-} from "@agenteschat/engine";
-import { nanoUsdToUsd } from "@agenteschat/providers";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
+import { nanoUsdToUsd } from "@zemagent/providers";
 import { apiError, errorResponse } from "../../http/errors";
 import { type AppDeps, body, createAppRouter, errors, json, requireSession, security } from "./context";
 
@@ -56,10 +56,10 @@ const ApiKey = z.union([
 /** Limits checking keys through this server, so it can't test keys in bulk. */
 const WRITES = { limit: 10, windowMs: 60_000 };
 
-const notFound = "404 for everyone but the installation's pinned owner (ADR 0073), and on agentes.chat itself.";
+const notFound = "404 for everyone but the installation's pinned owner (ADR 0073), and on ZemAgent itself.";
 const tooMany = { 429: errorResponse("Too many tries (`rate_limited`)") };
 
-/** The installation's Jev key (ADR 0073): only its pinned owner, and never on agentes.chat's own servers. */
+/** The installation's Jev key (ADR 0073): only its pinned owner, and never on ZemAgent's own servers. */
 export function jevRoutes(deps: AppDeps) {
   const { db, config } = deps;
   const app = createAppRouter(deps);

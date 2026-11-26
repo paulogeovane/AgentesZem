@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { publishOrgEvent } from "@agenteschat/engine";
+import { eq, schema } from "@zemagent/db";
+import { publishOrgEvent } from "@zemagent/engine";
 import { browser, createTestServer, listen, ORIGIN, seedOrg, signUp, type TestServer, upgradeStatus } from "./harness";
 
 let t: TestServer;

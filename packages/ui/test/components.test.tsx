@@ -931,8 +931,8 @@ describe("Logo, Icon, Meter", () => {
         <Logo variant="expanded" />
       </>,
     );
-    expect(body().getByRole("img", { name: "agentes" })).toBeTruthy();
-    expect(body().getByRole("img", { name: "agentes.chat" }).textContent).toBe("agentes.chat");
+    const logos = body().getAllByRole("img", { name: "ZemAgent" });
+    expect(logos.map((l) => l.textContent)).toEqual(["ZemAgent", "ZemAgent"]);
     expect(container.querySelector(".ac-logo__body")).not.toBeNull();
   });
 

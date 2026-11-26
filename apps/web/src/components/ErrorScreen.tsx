@@ -1,6 +1,6 @@
-import { noAnswer } from "@agenteschat/client/lib/errors";
-import { Button, EmptyState } from "@agenteschat/ui";
 import type { ErrorComponentProps } from "@tanstack/react-router";
+import { noAnswer } from "@zemagent/client/lib/errors";
+import { Button, EmptyState } from "@zemagent/ui";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { useBrowserOffline } from "@/chat/offline";

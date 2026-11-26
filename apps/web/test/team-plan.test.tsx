@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { FormerAgent, TeamProposalCard } from "@agenteschat/client";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { FormerAgent, TeamProposalCard } from "@zemagent/client";
 import {
   createFakeApi,
   ENG_ID,
@@ -327,7 +327,7 @@ describe("team templates", () => {
       createdAt: new Date().toISOString(),
     });
     const api = createFakeApi(state);
-    // agentes.chat Cloud, where each workspace's own computer waits for the plan: only there is a hold.
+    // ZemAgent Cloud, where each workspace's own computer waits for the plan: only there is a hold.
     fakeMachinesOf.get(api)?.setSetup({ state: null });
     await renderApp(`/org/${ORG_ID}/c/${ENG_ID}`, { api });
     await settle(10);

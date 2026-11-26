@@ -1,17 +1,17 @@
-import type { AppNotification } from "@agenteschat/client";
-import { useApprovals, useChannels, useNotificationAction, useNotificationReply } from "@agenteschat/client";
-import { approvalTitle } from "@agenteschat/client/lib/approval-words";
-import { type IslandItem, islandLead, noticeLine } from "@agenteschat/client/lib/island";
-import { mediaWord } from "@agenteschat/client/lib/media";
+import { Link, useRouterState } from "@tanstack/react-router";
+import type { AppNotification } from "@zemagent/client";
+import { useApprovals, useChannels, useNotificationAction, useNotificationReply } from "@zemagent/client";
+import { approvalTitle } from "@zemagent/client/lib/approval-words";
+import { type IslandItem, islandLead, noticeLine } from "@zemagent/client/lib/island";
+import { mediaWord } from "@zemagent/client/lib/media";
 import {
   opensConnectAi,
   opensOnComputer,
   openTarget,
   quickReply,
   waitingCardOf,
-} from "@agenteschat/client/lib/notifications";
-import { Button, CountBadge, cx, Icon, Kbd, Locked, prefersReducedMotion } from "@agenteschat/ui";
-import { Link, useRouterState } from "@tanstack/react-router";
+} from "@zemagent/client/lib/notifications";
+import { Button, CountBadge, cx, Icon, Kbd, Locked, prefersReducedMotion } from "@zemagent/ui";
 import {
   type CSSProperties,
   type FormEvent,

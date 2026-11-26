@@ -4,8 +4,8 @@ import {
   type RateLimiter,
   type SpeechEngine,
   type SpeechProviderId,
-} from "@agenteschat/adapters";
-import { and, eq, isNull, schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, eq, isNull, schema } from "@zemagent/db";
 import {
   claimLink,
   confirmLink,

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { ACCOUNTS_PROTOCOL, orgTopic, type RealtimeEvent } from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
+import { ACCOUNTS_PROTOCOL, orgTopic, type RealtimeEvent } from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
 import {
   ConflictError,
   changeMemberRole,

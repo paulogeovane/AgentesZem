@@ -8,9 +8,9 @@ import {
   type CustomServer,
   type GitHubAppInfo,
   type GitHubAppInstallation,
-} from "@agenteschat/client";
-import { connectedItems, isMcpItem, itemName } from "@agenteschat/client/lib/connected";
-import { knownErrorText } from "@agenteschat/client/lib/errors";
+} from "@zemagent/client";
+import { connectedItems, isMcpItem, itemName } from "@zemagent/client/lib/connected";
+import { knownErrorText } from "@zemagent/client/lib/errors";
 import {
   appAccountsText,
   githubAppPanel,
@@ -19,7 +19,7 @@ import {
   missingEventsText,
   removedText,
   removeInstallationText,
-} from "@agenteschat/client/lib/github-app";
+} from "@zemagent/client/lib/github-app";
 import type { TFunction } from "i18next";
 import {
   accountActions,
@@ -166,7 +166,7 @@ describe("connectors gallery", () => {
     expect(gallery).not.toContain("mobile.connectors.allServices");
   });
 
-  test("'Em breve': a vendor that hasn't approved agentes.chat yet is last, greyed with a lock, and opens nothing", () => {
+  test("'Em breve': a vendor that hasn't approved ZemAgent yet is last, greyed with a lock, and opens nothing", () => {
     const asana = def("asana", { kind: "remote_mcp", available: false, soon: true });
     const slack = def("slack", { available: false });
     expect(
@@ -209,24 +209,24 @@ describe("connectors gallery", () => {
   test("a server whose OAuth only lets in apps it approved says so; one with no sign-in just asks for a key", async () => {
     const pt = await translator("pt-BR");
     expect(needsKeyText(pt, { status: "needs_key", reason: "not_approved" }, "Asana")).toBe(
-      "Asana só deixa entrar apps que aprovou, e o agentes.chat ainda não foi aprovado. Se ele te der uma chave de API, dá para conectar com ela.",
+      "Asana só deixa entrar apps que aprovou, e o ZemAgent ainda não foi aprovado. Se ele te der uma chave de API, dá para conectar com ela.",
     );
     expect(needsKeyText(pt, { status: "needs_key" }, "Asana")).toBe("Esse servidor pede uma chave.");
     const en = await translator("en");
     expect(needsKeyText(en, { status: "needs_key", reason: "not_approved" }, "Asana")).toBe(
-      "Asana only lets apps it approved sign in, and agentes.chat isn't approved yet. If it gives you an API key, you can connect with that.",
+      "Asana only lets apps it approved sign in, and ZemAgent isn't approved yet. If it gives you an API key, you can connect with that.",
     );
     // The server's own words under ours: which one refused and why.
     const said = { status: "needs_key", reason: "not_approved", detail: "invalid_redirect_uri: not allowed" } as const;
     expect(needsKeyText(pt, said, "Asana")).toBe(
-      "Asana só deixa entrar apps que aprovou, e o agentes.chat ainda não foi aprovado. Se ele te der uma chave de API, dá para conectar com ela.\nO servidor respondeu: invalid_redirect_uri: not allowed",
+      "Asana só deixa entrar apps que aprovou, e o ZemAgent ainda não foi aprovado. Se ele te der uma chave de API, dá para conectar com ela.\nO servidor respondeu: invalid_redirect_uri: not allowed",
     );
     expect(needsKeyText(en, said, "Asana").split("\n")[1]).toBe(
       "The server answered: invalid_redirect_uri: not allowed",
     );
     // Who may give the workspace its own OAuth app is pointed there, the server's words still under ours.
     expect(needsKeyText(en, said, "Meta Ads", false, true)).toBe(
-      "Meta Ads only lets in apps it approved, and agentes.chat isn't one yet. You can connect it with your own app there.\nThe server answered: invalid_redirect_uri: not allowed",
+      "Meta Ads only lets in apps it approved, and ZemAgent isn't one yet. You can connect it with your own app there.\nThe server answered: invalid_redirect_uri: not allowed",
     );
   });
 
@@ -309,34 +309,34 @@ describe("the browser round trip", () => {
   test("the state in the authorize URL, and the answer the browser brings back", () => {
     expect(stateOf("https://github.com/login/oauth/authorize?state=abc&client_id=x")).toBe("abc");
     expect(stateOf("not a url")).toBeNull();
-    expect(authAnswerOf("agenteschat://connectors/oauth?state=abc&code=123")).toEqual({
+    expect(authAnswerOf("zemagent://connectors/oauth?state=abc&code=123")).toEqual({
       kind: "code",
       state: "abc",
       code: "123",
     });
-    expect(authAnswerOf("agenteschat://connectors/oauth?error=access_denied")).toEqual({
+    expect(authAnswerOf("zemagent://connectors/oauth?error=access_denied")).toEqual({
       kind: "error",
       error: "access_denied",
     });
-    expect(authAnswerOf("agenteschat://connectors/oauth?state=abc")).toBeNull();
+    expect(authAnswerOf("zemagent://connectors/oauth?state=abc")).toBeNull();
   });
 
-  test("the agentes.chat GitHub app's install comes back with its installation, finished with the app's session", () => {
-    expect(authAnswerOf("agenteschat://connectors/oauth?state=abc&code=123&installation_id=42")).toEqual({
+  test("the ZemAgent GitHub app's install comes back with its installation, finished with the app's session", () => {
+    expect(authAnswerOf("zemagent://connectors/oauth?state=abc&code=123&installation_id=42")).toEqual({
       kind: "code",
       state: "abc",
       code: "123",
       installationId: 42,
     });
     // Asked of the account's owner: no installation yet, said as news.
-    expect(authAnswerOf("agenteschat://connectors/oauth?error=requested")).toEqual({
+    expect(authAnswerOf("zemagent://connectors/oauth?error=requested")).toEqual({
       kind: "error",
       error: "requested",
     });
     // Only a whole positive number is an installation.
     for (const bad of ["", "0", "-3", "4.5", "abc", "9007199254740993"]) {
       expect(installationIdOf(bad)).toBeUndefined();
-      expect(authAnswerOf(`agenteschat://connectors/oauth?state=s&code=c&installation_id=${bad}`)).toEqual({
+      expect(authAnswerOf(`zemagent://connectors/oauth?state=s&code=c&installation_id=${bad}`)).toEqual({
         kind: "code",
         state: "s",
         code: "c",
@@ -355,19 +355,19 @@ describe("the browser round trip", () => {
 });
 
 test("icons only from our own path; brand colors only as #rrggbb; monograms; https addresses", () => {
-  expect(iconUri("https://app.agentes.chat", "/connectors/github.svg")).toBe(
-    "https://app.agentes.chat/connectors/github.svg",
+  expect(iconUri("https://app.zemagent.invalid", "/connectors/github.svg")).toBe(
+    "https://app.zemagent.invalid/connectors/github.svg",
   );
-  expect(iconUri("https://app.agentes.chat", "https://evil.example/x.svg")).toBeNull();
-  expect(iconUri("https://app.agentes.chat", null)).toBeNull();
+  expect(iconUri("https://app.zemagent.invalid", "https://evil.example/x.svg")).toBeNull();
+  expect(iconUri("https://app.zemagent.invalid", null)).toBeNull();
   // A mark in its maker's colors (PayPal's, Canva's) is drawn as it is, never tinted, and only a file of ours.
-  expect(ownMarkUri("https://app.agentes.chat", "/brands/paypal.svg")).toBe(
-    "https://app.agentes.chat/brands/paypal.svg",
+  expect(ownMarkUri("https://app.zemagent.invalid", "/brands/paypal.svg")).toBe(
+    "https://app.zemagent.invalid/brands/paypal.svg",
   );
-  expect(iconUri("https://app.agentes.chat", "/brands/paypal.svg")).toBeNull();
-  expect(ownMarkUri("https://app.agentes.chat", "/connectors/github.svg")).toBeNull();
-  expect(ownMarkUri("https://app.agentes.chat", "/brands/../x.svg")).toBeNull();
-  expect(ownMarkUri("https://app.agentes.chat", "https://evil.example/brands/x.svg")).toBeNull();
+  expect(iconUri("https://app.zemagent.invalid", "/brands/paypal.svg")).toBeNull();
+  expect(ownMarkUri("https://app.zemagent.invalid", "/connectors/github.svg")).toBeNull();
+  expect(ownMarkUri("https://app.zemagent.invalid", "/brands/../x.svg")).toBeNull();
+  expect(ownMarkUri("https://app.zemagent.invalid", "https://evil.example/brands/x.svg")).toBeNull();
   expect(brandOf("#1a2b3c")).toBe("#1a2b3c");
   expect(brandOf("red")).toBeNull();
   expect(monogram("Google Drive")).toBe("GD");
@@ -442,7 +442,7 @@ describe("a connection's screen and the gallery, at a finger's reach", () => {
   });
 });
 
-describe("GitHub through the agentes.chat app (ADR 0156), as the web shows it", () => {
+describe("GitHub through the ZemAgent app (ADR 0156), as the web shows it", () => {
   const install = (login: string, over: Partial<GitHubAppInstallation> = {}): GitHubAppInstallation => ({
     id: `i-${login}`,
     installationId: login.length,
@@ -547,33 +547,30 @@ describe("GitHub through the agentes.chat app (ADR 0156), as the web shows it", 
           ? {
               reach: ["Todos os repositórios", "Repositórios escolhidos", "Suspenso no GitHub"],
               remove:
-                "O app agentes.chat é desinstalado de acme no GitHub, e os agentes deixam de usar os repositórios dessa conta por ele.",
-              last: "O app agentes.chat é desinstalado de acme no GitHub, e os agentes deixam de usar os repositórios dessa conta por ele. É a última, então os agentes ficam sem GitHub até alguém instalar o app ou conectar uma conta.",
+                "O app ZemAgent é desinstalado de acme no GitHub, e os agentes deixam de usar os repositórios dessa conta por ele.",
+              last: "O app ZemAgent é desinstalado de acme no GitHub, e os agentes deixam de usar os repositórios dessa conta por ele. É a última, então os agentes ficam sem GitHub até alguém instalar o app ou conectar uma conta.",
               removed: [
                 "App removido de acme e desinstalado no GitHub.",
                 "App removido daqui, mas o GitHub não confirmou a desinstalação de acme. Desinstale lá.",
               ],
-              row: ["Pelo app agentes.chat em acme", "Pelo app agentes.chat em org-0, org-1 e mais 10"],
-              appAlone: "O app agentes.chat também é desinstalado de acme no GitHub.",
-              account: "Os agentes continuam no GitHub pelo app agentes.chat em acme e octo-labs.",
+              row: ["Pelo app ZemAgent em acme", "Pelo app ZemAgent em org-0, org-1 e mais 10"],
+              appAlone: "O app ZemAgent também é desinstalado de acme no GitHub.",
+              account: "Os agentes continuam no GitHub pelo app ZemAgent em acme e octo-labs.",
               none: null,
               other: null,
             }
           : {
               reach: ["All repositories", "Selected repositories", "Suspended on GitHub"],
               remove:
-                "The agentes.chat app is uninstalled from acme on GitHub, and agents stop using that account's repositories through it.",
-              last: "The agentes.chat app is uninstalled from acme on GitHub, and agents stop using that account's repositories through it. It's the last one, so agents lose GitHub until someone installs the app or connects an account.",
+                "The ZemAgent app is uninstalled from acme on GitHub, and agents stop using that account's repositories through it.",
+              last: "The ZemAgent app is uninstalled from acme on GitHub, and agents stop using that account's repositories through it. It's the last one, so agents lose GitHub until someone installs the app or connects an account.",
               removed: [
                 "App removed from acme and uninstalled on GitHub.",
                 "App removed here, but GitHub didn't confirm the uninstall from acme. Uninstall it there.",
               ],
-              row: [
-                "Through the agentes.chat app on acme",
-                "Through the agentes.chat app on org-0, org-1, and 10 more",
-              ],
-              appAlone: "The agentes.chat app is also uninstalled from acme on GitHub.",
-              account: "Agents stay on GitHub through the agentes.chat app on acme and octo-labs.",
+              row: ["Through the ZemAgent app on acme", "Through the ZemAgent app on org-0, org-1, and 10 more"],
+              appAlone: "The ZemAgent app is also uninstalled from acme on GitHub.",
+              account: "Agents stay on GitHub through the ZemAgent app on acme and octo-labs.",
               none: null,
               other: null,
             },

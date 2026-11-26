@@ -1,5 +1,5 @@
-import type { Database, schema } from "@agenteschat/db";
-import type { ToolImage } from "@agenteschat/providers";
+import type { Database, schema } from "@zemagent/db";
+import type { ToolImage } from "@zemagent/providers";
 import type { CodeSessionContext } from "../code-sessions";
 import type { OutcomeKind } from "../context/outcomes";
 import type { JsonSchema } from "./json-schema";

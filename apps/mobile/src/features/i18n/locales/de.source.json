@@ -2846,7 +2846,7 @@
     "value": "When an agent works on something you asked for, it shows at the top of the screen, in any app, and on the Lock Screen. With the app closed, it needs iOS 17.2 or later."
   },
   "me.version": {
-    "value": "agentes.chat · version {{version}}"
+    "value": "ZemAgent · version {{version}}"
   },
   "me.updateCheck": {
     "value": "Check for update"
@@ -2921,7 +2921,7 @@
     "value": "Create a new workspace"
   },
   "me.addWorkspaceCreateSub": {
-    "value": "On agentes.chat"
+    "value": "On ZemAgent"
   },
   "me.addWorkspaceTeam": {
     "value": "Join your team's server"
@@ -2933,7 +2933,7 @@
     "value": "Team server"
   },
   "me.teamServerLead": {
-    "value": "Your team's agentes.chat address, the same one shown in the browser."
+    "value": "Your team's ZemAgent address, the same one shown in the browser."
   },
   "me.teamServerFoot": {
     "value": "You don't leave any workspace: your team's server joins your list, with your account there."
@@ -3092,7 +3092,7 @@
     "value": "Add a password on the website"
   },
   "delete.onThisComputer": {
-    "value": "Delete it in the agentes.chat app on the computer that runs this server."
+    "value": "Delete it in the ZemAgent app on the computer that runs this server."
   },
   "delete.otherAccount": {
     "value": "You signed in to another account. Nothing was deleted."
@@ -4832,10 +4832,10 @@
     "value": "Install the app on it"
   },
   "devices.connect.appNote": {
-    "value": "On a Mac or a PC you use, the agentes.chat desktop app connects it too."
+    "value": "On a Mac or a PC you use, the ZemAgent desktop app connects it too."
   },
   "devices.connect.appStep1": {
-    "value": "Get the agentes.chat app on it"
+    "value": "Get the ZemAgent app on it"
   },
   "devices.connect.appStep2": {
     "value": "Open it and sign in as yourself"
@@ -4898,7 +4898,7 @@
     "value": "This phone works through a computer of yours. Connect one first."
   },
   "devices.android.hostOffline": {
-    "value": "{{host}} is offline. Turn it on and open agentes.chat there."
+    "value": "{{host}} is offline. Turn it on and open ZemAgent there."
   },
   "devices.android.step1": {
     "value": "Turn on Developer options"
@@ -4967,13 +4967,13 @@
     "value": "From Wireless debugging › Pair device with QR code. Don't use the camera: it reads the code as a Wi-Fi network and takes the phone off your Wi-Fi."
   },
   "devices.android.wifi2Hint": {
-    "value": "In agentes.chat on a computer, open Connect a device › Android phone › Over Wi-Fi and pick {{host}}."
+    "value": "In ZemAgent on a computer, open Connect a device › Android phone › Over Wi-Fi and pick {{host}}."
   },
   "devices.android.codeHead": {
     "value": "Pair with a pairing code"
   },
   "devices.android.codeNote": {
-    "value": "From Wireless debugging › Pair device with pairing code. Open Settings and agentes.chat side by side so the code stays on screen."
+    "value": "From Wireless debugging › Pair device with pairing code. Open Settings and ZemAgent side by side so the code stays on screen."
   },
   "devices.android.wifiNote": {
     "value": "Wi-Fi can drop after a restart. A cable is more reliable."
@@ -5117,7 +5117,7 @@
     "value": "Turned it on and it restarted? The alert with Turn On shows once this iPhone is unlocked."
   },
   "devices.iphone.devMode.outdated": {
-    "value": "The agentes.chat app on {{host}} is out of date. Update it on that Mac."
+    "value": "The ZemAgent app on {{host}} is out of date. Update it on that Mac."
   },
   "devices.notice.kind": {
     "value": "Devices"
@@ -5433,7 +5433,7 @@
     "value": "Connect a service"
   },
   "connectors.githubApp.useApp": {
-    "value": "Use the agentes.chat app"
+    "value": "Use the ZemAgent app"
   },
   "connectors.githubApp.useAccount": {
     "value": "Use a GitHub account"
@@ -5634,7 +5634,7 @@
     "value": "What's the new workspace for?"
   },
   "onb.anotherLead": {
-    "value": "On agentes.chat. You stay in {{org}} and can switch any time."
+    "value": "On ZemAgent. You stay in {{org}} and can switch any time."
   },
   "onb.suggested": {
     "value": "From your {{domain}} e-mail, I suggested {{org}}."
@@ -5646,7 +5646,7 @@
     "value": "Go to the workspace"
   },
   "onb.shareMessage": {
-    "value": "Join {{org}} on agentes.chat: {{url}}"
+    "value": "Join {{org}} on ZemAgent: {{url}}"
   },
   "onb.failed": {
     "value": "Couldn't save. Try again."

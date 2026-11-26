@@ -1,8 +1,8 @@
-import { ApiError } from "@agenteschat/client";
-import { busyRetryDelay, retryBusy } from "@agenteschat/client/lib/busy-retry";
-import { sessionEnded } from "@agenteschat/client/lib/errors";
-import { LiveQueryClient } from "@agenteschat/client/lib/live-query-client";
 import { MutationCache, QueryCache } from "@tanstack/react-query";
+import { ApiError } from "@zemagent/client";
+import { busyRetryDelay, retryBusy } from "@zemagent/client/lib/busy-retry";
+import { sessionEnded } from "@zemagent/client/lib/errors";
+import { LiveQueryClient } from "@zemagent/client/lib/live-query-client";
 
 /** How long a read counts as fresh: shown again within it, a page asks the server nothing. */
 export const STALE_MS = 30_000;

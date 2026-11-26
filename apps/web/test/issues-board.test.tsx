@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { Issue, IssuesView } from "@agenteschat/client";
-import { ISSUES_VIEW_DEFAULT } from "@agenteschat/client/lib/issues-view";
-import { box, place } from "@agenteschat/ui/testing";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { Issue, IssuesView } from "@zemagent/client";
+import { ISSUES_VIEW_DEFAULT } from "@zemagent/client/lib/issues-view";
+import { box, place } from "@zemagent/ui/testing";
 import { ADA_ID, ATLAS_ID, createFakeApi, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
 

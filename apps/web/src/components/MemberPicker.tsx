@@ -1,8 +1,8 @@
-import type { Agent } from "@agenteschat/client";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { listsAgent, managesAgent } from "@agenteschat/client/lib/audience";
-import { joinsChannels } from "@agenteschat/client/lib/right-hand";
-import { Checkbox, InfoHint, SearchField, Token, TokenList } from "@agenteschat/ui";
+import type { Agent } from "@zemagent/client";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { listsAgent, managesAgent } from "@zemagent/client/lib/audience";
+import { joinsChannels } from "@zemagent/client/lib/right-hand";
+import { Checkbox, InfoHint, SearchField, Token, TokenList } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar } from "@/components/AgentAvatar";

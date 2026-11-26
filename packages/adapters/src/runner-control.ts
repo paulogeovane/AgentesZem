@@ -81,7 +81,7 @@ export type ControlBrowserDoing =
 /** Where the runner stands. */
 export interface ControlStatus {
   paired: boolean;
-  /** Our server, e.g. `https://app.agentes.chat`. */
+  /** Our server, e.g. `https://app.zemagent.invalid`. */
   server?: string;
   /**
    * `logoEtag`: the organization's logo cached on this computer (absent: none);
@@ -239,7 +239,7 @@ export type ControlRequest =
        */
       tools?: { claude?: boolean; codex?: boolean };
       /**
-       * A connect link's code (`agenteschat://pair`): the server asks the link's maker to let this computer in, as
+       * A connect link's code (`zemagent://pair`): the server asks the link's maker to let this computer in, as
        * `agentes-runner pair --link` does, and nobody confirms the device code. `pair.code` still comes first.
        */
       link?: string;

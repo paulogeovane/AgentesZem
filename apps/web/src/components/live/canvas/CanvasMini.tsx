@@ -1,7 +1,7 @@
-import { useApi } from "@agenteschat/client";
-import type { CanvasPreview, CanvasPreviewShape, NoteColor } from "@agenteschat/live/canvas";
-import { NOTE_COLORS, routeArrow, strokePath } from "@agenteschat/live/canvas";
-import { useDarkTheme } from "@agenteschat/ui";
+import { useApi } from "@zemagent/client";
+import type { CanvasPreview, CanvasPreviewShape, NoteColor } from "@zemagent/live/canvas";
+import { NOTE_COLORS, routeArrow, strokePath } from "@zemagent/live/canvas";
+import { useDarkTheme } from "@zemagent/ui";
 import { useOrgIfAny } from "@/components/org-context";
 import { isInk, SOFT } from "./palette";
 import "./canvas.css";

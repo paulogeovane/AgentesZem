@@ -1,4 +1,4 @@
-import { type Database, rowsOf, sql } from "@agenteschat/db";
+import { type Database, rowsOf, sql } from "@zemagent/db";
 
 // Every column that holds text (a string, an array of them or JSON), but the ids a foreign key ties at either end.
 const TEXT_COLUMNS = `

@@ -1,4 +1,4 @@
-import { siteName } from "@agenteschat/client/lib/sites";
+import { siteName } from "@zemagent/client/lib/sites";
 import { useEffect, useState } from "react";
 
 /**

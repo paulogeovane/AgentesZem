@@ -1,5 +1,5 @@
-import { decodeEntities, htmlToText } from "@agenteschat/adapters";
-import { bytesToBase64, type ToolImage } from "@agenteschat/providers";
+import { decodeEntities, htmlToText } from "@zemagent/adapters";
+import { bytesToBase64, type ToolImage } from "@zemagent/providers";
 import { type ArtifactActor, type ArtifactDeps, createFileArtifact } from "./artifacts";
 import { MODEL_IMAGE_BYTES } from "./avatars";
 import { cutText } from "./format";
@@ -97,7 +97,7 @@ const FETCH_TIMEOUT_MS = 10_000;
 const MAX_BYTES = 2 * 1024 * 1024;
 const MAX_PAGE_CHARS = 20_000;
 const MAX_REDIRECTS = 5;
-const USER_AGENT = "Mozilla/5.0 (compatible; agentes.chat; +https://agentes.chat)";
+const USER_AGENT = "Mozilla/5.0 (compatible; ZemAgent; +https://zemagent.invalid)";
 
 /** A page that is a wall, not content: a captcha, a bot check, a sign-in gate. */
 const BLOCKED_PAGE =

@@ -1,5 +1,5 @@
-import { previewBody } from "@agenteschat/client/lib/message-body";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+import { previewBody } from "@zemagent/client/lib/message-body";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";

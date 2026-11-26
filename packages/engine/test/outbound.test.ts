@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { schema } from "@agenteschat/db";
+import { schema } from "@zemagent/db";
 import {
   CACHED_BYTES,
   createWebToolSource,

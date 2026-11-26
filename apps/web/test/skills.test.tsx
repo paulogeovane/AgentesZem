@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
 import { join } from "node:path";
-import { activityText, toolActivity } from "@agenteschat/client/lib/activity";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import { activityText, toolActivity } from "@zemagent/client/lib/activity";
 import { createI18n } from "@/i18n";
 import { setNavigateAway } from "@/lib/navigate";
 import { declarations, topLevel } from "./built-css";

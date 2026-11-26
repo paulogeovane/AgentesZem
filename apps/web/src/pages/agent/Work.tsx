@@ -1,4 +1,5 @@
-import type { BrainKind, Machine } from "@agenteschat/client";
+import { Link } from "@tanstack/react-router";
+import type { BrainKind, Machine } from "@zemagent/client";
 import {
   DESKTOP_TOOL_SCOPE,
   profilesApply,
@@ -11,12 +12,12 @@ import {
   useModels,
   useSetComputerTarget,
   useUpdateAgentBrowserSettings,
-} from "@agenteschat/client";
-import { saveLevels } from "@agenteschat/client/lib/access-levels";
-import type { BrainScreen } from "@agenteschat/client/lib/agent-edit";
-import { ownSignInName } from "@agenteschat/client/lib/ai-accounts";
-import { effortOf } from "@agenteschat/client/lib/brain-advanced";
-import { computerNameOf, setupPortrait, WORKSPACE_COMPUTER_KIND } from "@agenteschat/client/lib/computer";
+} from "@zemagent/client";
+import { saveLevels } from "@zemagent/client/lib/access-levels";
+import type { BrainScreen } from "@zemagent/client/lib/agent-edit";
+import { ownSignInName } from "@zemagent/client/lib/ai-accounts";
+import { effortOf } from "@zemagent/client/lib/brain-advanced";
+import { computerNameOf, setupPortrait, WORKSPACE_COMPUTER_KIND } from "@zemagent/client/lib/computer";
 import {
   allowsInApp,
   commandInReason,
@@ -24,20 +25,13 @@ import {
   computerState,
   machineReasonText,
   toolOnCommand,
-} from "@agenteschat/client/lib/machines";
-import {
-  type AiChoice,
-  aiChoiceOf,
-  aiStateOf,
-  planLabel,
-  planMark,
-  planOfAccount,
-} from "@agenteschat/client/lib/no-ai";
-import { can as canDo } from "@agenteschat/client/lib/permissions";
-import { brainModelChoice, brainModelChoices, isPlanId, planOf } from "@agenteschat/client/lib/plans";
-import { apiProviderOf, isAuto } from "@agenteschat/client/lib/providers";
-import { cleanSite, SITE } from "@agenteschat/client/lib/sites";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/machines";
+import { type AiChoice, aiChoiceOf, aiStateOf, planLabel, planMark, planOfAccount } from "@zemagent/client/lib/no-ai";
+import { can as canDo } from "@zemagent/client/lib/permissions";
+import { brainModelChoice, brainModelChoices, isPlanId, planOf } from "@zemagent/client/lib/plans";
+import { apiProviderOf, isAuto } from "@zemagent/client/lib/providers";
+import { cleanSite, SITE } from "@zemagent/client/lib/sites";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   Button,
   ComputerPortrait,
@@ -53,8 +47,7 @@ import {
   OptionList,
   ProviderLogo,
   SettingNote,
-} from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NO_COMPUTER, useNoComputer } from "@/components/AgentComputer";

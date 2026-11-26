@@ -11,8 +11,8 @@ import {
   useMailAction,
   useMembers,
   useTakeConnectionOffAgent,
-} from "@agenteschat/client";
-import { composioOffText, composioUsageText, nearComposioLimit } from "@agenteschat/client/lib/composio";
+} from "@zemagent/client";
+import { composioOffText, composioUsageText, nearComposioLimit } from "@zemagent/client/lib/composio";
 import {
   type ConnectedItem,
   connectedItems,
@@ -21,12 +21,12 @@ import {
   itemName,
   personalAllowed,
   personalOfText,
-} from "@agenteschat/client/lib/connected";
-import { settingsFrozen } from "@agenteschat/client/lib/deletion";
-import { choiceOf, MAIL_BRANDS, mailboxName } from "@agenteschat/client/lib/mail";
-import { can } from "@agenteschat/client/lib/permissions";
-import { connectorDescription, connectorName } from "@agenteschat/client/lib/scopes";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/connected";
+import { settingsFrozen } from "@zemagent/client/lib/deletion";
+import { choiceOf, MAIL_BRANDS, mailboxName } from "@zemagent/client/lib/mail";
+import { can } from "@zemagent/client/lib/permissions";
+import { connectorDescription, connectorName } from "@zemagent/client/lib/scopes";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

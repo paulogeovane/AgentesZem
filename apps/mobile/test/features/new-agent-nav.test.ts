@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { AgentProposal } from "@agenteschat/client";
-import { handleForName } from "@agenteschat/client/lib/new-agent";
+import type { AgentProposal } from "@zemagent/client";
+import { handleForName } from "@zemagent/client/lib/new-agent";
 import { IMPORT_AGENTS_HREF, IMPORT_PREVIEW_HREF } from "../../src/features/agents/import";
 import {
   changeHref,

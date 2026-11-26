@@ -1,4 +1,6 @@
-import type { CommandApproval, Mission, MissionExecutor, MissionParticipantRole } from "@agenteschat/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { CommandApproval, Mission, MissionExecutor, MissionParticipantRole } from "@zemagent/client";
 import {
   cacheMission,
   keys,
@@ -10,14 +12,14 @@ import {
   useEligibleAgents,
   useMissionJoinRequests,
   useMissionParticipants,
-} from "@agenteschat/client";
-import { canTalk } from "@agenteschat/client/lib/audience";
-import { computerNameOf } from "@agenteschat/client/lib/computer";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { executorName } from "@agenteschat/client/lib/missions";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { canTalk } from "@zemagent/client/lib/audience";
+import { computerNameOf } from "@zemagent/client/lib/computer";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { executorName } from "@zemagent/client/lib/missions";
+import { can } from "@zemagent/client/lib/permissions";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   Button,
   Dialog,
@@ -39,9 +41,7 @@ import {
   Switch,
   Textarea,
   Toolbar,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

@@ -1,7 +1,8 @@
-import { keys, useApi, useMailAccounts, useMailAction } from "@agenteschat/client";
-import type { Level } from "@agenteschat/client/lib/access-levels";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { connectionActs } from "@agenteschat/client/lib/connected";
+import { useQueryClient } from "@tanstack/react-query";
+import { keys, useApi, useMailAccounts, useMailAction } from "@zemagent/client";
+import type { Level } from "@zemagent/client/lib/access-levels";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { connectionActs } from "@zemagent/client/lib/connected";
 import {
   choiceOf,
   fromMailLevel,
@@ -9,9 +10,8 @@ import {
   mailReviewTools,
   onlyForOwner,
   setMailLevel,
-} from "@agenteschat/client/lib/mail";
-import { can } from "@agenteschat/client/lib/permissions";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/mail";
+import { can } from "@zemagent/client/lib/permissions";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

@@ -1,5 +1,5 @@
-import { cleanChart, SLIDE_CHART_LIMITS, type SlideChart } from "@agenteschat/live/slides";
-import { Button, Dialog, DialogBody, DialogFooter, Field, Input, Segmented } from "@agenteschat/ui";
+import { cleanChart, SLIDE_CHART_LIMITS, type SlideChart } from "@zemagent/live/slides";
+import { Button, Dialog, DialogBody, DialogFooter, Field, Input, Segmented } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ChartView } from "@/components/ChartBlock";

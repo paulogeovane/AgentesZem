@@ -1,4 +1,4 @@
-import { isLiveFileKind, type LiveKind, type TalkKind } from "@agenteschat/client";
+import { isLiveFileKind, type LiveKind, type TalkKind } from "@zemagent/client";
 import type { SFSymbolName } from "../../ui/headerActions";
 import type { IconName } from "../../ui/icons.data";
 

@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "bun:test";
-import { MACHINE_PROTOCOL_VERSION } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
-import type { ModelRequest } from "@agenteschat/providers";
+import { MACHINE_PROTOCOL_VERSION } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
+import type { ModelRequest } from "@zemagent/providers";
 import {
   type Brain,
   type ChannelEvent,
@@ -56,7 +56,7 @@ test("a model brain: what it wrote before its call is that call's step words, cu
 
 const onComputer = async (brain: Brain) => {
   f = await setup({ contextTools: true });
-  const deps = { db: f.db, pubsub: f.pubsub, publicUrl: "https://agentes.chat" };
+  const deps = { db: f.db, pubsub: f.pubsub, publicUrl: "https://zemagent.invalid" };
   const paired = await pairMachine(deps, f.owner.id, f.org.id, {
     name: "MacBook",
     hostname: "mac",

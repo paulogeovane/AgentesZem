@@ -1,6 +1,6 @@
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { Button, OPEN_LAYER } from "@agenteschat/ui";
 import { useRouterState } from "@tanstack/react-router";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { Button, OPEN_LAYER } from "@zemagent/ui";
 import {
   createContext,
   type ReactNode,

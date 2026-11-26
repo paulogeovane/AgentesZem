@@ -5,18 +5,18 @@ import {
   useModels,
   useNewAgentSetup,
   usePlatformKey,
-} from "@agenteschat/client";
-import { newAgentStart } from "@agenteschat/client/lib/agent-setup";
-import { accountInLine } from "@agenteschat/client/lib/ai-accounts";
-import { type AiChoice, aiChoiceBrainInput } from "@agenteschat/client/lib/ai-choice";
+} from "@zemagent/client";
+import { newAgentStart } from "@zemagent/client/lib/agent-setup";
+import { accountInLine } from "@zemagent/client/lib/ai-accounts";
+import { type AiChoice, aiChoiceBrainInput } from "@zemagent/client/lib/ai-choice";
 import {
   brainPickInput,
   brainPickOptions,
   planAccountOption,
   planAccountOptionOf,
-} from "@agenteschat/client/lib/brain-picker";
-import { can } from "@agenteschat/client/lib/permissions";
-import { AUTO, modelChoices, usableModels } from "@agenteschat/client/lib/providers";
+} from "@zemagent/client/lib/brain-picker";
+import { can } from "@zemagent/client/lib/permissions";
+import { AUTO, modelChoices, usableModels } from "@zemagent/client/lib/providers";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

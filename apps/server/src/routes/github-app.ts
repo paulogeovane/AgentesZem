@@ -1,7 +1,8 @@
 import { randomBytes } from "node:crypto";
-import { escapeHtml } from "@agenteschat/client/lib/text";
-import { connectorOAuthApps, githubAppConfig } from "@agenteschat/config";
-import { eq, schema } from "@agenteschat/db";
+import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+import { escapeHtml } from "@zemagent/client/lib/text";
+import { connectorOAuthApps, githubAppConfig } from "@zemagent/config";
+import { eq, schema } from "@zemagent/db";
 import {
   answerGitHubNotice,
   appOAuthRedirect,
@@ -34,9 +35,8 @@ import {
   requirePermission,
   startGitHubAppInstall,
   validGitHubAppSignature,
-} from "@agenteschat/engine";
-import { serverText } from "@agenteschat/i18n";
-import { createRoute, type OpenAPIHono, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
+import { serverText } from "@zemagent/i18n";
 import { sessionUser } from "../auth";
 import { apiError, errorResponse, isExpectedError } from "../http/errors";
 import {
@@ -130,7 +130,7 @@ export function githubAppInstallDeps(deps: AppDeps): GitHubAppInstallDeps {
 /** Limits starting the manifest flow, like the installation's other keys. */
 const MANIFEST_STARTS = { limit: 10, windowMs: 60_000 };
 
-const ownerOnly = "404 for everyone but the server's pinned owner (ADR 0073), and on agentes.chat itself.";
+const ownerOnly = "404 for everyone but the server's pinned owner (ADR 0073), and on ZemAgent itself.";
 
 /**
  * Our public GitHub App (ADR 0033, 0156): organizations install it from the app, which binds the installation to them;
@@ -152,7 +152,7 @@ export function githubAppRoutes(deps: AppDeps) {
   const base = deps.config.PUBLIC_URL.replace(/\/$/, "");
   const settings = deps.extras?.githubApp;
 
-  /** The holder for the server's owner, off agentes.chat; null for anyone else. */
+  /** The holder for the server's owner, off ZemAgent; null for anyone else. */
   const ownerSettings = async (userId: string): Promise<GitHubAppSettings | null> =>
     settings && !isAgentesCloud(deps.config.PUBLIC_URL) && (await pinnedOwner(deps.db)) === userId ? settings : null;
   const setupOf = async (holder: GitHubAppSettings) => {
@@ -169,7 +169,7 @@ export function githubAppRoutes(deps: AppDeps) {
       tags,
       security,
       summary: "The GitHub App: whether it can be installed here, this organization's installations, the server's app",
-      description: `Installations are checked with GitHub first, at most once a minute per organization: one uninstalled there is gone here. \`setup\`: the server's own app, for its pinned owner only (null for anyone else, and on agentes.chat). \`ownerCreates\`: the server has no app and its owner can make one in Settings, so the admins can be told who to ask (false on agentes.chat).`,
+      description: `Installations are checked with GitHub first, at most once a minute per organization: one uninstalled there is gone here. \`setup\`: the server's own app, for its pinned owner only (null for anyone else, and on ZemAgent). \`ownerCreates\`: the server has no app and its owner can make one in Settings, so the admins can be told who to ask (false on ZemAgent).`,
       request: { params: OrgParams },
       responses: {
         200: json(
@@ -360,7 +360,7 @@ export function githubAppRoutes(deps: AppDeps) {
       security,
       summary: "GitHub's redirect after installing (browser navigation)",
       description:
-        "Checks the state and that the person's GitHub account can see the installation, binds it to the organization (its GitHub when it had none), then redirects to the web app with `github_app=installed`, or `github_app_error=` `requested`, `cancelled`, `expired`, `used`, `other_account`, `not_visible`, `other_workspace`, `installed_outside`, `owner_required`, `owner_unknown`, `not_allowed`, `misconfigured` (GitHub refused this server's app: its client id or secret is wrong, which is logged as an error) or `failed`. A new binding needs an installation GitHub made after the state was issued (`installed_outside` otherwise, also for `setup_action=update` of one not bound here, and for `setup_action=install` without a state: installed from GitHub's own page). `setup_action=update` without a state (repositories changed on GitHub's own page) lands on the web app with nothing to finish. Started by the phone app: no session needed, it redirects to `agenteschat://connectors/oauth` with `state`, `code` and `installation_id` (or `error`).",
+        "Checks the state and that the person's GitHub account can see the installation, binds it to the organization (its GitHub when it had none), then redirects to the web app with `github_app=installed`, or `github_app_error=` `requested`, `cancelled`, `expired`, `used`, `other_account`, `not_visible`, `other_workspace`, `installed_outside`, `owner_required`, `owner_unknown`, `not_allowed`, `misconfigured` (GitHub refused this server's app: its client id or secret is wrong, which is logged as an error) or `failed`. A new binding needs an installation GitHub made after the state was issued (`installed_outside` otherwise, also for `setup_action=update` of one not bound here, and for `setup_action=install` without a state: installed from GitHub's own page). `setup_action=update` without a state (repositories changed on GitHub's own page) lands on the web app with nothing to finish. Started by the phone app: no session needed, it redirects to `zemagent://connectors/oauth` with `state`, `code` and `installation_id` (or `error`).",
       request: {
         query: z.object({
           state: z.string().optional(),

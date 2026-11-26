@@ -1,9 +1,11 @@
-import type { CatchUpClosed, Message } from "@agenteschat/client";
-import { keys, useApi, useUsageQueue } from "@agenteschat/client";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { clockAt } from "@agenteschat/client/lib/format";
+import { useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import type { CatchUpClosed, Message } from "@zemagent/client";
+import { keys, useApi, useUsageQueue } from "@zemagent/client";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { errorText } from "@zemagent/client/lib/errors";
+import { clockAt } from "@zemagent/client/lib/format";
 import {
   answerAnywayOpen,
   mayAnswerAnyway,
@@ -14,10 +16,8 @@ import {
   usageCheckedText,
   usagePauseText,
   usageWaitFix,
-} from "@agenteschat/client/lib/usage-pause";
-import { EventPillAction, Icon, Locked, useNow } from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/client/lib/usage-pause";
+import { EventPillAction, Icon, Locked, useNow } from "@zemagent/ui";
 import { type ButtonHTMLAttributes, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

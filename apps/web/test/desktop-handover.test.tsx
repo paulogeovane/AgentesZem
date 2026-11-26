@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, spyOn, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { AppNotification } from "@agenteschat/client";
 import { act, cleanup, fireEvent } from "@testing-library/react";
+import type { AppNotification } from "@zemagent/client";
 import { createI18n } from "@/i18n";
 import { desktopNotice } from "@/lib/desktop";
 import { createFakeApi, seedState } from "./fake-api";

@@ -1,5 +1,5 @@
-import type { WorkLine } from "@agenteschat/client/lib/agent-work";
-import { cx } from "@agenteschat/ui";
+import type { WorkLine } from "@zemagent/client/lib/agent-work";
+import { cx } from "@zemagent/ui";
 import { useRef } from "react";
 import { useFitStep } from "@/hooks/useFitStep";
 

@@ -1,3 +1,5 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import {
   type AgentStyle,
   ApiError,
@@ -7,18 +9,12 @@ import {
   useMe,
   useSetAgentStyle,
   useSetShowActivity,
-} from "@agenteschat/client";
-import { formatTimeLeft } from "@agenteschat/client/lib/actions";
-import {
-  authErrorText,
-  emailChangeRefusal,
-  errorCode,
-  errorText,
-  REAUTH_SIGN_IN,
-} from "@agenteschat/client/lib/errors";
-import { CODE_LENGTH, typedCode } from "@agenteschat/client/lib/join-requests";
-import { browserTimezone, isTimeZone, timezoneName, zoneDisplayName } from "@agenteschat/client/lib/routines";
-import { isEmail } from "@agenteschat/client/lib/text";
+} from "@zemagent/client";
+import { formatTimeLeft } from "@zemagent/client/lib/actions";
+import { authErrorText, emailChangeRefusal, errorCode, errorText, REAUTH_SIGN_IN } from "@zemagent/client/lib/errors";
+import { CODE_LENGTH, typedCode } from "@zemagent/client/lib/join-requests";
+import { browserTimezone, isTimeZone, timezoneName, zoneDisplayName } from "@zemagent/client/lib/routines";
+import { isEmail } from "@zemagent/client/lib/text";
 import {
   AffixInput,
   Alert,
@@ -41,9 +37,7 @@ import {
   Segmented,
   Switch,
   useNow,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

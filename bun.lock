@@ -11,16 +11,16 @@
       },
     },
     "apps/desktop": {
-      "name": "@agenteschat/desktop",
+      "name": "@zemagent/desktop",
       "version": "0.8.17",
       "dependencies": {
-        "@agenteschat/adapters": "workspace:*",
-        "@agenteschat/client": "workspace:*",
-        "@agenteschat/i18n": "workspace:*",
-        "@agenteschat/ui": "workspace:*",
         "@fontsource-variable/martian-mono": "^5.3.0",
         "@fontsource-variable/onest": "^5.3.1",
         "@tauri-apps/api": "^2.5.0",
+        "@zemagent/adapters": "workspace:*",
+        "@zemagent/client": "workspace:*",
+        "@zemagent/i18n": "workspace:*",
+        "@zemagent/ui": "workspace:*",
         "i18next": "^26.4.2",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
@@ -36,15 +36,9 @@
       },
     },
     "apps/mobile": {
-      "name": "@agenteschat/mobile",
+      "name": "@zemagent/mobile",
       "version": "0.0.0",
       "dependencies": {
-        "@agenteschat/adapters": "workspace:*",
-        "@agenteschat/client": "workspace:*",
-        "@agenteschat/i18n": "workspace:*",
-        "@agenteschat/live": "workspace:*",
-        "@agenteschat/tokens": "workspace:*",
-        "@agenteschat/ui": "workspace:*",
         "@better-auth/expo": "^1.7.10",
         "@expo/metro-runtime": "~58.0.14",
         "@expo/ui": "~58.0.29",
@@ -55,6 +49,12 @@
         "@noble/hashes": "^2.4.0",
         "@shopify/react-native-skia": "2.14.0",
         "@tanstack/react-query": "^5.104.1",
+        "@zemagent/adapters": "workspace:*",
+        "@zemagent/client": "workspace:*",
+        "@zemagent/i18n": "workspace:*",
+        "@zemagent/live": "workspace:*",
+        "@zemagent/tokens": "workspace:*",
+        "@zemagent/ui": "workspace:*",
         "better-auth": "^1.7.10",
         "expo": "~58.0.14",
         "expo-apple-authentication": "~58.0.2",
@@ -117,24 +117,24 @@
       },
     },
     "apps/server": {
-      "name": "@agenteschat/server",
+      "name": "@zemagent/server",
       "version": "0.1.13",
       "dependencies": {
-        "@agenteschat/adapters": "workspace:*",
-        "@agenteschat/client": "workspace:*",
-        "@agenteschat/config": "workspace:*",
-        "@agenteschat/db": "workspace:*",
-        "@agenteschat/engine": "workspace:*",
-        "@agenteschat/i18n": "workspace:*",
-        "@agenteschat/live": "workspace:*",
-        "@agenteschat/modules": "workspace:*",
-        "@agenteschat/providers": "workspace:*",
-        "@agenteschat/setup": "workspace:*",
-        "@agenteschat/tokens": "workspace:*",
-        "@agenteschat/ui": "workspace:*",
         "@better-auth/expo": "^1.7.7",
         "@hono/zod-openapi": "^1.6.3",
         "@scalar/hono-api-reference": "^0.12.9",
+        "@zemagent/adapters": "workspace:*",
+        "@zemagent/client": "workspace:*",
+        "@zemagent/config": "workspace:*",
+        "@zemagent/db": "workspace:*",
+        "@zemagent/engine": "workspace:*",
+        "@zemagent/i18n": "workspace:*",
+        "@zemagent/live": "workspace:*",
+        "@zemagent/modules": "workspace:*",
+        "@zemagent/providers": "workspace:*",
+        "@zemagent/setup": "workspace:*",
+        "@zemagent/tokens": "workspace:*",
+        "@zemagent/ui": "workspace:*",
         "better-auth": "^1.7.7",
         "hono": "^4.13.13",
         "lib0": "0.2.120",
@@ -148,14 +148,9 @@
       },
     },
     "apps/web": {
-      "name": "@agenteschat/web",
+      "name": "@zemagent/web",
       "version": "0.0.0",
       "dependencies": {
-        "@agenteschat/adapters": "workspace:*",
-        "@agenteschat/client": "workspace:*",
-        "@agenteschat/i18n": "workspace:*",
-        "@agenteschat/live": "workspace:*",
-        "@agenteschat/ui": "workspace:*",
         "@codemirror/commands": "6.11.1",
         "@codemirror/language": "6.13.1",
         "@codemirror/language-data": "6.5.2",
@@ -172,6 +167,11 @@
         "@tanstack/react-router": "^1.170.41",
         "@xterm/addon-fit": "0.10.0",
         "@xterm/xterm": "5.5.0",
+        "@zemagent/adapters": "workspace:*",
+        "@zemagent/client": "workspace:*",
+        "@zemagent/i18n": "workspace:*",
+        "@zemagent/live": "workspace:*",
+        "@zemagent/ui": "workspace:*",
         "better-auth": "^1.7.7",
         "codemirror": "6.0.2",
         "i18next": "^26.4.2",
@@ -209,14 +209,14 @@
       },
     },
     "packages/adapters": {
-      "name": "@agenteschat/adapters",
+      "name": "@zemagent/adapters",
       "version": "0.0.0",
       "dependencies": {
         "@1password/sdk": "0.5.0",
-        "@agenteschat/db": "workspace:*",
         "@noble/ciphers": "^2.4.0",
         "@noble/hashes": "^2.4.0",
         "@sentry/core": "10.76.2",
+        "@zemagent/db": "workspace:*",
         "imapflow": "^2.5.5",
         "mailparser": "^3.9.46",
         "nodemailer": "^10.1.7",
@@ -230,14 +230,14 @@
       },
     },
     "packages/client": {
-      "name": "@agenteschat/client",
+      "name": "@zemagent/client",
       "version": "0.0.0",
       "dependencies": {
-        "@agenteschat/i18n": "workspace:*",
-        "@agenteschat/live": "workspace:*",
-        "@agenteschat/providers": "workspace:*",
-        "@agenteschat/tokens": "workspace:*",
-        "@agenteschat/ui": "workspace:*",
+        "@zemagent/i18n": "workspace:*",
+        "@zemagent/live": "workspace:*",
+        "@zemagent/providers": "workspace:*",
+        "@zemagent/tokens": "workspace:*",
+        "@zemagent/ui": "workspace:*",
         "lib0": "0.2.120",
         "y-protocols": "1.0.7",
         "yaml": "^2.9.1",
@@ -256,20 +256,20 @@
       },
     },
     "packages/config": {
-      "name": "@agenteschat/config",
+      "name": "@zemagent/config",
       "version": "0.0.0",
       "dependencies": {
         "zod": "^4.6.5",
       },
     },
     "packages/db": {
-      "name": "@agenteschat/db",
+      "name": "@zemagent/db",
       "version": "0.0.0",
       "dependencies": {
-        "@agenteschat/config": "workspace:*",
         "@electric-sql/pglite": "0.5.8",
         "@electric-sql/pglite-pgvector": "0.0.9",
         "@electric-sql/pglite-tools": "0.4.8",
+        "@zemagent/config": "workspace:*",
         "drizzle-orm": "^0.45.3",
         "postgres": "^3.4.9",
       },
@@ -278,20 +278,20 @@
       },
     },
     "packages/engine": {
-      "name": "@agenteschat/engine",
+      "name": "@zemagent/engine",
       "version": "0.0.0",
       "dependencies": {
-        "@agenteschat/adapters": "workspace:*",
-        "@agenteschat/db": "workspace:*",
-        "@agenteschat/i18n": "workspace:*",
-        "@agenteschat/live": "workspace:*",
-        "@agenteschat/providers": "workspace:*",
-        "@agenteschat/tokens": "workspace:*",
-        "@agenteschat/ui": "workspace:*",
         "@modelcontextprotocol/sdk": "^1.32.1",
         "@modelcontextprotocol/server": "2.3.1",
         "@resvg/resvg-wasm": "2.6.2",
         "@xmldom/xmldom": "0.9.12",
+        "@zemagent/adapters": "workspace:*",
+        "@zemagent/db": "workspace:*",
+        "@zemagent/i18n": "workspace:*",
+        "@zemagent/live": "workspace:*",
+        "@zemagent/providers": "workspace:*",
+        "@zemagent/tokens": "workspace:*",
+        "@zemagent/ui": "workspace:*",
         "lib0": "0.2.120",
         "libpg-query": "17",
         "y-protocols": "1.0.7",
@@ -303,14 +303,14 @@
       },
     },
     "packages/i18n": {
-      "name": "@agenteschat/i18n",
+      "name": "@zemagent/i18n",
       "version": "0.0.0",
       "devDependencies": {
         "i18next": "^26.4.2",
       },
     },
     "packages/live": {
-      "name": "@agenteschat/live",
+      "name": "@zemagent/live",
       "version": "0.0.0",
       "dependencies": {
         "fractional-indexing": "4.0.0",
@@ -327,18 +327,18 @@
       },
     },
     "packages/modules": {
-      "name": "@agenteschat/modules",
+      "name": "@zemagent/modules",
       "version": "0.0.0",
       "dependencies": {
-        "@agenteschat/adapters": "workspace:*",
-        "@agenteschat/config": "workspace:*",
-        "@agenteschat/db": "workspace:*",
-        "@agenteschat/providers": "workspace:*",
         "@hono/zod-openapi": "^1.6.3",
+        "@zemagent/adapters": "workspace:*",
+        "@zemagent/config": "workspace:*",
+        "@zemagent/db": "workspace:*",
+        "@zemagent/providers": "workspace:*",
       },
     },
     "packages/providers": {
-      "name": "@agenteschat/providers",
+      "name": "@zemagent/providers",
       "version": "0.0.0",
       "dependencies": {
         "@anthropic-ai/sdk": "^0.133.0",
@@ -346,7 +346,7 @@
       },
     },
     "packages/setup": {
-      "name": "@agenteschat/setup",
+      "name": "@zemagent/setup",
       "version": "0.1.1",
       "bin": {
         "agentes-setup": "dist/index.js",
@@ -356,15 +356,15 @@
       },
     },
     "packages/tokens": {
-      "name": "@agenteschat/tokens",
+      "name": "@zemagent/tokens",
       "version": "0.0.0",
     },
     "packages/ui": {
-      "name": "@agenteschat/ui",
+      "name": "@zemagent/ui",
       "version": "0.0.0",
       "dependencies": {
-        "@agenteschat/i18n": "workspace:*",
-        "@agenteschat/tokens": "workspace:*",
+        "@zemagent/i18n": "workspace:*",
+        "@zemagent/tokens": "workspace:*",
         "radix-ui": "^1.8.1",
         "uqr": "0.1.3",
       },
@@ -393,38 +393,6 @@
     "@1password/sdk": ["@1password/sdk@0.5.0", "", { "dependencies": { "@1password/sdk-core": "0.5.0" } }, "sha512-k6kov3pcA7PRg2tev9CgTfEf/3JSyAp11BPQNCEsqAD32QbqM032OXC1rfjyC8Ba0sfH+NHYZxcifUZToyGyYA=="],
 
     "@1password/sdk-core": ["@1password/sdk-core@0.5.0", "", {}, "sha512-9g7LWOKRKdePZ85evVgE9xEom3DAg3hRIyQdOwLPvpL/F7KpDXmUHMi72rsqJxKaDbWApXmrYjDExMSPqUg7xw=="],
-
-    "@agenteschat/adapters": ["@agenteschat/adapters@workspace:packages/adapters"],
-
-    "@agenteschat/client": ["@agenteschat/client@workspace:packages/client"],
-
-    "@agenteschat/config": ["@agenteschat/config@workspace:packages/config"],
-
-    "@agenteschat/db": ["@agenteschat/db@workspace:packages/db"],
-
-    "@agenteschat/desktop": ["@agenteschat/desktop@workspace:apps/desktop"],
-
-    "@agenteschat/engine": ["@agenteschat/engine@workspace:packages/engine"],
-
-    "@agenteschat/i18n": ["@agenteschat/i18n@workspace:packages/i18n"],
-
-    "@agenteschat/live": ["@agenteschat/live@workspace:packages/live"],
-
-    "@agenteschat/mobile": ["@agenteschat/mobile@workspace:apps/mobile"],
-
-    "@agenteschat/modules": ["@agenteschat/modules@workspace:packages/modules"],
-
-    "@agenteschat/providers": ["@agenteschat/providers@workspace:packages/providers"],
-
-    "@agenteschat/server": ["@agenteschat/server@workspace:apps/server"],
-
-    "@agenteschat/setup": ["@agenteschat/setup@workspace:packages/setup"],
-
-    "@agenteschat/tokens": ["@agenteschat/tokens@workspace:packages/tokens"],
-
-    "@agenteschat/ui": ["@agenteschat/ui@workspace:packages/ui"],
-
-    "@agenteschat/web": ["@agenteschat/web@workspace:apps/web"],
 
     "@antfu/install-pkg": ["@antfu/install-pkg@2.1.0", "", { "dependencies": { "package-manager-detector": "^1.8.0", "tinyexec": "^1.3.1" } }, "sha512-sdg9NxU3zR4Mnawfbc/x6GB5Wf17WYud5qOuEuxXjaKpYpMkISSJEjItGebXJ2bQ4DIcly4NYH23mtkGJjvKUw=="],
 
@@ -1389,6 +1357,38 @@
     "@xterm/addon-fit": ["@xterm/addon-fit@0.10.0", "", { "peerDependencies": { "@xterm/xterm": "^5.0.0" } }, "sha512-UFYkDm4HUahf2lnEyHvio51TNGiLK66mqP2JoATy7hRZeXaGMRDr00JiSF7m63vR5WKATF605yEggJKsw0JpMQ=="],
 
     "@xterm/xterm": ["@xterm/xterm@5.5.0", "", {}, "sha512-hqJHYaQb5OptNunnyAnkHyM8aCjZ1MEIDTQu1iIbbTD/xops91NB5yq1ZK/dC2JDbVWtF23zUtl9JE2NqwT87A=="],
+
+    "@zemagent/adapters": ["@zemagent/adapters@workspace:packages/adapters"],
+
+    "@zemagent/client": ["@zemagent/client@workspace:packages/client"],
+
+    "@zemagent/config": ["@zemagent/config@workspace:packages/config"],
+
+    "@zemagent/db": ["@zemagent/db@workspace:packages/db"],
+
+    "@zemagent/desktop": ["@zemagent/desktop@workspace:apps/desktop"],
+
+    "@zemagent/engine": ["@zemagent/engine@workspace:packages/engine"],
+
+    "@zemagent/i18n": ["@zemagent/i18n@workspace:packages/i18n"],
+
+    "@zemagent/live": ["@zemagent/live@workspace:packages/live"],
+
+    "@zemagent/mobile": ["@zemagent/mobile@workspace:apps/mobile"],
+
+    "@zemagent/modules": ["@zemagent/modules@workspace:packages/modules"],
+
+    "@zemagent/providers": ["@zemagent/providers@workspace:packages/providers"],
+
+    "@zemagent/server": ["@zemagent/server@workspace:apps/server"],
+
+    "@zemagent/setup": ["@zemagent/setup@workspace:packages/setup"],
+
+    "@zemagent/tokens": ["@zemagent/tokens@workspace:packages/tokens"],
+
+    "@zemagent/ui": ["@zemagent/ui@workspace:packages/ui"],
+
+    "@zemagent/web": ["@zemagent/web@workspace:apps/web"],
 
     "@zone-eu/mailsplit": ["@zone-eu/mailsplit@5.4.26", "", { "dependencies": { "libbase64": "1.4.1", "libmime": "5.5.1", "libqp": "3.0.1" } }, "sha512-yY8wRjvC5WVbjf4b+3Gms2J/XXS6kFpf9D+rl41s1/VAkk6DNN6hprEqVMQxgZJvsNRxxPdUY9J9bpI4Af7BoA=="],
 
@@ -2602,8 +2602,6 @@
 
     "zxing-wasm": ["zxing-wasm@3.1.6", "", { "dependencies": { "@types/emscripten": "^1.41.6", "type-fest": "^5.10.0" } }, "sha512-mU7UNuvl+hOT+nlSOQTMHZ2tM8lRMsbjDIp5IO/+HmBl/FOq77q0OSZPJ3cm42A9c1MKU6Uve67FiGdkhsrT9g=="],
 
-    "@agenteschat/mobile/react": ["react@19.3.0", "", {}, "sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog=="],
-
     "@babel/core/semver": ["semver@6.3.1", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA=="],
 
     "@babel/helper-compilation-targets/semver": ["semver@6.3.1", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA=="],
@@ -2655,6 +2653,8 @@
     "@types/nodemailer/@types/node": ["@types/node@26.6.5", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-uMzsv9stDdofIZBx4UGh4Z9ZgXnGC9seRDscilBcTHAeOFk67MZg/k9bWVfO+bk4qZmG+l52hRnLwUiH2LnJTg=="],
 
     "@types/ws/@types/node": ["@types/node@26.6.5", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-uMzsv9stDdofIZBx4UGh4Z9ZgXnGC9seRDscilBcTHAeOFk67MZg/k9bWVfO+bk4qZmG+l52hRnLwUiH2LnJTg=="],
+
+    "@zemagent/mobile/react": ["react@19.3.0", "", {}, "sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog=="],
 
     "ansi-escapes/type-fest": ["type-fest@0.21.3", "", {}, "sha512-t0rzBq87m3fVcduHDUFhKmyyX+9eo6WQjZvf51Ea/M0Q7+T374Jp1aUiyUl0GKxp8M/OETVHSDvmkyPgvX+X2w=="],
 

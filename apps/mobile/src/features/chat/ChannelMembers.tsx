@@ -1,3 +1,4 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   type AiRouting,
   type Channel,
@@ -9,18 +10,17 @@ import {
   useLeaveChannel,
   useMuteChannel,
   useRoster,
-} from "@agenteschat/client";
-import { WORK_TICK_MS, workLine, workLineText } from "@agenteschat/client/lib/agent-work";
-import { managesAgent, opensDetails } from "@agenteschat/client/lib/audience";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { useHeldWhile } from "@agenteschat/client/lib/hold";
-import { isConnected, sheetGroups } from "@agenteschat/client/lib/member-groups";
-import { can, leavesChannel, makesAgents, managesChannel, setsAutoReply } from "@agenteschat/client/lib/permissions";
-import { agentMemberLine, agentStatusShort, agentWhyKey, isAgentOff, liveLine } from "@agenteschat/client/lib/presence";
-import { joinsChannels } from "@agenteschat/client/lib/right-hand";
-import { picksForMe, replyAloneKey } from "@agenteschat/client/lib/routing";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { WORK_TICK_MS, workLine, workLineText } from "@zemagent/client/lib/agent-work";
+import { managesAgent, opensDetails } from "@zemagent/client/lib/audience";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { useHeldWhile } from "@zemagent/client/lib/hold";
+import { isConnected, sheetGroups } from "@zemagent/client/lib/member-groups";
+import { can, leavesChannel, makesAgents, managesChannel, setsAutoReply } from "@zemagent/client/lib/permissions";
+import { agentMemberLine, agentStatusShort, agentWhyKey, isAgentOff, liveLine } from "@zemagent/client/lib/presence";
+import { joinsChannels } from "@zemagent/client/lib/right-hand";
+import { picksForMe, replyAloneKey } from "@zemagent/client/lib/routing";
 import type { TFunction } from "i18next";
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

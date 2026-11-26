@@ -1,4 +1,4 @@
-import { useCodeSessions, useCodeStart, useCreateCodeSession } from "@agenteschat/client";
+import { useCodeSessions, useCodeStart, useCreateCodeSession } from "@zemagent/client";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, TextInput, View } from "react-native";

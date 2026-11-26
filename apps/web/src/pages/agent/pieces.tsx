@@ -1,8 +1,8 @@
-import type { Channel, Run } from "@agenteschat/client";
-import { useChannels, useDms } from "@agenteschat/client";
-import { keeperKey } from "@agenteschat/client/lib/personal-view";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Chip, Icon } from "@agenteschat/ui";
+import type { Channel, Run } from "@zemagent/client";
+import { useChannels, useDms } from "@zemagent/client";
+import { keeperKey } from "@zemagent/client/lib/personal-view";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
+import { Chip, Icon } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { AgentSpinner } from "@/components/AgentAvatar";

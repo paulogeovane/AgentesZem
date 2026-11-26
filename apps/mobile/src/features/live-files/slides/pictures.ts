@@ -1,4 +1,4 @@
-import { useApi } from "@agenteschat/client";
+import { useApi } from "@zemagent/client";
 import type { ImageSource } from "expo-image";
 import { useMemo } from "react";
 import { appHeaders, lastCookie } from "@/lib/auth";

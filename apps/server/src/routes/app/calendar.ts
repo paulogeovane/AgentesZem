@@ -1,3 +1,4 @@
+import { createRoute, z } from "@hono/zod-openapi";
 import {
   type CalendarDeps,
   calendarRange,
@@ -7,8 +8,7 @@ import {
   dismissCalendarProposal,
   respondToEvent,
   updateCalendarEvent,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import {
   type AppDeps,
   body,

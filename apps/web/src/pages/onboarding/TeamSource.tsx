@@ -1,8 +1,8 @@
-import { keys, type Me } from "@agenteschat/client";
-import type { ImportCard, RequestCard } from "@agenteschat/client/lib/import/flow";
-import { type OnboardingStepId, stepIndex } from "@agenteschat/client/lib/onboarding";
-import { Skeleton } from "@agenteschat/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { keys, type Me } from "@zemagent/client";
+import type { ImportCard, RequestCard } from "@zemagent/client/lib/import/flow";
+import { type OnboardingStepId, stepIndex } from "@zemagent/client/lib/onboarding";
+import { Skeleton } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { lazy, Suspense, useCallback, useRef, useState } from "react";
 import { useApi } from "@/api/context";

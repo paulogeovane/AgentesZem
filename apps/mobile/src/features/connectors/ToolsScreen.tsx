@@ -1,5 +1,5 @@
-import { useCatalog, useConnections, useCustomServers } from "@agenteschat/client";
-import { connectedItems, itemName } from "@agenteschat/client/lib/connected";
+import { useCatalog, useConnections, useCustomServers } from "@zemagent/client";
+import { connectedItems, itemName } from "@zemagent/client/lib/connected";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

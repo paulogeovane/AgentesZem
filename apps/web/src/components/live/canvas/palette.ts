@@ -1,5 +1,5 @@
-import { readableOn } from "@agenteschat/live";
-import type { NoteColor } from "@agenteschat/live/canvas";
+import { readableOn } from "@zemagent/live";
+import type { NoteColor } from "@zemagent/live/canvas";
 import type { CSSProperties } from "react";
 
 /**

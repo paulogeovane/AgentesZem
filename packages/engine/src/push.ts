@@ -6,8 +6,8 @@ import {
   type WebPushKeys,
   type WebPushResult,
   type WebPushSender,
-} from "@agenteschat/adapters";
-import { and, asc, type Database, eq, gt, inArray, isNull, lte, notInArray, or, schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, asc, type Database, eq, gt, inArray, isNull, lte, notInArray, or, schema } from "@zemagent/db";
 import { errorNumber } from "./errors";
 import { mediaOf } from "./media";
 import { voiceOf } from "./message-preview";
@@ -90,7 +90,7 @@ export {
   APNS_PUSH_TOKEN,
   apnsAppIdValid,
   FCM_PUSH_TOKEN,
-} from "@agenteschat/adapters";
+} from "@zemagent/adapters";
 
 type NotificationRow = typeof notifications.$inferSelect;
 

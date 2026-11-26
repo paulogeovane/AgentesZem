@@ -59,8 +59,8 @@ describe("the agents in the share sheet's suggestions", () => {
 
   test("the app declares the intent it donates, keeping what others declared", () => {
     expect(withActivityType({})).toEqual({ NSUserActivityTypes: ["INSendMessageIntent"] });
-    const kept = withActivityType({ NSUserActivityTypes: ["chat.agentes.app.view"], Other: 1 });
-    expect(kept).toEqual({ NSUserActivityTypes: ["chat.agentes.app.view", "INSendMessageIntent"], Other: 1 });
+    const kept = withActivityType({ NSUserActivityTypes: ["br.com.datazam.view"], Other: 1 });
+    expect(kept).toEqual({ NSUserActivityTypes: ["br.com.datazam.view", "INSendMessageIntent"], Other: 1 });
     expect(withActivityType(kept)).toBe(kept);
   });
 
@@ -75,14 +75,14 @@ describe("the agents in the share sheet's suggestions", () => {
     const id = suggestionId("org-1", "agent-2");
     expect(pickedOf(id)).toEqual({ orgId: "org-1", agentId: "agent-2" });
     // The extension escapes everything but letters and digits.
-    const link = `agenteschat://dataUrl=agenteschatShareKey?nonce=N&to=${encodeURIComponent(id).replace(/-/g, "%2D")}#media`;
+    const link = `zemagent://dataUrl=agenteschatShareKey?nonce=N&to=${encodeURIComponent(id).replace(/-/g, "%2D")}#media`;
     expect(pickedOfShareLink(link)).toEqual({ orgId: "org-1", agentId: "agent-2" });
   });
 
   test("a share without a pick, or with one that doesn't read, chooses nobody", () => {
-    expect(pickedOfShareLink("agenteschat://dataUrl=agenteschatShareKey?nonce=N#media")).toBeNull();
+    expect(pickedOfShareLink("zemagent://dataUrl=agenteschatShareKey?nonce=N#media")).toBeNull();
     expect(pickedOfShareLink(null)).toBeNull();
-    expect(pickedOfShareLink("agenteschat://dataUrl=k?nonce=N&to=%E0%A4%A#media")).toBeNull();
+    expect(pickedOfShareLink("zemagent://dataUrl=k?nonce=N&to=%E0%A4%A#media")).toBeNull();
     expect(pickedOf("only-one")).toBeNull();
     expect(pickedOf("a/b/c")).toBeNull();
     expect(pickedOf("/agent")).toBeNull();

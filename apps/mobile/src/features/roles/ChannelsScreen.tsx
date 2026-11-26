@@ -1,11 +1,11 @@
-import type { Channel, ChannelInput, OrgRole } from "@agenteschat/client";
-import { channelMembersQuery, keys, useApi, useChannelCategories, useChannels } from "@agenteschat/client";
-import { sameList } from "@agenteschat/client/lib/agent-edit";
-import { accessOf } from "@agenteschat/client/lib/channel-access";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { managesChannel } from "@agenteschat/client/lib/permissions";
-import { channelLeavers, isEveryone, roleLock, roleName, sortRoles } from "@agenteschat/client/lib/roles";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { Channel, ChannelInput, OrgRole } from "@zemagent/client";
+import { channelMembersQuery, keys, useApi, useChannelCategories, useChannels } from "@zemagent/client";
+import { sameList } from "@zemagent/client/lib/agent-edit";
+import { accessOf } from "@zemagent/client/lib/channel-access";
+import { errorText } from "@zemagent/client/lib/errors";
+import { managesChannel } from "@zemagent/client/lib/permissions";
+import { channelLeavers, isEveryone, roleLock, roleName, sortRoles } from "@zemagent/client/lib/roles";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

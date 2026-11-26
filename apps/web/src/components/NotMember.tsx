@@ -1,7 +1,7 @@
-import type { Me } from "@agenteschat/client";
-import { otherWorkspaces } from "@agenteschat/client/lib/deletion";
-import { Button, LogoMark } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import type { Me } from "@zemagent/client";
+import { otherWorkspaces } from "@zemagent/client/lib/deletion";
+import { Button, LogoMark } from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { AuthShell } from "@/components/AuthLayout";

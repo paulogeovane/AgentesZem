@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import {
   type Channel,
   channelsQuery,
@@ -6,11 +7,10 @@ import {
   useChannelCard,
   useJoinChannel,
   useUnarchiveChannel,
-} from "@agenteschat/client";
-import { joinable } from "@agenteschat/client/lib/channel-access";
-import { channelCardFacts, resolveChannelRef } from "@agenteschat/client/lib/channel-refs";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { useQuery } from "@tanstack/react-query";
+} from "@zemagent/client";
+import { joinable } from "@zemagent/client/lib/channel-access";
+import { channelCardFacts, resolveChannelRef } from "@zemagent/client/lib/channel-refs";
+import { errorText } from "@zemagent/client/lib/errors";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { Text as RNText, StyleSheet, View } from "react-native";

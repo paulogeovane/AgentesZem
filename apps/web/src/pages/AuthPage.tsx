@@ -1,3 +1,5 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import {
   ApiError,
   instanceQuery,
@@ -7,17 +9,17 @@ import {
   type SignInProvider,
   useApi,
   useAuthConfig,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   ACCOUNT_NOT_LINKED,
   authErrorText,
   EARLY_ACCESS_OTHER_EMAIL,
   errorText,
   signInRefusalText,
-} from "@agenteschat/client/lib/errors";
-import { signInFor } from "@agenteschat/client/lib/guards";
-import { type HumanAction, isHumanCheckRefusal, withHumanCheck } from "@agenteschat/client/lib/human-check";
-import { serverHost } from "@agenteschat/client/lib/server";
+} from "@zemagent/client/lib/errors";
+import { signInFor } from "@zemagent/client/lib/guards";
+import { type HumanAction, isHumanCheckRefusal, withHumanCheck } from "@zemagent/client/lib/human-check";
+import { serverHost } from "@zemagent/client/lib/server";
 import {
   emailTypoFix,
   isEmail,
@@ -25,10 +27,8 @@ import {
   nameIsPassword,
   passwordState,
   webmailOf,
-} from "@agenteschat/client/lib/text";
-import { Button, Icon, Input, Locked } from "@agenteschat/ui";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/text";
+import { Button, Icon, Input, Locked } from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type FormEvent, type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -588,7 +588,7 @@ export function AuthPage({
       <form className="auth__form" onSubmit={submit} noValidate>
         <header className="auth__ask" ref={header} data-burst>
           <AgentAvatar
-            name="agentes.chat"
+            name="ZemAgent"
             size="lg"
             state={pending || step === "browser" ? "writing" : undefined}
             expression={expression}

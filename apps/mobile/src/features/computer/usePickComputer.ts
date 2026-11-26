@@ -1,9 +1,9 @@
-import { useComputerSetup, useMachines, useSetComputerTarget } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { setupView } from "@agenteschat/client/lib/computer";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { machineTitle } from "@agenteschat/client/lib/machines";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
+import { useComputerSetup, useMachines, useSetComputerTarget } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { setupView } from "@zemagent/client/lib/computer";
+import { errorText } from "@zemagent/client/lib/errors";
+import { machineTitle } from "@zemagent/client/lib/machines";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";
 import { useToast } from "@/ui";

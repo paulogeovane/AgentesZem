@@ -1,5 +1,5 @@
-import type { Message } from "@agenteschat/client";
-import { upsertMessage } from "@agenteschat/client/lib/timeline";
+import type { Message } from "@zemagent/client";
+import { upsertMessage } from "@zemagent/client/lib/timeline";
 
 /**
  * My copies waiting behind a message going out before them (`waiting`: their `clientId`s in the order they were sent),

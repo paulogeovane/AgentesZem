@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { AgentAccess, Connection, ConnectorDef } from "@agenteschat/client";
-import { connectedItems } from "@agenteschat/client/lib/connected";
+import type { AgentAccess, Connection, ConnectorDef } from "@zemagent/client";
+import { connectedItems } from "@zemagent/client/lib/connected";
 import { othersPersonalOf, usesOf } from "../../src/features/agents/logic";
 import { connectionTabs } from "../../src/features/connectors/logic";
 import { translator } from "./fixtures";

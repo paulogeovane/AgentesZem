@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { Message } from "@agenteschat/client";
-import { upsertMessage } from "@agenteschat/client/lib/timeline";
+import type { Message } from "@zemagent/client";
+import { upsertMessage } from "@zemagent/client/lib/timeline";
 import { datedBehind } from "../../src/features/chat/send-order";
 import { chatScreenSource } from "./chat-screen-source";
 import { message } from "./fixtures";

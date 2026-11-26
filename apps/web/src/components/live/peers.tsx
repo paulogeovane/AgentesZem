@@ -1,8 +1,8 @@
-import type { LiveRoom } from "@agenteschat/client";
-import { colIds, formatA1Range, peerColor, readableOn, rowIds, sheetIds, slideIdsOf } from "@agenteschat/live";
-import type { Peer, PeerState, PeerUser } from "@agenteschat/live/awareness";
-import { sheetName } from "@agenteschat/live/spreadsheet";
-import { AvatarStack, Button, cx, gradientOf, Popover, useDarkTheme } from "@agenteschat/ui";
+import type { LiveRoom } from "@zemagent/client";
+import { colIds, formatA1Range, peerColor, readableOn, rowIds, sheetIds, slideIdsOf } from "@zemagent/live";
+import type { Peer, PeerState, PeerUser } from "@zemagent/live/awareness";
+import { sheetName } from "@zemagent/live/spreadsheet";
+import { AvatarStack, Button, cx, gradientOf, Popover, useDarkTheme } from "@zemagent/ui";
 import { type CSSProperties, type ReactNode, useCallback, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar, PersonAvatar } from "@/components/AgentAvatar";

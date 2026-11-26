@@ -1,4 +1,4 @@
-import { gradientOf, isHexColor } from "@agenteschat/ui/agent/engine";
+import { gradientOf, isHexColor } from "@zemagent/ui/agent/engine";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -108,19 +108,19 @@ import type {
   UnreadTask,
   UsageQueue,
   WorkspaceLimits,
-} from "@agenteschat/client";
-import { ApiError, codeSuggestionOf } from "@agenteschat/client";
-import { moveInGroups } from "@agenteschat/client/lib/agent-groups";
-import { answersOthers, audienceOf, listsAllAgents } from "@agenteschat/client/lib/audience";
-import type { ChatPrefs } from "@agenteschat/client/lib/chat-look";
-import { ISSUES_VIEW_DEFAULT } from "@agenteschat/client/lib/issues-view";
-import { freeHandle, takenHandles } from "@agenteschat/client/lib/new-agent";
-import { stepIndex } from "@agenteschat/client/lib/onboarding";
-import type { PlanModel } from "@agenteschat/client/lib/plans";
-import { type LodiPrefs, lodiPrefsOf } from "@agenteschat/client/lib/right-hand-prefs";
-import { grants, rowMax, SUMMARY_ORDER, withRowHolders } from "@agenteschat/client/lib/roles";
-import { sidebarItemOrder, sidebarSections } from "@agenteschat/client/lib/sidebar-items";
-import { driveFolder, isSecretFile } from "@agenteschat/ui/names";
+} from "@zemagent/client";
+import { ApiError, codeSuggestionOf } from "@zemagent/client";
+import { moveInGroups } from "@zemagent/client/lib/agent-groups";
+import { answersOthers, audienceOf, listsAllAgents } from "@zemagent/client/lib/audience";
+import type { ChatPrefs } from "@zemagent/client/lib/chat-look";
+import { ISSUES_VIEW_DEFAULT } from "@zemagent/client/lib/issues-view";
+import { freeHandle, takenHandles } from "@zemagent/client/lib/new-agent";
+import { stepIndex } from "@zemagent/client/lib/onboarding";
+import type { PlanModel } from "@zemagent/client/lib/plans";
+import { type LodiPrefs, lodiPrefsOf } from "@zemagent/client/lib/right-hand-prefs";
+import { grants, rowMax, SUMMARY_ORDER, withRowHolders } from "@zemagent/client/lib/roles";
+import { sidebarItemOrder, sidebarSections } from "@zemagent/client/lib/sidebar-items";
+import { driveFolder, isSecretFile } from "@zemagent/ui/names";
 import { createFakeAccess } from "./fakes/access";
 import { createFakeApps, type FakeApps } from "./fakes/apps";
 import { createMockArtifacts } from "./fakes/artifacts";
@@ -229,7 +229,7 @@ export interface FakeState {
   agentsOf?: Record<string, Agent[]>;
   /** Overrides `account.signInOptions` (default: no account, sign-up allowed). */
   signInOptions?: SignInOptions;
-  /** The server `account.phoneSignIn` names (default: https://app.agentes.chat). */
+  /** The server `account.phoneSignIn` names (default: https://app.zemagent.invalid). */
   phoneServer?: string;
   /** Questions someone else answered on the server (this tab still shows them open). */
   answeredElsewhere?: Set<string>;
@@ -389,7 +389,7 @@ export interface FakeState {
   billingLinkError?: ApiError;
   /** What `account.referralsLink` throws (default: a link on refer.example.com). */
   referralsLinkError?: ApiError;
-  /** A new workspace's standing (`orgs.create`): agentes.chat Cloud starts it waiting for its first plan. */
+  /** A new workspace's standing (`orgs.create`): ZemAgent Cloud starts it waiting for its first plan. */
   newWorkspaceStanding?: OrgStanding;
   /** `orgs.limits` (ADR 0079); unset = no limits, the members counted from `members`. */
   limits?: WorkspaceLimits;
@@ -401,7 +401,7 @@ export interface FakeState {
   answerNowRuns?: { agentId: string; runId: string }[];
   /** `system.health`'s edition; unset = the Cloud. */
   edition?: Edition;
-  /** Overrides `system.instance` (default: agentes.chat Cloud). */
+  /** Overrides `system.instance` (default: ZemAgent Cloud). */
   instance?: Partial<Instance>;
   /** `agents.brainMachines`: the computers a new agent could think on ("Criar agente"); unset = none. */
   brainMachines?: BrainMachine[];
@@ -1497,11 +1497,11 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
     system: {
       health: async () => ({ status: "ok", version: "test", edition: state.edition ?? "cloud" }),
       instance: async () => ({
-        name: "agentes.chat",
+        name: "ZemAgent",
         version: "test",
         api: 1,
         minApi: 1,
-        url: "https://app.agentes.chat",
+        url: "https://app.zemagent.invalid",
         signIn: { email: true, google: false, github: true, apple: false },
         signup: "open",
         cloud: true,
@@ -1716,7 +1716,7 @@ export function createFakeHttpApi(state: FakeState): Omit<HttpApi, FakedParts> {
         log("account.phoneSignIn");
         return {
           token: `tok-${state.calls.filter((c) => c.method === "account.phoneSignIn").length}`,
-          server: state.phoneServer ?? "https://app.agentes.chat",
+          server: state.phoneServer ?? "https://app.zemagent.invalid",
           expiresIn: 180,
         };
       },

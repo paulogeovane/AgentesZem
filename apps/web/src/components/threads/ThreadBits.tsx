@@ -1,11 +1,11 @@
-import type { ThreadAction, ThreadInfo } from "@agenteschat/client";
-import { keys, useThreadMutation } from "@agenteschat/client";
-import { type ThreadWorkState, threadWorkState, threadWorkWord } from "@agenteschat/client/lib/agent-work";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { type ThreadStatus, threadStatus, threadTitle } from "@agenteschat/client/lib/threads";
-import { Button, Chip, Dialog, DialogFooter, type IconName } from "@agenteschat/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
+import type { ThreadAction, ThreadInfo } from "@zemagent/client";
+import { keys, useThreadMutation } from "@zemagent/client";
+import { type ThreadWorkState, threadWorkState, threadWorkWord } from "@zemagent/client/lib/agent-work";
+import { errorText } from "@zemagent/client/lib/errors";
+import { type ThreadStatus, threadStatus, threadTitle } from "@zemagent/client/lib/threads";
+import { Button, Chip, Dialog, DialogFooter, type IconName } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

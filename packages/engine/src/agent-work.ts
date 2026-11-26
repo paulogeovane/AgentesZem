@@ -1,4 +1,4 @@
-import { type Executor, rowsOf, type SQL, schema, sql } from "@agenteschat/db";
+import { type Executor, rowsOf, type SQL, schema, sql } from "@zemagent/db";
 import { decidableBySql } from "./approvals";
 import { managesAgentSql, ownsAgentSql } from "./audience";
 import { caches } from "./cache";

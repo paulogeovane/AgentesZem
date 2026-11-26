@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { EmailError } from "@agenteschat/adapters";
-import { eq, schema, sql } from "@agenteschat/db";
-import { completeJob, failJob, markThreadConfidential, type OutboxJob, rethrowEmailError } from "@agenteschat/engine";
+import { EmailError } from "@zemagent/adapters";
+import { eq, schema, sql } from "@zemagent/db";
+import { completeJob, failJob, markThreadConfidential, type OutboxJob, rethrowEmailError } from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { createOperatorApp } from "../src/operator/app";
 import { createTestServer, planOfLast, type TestServer } from "./harness";

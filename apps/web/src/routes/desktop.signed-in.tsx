@@ -1,5 +1,5 @@
-import { safeRedirect } from "@agenteschat/client/lib/guards";
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { safeRedirect } from "@zemagent/client/lib/guards";
 
 /**
  * The Mac app's window lands here once the browser handed the sign-in over

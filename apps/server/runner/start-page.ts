@@ -9,9 +9,9 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import { START_FILE } from "@agenteschat/adapters/browser-start";
-import type { AgentScope, MachineEgress } from "@agenteschat/adapters/machine-protocol";
-import { countryFlagUrl } from "@agenteschat/ui/brand/flags";
+import { START_FILE } from "@zemagent/adapters/browser-start";
+import type { AgentScope, MachineEgress } from "@zemagent/adapters/machine-protocol";
+import { countryFlagUrl } from "@zemagent/ui/brand/flags";
 import { type AgentUser, agentGid } from "./agent-users";
 import MARK from "./assets/desktop-mark.png.b64" with { type: "text" };
 import DOTO from "./assets/start/doto.woff2.b64" with { type: "text" };

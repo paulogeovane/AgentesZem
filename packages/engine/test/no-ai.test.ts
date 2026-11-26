@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "bun:test";
-import type { RealtimeEvent } from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
-import { ProviderError } from "@agenteschat/providers";
+import type { RealtimeEvent } from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
+import { ProviderError } from "@zemagent/providers";
 import {
   addChannelMember,
   addRunStep,

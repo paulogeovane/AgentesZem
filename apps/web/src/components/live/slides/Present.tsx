@@ -1,6 +1,6 @@
-import type { DeckView, SlideView } from "@agenteschat/live/slides";
-import { themeOf } from "@agenteschat/live/slides";
-import { Button } from "@agenteschat/ui";
+import type { DeckView, SlideView } from "@zemagent/live/slides";
+import { themeOf } from "@zemagent/live/slides";
+import { Button } from "@zemagent/ui";
 import { type KeyboardEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fitScale } from "./geometry";

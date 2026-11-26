@@ -1,10 +1,10 @@
-import type { Agent } from "@agenteschat/client";
-import { useAgentDetail } from "@agenteschat/client";
-import { audienceSummary } from "@agenteschat/client/lib/audience";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { tellsNameStory } from "@agenteschat/client/lib/right-hand";
-import { type AgentColor, Avatar, Button, Card, CardHeader, Chip, Icon, RoleMark } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import type { Agent } from "@zemagent/client";
+import { useAgentDetail } from "@zemagent/client";
+import { audienceSummary } from "@zemagent/client/lib/audience";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { tellsNameStory } from "@zemagent/client/lib/right-hand";
+import { type AgentColor, Avatar, Button, Card, CardHeader, Chip, Icon, RoleMark } from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

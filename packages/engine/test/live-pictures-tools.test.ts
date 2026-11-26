@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { and, eq, schema } from "@agenteschat/db";
-import { readDocument } from "@agenteschat/live";
-import { readShapes } from "@agenteschat/live/canvas";
-import * as sl from "@agenteschat/live/slides";
-import { fakeImagePng } from "@agenteschat/providers/testing";
+import { and, eq, schema } from "@zemagent/db";
+import { readDocument } from "@zemagent/live";
+import { readShapes } from "@zemagent/live/canvas";
+import * as sl from "@zemagent/live/slides";
+import { fakeImagePng } from "@zemagent/providers/testing";
 import type * as Y from "yjs";
 import {
   createArtifact,

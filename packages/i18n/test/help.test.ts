@@ -206,10 +206,10 @@ describe("links to the help pages", () => {
 });
 
 describe("the install page", () => {
-  test("is a self-hosted page, at agentes.chat/docs in English for the CLI and the settings", () => {
+  test("is a self-hosted page, at zemagent.invalid/docs in English for the CLI and the settings", () => {
     expect(HELP_PAGES[INSTALL_PAGE]).toBe("selfhost");
-    expect(INSTALL_DOCS_URL).toBe("https://agentes.chat/docs/install-on-a-server");
-    expect(helpDocsUrl(INSTALL_PAGE, "pt-BR")).toBe("https://agentes.chat/pt/docs/install-on-a-server");
+    expect(INSTALL_DOCS_URL).toBe("https://zemagent.invalid/docs/install-on-a-server");
+    expect(helpDocsUrl(INSTALL_PAGE, "pt-BR")).toBe("https://zemagent.invalid/pt/docs/install-on-a-server");
   });
 
   test("every self-hosted pointer outside this package says its URL, and none points at the repository's file", () => {
@@ -244,15 +244,15 @@ describe("help pages in every language", () => {
   });
 
   test("an old address goes to its docs page, English where the language has none, the index where none exists", () => {
-    expect(helpDocsUrl("memory", "pt-BR")).toBe("https://agentes.chat/pt/docs/memory");
-    expect(helpDocsUrl("memory", "zh-Hans")).toBe("https://agentes.chat/zh/docs/memory");
-    expect(helpDocsUrl("memory", "ja")).toBe("https://agentes.chat/ja/docs/memory");
-    expect(helpDocsUrl(undefined, "de")).toBe("https://agentes.chat/de/docs");
-    expect(helpDocsUrl("nope", "en")).toBe("https://agentes.chat/docs");
+    expect(helpDocsUrl("memory", "pt-BR")).toBe("https://zemagent.invalid/pt/docs/memory");
+    expect(helpDocsUrl("memory", "zh-Hans")).toBe("https://zemagent.invalid/zh/docs/memory");
+    expect(helpDocsUrl("memory", "ja")).toBe("https://zemagent.invalid/ja/docs/memory");
+    expect(helpDocsUrl(undefined, "de")).toBe("https://zemagent.invalid/de/docs");
+    expect(helpDocsUrl("nope", "en")).toBe("https://zemagent.invalid/docs");
     const ja = HELP.ja.memory;
     delete HELP.ja.memory;
     try {
-      expect(helpDocsUrl("memory", "ja")).toBe("https://agentes.chat/docs/memory");
+      expect(helpDocsUrl("memory", "ja")).toBe("https://zemagent.invalid/docs/memory");
     } finally {
       HELP.ja.memory = ja;
     }

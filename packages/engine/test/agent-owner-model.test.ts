@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { MODEL_CATALOG } from "@agenteschat/providers";
+import { eq, schema } from "@zemagent/db";
+import { MODEL_CATALOG } from "@zemagent/providers";
 import { updateAgent } from "../src";
 import { addMember, type Fixture, setup } from "./fixtures";
 

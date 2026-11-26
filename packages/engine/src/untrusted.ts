@@ -1,4 +1,4 @@
-import { cleanOutside, replaceDisguised } from "@agenteschat/adapters";
+import { cleanOutside, replaceDisguised } from "@zemagent/adapters";
 import { cutMarked, cutText } from "./format";
 
 export { cleanOutside };

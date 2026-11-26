@@ -10,10 +10,10 @@ import type {
   RoutineReport,
   RoutineTarget,
   RoutineTargetInput,
-} from "@agenteschat/client";
-import { createsRoutinesFor } from "@agenteschat/client/lib/audience";
-import type { RunStatus } from "@agenteschat/client/lib/calendar";
-import { pausedFix, type RoutineFix, runPixels } from "@agenteschat/client/lib/routine-view";
+} from "@zemagent/client";
+import { createsRoutinesFor } from "@zemagent/client/lib/audience";
+import type { RunStatus } from "@zemagent/client/lib/calendar";
+import { pausedFix, type RoutineFix, runPixels } from "@zemagent/client/lib/routine-view";
 import type { IconName } from "@/ui";
 import { defaultRule, fromApiRule, onceAt, onceRule, type RecurrenceRule, toApiRule } from "./rule";
 

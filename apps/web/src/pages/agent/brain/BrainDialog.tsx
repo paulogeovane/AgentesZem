@@ -1,20 +1,20 @@
-import type { AgentBrain, AgentBrainInput, BrainKind, MachineAccount } from "@agenteschat/client";
-import { useAgents, useAiChoice, useApi, useSetComputerTarget, useUpdateAgent } from "@agenteschat/client";
-import type { BrainScreen } from "@agenteschat/client/lib/agent-edit";
-import { accountInLine } from "@agenteschat/client/lib/ai-accounts";
-import type { AiChoiceRow, AiChoice as AiChoiceValue } from "@agenteschat/client/lib/ai-choice";
-import { EVERYONE_AUDIENCE } from "@agenteschat/client/lib/audience";
-
-import { type Advanced, advancedDefaults } from "@agenteschat/client/lib/brain-advanced";
-import { contextSize } from "@agenteschat/client/lib/context-limits";
-import { keyRefusal } from "@agenteschat/client/lib/errors";
-import { namesText, rosterText } from "@agenteschat/client/lib/format";
-import { brainTool, cliCommandWayOut, installableCli } from "@agenteschat/client/lib/machines";
-import { type AiChoice, planMark } from "@agenteschat/client/lib/no-ai";
-import { usageWhen } from "@agenteschat/client/lib/plan-usage";
-import { geminiPersonal, isPlanId, signInProviderOf } from "@agenteschat/client/lib/plans";
-import { AUTO, isAuto, modelOnKey } from "@agenteschat/client/lib/providers";
-import { sceneTeam } from "@agenteschat/client/lib/right-hand";
+import { Link } from "@tanstack/react-router";
+import type { AgentBrain, AgentBrainInput, BrainKind, MachineAccount } from "@zemagent/client";
+import { useAgents, useAiChoice, useApi, useSetComputerTarget, useUpdateAgent } from "@zemagent/client";
+import type { BrainScreen } from "@zemagent/client/lib/agent-edit";
+import { accountInLine } from "@zemagent/client/lib/ai-accounts";
+import type { AiChoiceRow, AiChoice as AiChoiceValue } from "@zemagent/client/lib/ai-choice";
+import { EVERYONE_AUDIENCE } from "@zemagent/client/lib/audience";
+import { type Advanced, advancedDefaults } from "@zemagent/client/lib/brain-advanced";
+import { contextSize } from "@zemagent/client/lib/context-limits";
+import { keyRefusal } from "@zemagent/client/lib/errors";
+import { namesText, rosterText } from "@zemagent/client/lib/format";
+import { brainTool, cliCommandWayOut, installableCli } from "@zemagent/client/lib/machines";
+import { type AiChoice, planMark } from "@zemagent/client/lib/no-ai";
+import { usageWhen } from "@zemagent/client/lib/plan-usage";
+import { geminiPersonal, isPlanId, signInProviderOf } from "@zemagent/client/lib/plans";
+import { AUTO, isAuto, modelOnKey } from "@zemagent/client/lib/providers";
+import { sceneTeam } from "@zemagent/client/lib/right-hand";
 import {
   AvatarStack,
   Button,
@@ -27,9 +27,7 @@ import {
   ProviderLogo,
   planState,
   SettingNote,
-} from "@agenteschat/ui";
-
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";

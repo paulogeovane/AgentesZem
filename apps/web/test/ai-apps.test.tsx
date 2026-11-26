@@ -1,10 +1,11 @@
 import { afterEach, beforeAll, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { AuditRow, Message } from "@agenteschat/client";
-import { ApiError } from "@agenteschat/client";
+import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { AuditRow, Message } from "@zemagent/client";
+import { ApiError } from "@zemagent/client";
 import {
   APP_CLIENTS,
   claudeCodeCommand,
@@ -21,7 +22,7 @@ import {
   vscodeInstallLink,
   warpConfig,
   zedConfig,
-} from "@agenteschat/client/lib/app-clients";
+} from "@zemagent/client/lib/app-clients";
 import {
   appFacts,
   appMark,
@@ -30,12 +31,11 @@ import {
   consentErrorOf,
   consentErrorParam,
   tokenFacts,
-} from "@agenteschat/client/lib/apps";
-import { auditPhrase } from "@agenteschat/client/lib/audit";
-import { signInFor } from "@agenteschat/client/lib/guards";
-import { visibleText } from "@agenteschat/client/lib/text";
-import { appVia } from "@agenteschat/client/lib/via";
-import { act, cleanup, fireEvent, within } from "@testing-library/react";
+} from "@zemagent/client/lib/apps";
+import { auditPhrase } from "@zemagent/client/lib/audit";
+import { signInFor } from "@zemagent/client/lib/guards";
+import { visibleText } from "@zemagent/client/lib/text";
+import { appVia } from "@zemagent/client/lib/via";
 import { createI18n } from "@/i18n";
 import { ADA_ID, createFakeApi, ENG_ID, type FakeState, fakeAppsOf, meWithRole, ORG_ID, seedState } from "./fake-api";
 import { type FakeApps, SERVER_URL } from "./fakes/apps";
@@ -347,7 +347,7 @@ describe("Configurações › Apps de IA (ADR 0119)", () => {
   test("every guide has this workspace's address to copy and its way to sign in", async () => {
     await go();
     await click(section().getAllByRole("button", { name: "Conectar um app" })[0] as HTMLElement);
-    const SIGN_IN = "Entre com sua conta do agentes.chat na página que abrir.";
+    const SIGN_IN = "Entre com sua conta do ZemAgent na página que abrir.";
     const FIRST = "O app pede para você entrar na primeira vez que usar.";
     const TOKEN = "Crie um token pessoal e coloque no lugar de <token>.";
     // How each app signs in: OAuth through this server's page, or a personal token where the app documents no OAuth.

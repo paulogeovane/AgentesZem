@@ -11,9 +11,9 @@ import {
   type PushSender,
   type RealtimeEvent,
   userTopic,
-} from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
-import { LOCALE_CODES } from "@agenteschat/i18n/locale";
+} from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
+import { LOCALE_CODES } from "@zemagent/i18n/locale";
 import { unplainLeaves } from "../../i18n/test/plain-marks";
 import {
   addChannelMember,
@@ -546,25 +546,25 @@ describe("push delivery", () => {
       token: TOKEN_BIA,
       platform: "ios",
       locale: "pt-BR",
-      appId: "chat.agentes.app.preview",
+      appId: "br.com.datazam.preview",
       sandbox: true,
     });
     await registerPushDevice(f.db, bia.id, {
       token: FCM_BIA,
       platform: "android",
       locale: "en",
-      appId: "chat.agentes.app",
+      appId: "br.com.datazam",
       sandbox: true,
     });
     const devices = await listPushDevices(f.db, bia.id);
     expect(devices.map((d) => [d.platform, d.appId, d.apnsSandbox])).toEqual([
-      ["ios", "chat.agentes.app.preview", true],
+      ["ios", "br.com.datazam.preview", true],
       ["android", null, false],
     ]);
     await postPersonMessage(deps(), f.owner.id, f.org.id, f.general.id, { body: "@bia oi" });
     await drain();
     expect(push.sent.map((m) => [m.platform, m.apns])).toEqual([
-      ["ios", { topic: "chat.agentes.app.preview", sandbox: true }],
+      ["ios", { topic: "br.com.datazam.preview", sandbox: true }],
       ["android", undefined],
     ]);
 
@@ -1052,7 +1052,7 @@ describe("VAPID keys", () => {
     f = await setup();
     const pinned = await vapidKeys(f.db, [f.keyWrapper], {
       PUBLIC_URL: "http://localhost:3000",
-      EMAIL_FROM: "agentes.chat <ops@example.com>",
+      EMAIL_FROM: "ZemAgent <ops@example.com>",
       WEB_PUSH_VAPID_PUBLIC_KEY: "pub",
       WEB_PUSH_VAPID_PRIVATE_KEY: "priv",
     });
@@ -1071,7 +1071,7 @@ describe("VAPID keys", () => {
     for (const url of ["http://localhost:3000", "https://localhost", "https://agentes.local", "https://192.168.1.10"])
       expect(subject(url)).toBe(VAPID_FALLBACK_SUBJECT);
     expect(subject("http://chat.acme.com")).toBe(VAPID_FALLBACK_SUBJECT);
-    expect(subject("http://localhost:3000", "agentes.chat <ping@localhost>")).toBe(VAPID_FALLBACK_SUBJECT);
+    expect(subject("http://localhost:3000", "ZemAgent <ping@localhost>")).toBe(VAPID_FALLBACK_SUBJECT);
     expect(subject("http://localhost:3000", "Ops <ops@acme.com>")).toBe("mailto:ops@acme.com");
     expect(subject("http://localhost:3000", "not an address")).toBe(VAPID_FALLBACK_SUBJECT);
     // The first `<…>` that holds an address, as before; one with a space, an empty side or no `>` is passed over.

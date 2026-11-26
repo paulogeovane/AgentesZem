@@ -207,7 +207,7 @@ fn build_app_menu(
         .version(Some(app.package_info().version.to_string()))
         // The license's required attribution (NOTICE, AGPL-3.0 section 7(b)); never removed.
         .copyright(Some(
-            "Based on agentes.chat by AGENTESCHAT, LLC\n\
+            "Based on ZemAgent by AGENTESCHAT, LLC\n\
              Copyright © 2026 AGENTESCHAT, LLC and contributors\n\
              AGPL-3.0-only, with no warranty",
         ))
@@ -309,9 +309,9 @@ pub fn servers_menu(
     let file = crate::servers::get(app);
     let mut menu = SubmenuBuilder::new(app, l("servers"));
     for (n, server) in file.servers.iter().enumerate() {
-        // Named as everywhere else in the app: agentes.chat, the server here by what it is, any other by its host.
+        // Named as everywhere else in the app: ZemAgent, the server here by what it is, any other by its host.
         let here = crate::local_server::is_here(app, server).then(|| l("serverTitle"));
-        let name = crate::workspaces::server_name(server, "agentes.chat", here.as_deref());
+        let name = crate::workspaces::server_name(server, "ZemAgent", here.as_deref());
         let current = file.current.as_deref() == Some(server.as_str());
         if here.is_some() {
             menu = menu.item(&here_menu(app, l, &name, n, current)?);
@@ -339,7 +339,7 @@ pub fn here_state(phase: crate::local_server::Phase) -> (&'static str, bool) {
     }
 }
 
-/// "Servers › O agentes.chat neste Mac ›" (ADR 0158): its state, Open (✓ when the window is on it), then Restart,
+/// "Servers › O ZemAgent neste Mac ›" (ADR 0158): its state, Open (✓ when the window is on it), then Restart,
 /// Stop for an hour and Stop until Start, or Start now.
 fn here_menu(
     app: &AppHandle,

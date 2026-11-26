@@ -1,8 +1,8 @@
-import { checkServer } from "@agenteschat/client/lib/server";
 import { invoke } from "@tauri-apps/api/core";
 import { LogicalSize } from "@tauri-apps/api/dpi";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { checkServer } from "@zemagent/client/lib/server";
 import type { Candidate } from "../control/first-run";
 import type {
   KeepRunning,

@@ -1,4 +1,4 @@
-import type { Peer } from "@agenteschat/live/awareness";
+import type { Peer } from "@zemagent/live/awareness";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PeerCursor } from "../PeerCursor";
 import { PeerTag, peerWorking, usePeerLooks } from "../peers";

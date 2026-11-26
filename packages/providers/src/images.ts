@@ -3,7 +3,7 @@ import { type Endpoint, ProviderError } from "./types";
 /**
  * Image generation (ADR 0197): one catalog of image models, apart from the chat models' `MODEL_CATALOG`, so image
  * models never show up in model pickers, the router or Automático. Pure data and arithmetic: the apps import it
- * (`@agenteschat/providers/images`) to list and price models without the SDKs. Only the Model Gateway calls a
+ * (`@zemagent/providers/images`) to list and price models without the SDKs. Only the Model Gateway calls a
  * provider's `generateImage`.
  */
 

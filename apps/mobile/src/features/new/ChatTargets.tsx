@@ -1,4 +1,4 @@
-import { markTerms } from "@agenteschat/client/lib/search-filters";
+import { markTerms } from "@zemagent/client/lib/search-filters";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";

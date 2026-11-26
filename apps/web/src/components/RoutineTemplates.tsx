@@ -1,14 +1,14 @@
-import { useCatalog, useConnections, useCustomServers } from "@agenteschat/client";
-import { connectedItems } from "@agenteschat/client/lib/connected";
+import { Link } from "@tanstack/react-router";
+import { useCatalog, useConnections, useCustomServers } from "@zemagent/client";
+import { connectedItems } from "@zemagent/client/lib/connected";
 import {
   noAppWorks,
   type RoutineTemplateArea,
   type RoutineTemplateOption,
   routineTemplateOptions,
-} from "@agenteschat/client/lib/routine-templates";
-import { Field, Icon, type IconName, SearchSelect, type SelectOption } from "@agenteschat/ui";
-import { matchesWords } from "@agenteschat/ui/search";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/client/lib/routine-templates";
+import { Field, Icon, type IconName, SearchSelect, type SelectOption } from "@zemagent/ui";
+import { matchesWords } from "@zemagent/ui/search";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { ConnectorIcon } from "@/components/ConnectorIcon";

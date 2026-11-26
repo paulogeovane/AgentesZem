@@ -1,4 +1,4 @@
-import { frozenBoard, useHomeBoard, type Widget } from "@agenteschat/client";
+import { frozenBoard, useHomeBoard, type Widget } from "@zemagent/client";
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";

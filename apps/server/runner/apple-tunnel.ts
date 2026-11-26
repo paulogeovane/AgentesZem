@@ -3,7 +3,7 @@ import { readFile, rm } from "node:fs/promises";
 import net from "node:net";
 import os from "node:os";
 import path from "node:path";
-import type { PhoneReason } from "@agenteschat/adapters/machine-protocol";
+import type { PhoneReason } from "@zemagent/adapters/machine-protocol";
 import { tunnelOf } from "./apple-devices";
 import { RunnerError } from "./errors";
 import { killTree } from "./exec";
@@ -19,7 +19,7 @@ import { loopbackForward } from "./usbmux";
 
 export const KEEP_SECONDS = 300;
 /** Observed on the phone by the keeper; nothing posts it. */
-export const KEEP_NOTIFICATION = "chat.agentes.runner.tunnel";
+export const KEEP_NOTIFICATION = "br.com.datazam.runner.tunnel";
 /** A keeper ending sooner than this after it started lost the tunnel (the phone left the network or slept). */
 const KEPT_MS = 30_000;
 const RETRY_MS = 5_000;

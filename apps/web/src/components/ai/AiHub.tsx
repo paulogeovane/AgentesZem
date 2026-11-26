@@ -6,7 +6,7 @@ import type {
   AiHub,
   AiHubAccount,
   MachineAccount,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   useAccountOrder,
   useAiHub,
@@ -15,16 +15,16 @@ import {
   useRoles,
   useSetAccountPermissions,
   useSetKeyFallback,
-} from "@agenteschat/client";
-import { orderAccounts, orderPlaces } from "@agenteschat/client/lib/ai-accounts";
-import { accountShortName, hubAccountsInOrder } from "@agenteschat/client/lib/ai-choice";
-import { computerNameOf } from "@agenteschat/client/lib/computer";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { firstName, joinNames } from "@agenteschat/client/lib/format";
-import { planMeterText } from "@agenteschat/client/lib/plan-usage";
-import { planName, planOf } from "@agenteschat/client/lib/plans";
-import { isEveryone, sortRoles } from "@agenteschat/client/lib/roles";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { orderAccounts, orderPlaces } from "@zemagent/client/lib/ai-accounts";
+import { accountShortName, hubAccountsInOrder } from "@zemagent/client/lib/ai-choice";
+import { computerNameOf } from "@zemagent/client/lib/computer";
+import { errorText } from "@zemagent/client/lib/errors";
+import { firstName, joinNames } from "@zemagent/client/lib/format";
+import { planMeterText } from "@zemagent/client/lib/plan-usage";
+import { planName, planOf } from "@zemagent/client/lib/plans";
+import { isEveryone, sortRoles } from "@zemagent/client/lib/roles";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import {
   Button,
   Card,
@@ -48,7 +48,7 @@ import {
   SettingRow,
   SettingsSection,
   Switch,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";

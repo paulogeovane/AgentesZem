@@ -1,9 +1,9 @@
-import type { SearchHit } from "@agenteschat/client";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { hitText } from "@agenteschat/client/lib/media";
-import { formatSearch, groupByChannel, SEARCH_SORTS } from "@agenteschat/client/lib/search-filters";
-import { Button, EmptyState, List, PageHeader, Select, TabPanel, Tabs } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import type { SearchHit } from "@zemagent/client";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { hitText } from "@zemagent/client/lib/media";
+import { formatSearch, groupByChannel, SEARCH_SORTS } from "@zemagent/client/lib/search-filters";
+import { Button, EmptyState, List, PageHeader, Select, TabPanel, Tabs } from "@zemagent/ui";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar } from "@/components/AgentAvatar";

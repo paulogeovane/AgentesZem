@@ -1,4 +1,4 @@
-import type { Agent } from "@agenteschat/client";
+import type { Agent } from "@zemagent/client";
 import {
   useAgentBrain,
   useAiStatus,
@@ -12,17 +12,17 @@ import {
   useModels,
   useSettings,
   useUpdateSettings,
-} from "@agenteschat/client";
-import { brainLine } from "@agenteschat/client/lib/brain";
-import { emailName, firstName, joinNames } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { stepPermissions } from "@agenteschat/client/lib/home";
-import { aiStateOf, planHoldPhoneLine } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { apiProviderOf, isAuto } from "@agenteschat/client/lib/providers";
-import type { FirstRunState } from "@agenteschat/client/lib/right-hand";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { connectorName } from "@agenteschat/client/lib/scopes";
+} from "@zemagent/client";
+import { brainLine } from "@zemagent/client/lib/brain";
+import { emailName, firstName, joinNames } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { stepPermissions } from "@zemagent/client/lib/home";
+import { aiStateOf, planHoldPhoneLine } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { apiProviderOf, isAuto } from "@zemagent/client/lib/providers";
+import type { FirstRunState } from "@zemagent/client/lib/right-hand";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { connectorName } from "@zemagent/client/lib/scopes";
 import {
   beatRow,
   type FirstRunFacts,
@@ -36,15 +36,15 @@ import {
   firstRunRowState,
   firstRunSayKey,
   firstRunSteps,
-} from "@agenteschat/client/lib/setup-checklist";
+} from "@zemagent/client/lib/setup-checklist";
 import {
   aboutYouContext,
   answerAfter,
   LIFE_AREAS,
   type LifeArea,
   lifeAreaTemplate,
-} from "@agenteschat/client/lib/team-plan";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/team-plan";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

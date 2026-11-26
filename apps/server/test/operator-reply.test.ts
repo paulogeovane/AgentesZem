@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
-import { createFakeErrorReporter, createMemoryRateLimiter, EmailError } from "@agenteschat/adapters";
-import { and, asc, type Database, eq, schema, sql } from "@agenteschat/db";
+import { createFakeErrorReporter, createMemoryRateLimiter, EmailError } from "@zemagent/adapters";
+import { and, asc, type Database, eq, schema, sql } from "@zemagent/db";
 import {
   type EmailTemplate,
   emailArtAt,
@@ -11,7 +11,7 @@ import {
   renderEmail,
   setRestrictionNotices,
   sweepSupportRequests,
-} from "@agenteschat/engine";
+} from "@zemagent/engine";
 import { createLogger } from "../src/logger";
 import { createOperatorApp, type OperatorDeps } from "../src/operator/app";
 import { browser, createTestServer, joinByInvitation, ORIGIN, seedOrg, signUp, type TestServer } from "./harness";
@@ -299,7 +299,7 @@ test("each sentence and a free text reach the outbox for the account's address a
     expect(sent[0]?.text).toContain(`\n\n${IN_PORTUGUESE[template]}\n\n`);
     expect(sent[0]?.html).toContain('<html lang="pt-BR"');
     // Who answers and how to answer back, and no word of an AI assistant when none wrote it.
-    expect(sent[0]?.text).toContain("\n\nRespondido por quem cuida do servidor do agentes.chat em localhost:3000.\n\n");
+    expect(sent[0]?.text).toContain("\n\nRespondido por quem cuida do servidor do ZemAgent em localhost:3000.\n\n");
     expect(sent[0]?.text).toContain(`\n\nPara responder, escreva para ${SUPPORT}.\n\n`);
     expect(sent[0]?.text).not.toContain("assistente de IA");
   }
@@ -333,16 +333,16 @@ test("each sentence and a free text reach the outbox for the account's address a
       SUBJECT,
       "The export stopped at the size limit.",
       "It works again since this morning.",
-      "Answered by the people who run the agentes.chat server at localhost:3000.",
+      "Answered by the people who run the ZemAgent server at localhost:3000.",
       "An AI assistant wrote this answer.",
       `To answer, write to ${SUPPORT}.`,
-      "You got this email because you asked for help on agentes.chat.\nSent by the agentes.chat server at localhost:3000.\n",
+      "You got this email because you asked for help on ZemAgent.\nSent by the ZemAgent server at localhost:3000.\n",
     ].join("\n\n"),
   );
   expect(mail?.html).toContain(`<a class="ln-m" href="mailto:${SUPPORT}"`);
-  // On agentes.chat's own server the same job names agentes.chat.
-  const onCloud = renderEmail(job?.payload.template as EmailTemplate, emailArtAt("https://agentes.chat"));
-  expect(onCloud.text).toContain("\n\nAnswered by agentes.chat.\n\n");
+  // On ZemAgent's own server the same job names ZemAgent.
+  const onCloud = renderEmail(job?.payload.template as EmailTemplate, emailArtAt("https://zemagent.invalid"));
+  expect(onCloud.text).toContain("\n\nAnswered by ZemAgent.\n\n");
 
   // A server with no address to write to names none.
   await forget();
@@ -354,8 +354,8 @@ test("each sentence and a free text reach the outbox for the account's address a
       SUBJECT,
       "The export stopped at the size limit.",
       "It works again since this morning.",
-      "Answered by the people who run the agentes.chat server at localhost:3000.",
-      "You got this email because you asked for help on agentes.chat.\nSent by the agentes.chat server at localhost:3000.\n",
+      "Answered by the people who run the ZemAgent server at localhost:3000.",
+      "You got this email because you asked for help on ZemAgent.\nSent by the ZemAgent server at localhost:3000.\n",
     ].join("\n\n"),
   );
   expect(plain?.html).not.toContain("mailto:");
@@ -455,8 +455,8 @@ test("the record: an event in the operator's feed and a line in the workspace's 
   ]);
   expect(JSON.stringify([await events(), await auditLines()])).not.toContain("canary");
 
-  // On agentes.chat's own server the line says so, for the apps to name who answered.
-  setRestrictionNotices("https://agentes.chat");
+  // On ZemAgent's own server the line says so, for the apps to name who answered.
+  setRestrictionNotices("https://zemagent.invalid");
   try {
     expect(await outcome(call(reply(requests.byHand, { template: "received" })))).toBe(200);
   } finally {

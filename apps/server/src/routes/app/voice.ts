@@ -1,4 +1,5 @@
-import { SPEECH_PROVIDERS } from "@agenteschat/adapters";
+import { createRoute, z } from "@hono/zod-openapi";
+import { SPEECH_PROVIDERS } from "@zemagent/adapters";
 import {
   acceptVoiceClip,
   isAgentesCloud,
@@ -13,8 +14,7 @@ import {
   voiceAllowed,
   voiceClipAudio,
   voiceOn,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { bodyLimit } from "hono/body-limit";
 import { storedResponse } from "../../http/byte-range";
 import { apiError, errorResponse } from "../../http/errors";
@@ -233,9 +233,9 @@ const SaveKey = z.object({
   model: z.string().trim().max(100).optional().openapi({ description: "`local`: the model it loads." }),
 });
 
-const notFound = "404 for everyone but the installation's pinned owner (ADR 0073), and on agentes.chat itself.";
+const notFound = "404 for everyone but the installation's pinned owner (ADR 0073), and on ZemAgent itself.";
 
-/** Who turns voice into text on this server (ADR 0100): only its pinned owner, and never on agentes.chat's servers. */
+/** Who turns voice into text on this server (ADR 0100): only its pinned owner, and never on ZemAgent's servers. */
 export function speechKeyRoutes(deps: AppDeps) {
   const { db, config } = deps;
   const app = createAppRouter(deps);

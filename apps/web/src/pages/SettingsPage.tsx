@@ -1,4 +1,5 @@
-import type { Credential, OrgSettings } from "@agenteschat/client";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { Credential, OrgSettings } from "@zemagent/client";
 import {
   useAddCredential,
   useAiAccounts,
@@ -17,18 +18,18 @@ import {
   useUpdateSettings,
   useUsageReport,
   useWorkspaceUsesApi,
-} from "@agenteschat/client";
-import { selfHosted, showsAbout } from "@agenteschat/client/lib/about";
-import { keyRemovalText } from "@agenteschat/client/lib/ai-accounts";
-import { composioUsageText, showsComposioUsage } from "@agenteschat/client/lib/composio";
-import { computerEdition } from "@agenteschat/client/lib/computer";
-import { settingsFrozen } from "@agenteschat/client/lib/deletion";
-import { CUSTOM_PROVIDER } from "@agenteschat/client/lib/endpoints";
-import { errorText, keyRefusal } from "@agenteschat/client/lib/errors";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { formatShortDate, formatUsd, relativeTime } from "@agenteschat/client/lib/format";
-import { can } from "@agenteschat/client/lib/permissions";
-import { settingsSectionNameKey, settingsSectionTextKey } from "@agenteschat/client/lib/personal-view";
+} from "@zemagent/client";
+import { selfHosted, showsAbout } from "@zemagent/client/lib/about";
+import { keyRemovalText } from "@zemagent/client/lib/ai-accounts";
+import { composioUsageText, showsComposioUsage } from "@zemagent/client/lib/composio";
+import { computerEdition } from "@zemagent/client/lib/computer";
+import { settingsFrozen } from "@zemagent/client/lib/deletion";
+import { CUSTOM_PROVIDER } from "@zemagent/client/lib/endpoints";
+import { errorText, keyRefusal } from "@zemagent/client/lib/errors";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { formatShortDate, formatUsd, relativeTime } from "@zemagent/client/lib/format";
+import { can } from "@zemagent/client/lib/permissions";
+import { settingsSectionNameKey, settingsSectionTextKey } from "@zemagent/client/lib/personal-view";
 import {
   keyCopiesLine,
   keyLooksValid,
@@ -39,11 +40,11 @@ import {
   providerLabel,
   providerOf,
   shownKeys,
-} from "@agenteschat/client/lib/providers";
-import type { RoleTab } from "@agenteschat/client/lib/roles";
-import { settingsNav, settingsTabs } from "@agenteschat/client/lib/settings-nav";
-import { parseAmount } from "@agenteschat/client/lib/text";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client/lib/providers";
+import type { RoleTab } from "@zemagent/client/lib/roles";
+import { settingsNav, settingsTabs } from "@zemagent/client/lib/settings-nav";
+import { parseAmount } from "@zemagent/client/lib/text";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   Alert,
   Button,
@@ -70,8 +71,7 @@ import {
   TabPanel,
   Tabs,
   Textarea,
-} from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AboutSection } from "@/components/AboutSettings";
@@ -193,7 +193,7 @@ function Settings({
   const visible = SETTINGS_SECTIONS.filter((s) => s.allowed(org, server));
   // A section a link names that this person can't open: their first one, their account, saying why. Opening the
   // settings with no section named has nothing to explain. Billing where no billing service runs, or Sobre and Voz on
-  // agentes.chat Cloud, isn't about their role.
+  // ZemAgent Cloud, isn't about their role.
   const wanted = section ?? "general";
   const current = visible.some((s) => s.id === wanted) ? wanted : (visible[0]?.id ?? "account");
   const serverLacks =
@@ -739,7 +739,7 @@ function DeleteWorkspaceCard() {
 
 /**
  * The usage report's switch (ADR 0060 §5): the title, the switch and "Ver o que é enviado". Only the
- * installation's owner gets it (the API answers `null` to everyone else, and on agentes.chat itself).
+ * installation's owner gets it (the API answers `null` to everyone else, and on ZemAgent itself).
  */
 function UsageStatisticsCard() {
   const { t } = useTranslation();

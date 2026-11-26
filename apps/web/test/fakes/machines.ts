@@ -45,10 +45,10 @@ import type {
   MachineOutages,
   MoveAgentsResult,
   SecretBox,
-} from "@agenteschat/client";
-import { ApiError } from "@agenteschat/client";
-import { orderAccounts } from "@agenteschat/client/lib/ai-accounts";
-import { isPlanId, planOf } from "@agenteschat/client/lib/plans";
+} from "@zemagent/client";
+import { ApiError } from "@zemagent/client";
+import { orderAccounts } from "@zemagent/client/lib/ai-accounts";
+import { isPlanId, planOf } from "@zemagent/client/lib/plans";
 import { clone, type MockContext, MockNotFoundError } from "./context";
 
 /** The server's automatic names (`defaultAccountLabel`): the maker, or a coding plan's name. */

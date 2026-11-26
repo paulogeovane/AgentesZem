@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { connectLink, parseConnectLink, readInstance, type ServerCheck } from "@agenteschat/client/lib/server";
-import { LOCALES } from "@agenteschat/i18n/locale";
+import { connectLink, parseConnectLink, readInstance, type ServerCheck } from "@zemagent/client/lib/server";
+import { LOCALES } from "@zemagent/i18n/locale";
 import { menuBarShown } from "../src/control/dock";
 import {
   connectOutcome,
@@ -22,7 +22,7 @@ const TOKEN = "Qm9vdHN0cmFwLXRva2VuLTEyMzQ1Njc4OTBhYmNkZWY";
 const CLAIM = "b3duZXItY2xhaW0tYWJjZGVmZ2hpamtsbW5vcHFyc3R1";
 
 const instance = (url: string, over: Record<string, unknown> = {}) => ({
-  name: "agentes.chat",
+  name: "ZemAgent",
   version: "1.4.0",
   api: 1,
   minApi: 1,
@@ -43,10 +43,10 @@ describe("which screen", () => {
   });
 
   test("the setup's command", () => {
-    expect(INSTALL_COMMAND).toBe("curl -fsSL https://agentes.chat/install | sh");
+    expect(INSTALL_COMMAND).toBe("curl -fsSL https://zemagent.invalid/install | sh");
   });
 
-  test("Esc: back a screen, or the window closes; never while agentes.chat is being set up here", () => {
+  test("Esc: back a screen, or the window closes; never while ZemAgent is being set up here", () => {
     expect(escapeAction(2, false)).toBe("back");
     expect(escapeAction(0, false)).toBe("close");
     expect(escapeAction(2, true)).toBe("stay");
@@ -68,7 +68,7 @@ describe("discovery", () => {
     expect(foundServers(candidates, [])).toEqual([]);
   });
 
-  test("one that answered with a problem is listed with it, never hidden; one that isn't agentes.chat isn't", () => {
+  test("one that answered with a problem is listed with it, never hidden; one that isn't ZemAgent isn't", () => {
     const mini = "https://agentes-mini.tail1234.ts.net";
     const candidates = [
       { server: "http://127.0.0.1:4310", where: "here" as const },
@@ -110,7 +110,7 @@ describe("a typed address", () => {
     });
   });
 
-  test("this computer's own agentes.chat opens at once at the address people use, never a sheet about another host", () => {
+  test("this computer's own ZemAgent opens at once at the address people use, never a sheet about another host", () => {
     const own = ownAddresses({ url: "http://127.0.0.1:4310", publicUrl: BOX });
     expect(own).toEqual(["http://127.0.0.1:4310", BOX]);
     expect(connectOutcome("http://127.0.0.1:4310", ok(BOX), own)).toEqual({ kind: "use", server: BOX });
@@ -174,7 +174,7 @@ describe("a link to a server", () => {
       button: "connect",
       leave: null,
     });
-    expect(linkView(link(), ok(BOX), "https://app.agentes.chat")).toMatchObject({ kind: "ask", leave: "agentes.chat" });
+    expect(linkView(link(), ok(BOX), "https://app.zemagent.invalid")).toMatchObject({ kind: "ask", leave: "ZemAgent" });
     expect(linkView(link(), ok(BOX), BOX)).toEqual({ kind: "front", server: BOX });
   });
 
@@ -190,13 +190,13 @@ describe("a link to a server", () => {
   });
 
   test("a claim: the owner page while the server waits for its owner; ignored once it has one", () => {
-    expect(linkView(link({ claim: CLAIM }), ok(BOX, { ownerClaim: true }), "https://app.agentes.chat")).toEqual({
+    expect(linkView(link({ claim: CLAIM }), ok(BOX, { ownerClaim: true }), "https://app.zemagent.invalid")).toEqual({
       kind: "ask",
       server: BOX,
       question: "questionClaim",
       button: "continue",
       page: `/owner#claim=${CLAIM}`,
-      leave: "agentes.chat",
+      leave: "ZemAgent",
     });
     expect(linkView(link({ claim: CLAIM }), ok(BOX), null)).toMatchObject({ kind: "ask", question: "question" });
     // A server waiting for its owner, without the claim: the installer's link is needed.
@@ -209,7 +209,7 @@ describe("a link to a server", () => {
 
   test("a problem keeps its words; junk is no link", () => {
     expect(linkView(link(), down(BOX), null)).toEqual({ kind: "problem", server: BOX, problem: "unreachable-tailnet" });
-    expect(linkView(parseConnectLink("agenteschat://chat/123"), "checking", null)).toEqual({ kind: "notALink" });
+    expect(linkView(parseConnectLink("zemagent://chat/123"), "checking", null)).toEqual({ kind: "notALink" });
   });
 });
 
@@ -239,7 +239,7 @@ describe("the menu bar and the labels Rust shows", () => {
         // Another server's new notifications (ADR 0154): Rust fills the count in.
         expect(labels.workspaceNewsMany).toContain("{count}");
         expect(labels.workspaceNewsOne).not.toContain("{count}");
-        expect(labels.serversCloud).toBe("agentes.chat");
+        expect(labels.serversCloud).toBe("ZemAgent");
       }
     }
   });

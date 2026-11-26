@@ -12,10 +12,10 @@ import {
   type Me,
   meQuery,
   outbox,
-} from "@agenteschat/client";
-import { ErrorBoundary } from "@agenteschat/client/lib/error-boundary";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { holdSkies, holdSkiesWhileAway, installTitleTips, trackInput } from "@agenteschat/ui";
+} from "@zemagent/client";
+import { ErrorBoundary } from "@zemagent/client/lib/error-boundary";
+import { errorText } from "@zemagent/client/lib/errors";
+import { holdSkies, holdSkiesWhileAway, installTitleTips, trackInput } from "@zemagent/ui";
 import { AppProviders, type AppServices } from "./app/providers";
 import { createQueryClient } from "./app/query-client";
 import { backToSignIn } from "./app/unauthorized";

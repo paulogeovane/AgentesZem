@@ -1,21 +1,3 @@
-import { type Wallpaper, type WallpaperHue, wallpaperName } from "@agenteschat/client/lib/wallpaper";
-import { drawnKey, rgbOf } from "@agenteschat/ui/agent/engine";
-import {
-  CROWD,
-  CROWD_EYES,
-  CROWD_TILE,
-  crowdAgents,
-  crowdShape,
-  crowdTones,
-  DRAWING_ICONS,
-  DRAWINGS,
-  DRAWINGS_TILE,
-  drawingsColors,
-  WALLPAPER_PAGE,
-  WALLPAPER_SKY_PIXEL,
-  wallpaperFill,
-  wallpaperGrid,
-} from "@agenteschat/ui/sky/wallpaper";
 import {
   AlphaType,
   Canvas,
@@ -41,6 +23,24 @@ import {
   StrokeJoin,
   vec,
 } from "@shopify/react-native-skia";
+import { type Wallpaper, type WallpaperHue, wallpaperName } from "@zemagent/client/lib/wallpaper";
+import { drawnKey, rgbOf } from "@zemagent/ui/agent/engine";
+import {
+  CROWD,
+  CROWD_EYES,
+  CROWD_TILE,
+  crowdAgents,
+  crowdShape,
+  crowdTones,
+  DRAWING_ICONS,
+  DRAWINGS,
+  DRAWINGS_TILE,
+  drawingsColors,
+  WALLPAPER_PAGE,
+  WALLPAPER_SKY_PIXEL,
+  wallpaperFill,
+  wallpaperGrid,
+} from "@zemagent/ui/sky/wallpaper";
 import { memo, useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type LayoutChangeEvent, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";

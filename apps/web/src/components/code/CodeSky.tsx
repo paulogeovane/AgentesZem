@@ -1,4 +1,4 @@
-import { isDarkSurface, mix, PixelSky, SKY_TONES, type SkyOptions, softTones, spriteTone } from "@agenteschat/ui";
+import { isDarkSurface, mix, PixelSky, SKY_TONES, type SkyOptions, softTones, spriteTone } from "@zemagent/ui";
 import { useMemo } from "react";
 
 /*

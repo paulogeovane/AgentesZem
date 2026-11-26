@@ -1,7 +1,7 @@
-import { useAgentSkills } from "@agenteschat/client";
-import { asksAt } from "@agenteschat/client/lib/access-levels";
-import { Button, Card, Chip, EmptyState, Icon } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import { useAgentSkills } from "@zemagent/client";
+import { asksAt } from "@zemagent/client/lib/access-levels";
+import { Button, Card, Chip, EmptyState, Icon } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import {
   LevelRow,

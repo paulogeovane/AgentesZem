@@ -8,8 +8,8 @@ import {
   THEME_IDS,
   THEMES,
   type ThemeId,
-} from "@agenteschat/live/slides";
-import { cx } from "@agenteschat/ui";
+} from "@zemagent/live/slides";
+import { cx } from "@zemagent/ui";
 import { type KeyboardEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fontStack } from "./render";

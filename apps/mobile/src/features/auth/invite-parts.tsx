@@ -1,5 +1,5 @@
-import { type InvitationPreview, useAuthConfig } from "@agenteschat/client";
-import { joinNames } from "@agenteschat/client/lib/format";
+import { type InvitationPreview, useAuthConfig } from "@zemagent/client";
+import { joinNames } from "@zemagent/client/lib/format";
 import { useNavigation } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";

@@ -8,12 +8,12 @@ import type {
   VaultOverview,
   VaultScope,
   VaultUse,
-} from "@agenteschat/client";
-import { useVaultItem } from "@agenteschat/client";
-import { relativeTime } from "@agenteschat/client/lib/format";
-import { MAX_SECRET_BYTES } from "@agenteschat/client/lib/secret-box";
-import { canMoveVaultItem } from "@agenteschat/client/lib/vault";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+} from "@zemagent/client";
+import { useVaultItem } from "@zemagent/client";
+import { relativeTime } from "@zemagent/client/lib/format";
+import { MAX_SECRET_BYTES } from "@zemagent/client/lib/secret-box";
+import { canMoveVaultItem } from "@zemagent/client/lib/vault";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   Button,
   Chip,
@@ -30,7 +30,7 @@ import {
   Segmented,
   SettingNote,
   Textarea,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";

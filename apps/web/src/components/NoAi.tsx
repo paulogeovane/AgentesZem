@@ -1,11 +1,13 @@
-import type { Message } from "@agenteschat/client";
-import { useAiStatus, useAuthConfig, useMessages, useThreadMessages } from "@agenteschat/client";
-import { ownsAgentAs } from "@agenteschat/client/lib/agent-owner";
-import { type FoundKey, withoutApiKeys } from "@agenteschat/client/lib/api-key-text";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import type { BillingHold } from "@agenteschat/client/lib/billing";
-import { FIX_BRAIN_SCREEN, failedRunFix } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+import { useQueryClient } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { Message } from "@zemagent/client";
+import { useAiStatus, useAuthConfig, useMessages, useThreadMessages } from "@zemagent/client";
+import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
+import { type FoundKey, withoutApiKeys } from "@zemagent/client/lib/api-key-text";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import type { BillingHold } from "@zemagent/client/lib/billing";
+import { FIX_BRAIN_SCREEN, failedRunFix } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import {
   aiStateOf,
   keptCardState,
@@ -24,13 +26,11 @@ import {
   type StandIn,
   signInAgainPlan,
   standInKey,
-} from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Button, Chip, Dialog, DialogFooter, EventPill, EventPillAction, Icon, InfoHint } from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
+import { Button, Chip, Dialog, DialogFooter, EventPill, EventPillAction, Icon, InfoHint } from "@zemagent/ui";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePlanHold } from "@/components/ai/plan-hold";

@@ -1,4 +1,4 @@
-import type { AccountAudienceMode, AccountOrderGroup, AiHub, AiHubAccount } from "@agenteschat/client";
+import type { AccountAudienceMode, AccountOrderGroup, AiHub, AiHubAccount } from "@zemagent/client";
 import {
   useAccountOrder,
   useAiAccounts,
@@ -7,13 +7,13 @@ import {
   useRoles,
   useSetAccountPermissions,
   useSetKeyFallback,
-} from "@agenteschat/client";
-import { orderDrop, orderStep } from "@agenteschat/client/lib/ai-accounts";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { firstName } from "@agenteschat/client/lib/format";
-import { planOf } from "@agenteschat/client/lib/plans";
-import { isEveryone, roleName } from "@agenteschat/client/lib/roles";
-import { PLAN_TONE } from "@agenteschat/ui/plan-state";
+} from "@zemagent/client";
+import { orderDrop, orderStep } from "@zemagent/client/lib/ai-accounts";
+import { errorText } from "@zemagent/client/lib/errors";
+import { firstName } from "@zemagent/client/lib/format";
+import { planOf } from "@zemagent/client/lib/plans";
+import { isEveryone, roleName } from "@zemagent/client/lib/roles";
+import { PLAN_TONE } from "@zemagent/ui/plan-state";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

@@ -9,7 +9,7 @@ import {
   type RunnerFrame,
   type RunnerInfo,
   type ServerFrame,
-} from "@agenteschat/adapters/machine-protocol";
+} from "@zemagent/adapters/machine-protocol";
 import {
   RECONNECT_BASE_MS,
   RECONNECT_CAP_MS,
@@ -18,7 +18,7 @@ import {
   reconnectStep,
   retryAfterFromReason,
   waitAfterRetryHint,
-} from "@agenteschat/client/lib/backoff";
+} from "@zemagent/client/lib/backoff";
 import { type HandlerContext, handleRequest, type RequestObserver, RequestRunner } from "./handlers";
 import type { McpBridge } from "./mcp";
 

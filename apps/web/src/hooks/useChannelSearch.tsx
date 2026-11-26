@@ -1,6 +1,6 @@
-import { useChannels } from "@agenteschat/client";
-import { channelOptions } from "@agenteschat/client/lib/channel-refs";
-import { type ComposerSuggestion, Icon } from "@agenteschat/ui";
+import { useChannels } from "@zemagent/client";
+import { channelOptions } from "@zemagent/client/lib/channel-refs";
+import { type ComposerSuggestion, Icon } from "@zemagent/ui";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";

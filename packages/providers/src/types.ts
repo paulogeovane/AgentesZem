@@ -2,7 +2,7 @@ import type { ImageCallOptions, ImageRequest, ImageResult } from "./images";
 
 /**
  * Provider-neutral model interface. Only the Model Gateway
- * (`@agenteschat/engine`, `createModelGateway`) calls it: no other code talks
+ * (`@zemagent/engine`, `createModelGateway`) calls it: no other code talks
  * to a model, and API keys never leave the backend.
  */
 

@@ -1,5 +1,5 @@
-import { isPaidReturn } from "@agenteschat/client/lib/billing";
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { isPaidReturn } from "@zemagent/client/lib/billing";
 
 /**
  * Where the billing service sends people back from the onboarding (ADR 0079): the first step still waiting for them

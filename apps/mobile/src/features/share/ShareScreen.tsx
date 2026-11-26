@@ -1,7 +1,7 @@
-import { keys, useApi } from "@agenteschat/client";
-import { makesAgents } from "@agenteschat/client/lib/permissions";
 import { useTrueSheetNavigation } from "@lodev09/react-native-true-sheet/navigation/expo-router";
 import { useQueryClient } from "@tanstack/react-query";
+import { keys, useApi } from "@zemagent/client";
+import { makesAgents } from "@zemagent/client/lib/permissions";
 import { Image } from "expo-image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

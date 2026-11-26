@@ -1,6 +1,6 @@
-import { type ArtifactRef, keys, type Message } from "@agenteschat/client";
-import { upsertMessage } from "@agenteschat/client/lib/timeline";
 import type { QueryClient } from "@tanstack/react-query";
+import { type ArtifactRef, keys, type Message } from "@zemagent/client";
+import { upsertMessage } from "@zemagent/client/lib/timeline";
 import { Directory, File, Paths } from "expo-file-system";
 import { authedFetch } from "@/lib/auth";
 import { placeKey } from "@/lib/server";

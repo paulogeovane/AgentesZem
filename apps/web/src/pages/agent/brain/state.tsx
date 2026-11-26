@@ -1,4 +1,4 @@
-import type { AgentBrain, BrainKind, MachineAccount, MachineAccountKind, PlanUsage } from "@agenteschat/client";
+import type { AgentBrain, BrainKind, MachineAccount, MachineAccountKind, PlanUsage } from "@zemagent/client";
 import {
   useAiAccounts,
   useComputerSetup,
@@ -6,7 +6,7 @@ import {
   useModels,
   usePlatformKey,
   useSettings,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   type AccountChoice,
   accountAbout,
@@ -22,12 +22,12 @@ import {
   signInOf,
   unnamedAccount,
   withSub,
-} from "@agenteschat/client/lib/ai-accounts";
-import { advancedContents, effortOf, viewSpeedFits } from "@agenteschat/client/lib/brain-advanced";
-import { computerNameOf, setupView } from "@agenteschat/client/lib/computer";
-import { contextChoices, isContextLimit } from "@agenteschat/client/lib/context-limits";
-import { holdText } from "@agenteschat/client/lib/errors";
-import { firstName, namesText } from "@agenteschat/client/lib/format";
+} from "@zemagent/client/lib/ai-accounts";
+import { advancedContents, effortOf, viewSpeedFits } from "@zemagent/client/lib/brain-advanced";
+import { computerNameOf, setupView } from "@zemagent/client/lib/computer";
+import { contextChoices, isContextLimit } from "@zemagent/client/lib/context-limits";
+import { holdText } from "@zemagent/client/lib/errors";
+import { firstName, namesText } from "@zemagent/client/lib/format";
 import {
   type AiChoice,
   aiChoiceOf,
@@ -39,8 +39,8 @@ import {
   planOfAccount,
   planOfKind,
   unsupportedGate,
-} from "@agenteschat/client/lib/no-ai";
-import { can as canDo } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client/lib/no-ai";
+import { can as canDo } from "@zemagent/client/lib/permissions";
 import {
   brainModelChoice,
   brainModelChoices,
@@ -48,10 +48,10 @@ import {
   PLAN_IDS,
   planModel as planModelOf,
   planOf,
-} from "@agenteschat/client/lib/plans";
-import { apiProviderOf, isAuto, keyLine, keySource, modelChoices } from "@agenteschat/client/lib/providers";
-import { isPersonal, modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { Icon, type IconName, ProviderLogo, planState } from "@agenteschat/ui";
+} from "@zemagent/client/lib/plans";
+import { apiProviderOf, isAuto, keyLine, keySource, modelChoices } from "@zemagent/client/lib/providers";
+import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
+import { Icon, type IconName, ProviderLogo, planState } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { modelOptions as apiModelOptions, DEFAULT_KEY } from "@/components/AgentFields";
 import { type HaveItem, renameOf } from "@/components/arrival/ConnectHave";

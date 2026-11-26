@@ -1,4 +1,4 @@
-import { and, type Database, desc, eq, gt, lt, schema, sql } from "@agenteschat/db";
+import { and, type Database, desc, eq, gt, lt, schema, sql } from "@zemagent/db";
 
 const { serverProcesses, agentRuns } = schema;
 

@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { Agent, CalendarEvent, CalendarRange, Member } from "@agenteschat/client";
-import { addDays, mondayOf } from "@agenteschat/client/lib/calendar";
-import { toYmd } from "@agenteschat/client/lib/format";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { Agent, CalendarEvent, CalendarRange, Member } from "@zemagent/client";
+import { addDays, mondayOf } from "@zemagent/client/lib/calendar";
+import { toYmd } from "@zemagent/client/lib/format";
 import { pinFileClock } from "./clock";
 import { ADA_ID, ATLAS_ID, createFakeApi, ENG_ID, ORG_ID, seedState } from "./fake-api";
 import { renderApp, screen, settle } from "./render";

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { desc, schema } from "@agenteschat/db";
-import type { ModelRequest } from "@agenteschat/providers";
-import type { BlockSpec } from "@agenteschat/ui/blocks/spec";
+import { desc, schema } from "@zemagent/db";
+import type { ModelRequest } from "@zemagent/providers";
+import type { BlockSpec } from "@zemagent/ui/blocks/spec";
 import {
   addChannelMember,
   blockShows,

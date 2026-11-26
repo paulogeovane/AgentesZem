@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { createHmac } from "node:crypto";
-import { eq, schema } from "@agenteschat/db";
+import { eq, schema } from "@zemagent/db";
 import { mintReferralsLink, REFERRALS_ORGS, type ReferralsLinkClaims } from "../src";
 import { addMember, addUser, type Fixture, setup } from "./fixtures";
 

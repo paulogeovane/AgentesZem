@@ -9,9 +9,9 @@ import {
   OPENCODE_ACP_PROTOCOL,
   OPENCODE_PROTOCOL,
   type PlanUsage,
-} from "@agenteschat/adapters";
-import { and, desc, type Executor, eq, isNotNull, ne, schema, sql } from "@agenteschat/db";
-import { AUTO_MODEL, isAutoModel } from "@agenteschat/providers";
+} from "@zemagent/adapters";
+import { and, desc, type Executor, eq, isNotNull, ne, schema, sql } from "@zemagent/db";
+import { AUTO_MODEL, isAutoModel } from "@zemagent/providers";
 import {
   autoPlanModel,
   claudeCodeModel,
@@ -21,8 +21,8 @@ import {
   PLAN_INACTIVE_TEXT,
   planOf,
   speedFits,
-} from "@agenteschat/providers/plans";
-import { planFull, planState } from "@agenteschat/ui/plan-state";
+} from "@zemagent/providers/plans";
+import { planFull, planState } from "@zemagent/ui/plan-state";
 import type { Agent } from "../agents";
 import { replyRefusal } from "../ai-accounts/reply";
 import { accountServes } from "../ai-accounts/serves";

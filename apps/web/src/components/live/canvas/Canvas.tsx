@@ -1,8 +1,8 @@
-import { useApi, useLivePeers, useLiveSelector, useRetryImages } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { LOCAL } from "@agenteschat/live";
-import type { Peer, PeerUser } from "@agenteschat/live/awareness";
+import { useApi, useLivePeers, useLiveSelector, useRetryImages } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { LOCAL } from "@zemagent/live";
+import type { Peer, PeerUser } from "@zemagent/live/awareness";
 import {
   type ArrowEnd,
   type ArrowRoute,
@@ -29,8 +29,8 @@ import {
   strokePath,
   union,
   updateShape,
-} from "@agenteschat/live/canvas";
-import { DetailsDialog, EmptyState, isApple, transferFiles } from "@agenteschat/ui";
+} from "@zemagent/live/canvas";
+import { DetailsDialog, EmptyState, isApple, transferFiles } from "@zemagent/ui";
 import {
   type ClipboardEvent,
   type CSSProperties,
@@ -141,7 +141,7 @@ const PEN_TOLERANCE = 0.6;
  *
  * Shapes are DOM in a world layer the camera moves (pan and zoom by trackpad, wheel, pinch, keys and the zoom island);
  * what must keep its size at any zoom (selection, handles, frames' names, guides, everyone's pointers) is drawn over it
- * in screen pixels (`Overlay`). Every change goes through `@agenteschat/live`'s canvas edits with the `LOCAL` origin,
+ * in screen pixels (`Overlay`). Every change goes through `@zemagent/live`'s canvas edits with the `LOCAL` origin,
  * so ⌘Z takes back this person's own changes only; drags write as they go (everyone watches them move), one step of
  * undo each. Presence says where the pointer is, what is chosen and what this person sees (to be followed).
  */

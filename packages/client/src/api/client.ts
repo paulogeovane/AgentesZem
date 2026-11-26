@@ -1,5 +1,5 @@
-import type { AppLocale } from "@agenteschat/i18n/locale";
-import type { PlanModel } from "@agenteschat/providers/plans";
+import type { AppLocale } from "@zemagent/i18n/locale";
+import type { PlanModel } from "@zemagent/providers/plans";
 import type { CodeApi } from "../code/api";
 import type { DashboardsApi } from "../dashboards/api";
 import type { ChatPrefs } from "../lib/chat-look";
@@ -404,12 +404,12 @@ export interface ApiClient {
   system: {
     health(): Promise<Health>;
     instance(): Promise<Instance>;
-    /** `null` unless I am the installation's owner (and not on agentes.chat itself). */
+    /** `null` unless I am the installation's owner (and not on ZemAgent itself). */
     telemetry(): Promise<ServerTelemetry | null>;
     setTelemetry(enabled: boolean): Promise<ServerTelemetry>;
     /** How fast this app ran (`ClientVitalsReport`); absent from fakes that don't take it. */
     reportVitals?(report: ClientVitalsReport): Promise<void>;
-    /** A problem report to show in full before it's sent (self-hosted servers; 404 on agentes.chat itself). */
+    /** A problem report to show in full before it's sent (self-hosted servers; 404 on ZemAgent itself). */
     previewProblemReport(input: ProblemReportPreviewInput): Promise<ProblemReportPreview>;
     /** Sends the previewed report, with the person's note and reply address: answers its code (`R-7K3QXM`). */
     sendProblemReport(input: ProblemReportSendInput): Promise<{ id: string }>;
@@ -445,7 +445,7 @@ export interface ApiClient {
   };
   /** Voice messages (ADR 0100). */
   voice: {
-    /** Whether I may record now: fair use, on agentes.chat's own servers. */
+    /** Whether I may record now: fair use, on ZemAgent's own servers. */
     allowed(orgId: string): Promise<{ allowed: boolean }>;
     /** Stores a recording; its message arrives over the socket with this `clientId`. */
     send(
@@ -990,7 +990,7 @@ export interface ApiClient {
     /** This month's usage per agent; `null` without the `view_usage` permission. */
     usage(orgId: string): Promise<AgentUsage[] | null>;
   };
-  /** Bringing agents and what's around them from another app or another agentes.chat (ADR 0055); admins. */
+  /** Bringing agents and what's around them from another app or another ZemAgent (ADR 0055); admins. */
   imports: {
     /** The plan of a bundle (`dryRun`), or the picked items applied: either way every item with its action. */
     apply(orgId: string, input: ImportInput): Promise<ImportPlan>;
@@ -1144,7 +1144,7 @@ export interface ApiClient {
     undoRightHand(orgId: string, decisionId: string): Promise<void>;
   };
   connectors: {
-    /** Connectors agentes.chat knows, with their scopes, plus the built-in scopes. */
+    /** Connectors ZemAgent knows, with their scopes, plus the built-in scopes. */
     catalog(): Promise<ConnectorCatalog>;
     /** The team's connections and the person's own (no secrets). `others`: also everyone else's personal ones (who manages connectors gets them, as read-only rows). */
     list(orgId: string, options?: { others?: boolean }): Promise<Connection[]>;

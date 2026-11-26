@@ -1,8 +1,8 @@
-import type { ConnectedApp, PersonalToken } from "@agenteschat/client";
-import { useAppActions, useApps } from "@agenteschat/client";
-import { appFacts, appMark, appsSettingsUrl, isAppsEmpty, tokenFacts } from "@agenteschat/client/lib/apps";
-import { settingsFrozen } from "@agenteschat/client/lib/deletion";
-import { errorText } from "@agenteschat/client/lib/errors";
+import type { ConnectedApp, PersonalToken } from "@zemagent/client";
+import { useAppActions, useApps } from "@zemagent/client";
+import { appFacts, appMark, appsSettingsUrl, isAppsEmpty, tokenFacts } from "@zemagent/client/lib/apps";
+import { settingsFrozen } from "@zemagent/client/lib/deletion";
+import { errorText } from "@zemagent/client/lib/errors";
 import { useTranslation } from "react-i18next";
 import { serverUrl } from "@/lib/server";
 import { useOrg } from "@/providers/org";

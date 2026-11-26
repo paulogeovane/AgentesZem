@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { eq, schema } from "@agenteschat/db";
-import { createTestDatabase } from "@agenteschat/db/testing";
+import { eq, schema } from "@zemagent/db";
+import { createTestDatabase } from "@zemagent/db/testing";
 import { duplicatePairs, enqueueConsolidations, SAME_ITEM_SIMILARITY, similarity } from "../src";
 import { dailySlot } from "../src/format";
 

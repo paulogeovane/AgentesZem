@@ -1,15 +1,15 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { AgentComputer, Machine } from "@agenteschat/client";
-import { ApiError, applyComputerEvent, applyMachineEvent, keys } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { fileIcon, formatBytes, MAX_UPLOAD_BYTES, previewKind } from "@agenteschat/client/lib/files";
-import { taskNoticeOf } from "@agenteschat/client/lib/missions";
 import { QueryClient } from "@tanstack/react-query";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { AgentComputer, Machine } from "@zemagent/client";
+import { ApiError, applyComputerEvent, applyMachineEvent, keys } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { fileIcon, formatBytes, MAX_UPLOAD_BYTES, previewKind } from "@zemagent/client/lib/files";
+import { taskNoticeOf } from "@zemagent/client/lib/missions";
 import { objectUrls } from "@/components/artifacts/FileView";
 import { fileSaver } from "@/components/artifacts/fileSaver";
 import { createI18n } from "@/i18n";
@@ -864,7 +864,7 @@ describe("the computer page: pause, folders and tools (ADR 0036)", () => {
     // To grant: on the computer (the app), the terminal command as a fallback; no grant button.
     expect(screen().queryByRole("button", { name: /^(Liberar|Ligar)/ })).toBeNull();
     const grant = screen().getByRole("region", { name: "Para liberar mais" });
-    expect(grant.textContent).toContain("abra o app do agentes.chat nele (Preferências → Pastas).");
+    expect(grant.textContent).toContain("abra o app do ZemAgent nele (Preferências → Pastas).");
     expect(grant.textContent).toContain("Sem o app? No terminal do computador:");
     expect(grant.querySelector(".machine-command__code")?.textContent).toBe(
       "agentes-runner folders allow <pasta> --agent <agente>",
@@ -874,7 +874,7 @@ describe("the computer page: pause, folders and tools (ADR 0036)", () => {
   test("the browser off on an app too old to switch from here: update it there, on Linux the command too", async () => {
     const card = () => document.querySelector('[aria-labelledby="sec-machine-browser"]') as HTMLElement;
     await open();
-    expect(card().textContent).toMatch(/Atualize o app do agentes\.chat no .+ para ligar daqui\./);
+    expect(card().textContent).toMatch(/Atualize o app do ZemAgent no .+ para ligar daqui\./);
     expect(card().textContent).not.toContain("Preferências");
     expect(card().querySelector(".machine-command__code")).toBeNull();
     cleanup();
@@ -929,11 +929,11 @@ describe("the computer page: pause, folders and tools (ADR 0036)", () => {
       return screen().getByRole("region", { name: "Para liberar mais" }).textContent;
     };
     expect(await grantText({ os: "windows", name: "PC da Ana" })).toContain(
-      "abra o app do agentes.chat nele (Preferências → Pastas).Sem o app? No terminal do computador:",
+      "abra o app do ZemAgent nele (Preferências → Pastas).Sem o app? No terminal do computador:",
     );
     const linux = await grantText({ os: "linux", name: "Servidor", mode: "system" });
     expect(linux).toContain("Liberar é no próprio computador, no Terminal dele, como administrador:");
-    expect(linux).not.toContain("app do agentes.chat");
+    expect(linux).not.toContain("app do ZemAgent");
   });
 
   test("read-only for someone who is neither an admin nor who connected it", async () => {

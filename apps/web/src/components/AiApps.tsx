@@ -1,9 +1,10 @@
-import type { AppAccess, AppsList, ConnectedApp, Me, PersonalToken, PersonalTokenInput } from "@agenteschat/client";
-import { ApiError, keys, useAppActions, useApps, useMe } from "@agenteschat/client";
-import { APP_CLIENT_GROUPS, APP_CLIENTS, type AppClient, type GuideStep } from "@agenteschat/client/lib/app-clients";
-import { appFacts, appMark, isAppsEmpty, newlyConnected, tokenFacts } from "@agenteschat/client/lib/apps";
-import { errorCode, errorText, REAUTH_SIGN_IN } from "@agenteschat/client/lib/errors";
-import { can } from "@agenteschat/client/lib/permissions";
+import { useQueryClient } from "@tanstack/react-query";
+import type { AppAccess, AppsList, ConnectedApp, Me, PersonalToken, PersonalTokenInput } from "@zemagent/client";
+import { ApiError, keys, useAppActions, useApps, useMe } from "@zemagent/client";
+import { APP_CLIENT_GROUPS, APP_CLIENTS, type AppClient, type GuideStep } from "@zemagent/client/lib/app-clients";
+import { appFacts, appMark, isAppsEmpty, newlyConnected, tokenFacts } from "@zemagent/client/lib/apps";
+import { errorCode, errorText, REAUTH_SIGN_IN } from "@zemagent/client/lib/errors";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   Alert,
   Button,
@@ -28,8 +29,7 @@ import {
   SettingNote,
   TabPanel,
   Tabs,
-} from "@agenteschat/ui";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { type ReactNode, useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { HelpLink } from "@/components/HelpLink";

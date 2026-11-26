@@ -1,7 +1,7 @@
-import { meQuery, useMe } from "@agenteschat/client";
-import { isPaidReturn } from "@agenteschat/client/lib/billing";
-import { settingUp } from "@agenteschat/client/lib/guards";
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { meQuery, useMe } from "@zemagent/client";
+import { isPaidReturn } from "@zemagent/client/lib/billing";
+import { settingUp } from "@zemagent/client/lib/guards";
 import { requireUser } from "@/app/guards";
 import { ConfirmEmailScreen } from "@/components/ConfirmEmail";
 import { useServerLocale } from "@/i18n";

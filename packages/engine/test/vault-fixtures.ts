@@ -5,8 +5,8 @@ import {
   type VaultSource,
   VaultSourceError,
   type VaultSourceItem,
-} from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import {
   addChannelMember,
   createAgent,

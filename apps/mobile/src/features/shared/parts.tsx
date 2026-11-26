@@ -1,4 +1,4 @@
-import { markTerms } from "@agenteschat/client/lib/search-filters";
+import { markTerms } from "@zemagent/client/lib/search-filters";
 import * as Clipboard from "expo-clipboard";
 import { type NativeStackNavigationOptions, Stack, useIsFocused } from "expo-router";
 import { memo, type ReactNode, useCallback, useLayoutEffect, useMemo, useRef } from "react";

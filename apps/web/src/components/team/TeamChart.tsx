@@ -1,9 +1,10 @@
-import type { AgentGroup, Team, TeamAgent } from "@agenteschat/client";
-import { useRoles } from "@agenteschat/client";
-import { agentSections } from "@agenteschat/client/lib/agent-groups";
-import { roleOfOwnerValue } from "@agenteschat/client/lib/agent-owner";
-import { managesAgent } from "@agenteschat/client/lib/audience";
-import { can } from "@agenteschat/client/lib/permissions";
+import { Link } from "@tanstack/react-router";
+import type { AgentGroup, Team, TeamAgent } from "@zemagent/client";
+import { useRoles } from "@zemagent/client";
+import { agentSections } from "@zemagent/client/lib/agent-groups";
+import { roleOfOwnerValue } from "@zemagent/client/lib/agent-owner";
+import { managesAgent } from "@zemagent/client/lib/audience";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   type ChartNode,
   chartByPerson,
@@ -12,10 +13,9 @@ import {
   reportsTo,
   sectorLineChanges,
   sectorSupervisor,
-} from "@agenteschat/client/lib/team-views";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import { CountChip, RoleMark, Segmented } from "@agenteschat/ui";
-import { Link } from "@tanstack/react-router";
+} from "@zemagent/client/lib/team-views";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import { CountChip, RoleMark, Segmented } from "@zemagent/ui";
 import { type DragEvent, Fragment, type HTMLAttributes, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar, PersonAvatar } from "@/components/AgentAvatar";

@@ -1,7 +1,7 @@
 import { afterEach, expect, spyOn, test } from "bun:test";
-import type { ErrorReporter } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
-import { systemText } from "@agenteschat/providers";
+import type { ErrorReporter } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
+import { systemText } from "@zemagent/providers";
 import {
   afterTurnDone,
   CONFIDENTIAL_AI_CHANGED,

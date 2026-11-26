@@ -9,8 +9,8 @@ import {
   type ErrorReporter,
   type MachineRequest,
   SECRET_ACTIVATE_PROTOCOL,
-} from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
 import {
   ARTIFACT_LIMITS,
   absorbToolData,

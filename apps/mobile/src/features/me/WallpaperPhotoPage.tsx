@@ -1,11 +1,11 @@
-import { useDms, useSetChatPrefs, useSetConversationWallpaper, useUploadWallpaperPhoto } from "@agenteschat/client";
-import { chatLookOf, textSizeOf } from "@agenteschat/client/lib/chat-look";
-import { dayLabel, formatPercent } from "@agenteschat/client/lib/format";
-import { DEFAULT_PHOTO_DIM, MAX_PHOTO_DIM, type Wallpaper } from "@agenteschat/client/lib/wallpaper";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
-import type { AgentColorName } from "@agenteschat/ui/agent/engine";
-import { WALLPAPER_PAGE, wallpaperStrength } from "@agenteschat/ui/sky/wallpaper";
 import { Canvas, Fill, Image } from "@shopify/react-native-skia";
+import { useDms, useSetChatPrefs, useSetConversationWallpaper, useUploadWallpaperPhoto } from "@zemagent/client";
+import { chatLookOf, textSizeOf } from "@zemagent/client/lib/chat-look";
+import { dayLabel, formatPercent } from "@zemagent/client/lib/format";
+import { DEFAULT_PHOTO_DIM, MAX_PHOTO_DIM, type Wallpaper } from "@zemagent/client/lib/wallpaper";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
+import type { AgentColorName } from "@zemagent/ui/agent/engine";
+import { WALLPAPER_PAGE, wallpaperStrength } from "@zemagent/ui/sky/wallpaper";
 import { useIsFocused } from "expo-router";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import { StatusBar } from "expo-status-bar";

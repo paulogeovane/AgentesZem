@@ -1,6 +1,6 @@
-import { keys, useApi, useChannelMembers, useCodeSession } from "@agenteschat/client";
-import { can } from "@agenteschat/client/lib/permissions";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { keys, useApi, useChannelMembers, useCodeSession } from "@zemagent/client";
+import { can } from "@zemagent/client/lib/permissions";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet } from "react-native";
 import { useOrg } from "@/providers/org";

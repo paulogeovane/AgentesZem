@@ -1,12 +1,13 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type {
   Agent,
   DatabaseConnectError,
   DatabaseConnection,
   DatabasePolicy,
   DatabaseProvider,
-} from "@agenteschat/client";
-import { keys, useAgentDatabases, useAgents, useDatabaseAction, useServerDatabases } from "@agenteschat/client";
-import type { Level } from "@agenteschat/client/lib/access-levels";
+} from "@zemagent/client";
+import { keys, useAgentDatabases, useAgents, useDatabaseAction, useServerDatabases } from "@zemagent/client";
+import type { Level } from "@zemagent/client/lib/access-levels";
 import {
   activeGrantCount,
   DATABASE_PROVIDER_URLS,
@@ -20,8 +21,8 @@ import {
   POSTGRES_MARK,
   readOnlyRoleSql,
   widensDatabaseScope,
-} from "@agenteschat/client/lib/databases";
-import { relativeTime } from "@agenteschat/client/lib/format";
+} from "@zemagent/client/lib/databases";
+import { relativeTime } from "@zemagent/client/lib/format";
 import {
   Alert,
   Button,
@@ -38,8 +39,7 @@ import {
   Segmented,
   Select,
   useUnsavedInDialog,
-} from "@agenteschat/ui";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

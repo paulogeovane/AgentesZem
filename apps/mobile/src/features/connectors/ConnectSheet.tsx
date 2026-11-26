@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   APP_OAUTH_RETURN,
   type Connection,
@@ -16,8 +17,8 @@ import {
   useGithubAccess,
   useMembers,
   useStartOAuth,
-} from "@agenteschat/client";
-import { composioConnectText } from "@agenteschat/client/lib/composio";
+} from "@zemagent/client";
+import { composioConnectText } from "@zemagent/client/lib/composio";
 import {
   type ConnectedItem,
   connectedItems,
@@ -26,11 +27,11 @@ import {
   orgAccessChange,
   outcomeText,
   personalAllowed,
-} from "@agenteschat/client/lib/connected";
-import { sameServer } from "@agenteschat/client/lib/custom-tools";
-import { knownErrorText, oauthReturnText } from "@agenteschat/client/lib/errors";
-import { ownerSplit } from "@agenteschat/client/lib/owner-split";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client/lib/connected";
+import { sameServer } from "@zemagent/client/lib/custom-tools";
+import { knownErrorText, oauthReturnText } from "@zemagent/client/lib/errors";
+import { ownerSplit } from "@zemagent/client/lib/owner-split";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   BLANK_HEADER,
   connectsWithoutKey,
@@ -39,11 +40,10 @@ import {
   headerRefused,
   headersToSend,
   savedHeadersUnreadable,
-} from "@agenteschat/client/lib/request-headers";
-import { connectorName, scopeText } from "@agenteschat/client/lib/scopes";
-import { reviewDecisions, reviewToolsOf } from "@agenteschat/client/lib/tool-review";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/request-headers";
+import { connectorName, scopeText } from "@zemagent/client/lib/scopes";
+import { reviewDecisions, reviewToolsOf } from "@zemagent/client/lib/tool-review";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import * as Clipboard from "expo-clipboard";
 import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
@@ -143,7 +143,7 @@ function StepHead({
  * place. A connected one opens on who uses it (its tools are a screen of their own; `item`: that connection, when the
  * service is connected more than once; `start`, back from a sign-in that finished elsewhere). `mode` starts at
  * connecting: `add`, another account of the service, or `reconnect`, a new sign-in for `item` (a toast says it, and
- * the sheet closes). `account`: GitHub's sign-in alone, without the agentes.chat app first (GitHub through the app
+ * the sheet closes). `account`: GitHub's sign-in alone, without the ZemAgent app first (GitHub through the app
  * alone connecting an account). `personal`: opened from Pessoal, so a connection already there is the person's own and
  * a new one starts as theirs (who may not add the team's connects their own whatever this says). `fromPage`: opened by
  * the service's own page, which already said what agents do there: a new one goes straight to connecting.
@@ -676,7 +676,7 @@ export function ConnectedNote({ name, text }: { name: string; text: string | nul
  * with its own session) and/or paste a key. `url`: the address typed on the step before (a server by its address).
  * `item`: an account of a server by address (its address; `reconnect`: a new sign-in for it). A new account
  * goes on (`onConnected`); a new sign-in, or the same account again, ends with a toast (`onDone`). GitHub, where
- * the server has the agentes.chat app (ADR 0156), offers the app first and an account as the other way, unless
+ * the server has the ZemAgent app (ADR 0156), offers the app first and an account as the other way, unless
  * `accountOnly` (a sign-in asked for as such). A server by address the catalog doesn't list also takes request headers
  * (ADR 0186), under its key: with a key or alone. Where the workspace has more than one person, a new connection asks
  * "Para quem": the person's own (Pessoal, which any member adds) or the team's (who manages connectors). Another

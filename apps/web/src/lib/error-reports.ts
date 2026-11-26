@@ -1,6 +1,6 @@
-import type { ErrorReportsConfig } from "@agenteschat/client";
-import { noAnswer } from "@agenteschat/client/lib/errors";
 import { isNotFound, isRedirect } from "@tanstack/react-router";
+import type { ErrorReportsConfig } from "@zemagent/client";
+import { noAnswer } from "@zemagent/client/lib/errors";
 import { reloadingForNewVersion } from "./app-version";
 
 /** Who and where, for the reports from now on: internal ids and the route's pattern (`/org/$orgId/c/$channelId`). */

@@ -4,10 +4,10 @@ import {
   useApi,
   useKeepCodeSuggestionHere,
   useOpenCodeSuggestion,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { whenAt } from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { whenAt } from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
 import { useTranslation } from "react-i18next";
 import { Button, Icon, Text, useToast } from "@/ui";
 import { router } from "@/ui/navigation";

@@ -1,4 +1,4 @@
-import { type Artifact, type ArtifactLiveContent, type LivePresent, useArtifact } from "@agenteschat/client";
+import { type Artifact, type ArtifactLiveContent, type LivePresent, useArtifact } from "@zemagent/client";
 import { Image } from "expo-image";
 import { memo, useState } from "react";
 import { useTranslation } from "react-i18next";

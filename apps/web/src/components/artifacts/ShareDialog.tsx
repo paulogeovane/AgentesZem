@@ -1,11 +1,11 @@
-import type { AccessLevel, Artifact, ArtifactAccess, ArtifactAccessRow } from "@agenteschat/client";
-import { useRoles, useSetArtifactAccess } from "@agenteschat/client";
-import { onlyItsConversation } from "@agenteschat/client/lib/drive";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { joinNames } from "@agenteschat/client/lib/format";
-import { rolePicksInSight } from "@agenteschat/client/lib/personal-view";
-import { isEveryone, sortRoles } from "@agenteschat/client/lib/roles";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+import type { AccessLevel, Artifact, ArtifactAccess, ArtifactAccessRow } from "@zemagent/client";
+import { useRoles, useSetArtifactAccess } from "@zemagent/client";
+import { onlyItsConversation } from "@zemagent/client/lib/drive";
+import { errorText } from "@zemagent/client/lib/errors";
+import { joinNames } from "@zemagent/client/lib/format";
+import { rolePicksInSight } from "@zemagent/client/lib/personal-view";
+import { isEveryone, sortRoles } from "@zemagent/client/lib/roles";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
   type AccessBase,
   AccessDialog,
@@ -15,7 +15,7 @@ import {
   Button,
   Icon,
   RoleMark,
-} from "@agenteschat/ui";
+} from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar, AgentAvatar } from "@/components/AgentAvatar";

@@ -8,7 +8,7 @@
 
 A workspace's invitation link let anyone signed in who opened it join as a member, with nobody asked, and its token
 opened sign-up on a server with closed sign-up. Links get pasted in group chats and forwarded. Any account can create
-a workspace, and on agentes.chat, where public sign-up stays closed until billing ships, every workspace gets a paid
+a workspace, and on ZemAgent, where public sign-up stays closed until billing ships, every workspace gets a paid
 computer: a leaked link handed computers to strangers. Email invitations are bound to one address and accepted only
 by an account with it.
 
@@ -33,7 +33,7 @@ by an account with it.
    burst while unread, no actor, the newest name in `latest.title`), a push for the row's first event only, and an
    email at most once an hour per workspace (key `join-request:{orgId}:{hour}` per language). The email's Approve
    and Deny open the request in Members (`?request={id}&do=approve|deny`); a link in an email never acts by itself,
-   because mail scanners open every link. On the phone, the push, the Activity card and `agenteschat://join-requests`
+   because mail scanners open every link. On the phone, the push, the Activity card and `zemagent://join-requests`
    open the Requests sheet. A request closes when its address joins another way, and the notices close when nothing
    is left waiting.
 7. **The person is told by email** whatever the answer ("You're in", an approval with the invitation to accept, or

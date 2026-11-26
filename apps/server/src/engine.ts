@@ -5,9 +5,9 @@ import {
   type S3Fetch,
   type SpeechFetch,
   STREAM_CLOSE,
-} from "@agenteschat/adapters";
-import { type Config, connectorOAuthApps, githubAppConfig, mcpCallerIdentity } from "@agenteschat/config";
-import type { Database } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { type Config, connectorOAuthApps, githubAppConfig, mcpCallerIdentity } from "@zemagent/config";
+import type { Database } from "@zemagent/db";
 import {
   AntigravityBrain,
   APP_FAULT_HINT,
@@ -148,8 +148,8 @@ import {
   warmAgentBrowser,
   withComposio,
   withJudgeFallback,
-} from "@agenteschat/engine";
-import { createOpenAIEmbeddings, createVoyageEmbeddings, type ModelProvider } from "@agenteschat/providers";
+} from "@zemagent/engine";
+import { createOpenAIEmbeddings, createVoyageEmbeddings, type ModelProvider } from "@zemagent/providers";
 import { type AppleTokenRevoker, appleTokenRevoker } from "./auth";
 import { hookConfig } from "./routes/app/context";
 import { version } from "./version";
@@ -670,7 +670,7 @@ export function buildEngine(o: EngineOptions) {
       desktopPointers.closed(machineId);
     },
   });
-  // agentes.chat Cloud reads the screen's text while a person is in control (ADR 0076); a self-hosted server never.
+  // ZemAgent Cloud reads the screen's text while a person is in control (ADR 0076); a self-hosted server never.
   const sessions = config.SESSION_SCREENING ? createSessionScreening({ db, hub: machineHub, log: o.log }) : null;
   // Agents' desktops and terminals (ADR 0058): each person's stream paired with the runner's data socket for it,
   // its access checked again while open; control changing hands closes the views it hides. Where sessions are

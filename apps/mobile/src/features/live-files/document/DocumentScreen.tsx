@@ -6,9 +6,9 @@ import {
   useArtifact,
   useLiveDocVersion,
   useLivePeers,
-} from "@agenteschat/client";
-import { LOCAL, readableOn } from "@agenteschat/live";
-import type { Peer } from "@agenteschat/live/awareness";
+} from "@zemagent/client";
+import { LOCAL, readableOn } from "@zemagent/live";
+import type { Peer } from "@zemagent/live/awareness";
 import {
   blockIndex,
   type DocBlock,
@@ -20,7 +20,7 @@ import {
   readBlock,
   readDocument,
   replaceBlocks,
-} from "@agenteschat/live/document";
+} from "@zemagent/live/document";
 import { Image } from "expo-image";
 import { memo, type RefObject, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";

@@ -1,7 +1,7 @@
-import type { MailAccount, MailPolicy } from "@agenteschat/client";
-import { useMailFolders } from "@agenteschat/client";
-import { AUTO_FROM, canSendWithoutAsking, mailboxAddresses, normalizePolicy } from "@agenteschat/client/lib/mail";
-import { AffixInput, CheckboxPill, Field, Icon, Input, Select, Switch } from "@agenteschat/ui";
+import type { MailAccount, MailPolicy } from "@zemagent/client";
+import { useMailFolders } from "@zemagent/client";
+import { AUTO_FROM, canSendWithoutAsking, mailboxAddresses, normalizePolicy } from "@zemagent/client/lib/mail";
+import { AffixInput, CheckboxPill, Field, Icon, Input, Select, Switch } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { AddressList } from "@/components/AddressList";
 import { useOrg } from "@/components/org-context";

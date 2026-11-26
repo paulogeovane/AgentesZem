@@ -1,5 +1,5 @@
-import { formatBytes } from "@agenteschat/client/lib/files";
-import { Button, Card, ComputerPortrait, type PortraitKind, ProviderLogo } from "@agenteschat/ui";
+import { formatBytes } from "@zemagent/client/lib/files";
+import { Button, Card, ComputerPortrait, type PortraitKind, ProviderLogo } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import { DownloadButtons, useDesktopDownloads } from "@/components/devices/parts";
 import { useDesktopHere } from "@/hooks/useDesktopHere";
@@ -8,7 +8,7 @@ import { usePhoneStores } from "@/lib/phone-apps";
 import "./apps-download.css";
 
 /**
- * Configurações › Apps do agentes.chat: the desktop app for the computer this page is open on (its build, version and
+ * Configurações › Apps do ZemAgent: the desktop app for the computer this page is open on (its build, version and
  * size, the other systems in a menu, the public `/download` page for the install steps), and the phone apps
  * (`usePhoneStores`). Inside the desktop app, the computer part says so instead of offering it again.
  */

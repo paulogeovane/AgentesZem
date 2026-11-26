@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { Dashboard, DashboardLayoutInput, Widget, WidgetSpec } from "@agenteschat/client";
-import { box, place } from "@agenteschat/ui/testing";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
+import type { Dashboard, DashboardLayoutInput, Widget, WidgetSpec } from "@zemagent/client";
+import { box, place } from "@zemagent/ui/testing";
 import {
   ADA_ID,
   createFakeApi,

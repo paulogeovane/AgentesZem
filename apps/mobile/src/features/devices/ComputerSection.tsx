@@ -1,8 +1,8 @@
-import { type ComputerDevice, useWifiIphones } from "@agenteschat/client";
-import { mayChangeTasks, taskChoices } from "@agenteschat/client/lib/devices";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { computerKind } from "@agenteschat/client/lib/machines";
-import { can } from "@agenteschat/client/lib/permissions";
+import { type ComputerDevice, useWifiIphones } from "@zemagent/client";
+import { mayChangeTasks, taskChoices } from "@zemagent/client/lib/devices";
+import { errorText } from "@zemagent/client/lib/errors";
+import { computerKind } from "@zemagent/client/lib/machines";
+import { can } from "@zemagent/client/lib/permissions";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/providers/org";
 import { Button, GroupedFooter, GroupedHeader, GroupedList, GroupedRow, useToast } from "@/ui";

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { createMemoryBlobStore } from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
+import { createMemoryBlobStore } from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
 import {
   AVATAR_LIMITS,
   avatarFile,

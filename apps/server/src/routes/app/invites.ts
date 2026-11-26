@@ -1,4 +1,5 @@
-import { nameIsPassword } from "@agenteschat/client/lib/text";
+import { createRoute, z } from "@hono/zod-openapi";
+import { nameIsPassword } from "@zemagent/client/lib/text";
 import {
   approveJoinRequest,
   askToJoin,
@@ -30,8 +31,7 @@ import {
   sha256,
   suggestPerson,
   turnOffInviteLink,
-} from "@agenteschat/engine";
-import { createRoute, z } from "@hono/zod-openapi";
+} from "@zemagent/engine";
 import { hashPassword, mintUserSignIn, NAME_IS_PASSWORD, NAME_IS_PASSWORD_MESSAGE, sessionUser } from "../../auth";
 import { requestLimitIp } from "../../http/client-ip";
 import { apiError, errorResponse } from "../../http/errors";

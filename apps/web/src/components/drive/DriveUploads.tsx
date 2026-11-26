@@ -1,5 +1,5 @@
-import { fileIcon } from "@agenteschat/client/lib/files";
-import { Button, Icon, Spinner } from "@agenteschat/ui";
+import { fileIcon } from "@zemagent/client/lib/files";
+import { Button, Icon, Spinner } from "@zemagent/ui";
 import { useTranslation } from "react-i18next";
 import type { UploadItem } from "@/components/artifacts/Upload";
 

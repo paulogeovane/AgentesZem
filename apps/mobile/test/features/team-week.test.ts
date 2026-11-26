@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { teamWeekWhen } from "@agenteschat/client/lib/right-hand-prefs";
+import { teamWeekWhen } from "@zemagent/client/lib/right-hand-prefs";
 import {
   markedAtFirst,
   opensPlace,
@@ -11,8 +11,8 @@ import {
   teamWeekGroups,
   teamWeekGroupTitle,
   teamWeekRowText,
-} from "@agenteschat/client/lib/team-week";
-import { resources } from "@agenteschat/i18n";
+} from "@zemagent/client/lib/team-week";
+import { resources } from "@zemagent/i18n";
 import i18next, { type TFunction } from "i18next";
 
 /**

@@ -1,4 +1,4 @@
-import { Button, LogoMark } from "@agenteschat/ui";
+import { Button, LogoMark } from "@zemagent/ui";
 import type { i18n as I18n } from "i18next";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

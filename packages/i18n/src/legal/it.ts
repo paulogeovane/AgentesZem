@@ -5,7 +5,7 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
   terms: {
     title: "Termini di utilizzo",
     summary:
-      "L'accordo per l'utilizzo di agentes.chat: il tuo workspace, i tuoi agenti e ciò di cui ciascuna parte è responsabile.",
+      "L'accordo per l'utilizzo di ZemAgent: il tuo workspace, i tuoi agenti e ciò di cui ciascuna parte è responsabile.",
     courtesy:
       "La presente è una traduzione di cortesia. In caso di divergenza rispetto alla versione inglese, prevale la versione inglese.",
     updated: "2026-11-20",
@@ -14,7 +14,7 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
         id: "agreement",
         heading: "1. Accordo",
         blocks: [
-          'I presenti Termini di utilizzo (i "Termini") costituiscono un accordo vincolante tra AGENTESCHAT, LLC, società a responsabilità limitata (limited liability company) costituita nello Stato del Delaware che opera con il nome agentes.chat ("agentes.chat", "noi"), e la persona fisica o l\'ente che crea un account o un workspace ("tu"). Creando un account, entrando in un workspace o utilizzando in altro modo agentes.chat sul web, tramite l\'app per Mac o l\'app per telefono (il "Servizio"), accetti i presenti Termini e la nostra Informativa sulla privacy. Se utilizzi il Servizio per conto di una società o di un altro ente, dichiari di avere il potere di vincolarlo.',
+          'I presenti Termini di utilizzo (i "Termini") costituiscono un accordo vincolante tra AGENTESCHAT, LLC, società a responsabilità limitata (limited liability company) costituita nello Stato del Delaware che opera con il nome ZemAgent ("ZemAgent", "noi"), e la persona fisica o l\'ente che crea un account o un workspace ("tu"). Creando un account, entrando in un workspace o utilizzando in altro modo ZemAgent sul web, tramite l\'app per Mac o l\'app per telefono (il "Servizio"), accetti i presenti Termini e la nostra Informativa sulla privacy. Se utilizzi il Servizio per conto di una società o di un altro ente, dichiari di avere il potere di vincolarlo.',
           "Per utilizzare il Servizio devi avere almeno 18 anni ed essere in grado di concludere un contratto.",
         ],
       },
@@ -30,7 +30,7 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
         id: "accounts",
         heading: "3. Account e workspace",
         blocks: [
-          "Sei responsabile dell'esattezza delle informazioni del tuo account, della sicurezza delle tue credenziali e di tutte le attività svolte tramite il tuo account. I proprietari (owner) e gli amministratori (admin) di un workspace decidono chi vi entra, quali ruoli ha, quali agenti esistono e che cosa tali agenti possono fare. Laddove i presenti Termini affermano che un workspace possiede, decide o risponde di qualcosa, si intende la persona fisica o l'ente che lo ha creato, o per conto del quale è stato creato, che agisce tramite i suoi proprietari e amministratori. Avvisaci tempestivamente all'indirizzo security@agentes.chat se ritieni che un account, una chiave o un computer collegato sia stato compromesso.",
+          "Sei responsabile dell'esattezza delle informazioni del tuo account, della sicurezza delle tue credenziali e di tutte le attività svolte tramite il tuo account. I proprietari (owner) e gli amministratori (admin) di un workspace decidono chi vi entra, quali ruoli ha, quali agenti esistono e che cosa tali agenti possono fare. Laddove i presenti Termini affermano che un workspace possiede, decide o risponde di qualcosa, si intende la persona fisica o l'ente che lo ha creato, o per conto del quale è stato creato, che agisce tramite i suoi proprietari e amministratori. Avvisaci tempestivamente all'indirizzo security@zemagent.invalid se ritieni che un account, una chiave o un computer collegato sia stato compromesso.",
         ],
       },
       {
@@ -89,14 +89,14 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
         id: "data-protection",
         heading: "9. Protezione dei dati",
         blocks: [
-          "Laddove il GDPR, lo UK GDPR o la LGPD si applichino ai dati personali contenuti nel tuo Contenuto del Workspace, ciascuna parte adempirà agli obblighi a essa imposti da tale normativa. È disponibile un Accordo sul trattamento dei dati (Data Processing Addendum, DPA) che incorpora le Clausole contrattuali tipo della Commissione europea e clausole equivalenti ai sensi della LGPD e che, una volta sottoscritto, è incorporato nei presenti Termini. Puoi richiederlo all'indirizzo legal@agentes.chat. L'elenco attuale dei sub-responsabili del trattamento si trova nell'Informativa sulla privacy. Una richiesta di assistenza che un membro del tuo workspace ci invia è l'istruzione che il tuo workspace ci dà di leggere ciò di cui tratta la richiesta.",
+          "Laddove il GDPR, lo UK GDPR o la LGPD si applichino ai dati personali contenuti nel tuo Contenuto del Workspace, ciascuna parte adempirà agli obblighi a essa imposti da tale normativa. È disponibile un Accordo sul trattamento dei dati (Data Processing Addendum, DPA) che incorpora le Clausole contrattuali tipo della Commissione europea e clausole equivalenti ai sensi della LGPD e che, una volta sottoscritto, è incorporato nei presenti Termini. Puoi richiederlo all'indirizzo legal@zemagent.invalid. L'elenco attuale dei sub-responsabili del trattamento si trova nell'Informativa sulla privacy. Una richiesta di assistenza che un membro del tuo workspace ci invia è l'istruzione che il tuo workspace ci dà di leggere ciò di cui tratta la richiesta.",
         ],
       },
       {
         id: "fees",
         heading: "10. Piani, pagamenti e uso corretto",
         blocks: [
-          "Ogni workspace paga il proprio piano agentes.chat. Le seguenti regole si applicano a ogni piano:",
+          "Ogni workspace paga il proprio piano ZemAgent. Le seguenti regole si applicano a ogni piano:",
           {
             list: [
               "**Venditore.** Ogni acquisto è effettuato presso AGENTESCHAT, LLC, società statunitense costituita nel Delaware, che lo fattura.",
@@ -116,7 +116,7 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
         id: "ip",
         heading: "11. Proprietà intellettuale e feedback",
         blocks: [
-          "Fatta eccezione per il tuo Contenuto del Workspace, noi e i nostri licenzianti manteniamo tutti i diritti, i titoli e gli interessi sul Servizio, compresi il suo software, il suo design e il nome e i marchi agentes.chat. Il feedback che scegli di inviarci può essere utilizzato senza alcun obbligo nei tuoi confronti.",
+          "Fatta eccezione per il tuo Contenuto del Workspace, noi e i nostri licenzianti manteniamo tutti i diritti, i titoli e gli interessi sul Servizio, compresi il suo software, il suo design e il nome e i marchi ZemAgent. Il feedback che scegli di inviarci può essere utilizzato senza alcun obbligo nei tuoi confronti.",
         ],
       },
       {
@@ -165,7 +165,7 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
         id: "contact",
         heading: "18. Contatti",
         blocks: [
-          "AGENTESCHAT, LLC, che opera con il nome agentes.chat. Comunicazioni: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · legal@agentes.chat · Aiuto con il Servizio: support@agentes.chat · Per tutto il resto: hello@agentes.chat",
+          "AGENTESCHAT, LLC, che opera con il nome ZemAgent. Comunicazioni: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · legal@zemagent.invalid · Aiuto con il Servizio: support@zemagent.invalid · Per tutto il resto: hello@zemagent.invalid",
         ],
       },
     ],
@@ -182,7 +182,7 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
         id: "overview",
         heading: "1. Panoramica",
         blocks: [
-          'AGENTESCHAT, LLC, società a responsabilità limitata (limited liability company) costituita nello Stato del Delaware che opera con il nome agentes.chat ("agentes.chat", "noi"), gestisce agentes.chat: un workspace in cui persone e agenti di IA lavorano insieme, disponibile sul web, come app per Mac e come app per telefono (il "Servizio"). La presente informativa distingue tre ruoli:',
+          'AGENTESCHAT, LLC, società a responsabilità limitata (limited liability company) costituita nello Stato del Delaware che opera con il nome ZemAgent ("ZemAgent", "noi"), gestisce ZemAgent: un workspace in cui persone e agenti di IA lavorano insieme, disponibile sul web, come app per Mac e come app per telefono (il "Servizio"). La presente informativa distingue tre ruoli:',
           {
             list: [
               "Per i **dati dell'account**, ossia le informazioni che le persone ci forniscono per creare e utilizzare un account, siamo il titolare del trattamento.",
@@ -201,11 +201,11 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
               "**Dati dell'account:** nome, indirizzo e-mail, hash della password, foto del profilo, lingua e fuso orario. Se accedi con Google, Apple o GitHub, riceviamo da tale fornitore il tuo nome, il tuo indirizzo e-mail e l'identificativo dell'account, mai la relativa password.",
               "**Dati del workspace:** il nome del workspace, i membri, i ruoli e gli inviti.",
               "**Richieste di assistenza:** ciò che ci invii quando chiedi aiuto: le tue parole, la cosa che hai segnalato e ciò che dice, la schermata in cui ti trovavi ed eventuali immagini o video che alleghi.",
-              "**Dati di fatturazione:** per un workspace con un piano agentes.chat, il nome, l'indirizzo e-mail, l'indirizzo di fatturazione e il codice fiscale o la partita IVA della persona che paga, il piano, le relative fatture e i relativi pagamenti. I pagamenti sono elaborati da Stripe, che gestisce i dati della carta: questi non ci pervengono mai.",
+              "**Dati di fatturazione:** per un workspace con un piano ZemAgent, il nome, l'indirizzo e-mail, l'indirizzo di fatturazione e il codice fiscale o la partita IVA della persona che paga, il piano, le relative fatture e i relativi pagamenti. I pagamenti sono elaborati da Stripe, che gestisce i dati della carta: questi non ci pervengono mai.",
               "**Dati di utilizzo e di log:** indirizzi IP, browser e dispositivo, sessioni di accesso, eventi di sicurezza, richieste API e la registrazione di ogni chiamata a un modello (modello, token e costo, con il workspace e l'agente a cui si riferisce), che conserviamo per applicare i budget e mostrare l'utilizzo. Quando qualcosa non funziona, registriamo l'errore, senza il contenuto dei messaggi, per correggerlo. Conserviamo inoltre una registrazione di ogni volta in cui il nostro team o un assistente di IA che lavora per il nostro team ha letto il Contenuto del Workspace con gli strumenti o la console descritti nella Sezione 6: chi o che cosa ha letto, quale elemento, quando e perché, mai il contenuto stesso.",
               "**Dispositivi:** per l'app per telefono, il token per le notifiche push di ogni dispositivo su cui accedi. Per i computer collegati e l'app per Mac, il nome del computer, il sistema operativo e la versione dell'app.",
-              "**Lista d'attesa:** l'indirizzo e-mail e la lingua che ci fornisci su agentes.chat, e se lo hai confermato.",
-              "**Analisi del sito:** su agentes.chat (il sito pubblico, non il workspace), le pagine visualizzate, il sito di provenienza, il tipo di dispositivo e una posizione approssimativa ricavata dall'indirizzo IP, raccolti con Himetrica.",
+              "**Lista d'attesa:** l'indirizzo e-mail e la lingua che ci fornisci su ZemAgent, e se lo hai confermato.",
+              "**Analisi del sito:** su ZemAgent (il sito pubblico, non il workspace), le pagine visualizzate, il sito di provenienza, il tipo di dispositivo e una posizione approssimativa ricavata dall'indirizzo IP, raccolti con Himetrica.",
             ],
           },
         ],
@@ -243,7 +243,7 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
               "**Connettori.** Quando il workspace collega un servizio (come GitHub, Google, Linear, Sentry, una casella di posta elettronica o qualsiasi server MCP), conserviamo i relativi token di accesso in forma cifrata e leggiamo o scriviamo in tale servizio solo entro gli ambiti di autorizzazione (scope) che il workspace ha concesso a ciascun agente. Il servizio collegato tratta tali dati in base ai propri termini. I collegamenti alle caselle di posta Gmail e Outlook, nonché a Google Drive, Google Calendar, Google Sheets, Google Docs, Slack, Microsoft Teams, OneDrive, HubSpot, Salesforce, Zendesk, Asana, Figma, Intercom, Dropbox, Square, Instagram, Facebook, LinkedIn, YouTube, Pinterest, Reddit e WhatsApp, passano attraverso Composio, che tratta ciò che gli agenti vi leggono e scrivono.",
               "**Database.** I collegamenti ai database sono in sola lettura. Le credenziali sono conservate in forma cifrata e ogni query viene verificata prima di essere eseguita.",
               "**Computer collegati.** Quando qualcuno collega un computer, gli agenti possono eseguirvi comandi e utilizzarvi un browser, nell'ambito delle cartelle e delle autorizzazioni impostate su quel computer. La visualizzazione in tempo reale del browser di un agente passa attraverso il nostro fornitore di rete e la memoria dei nostri server, e non viene registrata. Un riepilogo dei passaggi compiuti dall'agente (come gli indirizzi visitati e le azioni) viene conservato insieme al suo lavoro, affinché il team possa vedere che cosa ha fatto.",
-              "**Il computer del workspace.** Su agentes.chat Cloud, gli agenti di un workspace lavorano su un computer che gestiamo per quel workspace, sui nostri server o su quelli di un fornitore di hosting, nell'Unione europea o negli Stati Uniti. Misuriamo quanti dati il browser, gli strumenti di IA e gli altri programmi di ciascun agente inviano e ricevono su di esso, giorno per giorno. Il traffico dei browser e dei programmi degli agenti su quel computer esce attraverso indirizzi che noleggiamo da un fornitore di proxy, che lo trasporta. Il computer viene cancellato dopo la cessazione del piano agentes.chat del workspace, come descritto nei Termini di utilizzo.",
+              "**Il computer del workspace.** Su ZemAgent Cloud, gli agenti di un workspace lavorano su un computer che gestiamo per quel workspace, sui nostri server o su quelli di un fornitore di hosting, nell'Unione europea o negli Stati Uniti. Misuriamo quanti dati il browser, gli strumenti di IA e gli altri programmi di ciascun agente inviano e ricevono su di esso, giorno per giorno. Il traffico dei browser e dei programmi degli agenti su quel computer esce attraverso indirizzi che noleggiamo da un fornitore di proxy, che lo trasporta. Il computer viene cancellato dopo la cessazione del piano ZemAgent del workspace, come descritto nei Termini di utilizzo.",
               "**Assistenza, guasti e sicurezza.** Quando esaminiamo una richiesta di assistenza, un guasto o un sospetto abuso (Sezione 6), un assistente di IA che lavora per il nostro team può leggere l'elemento in questione. Tale elemento viene quindi inviato al fornitore di modelli dell'assistente, lo sviluppatore di Claude, che lo tratta negli Stati Uniti, e in altri paesi quando vi instrada una richiesta, in base al nostro accordo commerciale con tale fornitore: non può usarlo per l'addestramento e lo elimina entro 30 giorni, fatta eccezione per ciò che i suoi stessi controlli antiabuso segnalano, che può conservare fino a due anni. Quando una persona del nostro team legge l'elemento con uno strumento di IA che utilizza lei stessa, l'elemento viene trasmesso allo stesso fornitore tramite tale strumento.",
               "**Archiviazione, e-mail e notifiche.** I file caricati e i backup sono conservati presso i nostri fornitori di archiviazione. Le e-mail e le notifiche sul telefono che citano un messaggio passano attraverso il nostro fornitore di posta elettronica e attraverso Apple e Google. Una richiesta di assistenza che ci invii, con ciò che alleghi, arriva al nostro team via e-mail.",
               "**Controlli antiabuso.** Un valutatore automatizzato eseguito presso TypeSafe legge un campione di ciò che gli agenti hanno fatto. Conserviamo solo il suo verdetto.",
@@ -257,7 +257,7 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
       },
       {
         id: "staff-access",
-        heading: "6. Quando il personale di agentes.chat può vedere il Contenuto del Workspace",
+        heading: "6. Quando il personale di ZemAgent può vedere il Contenuto del Workspace",
         blocks: [
           "Non esploriamo i workspace. Al di fuori del funzionamento del tuo workspace descritto nelle Sezioni 4 e 5, il nostro team e gli assistenti di IA che lavorano per il nostro team leggono il Contenuto del Workspace solo:",
           {
@@ -269,7 +269,7 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
             ],
           },
           "Su tua richiesta e per riparare un guasto agiamo secondo le istruzioni del workspace. Per finalità di fiducia e sicurezza ci basiamo sul nostro legittimo interesse a mantenere sicuri il Servizio e altre persone (articolo 6, paragrafo 1, lettera f), del GDPR e articolo 7, punto IX, della LGPD) e, laddove la legge lo richieda, su tale obbligo di legge. Puoi opporti come descritto nelle Sezioni 11 e 12.",
-          "Il nostro team e gli assistenti di IA che lavorano per esso leggono con strumenti che danno un elemento alla volta. Ogni lettura effettuata con tali strumenti è effettuata per uno di questi motivi ed è registrata prima che avvenga: chi o che cosa ha letto, quale elemento, quando e perché. Le persone che dirigono agentes.chat ricevono tali registrazioni ogni mattina. Una lettura di ciò che il tuo workspace ha scritto, effettuata con tali strumenti su tua richiesta o per riparare un guasto, compare anche nel registro di audit del tuo workspace: l'elemento, quale di questi motivi era e, per una richiesta, di chi (per un messaggio diretto, solo che è avvenuta una lettura e su richiesta di chi). Una lettura effettuata con essi per finalità di fiducia e sicurezza vi viene annotata quando l'indagine termina, e al più tardi sette giorni dopo la lettura, a meno che la legge non ci vieti di dirlo. Quando tali strumenti danno un nome o il testo di un errore tratti dai registri dell'account e di utilizzo descritti nella Sezione 3, tale lettura è registrata solo dal nostro lato. Una persona del nostro team può inoltre aprire, nella nostra console degli operatori e per un motivo registrato, ciò che i nostri controlli antiabuso hanno valutato in un workspace. Tale lettura è registrata dal nostro lato.",
+          "Il nostro team e gli assistenti di IA che lavorano per esso leggono con strumenti che danno un elemento alla volta. Ogni lettura effettuata con tali strumenti è effettuata per uno di questi motivi ed è registrata prima che avvenga: chi o che cosa ha letto, quale elemento, quando e perché. Le persone che dirigono ZemAgent ricevono tali registrazioni ogni mattina. Una lettura di ciò che il tuo workspace ha scritto, effettuata con tali strumenti su tua richiesta o per riparare un guasto, compare anche nel registro di audit del tuo workspace: l'elemento, quale di questi motivi era e, per una richiesta, di chi (per un messaggio diretto, solo che è avvenuta una lettura e su richiesta di chi). Una lettura effettuata con essi per finalità di fiducia e sicurezza vi viene annotata quando l'indagine termina, e al più tardi sette giorni dopo la lettura, a meno che la legge non ci vieti di dirlo. Quando tali strumenti danno un nome o il testo di un errore tratti dai registri dell'account e di utilizzo descritti nella Sezione 3, tale lettura è registrata solo dal nostro lato. Una persona del nostro team può inoltre aprire, nella nostra console degli operatori e per un motivo registrato, ciò che i nostri controlli antiabuso hanno valutato in un workspace. Tale lettura è registrata dal nostro lato.",
           "Le persone che gestiscono la nostra infrastruttura, e gli strumenti con cui la gestiscono, possono accedere ai server e ai database che conservano il Contenuto del Workspace. Utilizzano tale accesso solo per mantenere il Servizio in funzione, ad esempio per ripristinare backup, oppure per adempiere a un obbligo di legge. Nessuno di questi canali viene utilizzato per creare profili, pubblicità o dati di addestramento.",
         ],
       },
@@ -280,7 +280,7 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
           {
             list: [
               "**Dati dell'account:** per tutta la durata dell'account. Quando elimini il tuo account nell'app, esso viene disconnesso ovunque immediatamente e rimosso 7 giorni dopo, salvo che tu lo ripristini prima, ed esce dai nostri backup entro i 30 giorni successivi, fatta eccezione per i registri che siamo tenuti a conservare per legge. Qualsiasi workspace di cui eri l'unico membro viene chiuso contestualmente, e il suo contenuto viene eliminato 7 giorni dopo, come descritto di seguito. I workspace di cui facevi parte conservano il tuo nome e il tuo indirizzo e-mail nei propri registri di audit per tutto il tempo in cui ciascuno di essi esiste.",
-              "**Contenuto del Workspace:** per tutta la durata del workspace, e prima nel caso in cui il workspace elimini contenuti specifici. Alla cessazione del piano agentes.chat di un workspace, il suo contenuto resta disponibile per 90 giorni e viene poi eliminato. Quando un proprietario elimina un workspace, questo viene chiuso immediatamente per tutti e il suo contenuto viene eliminato 7 giorni dopo, salvo che un proprietario lo ripristini prima di tale termine, ed esce dai nostri backup entro i 30 giorni successivi, fatta eccezione per i contenuti che siamo tenuti a conservare per legge o come prova di un abuso (vedi sotto), e fatta eccezione per gli estratti che leggiamo per l'assistenza o per un'indagine, che seguono la propria riga più sotto.",
+              "**Contenuto del Workspace:** per tutta la durata del workspace, e prima nel caso in cui il workspace elimini contenuti specifici. Alla cessazione del piano ZemAgent di un workspace, il suo contenuto resta disponibile per 90 giorni e viene poi eliminato. Quando un proprietario elimina un workspace, questo viene chiuso immediatamente per tutti e il suo contenuto viene eliminato 7 giorni dopo, salvo che un proprietario lo ripristini prima di tale termine, ed esce dai nostri backup entro i 30 giorni successivi, fatta eccezione per i contenuti che siamo tenuti a conservare per legge o come prova di un abuso (vedi sotto), e fatta eccezione per gli estratti che leggiamo per l'assistenza o per un'indagine, che seguono la propria riga più sotto.",
               "**Log:** i log delle richieste e di sicurezza fino a 90 giorni. I registri di utilizzo dei modelli (token e costo) per tutta la durata del workspace, poiché i budget e i report di utilizzo dipendono da essi.",
               "**Richieste di assistenza:** ciò che ci hai inviato chiedendo aiuto, per 90 giorni. L'e-mail in cui è arrivato resta nella casella di posta del nostro team per 90 giorni. Immagini e video per 30 giorni (senza contare la copia contenuta in tale e-mail).",
               "**Assistenza e indagini:** ciò che leggiamo per rispondere a una richiesta di assistenza o per esaminare un guasto o un sospetto abuso, e ogni sua copia nel nostro thread di lavoro, fino a 90 giorni dopo averlo letto, anche se il workspace lo elimina prima, a meno che non si tratti di una prova di un abuso (vedi sotto). La nostra conclusione su un caso, che non contiene nulla del contenuto, resta con la registrazione del caso. La nostra registrazione di ogni lettura effettuata con gli strumenti descritti nella Sezione 6 (chi, quando, quale elemento e perché, mai il contenuto) per un anno.",
@@ -317,8 +317,8 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
               "**Modelli di IA (Claude):** forniti da Anthropic, che sviluppa Claude, per gli assistenti di IA per assistenza, guasti e sicurezza e per gli strumenti di IA che il nostro team utilizza. In base al nostro accordo commerciale non può usare per l'addestramento ciò che gli assistenti le inviano. Ubicazione: Stati Uniti, e altri paesi quando vi instrada una richiesta.",
             ],
           },
-          "I fornitori di modelli e i servizi che il tuo workspace collega con la propria chiave, il proprio piano o il proprio account operano in base all'accordo che tu stesso hai con essi e non sono inclusi in questo elenco. Manteniamo aggiornato questo elenco, e daremo comunicazione delle modifiche dei sub-responsabili del trattamento ai clienti con un DPA sottoscritto prima che la modifica abbia effetto. L'elenco completo delle aziende, che nomina anche il nostro fornitore di rete e i nostri fornitori di hosting e di archiviazione, è disponibile su richiesta all'indirizzo legal@agentes.chat, con l'Accordo sul trattamento dei dati (Sezione 13).",
-          "**Trasferimenti internazionali.** I dati vengono trasferiti in modo continuativo, per tutto il tempo in cui esiste il workspace o l'account, per fornire il Servizio. Per i dati dell'account e per ciò che leggiamo per conto nostro (Sezione 6), il titolare del trattamento è AGENTESCHAT, LLC (privacy@agentes.chat). Per il resto del Contenuto del Workspace, lo è il workspace, e noi siamo il suo responsabile del trattamento. Condividiamo dati con i sub-responsabili del trattamento sopra elencati e con i fornitori indicati nella presente informativa, ciascuno per la finalità ivi indicata. Laddove dati personali soggetti al GDPR o allo UK GDPR siano trasferiti verso un paese terzo, ci avvaliamo delle Clausole contrattuali tipo della Commissione europea e dell'Addendum del Regno Unito (UK Addendum). Per i dati soggetti alla LGPD, le clausole contrattuali tipo approvate dall'autorità brasiliana per la protezione dei dati (Risoluzione 19/2024 dell'ANPD) sono contenute nel nostro Accordo sul trattamento dei dati. Ogni workspace può richiedere tale accordo (Sezione 13). Esso contiene tutte queste clausole e le misure di sicurezza. I tuoi diritti e le modalità per esercitarli sono indicati nelle Sezioni 11 e 12, compreso il diritto di presentare un'istanza all'ANPD.",
+          "I fornitori di modelli e i servizi che il tuo workspace collega con la propria chiave, il proprio piano o il proprio account operano in base all'accordo che tu stesso hai con essi e non sono inclusi in questo elenco. Manteniamo aggiornato questo elenco, e daremo comunicazione delle modifiche dei sub-responsabili del trattamento ai clienti con un DPA sottoscritto prima che la modifica abbia effetto. L'elenco completo delle aziende, che nomina anche il nostro fornitore di rete e i nostri fornitori di hosting e di archiviazione, è disponibile su richiesta all'indirizzo legal@zemagent.invalid, con l'Accordo sul trattamento dei dati (Sezione 13).",
+          "**Trasferimenti internazionali.** I dati vengono trasferiti in modo continuativo, per tutto il tempo in cui esiste il workspace o l'account, per fornire il Servizio. Per i dati dell'account e per ciò che leggiamo per conto nostro (Sezione 6), il titolare del trattamento è AGENTESCHAT, LLC (privacy@zemagent.invalid). Per il resto del Contenuto del Workspace, lo è il workspace, e noi siamo il suo responsabile del trattamento. Condividiamo dati con i sub-responsabili del trattamento sopra elencati e con i fornitori indicati nella presente informativa, ciascuno per la finalità ivi indicata. Laddove dati personali soggetti al GDPR o allo UK GDPR siano trasferiti verso un paese terzo, ci avvaliamo delle Clausole contrattuali tipo della Commissione europea e dell'Addendum del Regno Unito (UK Addendum). Per i dati soggetti alla LGPD, le clausole contrattuali tipo approvate dall'autorità brasiliana per la protezione dei dati (Risoluzione 19/2024 dell'ANPD) sono contenute nel nostro Accordo sul trattamento dei dati. Ogni workspace può richiedere tale accordo (Sezione 13). Esso contiene tutte queste clausole e le misure di sicurezza. I tuoi diritti e le modalità per esercitarli sono indicati nelle Sezioni 11 e 12, compreso il diritto di presentare un'istanza all'ANPD.",
         ],
       },
       {
@@ -339,29 +339,29 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
         id: "lgpd",
         heading: "12. I tuoi diritti ai sensi della LGPD",
         blocks: [
-          "Se ti trovi in Brasile, la Lei Geral de Proteção de Dados ti riconosce i diritti corrispondenti: conferma dell'esistenza del trattamento, accesso, rettifica, anonimizzazione, blocco o cancellazione, portabilità, informazioni sulla condivisione e revoca del consenso. Le richieste seguono gli stessi canali indicati nella Sezione 11, e puoi presentare un'istanza all'ANPD. Il nostro team privacy, raggiungibile all'indirizzo privacy@agentes.chat, funge da nostro punto di contatto (encarregado).",
+          "Se ti trovi in Brasile, la Lei Geral de Proteção de Dados ti riconosce i diritti corrispondenti: conferma dell'esistenza del trattamento, accesso, rettifica, anonimizzazione, blocco o cancellazione, portabilità, informazioni sulla condivisione e revoca del consenso. Le richieste seguono gli stessi canali indicati nella Sezione 11, e puoi presentare un'istanza all'ANPD. Il nostro team privacy, raggiungibile all'indirizzo privacy@zemagent.invalid, funge da nostro punto di contatto (encarregado).",
         ],
       },
       {
         id: "dpa",
         heading: "13. Accordo sul trattamento dei dati",
         blocks: [
-          "Un DPA relativo al nostro trattamento del Contenuto del Workspace, comprensivo delle Clausole contrattuali tipo e delle clausole sul trattamento previste dalla LGPD, è disponibile per ogni workspace. Puoi richiederlo all'indirizzo legal@agentes.chat.",
+          "Un DPA relativo al nostro trattamento del Contenuto del Workspace, comprensivo delle Clausole contrattuali tipo e delle clausole sul trattamento previste dalla LGPD, è disponibile per ogni workspace. Puoi richiederlo all'indirizzo legal@zemagent.invalid.",
         ],
       },
       {
         id: "cookies",
         heading: "14. Cookie e archiviazione locale",
         blocks: [
-          "Il workspace utilizza solo i cookie e l'archiviazione locale necessari per mantenere l'accesso, proteggere i moduli e ricordare preferenze quali il tema e la lingua. Il sito pubblico agentes.chat ricorda la lingua che hai scelto e utilizza le analisi di Himetrica (Sezione 2). Non utilizziamo cookie pubblicitari né cookie di tracciamento tra siti.",
-          "**Cookie di referral:** quando apri un link di referral verso agentes.chat, il nostro servizio di fatturazione conserva il referral in un cookie nel tuo browser per 60 giorni, così chi ha inviato il link riceve il credito se ti abboni. Nello Spazio economico europeo, nel Regno Unito e in Svizzera lo impostiamo solo dopo che hai dato il consenso su agentes.chat. Per dimenticare il referral su questo dispositivo, apri https://agentes.chat/it/privacy?forget-referral#cookies.",
+          "Il workspace utilizza solo i cookie e l'archiviazione locale necessari per mantenere l'accesso, proteggere i moduli e ricordare preferenze quali il tema e la lingua. Il sito pubblico ZemAgent ricorda la lingua che hai scelto e utilizza le analisi di Himetrica (Sezione 2). Non utilizziamo cookie pubblicitari né cookie di tracciamento tra siti.",
+          "**Cookie di referral:** quando apri un link di referral verso ZemAgent, il nostro servizio di fatturazione conserva il referral in un cookie nel tuo browser per 60 giorni, così chi ha inviato il link riceve il credito se ti abboni. Nello Spazio economico europeo, nel Regno Unito e in Svizzera lo impostiamo solo dopo che hai dato il consenso su ZemAgent. Per dimenticare il referral su questo dispositivo, apri https://zemagent.invalid/it/privacy?forget-referral#cookies.",
         ],
       },
       {
         id: "children",
         heading: "15. Minori",
         blocks: [
-          "Il Servizio è uno strumento di lavoro per adulti. Non è rivolto a persone di età inferiore a 18 anni e non raccogliamo consapevolmente i loro dati personali. Se ritieni che un minore ci abbia fornito dati personali, scrivi a privacy@agentes.chat e li elimineremo.",
+          "Il Servizio è uno strumento di lavoro per adulti. Non è rivolto a persone di età inferiore a 18 anni e non raccogliamo consapevolmente i loro dati personali. Se ritieni che un minore ci abbia fornito dati personali, scrivi a privacy@zemagent.invalid e li elimineremo.",
         ],
       },
       {
@@ -375,7 +375,7 @@ export const legalIt: Partial<Record<LegalKind, LegalDocument>> = {
         id: "contact",
         heading: "17. Contatti",
         blocks: [
-          "AGENTESCHAT, LLC, che opera con il nome agentes.chat. Comunicazioni: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@agentes.chat. Le richieste relative alla protezione dei dati provenienti da UE, Regno Unito e Brasile raggiungono il nostro team privacy allo stesso indirizzo. Per ricevere aiuto con il Servizio, scrivi a support@agentes.chat. Per qualsiasi altra questione, scrivi a hello@agentes.chat.",
+          "AGENTESCHAT, LLC, che opera con il nome ZemAgent. Comunicazioni: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@zemagent.invalid. Le richieste relative alla protezione dei dati provenienti da UE, Regno Unito e Brasile raggiungono il nostro team privacy allo stesso indirizzo. Per ricevere aiuto con il Servizio, scrivi a support@zemagent.invalid. Per qualsiasi altra questione, scrivi a hello@zemagent.invalid.",
         ],
       },
     ],

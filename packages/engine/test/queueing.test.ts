@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, spyOn, test } from "bun:test";
-import { eq, schema, sql } from "@agenteschat/db";
-import type { ModelRequest } from "@agenteschat/providers";
+import { eq, schema, sql } from "@zemagent/db";
+import type { ModelRequest } from "@zemagent/providers";
 import { drainOutbox, executeRun, getMessage, listMessages, openDm, postPersonMessage, type ToolSource } from "../src";
 import { waitForBurst } from "../src/burst";
 import { type Fixture, setup } from "./fixtures";

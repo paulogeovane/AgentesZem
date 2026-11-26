@@ -1,11 +1,11 @@
 import { afterEach, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import type { ProblemReportPreview } from "@agenteschat/client";
-import { ApiError } from "@agenteschat/client";
 import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import type { ProblemReportPreview } from "@zemagent/client";
+import { ApiError } from "@zemagent/client";
 import { ReportProblem } from "@/components/ReportProblem";
 import { createFakeApi, seedState } from "./fake-api";
 import { renderPage, screen, settle } from "./render";
@@ -15,7 +15,7 @@ afterEach(() => cleanup());
 const click = (el: Element) => act(async () => fireEvent.click(el));
 const button = (name: string | RegExp) => screen().getByRole("button", { name });
 
-test("nothing on agentes.chat itself", async () => {
+test("nothing on ZemAgent itself", async () => {
   await renderPage(<ReportProblem place="settings" />, { api: createFakeApi(seedState()), org: true });
   expect(screen().queryByRole("button", { name: "Enviar um relatório" })).toBeNull();
 });

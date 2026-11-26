@@ -1,4 +1,4 @@
-import type { Database } from "@agenteschat/db";
+import type { Database } from "@zemagent/db";
 import type { JsonSchema } from "../../tools/json-schema";
 import type { ToolContext, ToolOutput } from "../../tools/types";
 import type { ConnectionSecret } from "../connections";

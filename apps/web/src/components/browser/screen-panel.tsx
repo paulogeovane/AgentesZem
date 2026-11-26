@@ -1,4 +1,4 @@
-import { Icon, type IconName, ToolLink } from "@agenteschat/ui";
+import { Icon, type IconName, ToolLink } from "@zemagent/ui";
 import { createContext } from "react";
 import { useTranslation } from "react-i18next";
 

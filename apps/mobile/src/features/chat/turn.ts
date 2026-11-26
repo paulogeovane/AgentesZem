@@ -1,6 +1,6 @@
-import type { LiveRun } from "@agenteschat/client";
-import { holdsText } from "@agenteschat/client/lib/text";
-import { type ReplyStop, replyStopOf, type ToolItem, toolItemsLive } from "@agenteschat/client/lib/work";
+import type { LiveRun } from "@zemagent/client";
+import { holdsText } from "@zemagent/client/lib/text";
+import { type ReplyStop, replyStopOf, type ToolItem, toolItemsLive } from "@zemagent/client/lib/work";
 
 /**
  * An agent's turn in the conversation: while it works nothing of it draws there (the line above the box says who

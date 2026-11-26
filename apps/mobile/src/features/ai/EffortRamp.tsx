@@ -1,9 +1,9 @@
-import { type AgentBrainInput, type BrainKind, type BrainScope, keys, useApi } from "@agenteschat/client";
-import { type EffortLevel, effortLevelsOf, effortTextOf } from "@agenteschat/client/lib/brain-advanced";
-import { AUTO } from "@agenteschat/client/lib/providers";
-import { bodyTones } from "@agenteschat/ui/agent/engine";
 import { Canvas, Fill, Shader, Skia } from "@shopify/react-native-skia";
 import { useQueryClient } from "@tanstack/react-query";
+import { type AgentBrainInput, type BrainKind, type BrainScope, keys, useApi } from "@zemagent/client";
+import { type EffortLevel, effortLevelsOf, effortTextOf } from "@zemagent/client/lib/brain-advanced";
+import { AUTO } from "@zemagent/client/lib/providers";
+import { bodyTones } from "@zemagent/ui/agent/engine";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type AccessibilityActionEvent, Pressable, StyleSheet, View } from "react-native";

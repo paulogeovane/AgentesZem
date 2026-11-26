@@ -1,5 +1,5 @@
-import { type MissionEligibleAgent, useCreateMission, useEligibleAgents, useMe } from "@agenteschat/client";
-import { modeKey } from "@agenteschat/client/lib/workspace-mode";
+import { type MissionEligibleAgent, useCreateMission, useEligibleAgents, useMe } from "@zemagent/client";
+import { modeKey } from "@zemagent/client/lib/workspace-mode";
 import type { TFunction } from "i18next";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

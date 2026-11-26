@@ -2,7 +2,7 @@ import type { Dirent } from "node:fs";
 import { lstat, mkdir, readdir, readFile, realpath, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { ASK_AGAIN, inBrowserProfile } from "@agenteschat/adapters/command-policy";
+import { ASK_AGAIN, inBrowserProfile } from "@zemagent/adapters/command-policy";
 import {
   type AgentScope,
   browserSetupOf,
@@ -22,8 +22,8 @@ import {
   type RunnerTools,
   STEER_LIMITS,
   TASK_LIMIT_BOUNDS,
-} from "@agenteschat/adapters/machine-protocol";
-import { redactSecrets } from "@agenteschat/adapters/secret-box";
+} from "@zemagent/adapters/machine-protocol";
+import { redactSecrets } from "@zemagent/adapters/secret-box";
 import { realFoldersFor } from "./access";
 import type { AccountBrains } from "./account-brains";
 import type { AccountFolders, AccountGrant, AccountManager } from "./accounts";
@@ -450,7 +450,7 @@ function requireTool(ctx: HandlerContext, tool: keyof RunnerTools) {
     );
   }
   // The apps match "<Tool> is turned off" (`browserOffMessage`) to offer the one-click switch: keep those words.
-  const how = "its owner can turn it on from agentes.chat";
+  const how = "its owner can turn it on from ZemAgent";
   if (tool === "commands") throw new RunnerError("exec_disabled", `Commands are turned off on this computer (${how})`);
   throw new RunnerError("not_allowed", `${TOOL_LABEL[tool]} is turned off on this computer (${how})`);
 }

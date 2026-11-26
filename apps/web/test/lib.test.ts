@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { ApiError, handoffTimeLeft, type Me } from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
+import { ApiError, handoffTimeLeft, type Me } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
 import {
   clockAt,
   dayLabel,
@@ -19,8 +19,8 @@ import {
   shortModel,
   timeLeft,
   whenAt,
-} from "@agenteschat/client/lib/format";
-import { agentGrammar, isFeminineName } from "@agenteschat/client/lib/grammar";
+} from "@zemagent/client/lib/format";
+import { agentGrammar, isFeminineName } from "@zemagent/client/lib/grammar";
 import {
   earlyAccessHeaders,
   earlyAccessState,
@@ -31,9 +31,9 @@ import {
   safeRedirect,
   settingUp,
   webUrl,
-} from "@agenteschat/client/lib/guards";
-import { ONBOARDING_STEPS, stepIndex } from "@agenteschat/client/lib/onboarding";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client/lib/guards";
+import { ONBOARDING_STEPS, stepIndex } from "@zemagent/client/lib/onboarding";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   addressesIn,
   emailsFrom,
@@ -42,9 +42,9 @@ import {
   parseAmount,
   passwordState,
   slugify,
-} from "@agenteschat/client/lib/text";
-import { timeSpan } from "@agenteschat/client/lib/threads";
-import { en, ptBR } from "@agenteschat/i18n";
+} from "@zemagent/client/lib/text";
+import { timeSpan } from "@zemagent/client/lib/threads";
+import { en, ptBR } from "@zemagent/i18n";
 import type { TFunction } from "i18next";
 import { createBetterAuthClient } from "@/auth/better-auth";
 import { createI18n } from "@/i18n";
@@ -500,7 +500,7 @@ describe("the confirmation email", () => {
       );
     }
     expect(shown).toEqual([
-      "Sem conexão com o agentes.chat agora. Tente de novo em instantes.",
+      "Sem conexão com o ZemAgent agora. Tente de novo em instantes.",
       "Muitas tentativas. Espere alguns minutos e tente de novo.",
       "Não deu certo. Confira o que preencheu e tente de novo.",
     ]);

@@ -6,9 +6,9 @@ import {
   useVaultItem,
   type VaultAccess,
   type VaultScope,
-} from "@agenteschat/client";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { isEveryone, sortRoles } from "@agenteschat/client/lib/roles";
+} from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
+import { isEveryone, sortRoles } from "@zemagent/client/lib/roles";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

@@ -1,4 +1,4 @@
-import { checkServer, normalizeServer, type ServerCheck, serverHost } from "@agenteschat/client/lib/server";
+import { checkServer, normalizeServer, type ServerCheck, serverHost } from "@zemagent/client/lib/server";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -17,7 +17,7 @@ import { Text } from "@/ui/Text";
 const SIGN_IN_WAIT_MS = 15_000;
 
 /**
- * A connect link, `agenteschat://connect?server=…[&token=…]` (the web app's QR code, the self-host setup):
+ * A connect link, `zemagent://connect?server=…[&token=…]` (the web app's QR code, the self-host setup):
  * the server is checked and shown under the question, on that server's own sky (dusk on a team's own: you see where
  * you are going), and nothing changes until the person confirms, so a QR code never points the app somewhere else on
  * its own. With a token, the app lands signed in. Opened over the app or the sign-in, the system's back returns there;

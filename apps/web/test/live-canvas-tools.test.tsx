@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, mock, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
+import { act, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import {
   type Agent,
   type ApiClient,
@@ -10,10 +11,9 @@ import {
   closeAllLiveRooms,
   type LiveRoom,
   useLiveRoom,
-} from "@agenteschat/client";
-import { addShape, readShapes, type ShapeView } from "@agenteschat/live";
-import type { PeerUser } from "@agenteschat/live/awareness";
-import { act, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+} from "@zemagent/client";
+import { addShape, readShapes, type ShapeView } from "@zemagent/live";
+import type { PeerUser } from "@zemagent/live/awareness";
 import type * as Y from "yjs";
 import { Canvas } from "@/components/live/canvas";
 import { layerRows } from "@/components/live/canvas/layers";

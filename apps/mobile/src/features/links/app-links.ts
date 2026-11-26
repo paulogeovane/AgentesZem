@@ -1,5 +1,5 @@
-import type { ApiClient, MessageCard } from "@agenteschat/client";
-import { messagePath } from "@agenteschat/client/lib/message-links";
+import type { ApiClient, MessageCard } from "@zemagent/client";
+import { messagePath } from "@zemagent/client/lib/message-links";
 import { liveActivityTargetOf } from "../live-activity/props";
 import { isSafeId } from "../shared/logic";
 import { chatHref, notificationHref } from "./logic";
@@ -161,7 +161,7 @@ function workspaceScreen(rest: string[], q: Record<string, string>): Record<stri
 
 /**
  * A URL the app was opened with → where it goes. Only the web's addresses (`https://<host>/…`) change: the app's own
- * scheme (`agenteschat://chat/…`) and paths stay as they are (null). A screen of `current` (the workspace on screen)
+ * scheme (`zemagent://chat/…`) and paths stay as they are (null). A screen of `current` (the workspace on screen)
  * that needs nothing looked up opens straight away; anything else goes through `/link`, which switches workspace or
  * asks the server first.
  */

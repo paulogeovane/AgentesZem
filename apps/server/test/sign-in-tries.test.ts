@@ -1,5 +1,5 @@
 import { afterEach, expect, setSystemTime, test } from "bun:test";
-import { schema } from "@agenteschat/db";
+import { schema } from "@zemagent/db";
 import { browser, createTestServer, signUp, type TestServer } from "./harness";
 
 /** ADR 0075: wrong passwords per address, from one network and from all. */

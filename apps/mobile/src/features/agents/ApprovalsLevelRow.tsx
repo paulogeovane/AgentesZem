@@ -1,11 +1,11 @@
-import { type Agent, useAgents, useSettings, useSetWorkspaceApprovalsLevel, useUpdateAgent } from "@agenteschat/client";
+import { type Agent, useAgents, useSettings, useSetWorkspaceApprovalsLevel, useUpdateAgent } from "@zemagent/client";
 import {
   APPROVALS_LEVELS,
   followsWorkspace,
   ownApprovalsCount,
   shownApprovalsLevel,
-} from "@agenteschat/client/lib/approvals-level";
-import { managesAgent } from "@agenteschat/client/lib/audience";
+} from "@zemagent/client/lib/approvals-level";
+import { managesAgent } from "@zemagent/client/lib/audience";
 import { useTranslation } from "react-i18next";
 import { GroupedList, GroupedRow } from "@/ui";
 import { useFailed } from "../routines/hooks";

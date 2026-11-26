@@ -1,7 +1,7 @@
-import { computerName } from "@agenteschat/client/lib/computer";
-import { iphoneOverWifi, personInControl } from "@agenteschat/client/lib/devices";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { isPersonal } from "@agenteschat/client/lib/workspace-mode";
+import { computerName } from "@zemagent/client/lib/computer";
+import { iphoneOverWifi, personInControl } from "@zemagent/client/lib/devices";
+import { errorText } from "@zemagent/client/lib/errors";
+import { isPersonal } from "@zemagent/client/lib/workspace-mode";
 import { useTranslation } from "react-i18next";
 import { Platform, StyleSheet, View } from "react-native";
 import { useOrg } from "@/providers/org";

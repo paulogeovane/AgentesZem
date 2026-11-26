@@ -1,9 +1,9 @@
-import type { Edition, Machine } from "@agenteschat/client";
-import { type CantShow, cantShowLine } from "@agenteschat/client/lib/agent-computer";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { commandInReason, oneClickTerminal, toolOnCommand } from "@agenteschat/client/lib/machines";
-import type { AgentColor } from "@agenteschat/ui";
-import { Button, InfoHint } from "@agenteschat/ui";
+import type { Edition, Machine } from "@zemagent/client";
+import { type CantShow, cantShowLine } from "@zemagent/client/lib/agent-computer";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { commandInReason, oneClickTerminal, toolOnCommand } from "@zemagent/client/lib/machines";
+import type { AgentColor } from "@zemagent/ui";
+import { Button, InfoHint } from "@zemagent/ui";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Cover } from "../browser/Cover";

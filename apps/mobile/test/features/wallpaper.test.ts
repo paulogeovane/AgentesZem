@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { rgbOf } from "@agenteschat/ui/agent/engine";
-import { WALLPAPER_GLINTS, wallpaperGlintTone, wallpaperSkyTones } from "@agenteschat/ui/sky/wallpaper";
+import { rgbOf } from "@zemagent/ui/agent/engine";
+import { WALLPAPER_GLINTS, wallpaperGlintTone, wallpaperSkyTones } from "@zemagent/ui/sky/wallpaper";
 import {
   AUTO_BANDS,
   dragFocus,

@@ -1,5 +1,5 @@
-import { type SoundName, setSoundPlayer } from "@agenteschat/client/lib/sounds";
-import { DEFAULT_SOUND_STYLE, isSoundStyle, renderSound, SOUNDS, type SoundStyle, wavBytes } from "@agenteschat/ui/sfx";
+import { type SoundName, setSoundPlayer } from "@zemagent/client/lib/sounds";
+import { DEFAULT_SOUND_STYLE, isSoundStyle, renderSound, SOUNDS, type SoundStyle, wavBytes } from "@zemagent/ui/sfx";
 import { type AudioPlayer, createAudioPlayer } from "expo-audio";
 import { File, Paths } from "expo-file-system";
 import { useEffect, useSyncExternalStore } from "react";
@@ -8,7 +8,7 @@ import { readValueSync, STORED, writeValue } from "./storage";
 import { playSystemSound, systemSounds } from "./voice-session";
 
 /**
- * The app's sounds on the phone (ADR 0070): synthesized by `@agenteschat/ui/sfx` into WAV files in the cache
+ * The app's sounds on the phone (ADR 0070): synthesized by `@zemagent/ui/sfx` into WAV files in the cache
  * (made once per style, again only if the system clears them), played low, mixed with the person's music and
  * silent in silent mode. The choice (a style, or off) belongs to this phone.
  */

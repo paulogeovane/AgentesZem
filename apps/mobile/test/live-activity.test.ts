@@ -8,7 +8,7 @@ const src = (file: string) => readFileSync(join(import.meta.dir, "..", file), "u
 
 describe("the agents' Live Activity (ADR 0210)", () => {
   test("a tap opens the conversation it shows, straight away in the workspace on screen, else through /link", () => {
-    const url = "agenteschat://island?org=o1&channel=c1&thread=t1&message=m1";
+    const url = "zemagent://island?org=o1&channel=c1&thread=t1&message=m1";
     expect(liveActivityTargetOf(url)).toEqual({ orgId: "o1", channelId: "c1", threadId: "t1", messageId: "m1" });
     expect(liveActivityTargetOf("island?org=o1&channel=c1")).toEqual({
       orgId: "o1",
@@ -17,8 +17,8 @@ describe("the agents' Live Activity (ADR 0210)", () => {
       messageId: null,
     });
     // Anything else, or one without its workspace or conversation, is not the island's.
-    expect(liveActivityTargetOf("agenteschat://dataUrl=x")).toBeNull();
-    expect(liveActivityTargetOf("agenteschat://island?org=o1")).toBeNull();
+    expect(liveActivityTargetOf("zemagent://dataUrl=x")).toBeNull();
+    expect(liveActivityTargetOf("zemagent://island?org=o1")).toBeNull();
     const here = liveActivityLinkHref(url, "o1");
     expect(here?.startsWith("/link?")).toBe(false);
     expect(liveActivityLinkHref(url, "o2")).toStartWith("/link?org=o1&to=");

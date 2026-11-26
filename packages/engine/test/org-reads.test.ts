@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test";
-import { createMemoryPubSub } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
+import { createMemoryPubSub } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
 import {
   addChannelMember,
   agentStatuses,

@@ -1,5 +1,6 @@
-import type { Actor, Message, ThreadInfo, ThreadStartMeta } from "@agenteschat/client";
-import { repliesUnder, runsInChannel, useChannelThreads } from "@agenteschat/client";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { Actor, Message, ThreadInfo, ThreadStartMeta } from "@zemagent/client";
+import { repliesUnder, runsInChannel, useChannelThreads } from "@zemagent/client";
 import {
   returnClock,
   type ThreadWorkState,
@@ -8,11 +9,10 @@ import {
   threadWorkWord,
   WORK_TICK_MS,
   workTime,
-} from "@agenteschat/client/lib/agent-work";
-import { formatTime, joinNames, relativeTime } from "@agenteschat/client/lib/format";
-import { threadMessageCount, threadTitle } from "@agenteschat/client/lib/threads";
-import { AvatarStack, Button, CountBadge, Icon, Popover } from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/client/lib/agent-work";
+import { formatTime, joinNames, relativeTime } from "@zemagent/client/lib/format";
+import { threadMessageCount, threadTitle } from "@zemagent/client/lib/threads";
+import { AvatarStack, Button, CountBadge, Icon, Popover } from "@zemagent/ui";
 import { createContext, type ReactNode, useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar, AgentSpinner } from "@/components/AgentAvatar";

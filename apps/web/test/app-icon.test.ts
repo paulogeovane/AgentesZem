@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { setupDom } from "@agenteschat/ui/testing/dom";
+import { setupDom } from "@zemagent/ui/testing/dom";
 
 setupDom();
 
-import { APP_ICONS } from "@agenteschat/client/lib/app-icons";
+import { APP_ICONS } from "@zemagent/client/lib/app-icons";
 import {
   agentOf,
   appIcon,

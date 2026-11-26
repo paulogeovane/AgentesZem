@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { and, type Database, type Executor, eq, gte, type SQL, schema, sql } from "@agenteschat/db";
+import { and, type Database, type Executor, eq, gte, type SQL, schema, sql } from "@zemagent/db";
 import { recordAudit } from "./audit";
 import { emailLocale, queueEmail } from "./email";
 import { stripInvisible } from "./email/inert";
@@ -113,7 +113,7 @@ export async function operatorReply(
       actor: { type: "system", id: null },
       action: "operator.support_replied",
       target: { type: "support_request", id: request.id },
-      // Who "the operator" is to the workspace's people: the apps name agentes.chat's own support there.
+      // Who "the operator" is to the workspace's people: the apps name ZemAgent's own support there.
       details: { ...said, ...cloudNotice() },
       onBehalfOfUserId: request.userId,
     });

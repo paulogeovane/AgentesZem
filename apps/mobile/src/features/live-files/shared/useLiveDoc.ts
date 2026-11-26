@@ -1,5 +1,5 @@
-import { type LiveKind, type LiveRoom, type LiveRoomView, useLiveRoom } from "@agenteschat/client";
-import type { PeerUser } from "@agenteschat/live/awareness";
+import { type LiveKind, type LiveRoom, type LiveRoomView, useLiveRoom } from "@zemagent/client";
+import type { PeerUser } from "@zemagent/live/awareness";
 import { useIsFocused } from "expo-router";
 import { useEffect, useMemo, useRef } from "react";
 import { AppState } from "react-native";
@@ -20,7 +20,7 @@ import { keptChangesFor } from "./kept";
  * Changes made here the server hasn't stored yet are kept on the phone per server (`keptChangesFor`): the app closed
  * offline, they go back into the file next time it opens and are sent once it caught up.
  *
- * The slides and canvas screens use it the same way: `room.doc` with `@agenteschat/live`'s edits in the `LOCAL`
+ * The slides and canvas screens use it the same way: `room.doc` with `@zemagent/live`'s edits in the `LOCAL`
  * origin, `room.setLocal(...)` for presence, `useLivePeers(room)` for everyone else.
  */
 export interface LiveDoc extends LiveRoomView {

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { channelTopic } from "@agenteschat/adapters";
-import { eq, schema } from "@agenteschat/db";
-import { fakeImagePng } from "@agenteschat/providers/testing";
+import { channelTopic } from "@zemagent/adapters";
+import { eq, schema } from "@zemagent/db";
+import { fakeImagePng } from "@zemagent/providers/testing";
 import {
   addChannelMember,
   audienceOfConversation,

@@ -1,6 +1,6 @@
-import type { AgentPlanUsage } from "@agenteschat/client";
-import { useAgentPlanUsage, useApi } from "@agenteschat/client";
-import { managesAgent } from "@agenteschat/client/lib/audience";
+import type { AgentPlanUsage } from "@zemagent/client";
+import { useAgentPlanUsage, useApi } from "@zemagent/client";
+import { managesAgent } from "@zemagent/client/lib/audience";
 import {
   formatMonth,
   formatPercent,
@@ -8,17 +8,11 @@ import {
   formatTokensShort,
   formatUsd,
   joinNames,
-} from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import {
-  brandOf,
-  noWindowsText,
-  partedUsage,
-  usageSourceName,
-  usageSourcePart,
-} from "@agenteschat/client/lib/plan-usage";
-import { isRightHand } from "@agenteschat/client/lib/right-hand";
-import { gradientOf } from "@agenteschat/ui/agent/engine";
+} from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { brandOf, noWindowsText, partedUsage, usageSourceName, usageSourcePart } from "@zemagent/client/lib/plan-usage";
+import { isRightHand } from "@zemagent/client/lib/right-hand";
+import { gradientOf } from "@zemagent/ui/agent/engine";
 import { type ReactNode, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";

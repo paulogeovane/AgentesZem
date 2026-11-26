@@ -1,5 +1,5 @@
-import { type DocBlock, type DocParagraph, type DocRun, markdownToBlocks } from "@agenteschat/live/document";
-import type { RichList } from "@agenteschat/live/rich";
+import { type DocBlock, type DocParagraph, type DocRun, markdownToBlocks } from "@zemagent/live/document";
+import type { RichList } from "@zemagent/live/rich";
 import { InputRule, inputRules, wrappingInputRule } from "prosemirror-inputrules";
 import { Fragment, type Mark, type MarkType, type Node as PMNode, type ResolvedPos, Slice } from "prosemirror-model";
 import type { Plugin, Transaction } from "prosemirror-state";

@@ -2,8 +2,8 @@ import { afterEach, beforeEach, expect, test } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createDiskBlobStore, createMemoryBlobStore } from "@agenteschat/adapters";
-import { NotFoundError } from "@agenteschat/engine";
+import { createDiskBlobStore, createMemoryBlobStore } from "@zemagent/adapters";
+import { NotFoundError } from "@zemagent/engine";
 import { etagMatches, storedResponse } from "../src/http/byte-range";
 
 let dir: string;

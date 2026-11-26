@@ -11,23 +11,23 @@ import {
   useUpdateAgent,
   useUpdateSettings,
   useWorkspaceUsesApi,
-} from "@agenteschat/client";
-import { selfHosted } from "@agenteschat/client/lib/about";
-import { accountTitle, ownSignInTitle } from "@agenteschat/client/lib/ai-accounts";
-import { agentsReach, audienceOf, audiencePatch, managesAgent } from "@agenteschat/client/lib/audience";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { readBudget } from "@agenteschat/client/lib/new-agent";
-import { rightHandUnusable } from "@agenteschat/client/lib/no-ai";
-import { can } from "@agenteschat/client/lib/permissions";
+} from "@zemagent/client";
+import { selfHosted } from "@zemagent/client/lib/about";
+import { accountTitle, ownSignInTitle } from "@zemagent/client/lib/ai-accounts";
+import { agentsReach, audienceOf, audiencePatch, managesAgent } from "@zemagent/client/lib/audience";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { readBudget } from "@zemagent/client/lib/new-agent";
+import { rightHandUnusable } from "@zemagent/client/lib/no-ai";
+import { can } from "@zemagent/client/lib/permissions";
 import {
   mineStatus,
   RIGHT_HAND_POWERS,
   rightHandComputerLine,
   rightHandNoComputer,
   rightHandOf,
-} from "@agenteschat/client/lib/right-hand";
-import { type LodiPrefsPatch, type LodiSwitch, teamWeekOn } from "@agenteschat/client/lib/right-hand-prefs";
-import { dayText, hourText } from "@agenteschat/client/lib/team-week";
+} from "@zemagent/client/lib/right-hand";
+import { type LodiPrefsPatch, type LodiSwitch, teamWeekOn } from "@zemagent/client/lib/right-hand-prefs";
+import { dayText, hourText } from "@zemagent/client/lib/team-week";
 import { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native";

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { addShape, initLiveDoc, LOCAL, readShapes, SYSTEM } from "@agenteschat/live";
-import { type Box, center, type ShapeView, shapeIndex } from "@agenteschat/live/canvas";
+import { addShape, initLiveDoc, LOCAL, readShapes, SYSTEM } from "@zemagent/live";
+import { type Box, center, type ShapeView, shapeIndex } from "@zemagent/live/canvas";
 import type { TFunction } from "i18next";
 import * as Y from "yjs";
 import {

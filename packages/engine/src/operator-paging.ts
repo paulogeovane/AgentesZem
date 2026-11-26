@@ -1,4 +1,4 @@
-import { type Database, eq, type SQL, schema, sql } from "@agenteschat/db";
+import { type Database, eq, type SQL, schema, sql } from "@zemagent/db";
 import { z } from "zod";
 import { UUID } from "./authority";
 import { encodeCursor } from "./cursor";

@@ -1,15 +1,10 @@
-import type { Message } from "@agenteschat/client";
-import { useApprovals, useWebPushKey } from "@agenteschat/client";
-import { billingHoldOf } from "@agenteschat/client/lib/billing";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import {
-  MAX_PUSH_OFFERS,
-  type PushPermissionLike,
-  pushAskAt,
-  pushOffersFrom,
-} from "@agenteschat/client/lib/push-offer";
-import { Button, Icon } from "@agenteschat/ui";
 import { Link } from "@tanstack/react-router";
+import type { Message } from "@zemagent/client";
+import { useApprovals, useWebPushKey } from "@zemagent/client";
+import { billingHoldOf } from "@zemagent/client/lib/billing";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { MAX_PUSH_OFFERS, type PushPermissionLike, pushAskAt, pushOffersFrom } from "@zemagent/client/lib/push-offer";
+import { Button, Icon } from "@zemagent/ui";
 import { createContext, useCallback, useEffect, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { useApi } from "@/api/context";

@@ -1,4 +1,4 @@
-import { and, type Executor, eq, inArray, isNull, type SQL, schema } from "@agenteschat/db";
+import { and, type Executor, eq, inArray, isNull, type SQL, schema } from "@zemagent/db";
 import { recordAudit } from "../audit";
 import { unlinkAllFor } from "../surfaces/links";
 

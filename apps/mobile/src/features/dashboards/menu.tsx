@@ -4,7 +4,7 @@ import {
   useDeleteDashboard,
   useSetHomeDashboard,
   useUpdateDashboard,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";

@@ -5,8 +5,8 @@ import {
   TextPrints,
   urlCopiesPrivateText,
   urlsIn,
-} from "@agenteschat/adapters";
-import { and, desc, eq, gt, inArray, isNull, not, or, schema, sql } from "@agenteschat/db";
+} from "@zemagent/adapters";
+import { and, desc, eq, gt, inArray, isNull, not, or, schema, sql } from "@zemagent/db";
 import type { ToolContext, ToolOutput } from "./tools/types";
 import { IMAGE_SEARCH_TOOL, WEB_FETCH_TOOL, WEB_SEARCH_TOOL } from "./web-tools";
 

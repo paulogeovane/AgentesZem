@@ -1,4 +1,4 @@
-import type { PubSub } from "@agenteschat/adapters";
+import type { PubSub } from "@zemagent/adapters";
 import {
   and,
   asc,
@@ -14,7 +14,7 @@ import {
   or,
   schema,
   sql,
-} from "@agenteschat/db";
+} from "@zemagent/db";
 import {
   cheapModelOf,
   ensureOpenRouterModels,
@@ -23,7 +23,7 @@ import {
   modelProvider,
   ProviderError,
   routerModelOf,
-} from "@agenteschat/providers";
+} from "@zemagent/providers";
 import { audienceSql } from "./audience";
 import { TYPING_GRACE_MS, typesInApp, typingLogFor } from "./burst";
 import { caches } from "./cache";

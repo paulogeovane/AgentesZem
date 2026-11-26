@@ -1,4 +1,4 @@
-import { and, type Database, eq, inArray, isNull, rowsOf, schema, sql } from "@agenteschat/db";
+import { and, type Database, eq, inArray, isNull, rowsOf, schema, sql } from "@zemagent/db";
 import {
   type ArtifactActor,
   type ArtifactAuthor,

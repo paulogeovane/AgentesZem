@@ -1,8 +1,8 @@
-import type { AccountOrderGroup } from "@agenteschat/client";
-import { useMoveAccountInOrder } from "@agenteschat/client";
-import { orderAccounts, orderDrop, orderMover, orderPlaces, orderStep } from "@agenteschat/client/lib/ai-accounts";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { HintLine, Icon, ProviderLogo } from "@agenteschat/ui";
+import type { AccountOrderGroup } from "@zemagent/client";
+import { useMoveAccountInOrder } from "@zemagent/client";
+import { orderAccounts, orderDrop, orderMover, orderPlaces, orderStep } from "@zemagent/client/lib/ai-accounts";
+import { errorText } from "@zemagent/client/lib/errors";
+import { HintLine, Icon, ProviderLogo } from "@zemagent/ui";
 import { type DragEvent, type HTMLAttributes, type ReactNode, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { openContextMenu } from "@/lib/context-menu";

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { PubSub } from "@agenteschat/adapters";
-import { and, asc, eq, isNull, schema } from "@agenteschat/db";
-import type { ToolImage } from "@agenteschat/providers";
+import type { PubSub } from "@zemagent/adapters";
+import { and, asc, eq, isNull, schema } from "@zemagent/db";
+import type { ToolImage } from "@zemagent/providers";
 import type { ArtifactActor, ArtifactDeps } from "../artifacts";
 import { getChannelCached } from "../context";
 import { publishMessageCreated } from "../events";

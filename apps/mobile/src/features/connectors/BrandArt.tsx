@@ -1,5 +1,3 @@
-import { type BrandLook, brandRandom } from "@agenteschat/client/lib/brand-look";
-import { mixHex } from "@agenteschat/ui/agent/engine";
 import {
   BlendMode,
   Canvas,
@@ -11,6 +9,8 @@ import {
   TileMode,
   vec,
 } from "@shopify/react-native-skia";
+import { type BrandLook, brandRandom } from "@zemagent/client/lib/brand-look";
+import { mixHex } from "@zemagent/ui/agent/engine";
 import { useEffect, useState } from "react";
 import { type LayoutChangeEvent, PixelRatio, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 import { serverUrl } from "@/lib/server";

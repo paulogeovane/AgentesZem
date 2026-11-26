@@ -1,9 +1,9 @@
 import { afterEach, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { createFakeComposioClient, createFakeErrorReporter, createFakeMailConnector } from "@agenteschat/adapters";
-import { and, eq, schema } from "@agenteschat/db";
-import { type McpConnect, mcpPreset } from "@agenteschat/engine";
+import { createFakeComposioClient, createFakeErrorReporter, createFakeMailConnector } from "@zemagent/adapters";
+import { and, eq, schema } from "@zemagent/db";
+import { type McpConnect, mcpPreset } from "@zemagent/engine";
 import { browser, createTestServer, joinByInvitation, seedOrg, signUp, type TestServer } from "./harness";
 
 let t: TestServer;
@@ -132,7 +132,7 @@ test("connectors API: the phone app's OAuth hands the code back to the app, whic
   const back = await systemBrowser(`/api/app/connectors/oauth/callback?state=${state}&code=abc`, { origin: null });
   expect(back.status).toBe(302);
   const deepLink = new URL(back.headers.get("location") ?? "");
-  expect(`${deepLink.protocol}//${deepLink.host}${deepLink.pathname}`).toBe("agenteschat://connectors/oauth");
+  expect(`${deepLink.protocol}//${deepLink.host}${deepLink.pathname}`).toBe("zemagent://connectors/oauth");
   expect(deepLink.searchParams.get("state")).toBe(state);
   expect(deepLink.searchParams.get("code")).toBe("abc");
   const none = (await (await app(`/api/app/organizations/${orgId}/connectors`, mobile)).json()) as {
@@ -180,7 +180,7 @@ test("connectors API: the phone app's OAuth hands the code back to the app, whic
   const no = await systemBrowser(`/api/app/connectors/oauth/callback?state=${refused}&error=access_denied`, {
     origin: null,
   });
-  expect(no.headers.get("location")).toBe("agenteschat://connectors/oauth?error=access_denied");
+  expect(no.headers.get("location")).toBe("zemagent://connectors/oauth?error=access_denied");
 
   // Started in the desktop app's window: the browser hands it back to the app, with the organization, and the
   // window finishes with its own session, landing where it started.
@@ -190,7 +190,7 @@ test("connectors API: the phone app's OAuth hands the code back to the app, whic
   });
   const desktopLink = new URL(toDesktop.headers.get("location") ?? "");
   expect(`${desktopLink.protocol}//${desktopLink.host}${desktopLink.pathname}`).toBe(
-    "agenteschat://desktop/connectors/oauth",
+    "zemagent://desktop/connectors/oauth",
   );
   expect(desktopLink.searchParams.get("org")).toBe(orgId);
   expect(desktopLink.searchParams.get("state")).toBe(desktop);
@@ -211,7 +211,7 @@ test("connectors API: the phone app's OAuth hands the code back to the app, whic
     { origin: null },
   );
   expect(noDesktop.headers.get("location")).toBe(
-    `agenteschat://desktop/connectors/oauth?org=${orgId}&error=access_denied`,
+    `zemagent://desktop/connectors/oauth?org=${orgId}&error=access_denied`,
   );
 
   // A web callback without our session: the sign-in page first, which comes back to it to finish.
@@ -351,11 +351,11 @@ test("catalog: one list of our connectors and the one-click MCP servers, one ent
 });
 
 test("catalog on the Cloud: no API key for Intercom's servers (US and EU), whose terms forbid asking for one; the others keep it", async () => {
-  t = await createTestServer({ env: { PUBLIC_URL: "https://app.agentes.chat" } });
+  t = await createTestServer({ env: { PUBLIC_URL: "https://app.zemagent.invalid" } });
   const owner = browser(t);
   const signedUp = await owner("/api/auth/sign-up/email", {
     json: { email: "owner@example.com", password: "correct horse battery", name: "owner" },
-    origin: "https://app.agentes.chat",
+    origin: "https://app.zemagent.invalid",
   });
   expect(signedUp.status).toBe(200);
   const { connectors } = (await (await owner("/api/app/connectors/catalog")).json()) as {
@@ -365,7 +365,7 @@ test("catalog on the Cloud: no API key for Intercom's servers (US and EU), whose
   expect(["intercom", "intercom-eu", "linear"].map(auth)).toEqual([["oauth"], ["oauth"], ["oauth", "api_key"]]);
 });
 
-test("one-click servers that haven't approved agentes.chat: `soon`, refused by id; by address, they say why", async () => {
+test("one-click servers that haven't approved ZemAgent: `soon`, refused by id; by address, they say why", async () => {
   const asked: string[] = [];
   // Asana's MCP OAuth, as it answered on 2026-10-31: its registration refuses our redirect URI.
   const http = (async (input: string | URL) => {

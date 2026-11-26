@@ -20,28 +20,28 @@ describe("deep links", () => {
     expect(chatHref("c1", "c1")).toBe("/chat/c1");
   });
 
-  test("agenteschat:// links map to routes, and nothing else does", () => {
-    expect(hrefFromUrl("agenteschat://chat/abc")).toBe("/chat/abc");
-    expect(hrefFromUrl("agenteschat://chat/abc?thread=t-9")).toBe("/chat/abc?thread=t-9");
-    expect(hrefFromUrl("agenteschat://approval/a1")).toBe("/approval/a1");
-    expect(hrefFromUrl("agenteschat://mission/m1")).toBe("/mission/m1");
-    expect(hrefFromUrl("agenteschat://activity")).toBe("/activity");
-    expect(hrefFromUrl("agenteschat://threads")).toBe("/conversations/threads");
+  test("zemagent:// links map to routes, and nothing else does", () => {
+    expect(hrefFromUrl("zemagent://chat/abc")).toBe("/chat/abc");
+    expect(hrefFromUrl("zemagent://chat/abc?thread=t-9")).toBe("/chat/abc?thread=t-9");
+    expect(hrefFromUrl("zemagent://approval/a1")).toBe("/approval/a1");
+    expect(hrefFromUrl("zemagent://mission/m1")).toBe("/mission/m1");
+    expect(hrefFromUrl("zemagent://activity")).toBe("/activity");
+    expect(hrefFromUrl("zemagent://threads")).toBe("/conversations/threads");
     expect(hrefFromUrl("/agent/x1")).toBe("/agent/x1");
-    expect(hrefFromUrl("agenteschat://chat/../../etc")).toBeNull();
-    expect(hrefFromUrl("agenteschat://chat")).toBeNull();
-    expect(hrefFromUrl("agenteschat://settings/x")).toBeNull();
-    expect(hrefFromUrl("agenteschat://chat/abc?thread=<script>")).toBe("/chat/abc");
-    expect(hrefFromUrl("agenteschat://join-requests")).toBe("/join-requests");
+    expect(hrefFromUrl("zemagent://chat/../../etc")).toBeNull();
+    expect(hrefFromUrl("zemagent://chat")).toBeNull();
+    expect(hrefFromUrl("zemagent://settings/x")).toBeNull();
+    expect(hrefFromUrl("zemagent://chat/abc?thread=<script>")).toBe("/chat/abc");
+    expect(hrefFromUrl("zemagent://join-requests")).toBe("/join-requests");
     expect(hrefFromUrl("/join-requests/")).toBe("/join-requests");
-    expect(hrefFromUrl("agenteschat://join")).toBeNull();
+    expect(hrefFromUrl("zemagent://join")).toBeNull();
   });
 
   test("Rotinas and a routine", () => {
-    expect(hrefFromUrl("agenteschat://routines")).toBe("/routines");
-    expect(hrefFromUrl("agenteschat://routines/r-1")).toBe("/routines/r-1");
+    expect(hrefFromUrl("zemagent://routines")).toBe("/routines");
+    expect(hrefFromUrl("zemagent://routines/r-1")).toBe("/routines/r-1");
     expect(hrefFromUrl("/routines/r1/")).toBe("/routines/r1");
-    expect(hrefFromUrl("agenteschat://routines/<script>")).toBeNull();
+    expect(hrefFromUrl("zemagent://routines/<script>")).toBeNull();
     expect(routineHref("r1")).toBe("/routines/r1");
     expect(routineHref(undefined)).toBe("/routines");
     expect(routineHref("../x")).toBe("/routines");

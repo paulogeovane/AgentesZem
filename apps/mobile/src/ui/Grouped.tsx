@@ -1,4 +1,4 @@
-import { upperFirst } from "@agenteschat/client/lib/format";
+import { upperFirst } from "@zemagent/client/lib/format";
 import { Children, isValidElement, type ReactNode } from "react";
 import { type AccessibilityActionEvent, Pressable, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, LayoutAnimationConfig } from "react-native-reanimated";

@@ -5,7 +5,7 @@ import { rememberLink } from "@/features/links/pending";
 import { SHARE_ROUTE } from "@/features/share/inbox";
 
 /**
- * Every URL the system opens the app with (a universal link / App Link to the website, or `agenteschat://`), before
+ * Every URL the system opens the app with (a universal link / App Link to the website, or `zemagent://`), before
  * expo-router reads it: the website's address becomes the app's screen (`appLinkFromUrl`), and a page the app has no
  * screen for opens in the browser, the app staying where it was (on its start at launch). A screen of the workspace on
  * screen opens straight away; another workspace's, or one that needs a lookup, goes through `/link`. What another app
@@ -13,7 +13,7 @@ import { SHARE_ROUTE } from "@/features/share/inbox";
  */
 export function redirectSystemPath({ path, initial }: { path: string; initial: boolean }): string {
   try {
-    // The share extension opens the app with `agenteschat://dataUrl=…` (expo-share-intent): "Compartilhar com…".
+    // The share extension opens the app with `zemagent://dataUrl=…` (expo-share-intent): "Compartilhar com…".
     if (path.includes("dataUrl=")) return SHARE_ROUTE;
     // A tap on the agents' island (ADR 0210): the conversation it shows.
     const island = liveActivityLinkHref(path, workspaceOnScreen());

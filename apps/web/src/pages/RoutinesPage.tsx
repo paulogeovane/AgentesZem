@@ -1,3 +1,4 @@
+import { Link, useNavigate } from "@tanstack/react-router";
 import type {
   Agent,
   Routine,
@@ -10,7 +11,7 @@ import type {
   RoutineRun,
   RoutineTarget,
   RoutineTargetInput,
-} from "@agenteschat/client";
+} from "@zemagent/client";
 import {
   ROUTINE_HOOK_METHODS,
   useCalendar,
@@ -25,13 +26,13 @@ import {
   useRoutines,
   useRuleDescribe,
   useRuleParse,
-} from "@agenteschat/client";
-import { approvalTitle, ownActionName, routineVaultKey, splitOwnActions } from "@agenteschat/client/lib/approval-words";
-import { createsRoutinesFor, managesAgent } from "@agenteschat/client/lib/audience";
-import type { RunStatus } from "@agenteschat/client/lib/calendar";
-import { errorText } from "@agenteschat/client/lib/errors";
-import { FIELD_LIMITS } from "@agenteschat/client/lib/field-limits";
-import { formatBytes } from "@agenteschat/client/lib/files";
+} from "@zemagent/client";
+import { approvalTitle, ownActionName, routineVaultKey, splitOwnActions } from "@zemagent/client/lib/approval-words";
+import { createsRoutinesFor, managesAgent } from "@zemagent/client/lib/audience";
+import type { RunStatus } from "@zemagent/client/lib/calendar";
+import { errorText } from "@zemagent/client/lib/errors";
+import { FIELD_LIMITS } from "@zemagent/client/lib/field-limits";
+import { formatBytes } from "@zemagent/client/lib/files";
 import {
   capitalize,
   clockHour,
@@ -43,15 +44,10 @@ import {
   relativeTime,
   toYmd,
   whenAt,
-} from "@agenteschat/client/lib/format";
-import { agentGrammar } from "@agenteschat/client/lib/grammar";
-import { can } from "@agenteschat/client/lib/permissions";
-import {
-  blankLeft,
-  ownWords,
-  type RoutineTemplateOption,
-  templateRule,
-} from "@agenteschat/client/lib/routine-templates";
+} from "@zemagent/client/lib/format";
+import { agentGrammar } from "@zemagent/client/lib/grammar";
+import { can } from "@zemagent/client/lib/permissions";
+import { blankLeft, ownWords, type RoutineTemplateOption, templateRule } from "@zemagent/client/lib/routine-templates";
 import {
   busyOnComputer,
   eventWebhook,
@@ -74,7 +70,7 @@ import {
   usageParts,
   type Words,
   whereItRuns,
-} from "@agenteschat/client/lib/routine-view";
+} from "@zemagent/client/lib/routine-view";
 import {
   browserTimezone,
   GROUP_BY_EXAMPLE,
@@ -83,8 +79,8 @@ import {
   onceParts,
   routineHookUrl,
   timezoneName,
-} from "@agenteschat/client/lib/routines";
-import { formatDuration } from "@agenteschat/client/lib/work";
+} from "@zemagent/client/lib/routines";
+import { formatDuration } from "@zemagent/client/lib/work";
 import {
   Button,
   CheckboxPill,
@@ -130,8 +126,7 @@ import {
   Toolbar,
   useAutoGrow,
   zonedInstant,
-} from "@agenteschat/ui";
-import { Link, useNavigate } from "@tanstack/react-router";
+} from "@zemagent/ui";
 import type { TFunction } from "i18next";
 import { type CSSProperties, type ReactNode, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";

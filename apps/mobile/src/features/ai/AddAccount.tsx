@@ -1,7 +1,8 @@
-import type { AccountLoginStart, MachineAccount, MachineAccountKind } from "@agenteschat/client";
-import { keys, useAccountLogin, useAiAccounts, useApi } from "@agenteschat/client";
-import { accountInLine, reusableAccount, signInOf } from "@agenteschat/client/lib/ai-accounts";
-import { knownErrorText } from "@agenteschat/client/lib/errors";
+import { useQueryClient } from "@tanstack/react-query";
+import type { AccountLoginStart, MachineAccount, MachineAccountKind } from "@zemagent/client";
+import { keys, useAccountLogin, useAiAccounts, useApi } from "@zemagent/client";
+import { accountInLine, reusableAccount, signInOf } from "@zemagent/client/lib/ai-accounts";
+import { knownErrorText } from "@zemagent/client/lib/errors";
 import {
   beginLogin,
   freeDuplicate,
@@ -12,10 +13,9 @@ import {
   loginRead,
   loginReadPasses,
   otherThanHint,
-} from "@agenteschat/client/lib/machines";
-import { GEMINI_ENTERPRISE_PROVIDER, planKeyFits, signInKey } from "@agenteschat/client/lib/plans";
-import { accountCodeAad } from "@agenteschat/client/lib/secret-box";
-import { useQueryClient } from "@tanstack/react-query";
+} from "@zemagent/client/lib/machines";
+import { GEMINI_ENTERPRISE_PROVIDER, planKeyFits, signInKey } from "@zemagent/client/lib/plans";
+import { accountCodeAad } from "@zemagent/client/lib/secret-box";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AccessibilityInfo, Platform, StyleSheet, View } from "react-native";

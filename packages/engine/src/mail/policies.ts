@@ -1,4 +1,4 @@
-import { and, type Database, eq, inArray, like, schema } from "@agenteschat/db";
+import { and, type Database, eq, inArray, like, schema } from "@zemagent/db";
 import { type Agent, getAgent } from "../agents";
 import { audienceError, canTalkTo, managesAgent, ownsAgent, speakerFor } from "../audience";
 import { recordAudit } from "../audit";

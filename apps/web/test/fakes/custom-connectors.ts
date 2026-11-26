@@ -26,8 +26,8 @@ import {
   type CustomTool,
   type OwnOAuthClient,
   type ToolAccess,
-} from "@agenteschat/client";
-import { partsOf } from "@agenteschat/client/lib/tool-review";
+} from "@zemagent/client";
+import { partsOf } from "@zemagent/client/lib/tool-review";
 import { clone, type MockContext, MockNotFoundError, mockId } from "./context";
 
 const TOOLS: [name: string, description: string, readOnly: boolean | null][] = [

@@ -1,7 +1,7 @@
-import type { OrgRole, Person } from "@agenteschat/client";
-import { useChangeRole, useSetMemberRoles } from "@agenteschat/client";
-import { firstName } from "@agenteschat/client/lib/format";
-import { useHeldWhile } from "@agenteschat/client/lib/hold";
+import type { OrgRole, Person } from "@zemagent/client";
+import { useChangeRole, useSetMemberRoles } from "@zemagent/client";
+import { firstName } from "@zemagent/client/lib/format";
+import { useHeldWhile } from "@zemagent/client/lib/hold";
 import {
   giveRole,
   isBelow,
@@ -9,8 +9,8 @@ import {
   PEOPLE_SEARCH_FROM,
   peopleWith,
   roleName,
-} from "@agenteschat/client/lib/roles";
-import { matchesWords } from "@agenteschat/ui/search";
+} from "@zemagent/client/lib/roles";
+import { matchesWords } from "@zemagent/ui/search";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";

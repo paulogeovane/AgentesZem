@@ -1,11 +1,11 @@
-import type { Adapters } from "@agenteschat/adapters";
-import type { Config } from "@agenteschat/config";
-import type { Database } from "@agenteschat/db";
-import type { ModelProvider } from "@agenteschat/providers";
 import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { Adapters } from "@zemagent/adapters";
+import type { Config } from "@zemagent/config";
+import type { Database } from "@zemagent/db";
+import type { ModelProvider } from "@zemagent/providers";
 
 /**
- * Which build of agentes.chat is running.
+ * Which build of ZemAgent is running.
  * - `selfhost`: the open-source server, started by `apps/server/src/main.ts`.
  * - `cloud`: our hosted service: this same server, with Cloud-only behavior
  *   switched on by environment variables (ADR 0002 §5).
@@ -40,7 +40,7 @@ export interface AdapterOverrides extends Partial<Adapters> {
  * private may run in this process (ADR 0002 §5, ADR 0180).
  *
  * Rule enforced by `bun run check:boundaries`: nothing under `apps/` or
- * `packages/` may import `@agenteschat/cloud` or `@agenteschat/ee`.
+ * `packages/` may import `@zemagent/cloud` or `@zemagent/ee`.
  */
 export interface AgentesModule {
   /** Stable identifier, e.g. `cloud-billing`. Shown in logs and `/api/health`. */

@@ -1,11 +1,11 @@
-import type { MessagePin } from "@agenteschat/client";
-import { screenAboveEnd } from "@agenteschat/client/lib/chat";
-import { firstUnreadId, opensAtLastRead, unreadThreadRootId } from "@agenteschat/client/lib/chat-look";
-import { issueTakenOf } from "@agenteschat/client/lib/issues";
-import { isEventLine } from "@agenteschat/client/lib/notices";
-import { ConversationSeat } from "@agenteschat/client/lib/seat-context";
 import { KeyboardAwareLegendList } from "@legendapp/list/keyboard";
 import type { LegendListRef, OnViewableItemsChanged } from "@legendapp/list/react-native";
+import type { MessagePin } from "@zemagent/client";
+import { screenAboveEnd } from "@zemagent/client/lib/chat";
+import { firstUnreadId, opensAtLastRead, unreadThreadRootId } from "@zemagent/client/lib/chat-look";
+import { issueTakenOf } from "@zemagent/client/lib/issues";
+import { isEventLine } from "@zemagent/client/lib/notices";
+import { ConversationSeat } from "@zemagent/client/lib/seat-context";
 import { type ComponentProps, type ComponentRef, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Platform, StyleSheet, useWindowDimensions, View } from "react-native";
