@@ -30,6 +30,7 @@ import { useTranslation } from "react-i18next";
 import { useFilterCopy } from "@/components/filters";
 import { PrefRow } from "@/components/NoticePrefs";
 import { useOrg } from "@/components/org-context";
+import { ProjectFolderDialog } from "@/components/ProjectFolderDialog";
 import "@/components/roles/roles.css";
 
 /** The first color no project wears yet, so a new one stands apart without a choice (shared with the phone). */
@@ -51,7 +52,7 @@ export function ProjectDialog({
   onDone,
 }: {
   /** The project to edit (with its main channel and category when the projects list gave them). None: a new one. */
-  project?: IssueProjectRef & Pick<IssueProject, "workChannelId" | "categoryId">;
+  project?: IssueProjectRef & Pick<IssueProject, "workChannelId" | "categoryId" | "folder">;
   onClose: () => void;
   onDone?: (project: IssueProjectRef) => void;
 }) {
@@ -69,6 +70,10 @@ export function ProjectDialog({
   const color = picked ?? freeColor(projects);
   const channels = useChannels(org.id).data ?? [];
   const [workChannelId, setWorkChannelId] = useState<string | null>(project?.workChannelId ?? null);
+  const [folderOpen, setFolderOpen] = useState(false);
+  // The folder as the projects list has it now (it changes in its own dialog, not with Salvar).
+  const listed = projects.find((p) => p.id === project?.id);
+  const folder = listed?.folder ?? project?.folder ?? null;
   // The channels I'm in, and the one it has now even when I left it (shown by name so it isn't cleared by mistake). In
   // the sidebar: its category's, then the others I may move, which move into it.
   const { here, elsewhere } = mainChannelChoices(channels, project, me.user.id, org);
@@ -162,6 +167,20 @@ export function ProjectDialog({
                 <Switch checked={inSidebar} onCheckedChange={setInSidebar} disabled={!manages || categoryId !== null} />
               }
             />
+            {project && listed && (
+              <PrefRow
+                id="issue-project-folder"
+                icon="drive"
+                label={t("projects.folder.title")}
+                hint={t("projects.folder.lead")}
+                status={folder ? <code>{folder.path}</code> : undefined}
+                control={
+                  <Button type="button" icon="drive" onClick={() => setFolderOpen(true)}>
+                    {t("projects.folder.button")}
+                  </Button>
+                }
+              />
+            )}
           </DialogBody>
         </Locked>
         <DialogFooter>
@@ -178,6 +197,7 @@ export function ProjectDialog({
           </Button>
         </DialogFooter>
       </form>
+      {folderOpen && listed && <ProjectFolderDialog project={listed} onClose={() => setFolderOpen(false)} />}
     </Dialog>
   );
 }
