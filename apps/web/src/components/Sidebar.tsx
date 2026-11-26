@@ -1045,7 +1045,8 @@ export function Sidebar() {
       <NewChannelDialog
         open={creatingChannel !== false}
         onOpenChange={(open) => setCreatingChannel(open)}
-        category={typeof creatingChannel === "string" ? creatingChannel : null}
+        // With a project in the sidebar, a new channel goes in its category unless another was named.
+        category={typeof creatingChannel === "string" ? creatingChannel : (project?.categoryId ?? null)}
       />
       {projectDialog === "new" && (
         <Suspense fallback={null}>

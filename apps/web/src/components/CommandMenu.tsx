@@ -410,7 +410,11 @@ export function CommandMenu() {
 
   return (
     <>
-      <NewChannelDialog open={creatingChannel} onOpenChange={setCreatingChannel} />
+      <NewChannelDialog
+        open={creatingChannel}
+        onOpenChange={setCreatingChannel}
+        category={project?.categoryId ?? null}
+      />
       <CommandPalette
         open={open}
         onOpenChange={setOpen}
