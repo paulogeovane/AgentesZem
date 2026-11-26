@@ -8706,6 +8706,10 @@ export const ptBR = {
       use: "Usar esta pasta",
       clear: "Remover pasta",
       saved: "Pasta do projeto: {{path}}",
+      back: "Voltar",
+      count_one: "{{count}} pasta",
+      count_other: "{{count}} pastas",
+      picked: "Pasta selecionada:",
     },
     tabs: {
       channels: "Canais",

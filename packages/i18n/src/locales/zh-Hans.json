@@ -8000,7 +8000,10 @@
       "empty": "这里没有文件夹。",
       "use": "使用这个文件夹",
       "clear": "移除文件夹",
-      "saved": "项目文件夹：{{path}}"
+      "saved": "项目文件夹：{{path}}",
+      "back": "返回",
+      "picked": "已选文件夹：",
+      "count_other": "{{count}} 个文件夹"
     }
   },
   "issues": {

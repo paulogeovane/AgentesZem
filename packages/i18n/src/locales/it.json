@@ -8594,7 +8594,11 @@
       "empty": "Nessuna cartella qui.",
       "use": "Usa questa cartella",
       "clear": "Rimuovi cartella",
-      "saved": "Cartella del progetto: {{path}}"
+      "saved": "Cartella del progetto: {{path}}",
+      "back": "Indietro",
+      "picked": "Cartella selezionata:",
+      "count_one": "{{count}} cartella",
+      "count_other": "{{count}} cartelle"
     }
   },
   "issues": {

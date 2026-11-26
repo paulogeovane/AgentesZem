@@ -1,0 +1,153 @@
+/* "Pasta do projeto": a small file browser, an address bar over a list of folders. */
+.pfolder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.pfolder__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--field-line, var(--line));
+  border-radius: var(--radius-md);
+  background: var(--field-bg, var(--surface-sunken));
+}
+.pfolder__bar:focus-within {
+  box-shadow: 0 0 0 2px var(--field-ring, transparent);
+}
+.pfolder__address {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 var(--space-2);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 13px;
+}
+.pfolder__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.pfolder__crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.pfolder__crumb button {
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.pfolder__crumb button:hover:not(:disabled) {
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+.pfolder__crumb button:disabled {
+  color: var(--ink);
+  font-weight: 600;
+  cursor: default;
+}
+.pfolder__list {
+  display: flex;
+  flex-direction: column;
+  height: 320px;
+  overflow-y: auto;
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+}
+.pfolder__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pfolder__row:hover,
+.pfolder__row:focus-visible {
+  background: var(--surface-raised);
+  outline: none;
+}
+.pfolder__row > svg:first-child {
+  color: var(--muted);
+  flex: none;
+}
+.pfolder__row > svg:last-child {
+  color: var(--muted);
+  flex: none;
+  opacity: 0;
+}
+.pfolder__row:hover > svg:last-child,
+.pfolder__row:focus-visible > svg:last-child {
+  opacity: 1;
+}
+.pfolder__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pfolder__note {
+  margin: auto;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  padding: var(--space-4);
+}
+.pfolder__note--error {
+  color: var(--ink);
+}
+.pfolder__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: 13px;
+}
+.pfolder__hidden {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  cursor: pointer;
+}
+.pfolder__picked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  font-size: 13px;
+}
+.pfolder__picked > span {
+  color: var(--muted);
+}
+.pfolder__picked > code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  overflow-wrap: anywhere;
+}

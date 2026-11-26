@@ -56830,5 +56830,17 @@
   },
   "projects.folder.saved": {
     "value": "Project folder: {{path}}"
+  },
+  "projects.folder.back": {
+    "value": "Back"
+  },
+  "projects.folder.picked": {
+    "value": "Selected folder:"
+  },
+  "projects.folder.count": {
+    "value": {
+      "one": "{{count}} folder",
+      "other": "{{count}} folders"
+    }
   }
 }

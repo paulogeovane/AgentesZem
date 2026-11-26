@@ -8577,7 +8577,11 @@
       "empty": "Aucun dossier ici.",
       "use": "Utiliser ce dossier",
       "clear": "Retirer le dossier",
-      "saved": "Dossier du projet : {{path}}"
+      "saved": "Dossier du projet : {{path}}",
+      "back": "Retour",
+      "picked": "Dossier sélectionné :",
+      "count_one": "{{count}} dossier",
+      "count_other": "{{count}} dossiers"
     }
   },
   "issues": {

@@ -8766,6 +8766,10 @@ export const en = {
       use: "Use this folder",
       clear: "Remove folder",
       saved: "Project folder: {{path}}",
+      back: "Back",
+      count_one: "{{count}} folder",
+      count_other: "{{count}} folders",
+      picked: "Selected folder:",
     },
     tabs: {
       channels: "Channels",

@@ -8324,7 +8324,11 @@
       "empty": "Hier zijn geen mappen.",
       "use": "Deze map gebruiken",
       "clear": "Map verwijderen",
-      "saved": "Projectmap: {{path}}"
+      "saved": "Projectmap: {{path}}",
+      "back": "Terug",
+      "picked": "Geselecteerde map:",
+      "count_one": "{{count}} map",
+      "count_other": "{{count}} mappen"
     }
   },
   "issues": {

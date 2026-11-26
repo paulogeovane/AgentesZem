@@ -8527,7 +8527,11 @@
       "empty": "No hay carpetas aquí.",
       "use": "Usar esta carpeta",
       "clear": "Quitar carpeta",
-      "saved": "Carpeta del proyecto: {{path}}"
+      "saved": "Carpeta del proyecto: {{path}}",
+      "back": "Atrás",
+      "picked": "Carpeta seleccionada:",
+      "count_one": "{{count}} carpeta",
+      "count_other": "{{count}} carpetas"
     }
   },
   "issues": {

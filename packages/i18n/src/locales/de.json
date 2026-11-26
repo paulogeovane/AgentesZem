@@ -8286,7 +8286,11 @@
       "empty": "Hier gibt es keine Ordner.",
       "use": "Diesen Ordner verwenden",
       "clear": "Ordner entfernen",
-      "saved": "Projektordner: {{path}}"
+      "saved": "Projektordner: {{path}}",
+      "back": "Zurück",
+      "picked": "Ausgewählter Ordner:",
+      "count_one": "{{count}} Ordner",
+      "count_other": "{{count}} Ordner"
     }
   },
   "issues": {

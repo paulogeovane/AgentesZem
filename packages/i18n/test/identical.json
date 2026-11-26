@@ -4191,7 +4191,8 @@
       "projects.count.agents",
       "projects.folder.button",
       "projects.folder.meta",
-      "projects.folder.offlineMark"
+      "projects.folder.offlineMark",
+      "projects.folder.count"
     ],
     "ru": [
       "live.canvas.sizes.short.s",

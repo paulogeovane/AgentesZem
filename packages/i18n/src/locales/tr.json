@@ -8239,7 +8239,11 @@
       "empty": "Burada klasör yok.",
       "use": "Bu klasörü kullan",
       "clear": "Klasörü kaldır",
-      "saved": "Proje klasörü: {{path}}"
+      "saved": "Proje klasörü: {{path}}",
+      "back": "Geri",
+      "picked": "Seçili klasör:",
+      "count_one": "{{count}} klasör",
+      "count_other": "{{count}} klasör"
     }
   },
   "issues": {

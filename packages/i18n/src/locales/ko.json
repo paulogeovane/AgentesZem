@@ -7960,7 +7960,10 @@
       "empty": "여기에는 폴더가 없어요.",
       "use": "이 폴더 사용",
       "clear": "폴더 제거",
-      "saved": "프로젝트 폴더: {{path}}"
+      "saved": "프로젝트 폴더: {{path}}",
+      "back": "뒤로",
+      "picked": "선택한 폴더:",
+      "count_other": "폴더 {{count}}개"
     }
   },
   "issues": {

@@ -7996,7 +7996,10 @@
       "empty": "Tidak ada direktori di sini.",
       "use": "Gunakan direktori ini",
       "clear": "Hapus direktori",
-      "saved": "Direktori proyek: {{path}}"
+      "saved": "Direktori proyek: {{path}}",
+      "back": "Kembali",
+      "picked": "Direktori terpilih:",
+      "count_other": "{{count}} direktori"
     }
   },
   "issues": {

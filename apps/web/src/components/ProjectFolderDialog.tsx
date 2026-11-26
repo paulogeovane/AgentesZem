@@ -1,8 +1,9 @@
 import type { IssueProject } from "@zemagent/client";
 import { useMachineFolders, useMachines, useSetProjectFolder } from "@zemagent/client";
 import { errorText } from "@zemagent/client/lib/errors";
-import { Button, Dialog, DialogBody, DialogFooter, EmptyState, Field, Icon, Input, Select } from "@zemagent/ui";
-import { useState } from "react";
+import { Button, Dialog, DialogBody, DialogFooter, EmptyState, Field, Icon, Select } from "@zemagent/ui";
+import { useEffect, useState } from "react";
+import "./project-folder.css";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "@/components/org-context";
 import { useToast } from "@/lib/toast";
@@ -12,6 +13,21 @@ const joinPath = (path: string, name: string) => {
   const sep = /^[A-Za-z]:\\/.test(path) || path.includes("\\") ? "\\" : "/";
   return path.endsWith(sep) ? `${path}${name}` : `${path}${sep}${name}`;
 };
+
+/** Each folder from the top down to `path`, to go back to one in a click. */
+function crumbsOf(path: string): { name: string; path: string }[] {
+  const win = /^[A-Za-z]:\\/.test(path);
+  const sep = win ? "\\" : "/";
+  const parts = path.split(/[\\/]+/).filter(Boolean);
+  const out: { name: string; path: string }[] = [];
+  let at = win ? "" : "/";
+  if (!win) out.push({ name: "/", path: "/" });
+  parts.forEach((p, i) => {
+    at = win ? (i === 0 ? `${p}${sep}` : joinPath(at, p)) : joinPath(at, p);
+    out.push({ name: p, path: at });
+  });
+  return out;
+}
 
 /**
  * "Pasta do projeto" (addendum 2026-11-26): the person browses the folders of a computer they connected and picks the
@@ -30,7 +46,8 @@ export function ProjectFolderDialog({ project, onClose }: { project: IssueProjec
   );
   const chosen = mine.find((m) => m.id === machineId) ?? (mine.length === 1 ? mine[0] : undefined);
   const [path, setPath] = useState<string | null>(current?.path ?? null);
-  const [typed, setTyped] = useState("");
+  const [address, setAddress] = useState(current?.path ?? "");
+  const [history, setHistory] = useState<string[]>([]);
   const [hidden, setHidden] = useState(false);
   const folders = useMachineFolders(org.id, chosen?.online ? chosen.id : null, path, hidden);
   const save = useSetProjectFolder(org.id);
@@ -58,16 +75,27 @@ export function ProjectFolderDialog({ project, onClose }: { project: IssueProjec
       },
     );
   const go = (to: string | null) => {
+    if (here && to !== here) setHistory((h) => [...h.slice(-49), here]);
     setPath(to);
-    setTyped("");
   };
+  const back = () => {
+    const prev = history.at(-1);
+    if (prev === undefined) return;
+    setHistory((h) => h.slice(0, -1));
+    setPath(prev);
+  };
+  // The address shows where the list is, once it answered; a typed one that failed stays to be fixed.
+  useEffect(() => {
+    if (folders.data?.path) setAddress(folders.data.path);
+  }, [folders.data?.path]);
+  const crumbs = here ? crumbsOf(here) : [];
   return (
     <Dialog
       open
       onOpenChange={(open) => !open && onClose()}
       title={t("projects.folder.title")}
       closeLabel={t("common.close")}
-      width={560}
+      width={640}
     >
       <DialogBody>
         <p className="small muted">{t("projects.folder.lead")}</p>
@@ -100,70 +128,120 @@ export function ProjectFolderDialog({ project, onClose }: { project: IssueProjec
             )}
             {chosen && !chosen.online && <p className="small muted">{t("projects.folder.offline")}</p>}
             {chosen?.online && (
-              <div className="project-folder">
-                <div className="project-folder__bar">
-                  <Button
-                    icon="arrowUp"
-                    variant="ghost"
-                    disabled={!folders.data?.parent}
-                    onClick={() => go(folders.data?.parent ?? null)}
-                  >
-                    {t("projects.folder.up")}
-                  </Button>
-                  <Button icon="home" variant="ghost" onClick={() => go(folders.data?.home ?? null)}>
-                    {t("projects.folder.home")}
-                  </Button>
-                  <Button icon="refresh" variant="ghost" onClick={() => void folders.refetch()}>
-                    {t("projects.folder.refresh")}
-                  </Button>
-                  <label className="project-folder__hidden small">
-                    <input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} />{" "}
-                    {t("projects.folder.hidden")}
-                  </label>
-                </div>
+              <div className="pfolder">
                 <form
-                  className="project-folder__go"
+                  className="pfolder__bar"
                   onSubmit={(e) => {
                     e.preventDefault();
-                    if (typed.trim()) go(typed.trim());
+                    const to = address.trim();
+                    if (to) go(to);
                   }}
                 >
-                  <Input
-                    value={typed}
-                    onChange={(e) => setTyped(e.target.value)}
-                    placeholder={here ?? t("projects.folder.typePath")}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    icon="chevronLeft"
+                    iconOnly
+                    aria-label={t("projects.folder.back")}
+                    disabled={history.length === 0}
+                    onClick={back}
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    icon="arrowUp"
+                    iconOnly
+                    aria-label={t("projects.folder.up")}
+                    disabled={!folders.data?.parent}
+                    onClick={() => go(folders.data?.parent ?? null)}
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    icon="home"
+                    iconOnly
+                    aria-label={t("projects.folder.home")}
+                    onClick={() => go(folders.data?.home ?? null)}
+                  />
+                  <input
+                    className="pfolder__address"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    onFocus={(e) => e.currentTarget.select()}
+                    placeholder={t("projects.folder.typePath")}
                     aria-label={t("projects.folder.typePath")}
+                    spellCheck={false}
                     autoComplete="off"
                   />
-                  <Button type="submit" disabled={!typed.trim()}>
-                    {t("projects.folder.go")}
-                  </Button>
+                  <Button
+                    type="submit"
+                    size="sm"
+                    variant="ghost"
+                    icon="arrowRight"
+                    iconOnly
+                    aria-label={t("projects.folder.go")}
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    icon="refresh"
+                    iconOnly
+                    aria-label={t("projects.folder.refresh")}
+                    onClick={() => void folders.refetch()}
+                  />
                 </form>
-                <p className="project-folder__here">
-                  <Icon name="drive" size={16} /> <code>{here ?? "…"}</code>
-                </p>
-                {folders.isError ? (
-                  <p className="small muted">{errorText(t, folders.error)}</p>
-                ) : folders.isLoading ? (
-                  <p className="small muted">{t("projects.folder.loading")}</p>
-                ) : (folders.data?.dirs.length ?? 0) === 0 ? (
-                  <p className="small muted">{t("projects.folder.empty")}</p>
-                ) : (
-                  <ul className="project-folder__list">
-                    {folders.data?.dirs.map((name) => (
-                      <li key={name}>
-                        <button
-                          type="button"
-                          className="project-folder__dir"
-                          onClick={() => here && go(joinPath(here, name))}
-                        >
-                          <Icon name="drive" size={16} />
-                          <span>{name}</span>
-                          <Icon name="chevronRight" size={16} />
+                {crumbs.length > 0 && (
+                  <nav className="pfolder__crumbs" aria-label={t("projects.folder.title")}>
+                    {crumbs.map((c, i) => (
+                      <span key={c.path} className="pfolder__crumb">
+                        {i > 0 && <Icon name="chevronRight" size={14} />}
+                        <button type="button" onClick={() => go(c.path)} disabled={c.path === here}>
+                          {c.name}
                         </button>
-                      </li>
+                      </span>
                     ))}
-                  </ul>
+                  </nav>
+                )}
+                <div className="pfolder__list" role="listbox" aria-label={here ?? ""}>
+                  {folders.isError ? (
+                    <p className="pfolder__note pfolder__note--error">{errorText(t, folders.error)}</p>
+                  ) : folders.isLoading ? (
+                    <p className="pfolder__note">{t("projects.folder.loading")}</p>
+                  ) : (folders.data?.dirs.length ?? 0) === 0 ? (
+                    <p className="pfolder__note">{t("projects.folder.empty")}</p>
+                  ) : (
+                    folders.data?.dirs.map((name) => (
+                      <button
+                        key={name}
+                        type="button"
+                        role="option"
+                        aria-selected={false}
+                        className="pfolder__row"
+                        onClick={() => here && go(joinPath(here, name))}
+                      >
+                        <Icon name="drive" size={16} />
+                        <span className="pfolder__name">{name}</span>
+                        <Icon name="chevronRight" size={14} />
+                      </button>
+                    ))
+                  )}
+                </div>
+                <div className="pfolder__foot">
+                  <label className="pfolder__hidden">
+                    <input type="checkbox" checked={hidden} onChange={(e) => setHidden(e.target.checked)} />
+                    {t("projects.folder.hidden")}
+                  </label>
+                  {folders.data && <span>{t("projects.folder.count", { count: folders.data.dirs.length })}</span>}
+                </div>
+                {here && (
+                  <div className="pfolder__picked">
+                    <span>{t("projects.folder.picked")}</span>
+                    <code>{here}</code>
+                  </div>
                 )}
               </div>
             )}
