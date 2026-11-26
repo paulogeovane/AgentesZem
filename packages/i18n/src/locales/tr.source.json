@@ -56767,5 +56767,68 @@
   },
   "live.sheet.fn.YEARFRAC": {
     "value": "The share of a year between two dates"
+  },
+  "projects.folder.button": {
+    "value": "Folder"
+  },
+  "projects.folder.meta": {
+    "value": "Folder: {{path}}"
+  },
+  "projects.folder.title": {
+    "value": "Project folder"
+  },
+  "projects.folder.lead": {
+    "value": "Pick the folder on your computer where this project's code lives. The agents on that computer get access to it, and conversations in the project's channels start there."
+  },
+  "projects.folder.current": {
+    "value": "Now:"
+  },
+  "projects.folder.computer": {
+    "value": "Computer"
+  },
+  "projects.folder.pickComputer": {
+    "value": "Pick a computer"
+  },
+  "projects.folder.offlineMark": {
+    "value": "{{name}} (offline)"
+  },
+  "projects.folder.noComputer": {
+    "value": "Only the person who connected a computer can pick its folders. Connect one of yours first."
+  },
+  "projects.folder.offline": {
+    "value": "This computer is offline. Turn it on to browse its folders."
+  },
+  "projects.folder.up": {
+    "value": "Up"
+  },
+  "projects.folder.home": {
+    "value": "Home"
+  },
+  "projects.folder.refresh": {
+    "value": "Refresh"
+  },
+  "projects.folder.hidden": {
+    "value": "Show hidden"
+  },
+  "projects.folder.typePath": {
+    "value": "Go to a path"
+  },
+  "projects.folder.go": {
+    "value": "Go"
+  },
+  "projects.folder.loading": {
+    "value": "Loading folders…"
+  },
+  "projects.folder.empty": {
+    "value": "No folders here."
+  },
+  "projects.folder.use": {
+    "value": "Use this folder"
+  },
+  "projects.folder.clear": {
+    "value": "Remove folder"
+  },
+  "projects.folder.saved": {
+    "value": "Project folder: {{path}}"
   }
 }

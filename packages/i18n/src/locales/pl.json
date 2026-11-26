@@ -8858,6 +8858,29 @@
     "tasks": {
       "board": "Otwórz tablicę projektu",
       "empty": "Brak otwartych zadań w tym projekcie."
+    },
+    "folder": {
+      "button": "Folder",
+      "meta": "Folder: {{path}}",
+      "title": "Folder projektu",
+      "lead": "Wybierz folder na swoim komputerze, w którym jest kod tego projektu. Agenci na tym komputerze dostają do niego dostęp, a rozmowy w kanałach projektu zaczynają się tam.",
+      "current": "Teraz:",
+      "computer": "Komputer",
+      "pickComputer": "Wybierz komputer",
+      "offlineMark": "{{name}} (offline)",
+      "noComputer": "Tylko osoba, która połączyła komputer, może wybierać jego foldery. Najpierw połącz własny.",
+      "offline": "Ten komputer jest offline. Włącz go, aby przeglądać jego foldery.",
+      "up": "W górę",
+      "home": "Folder domowy",
+      "refresh": "Odśwież",
+      "hidden": "Pokaż ukryte",
+      "typePath": "Przejdź do ścieżki",
+      "go": "Przejdź",
+      "loading": "Ładowanie folderów…",
+      "empty": "Brak folderów.",
+      "use": "Użyj tego folderu",
+      "clear": "Usuń folder",
+      "saved": "Folder projektu: {{path}}"
     }
   },
   "issues": {

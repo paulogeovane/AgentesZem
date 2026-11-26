@@ -8217,6 +8217,29 @@
     "tasks": {
       "board": "Proje panosunu aç",
       "empty": "Bu projede açık görev yok."
+    },
+    "folder": {
+      "button": "Klasör",
+      "meta": "Klasör: {{path}}",
+      "title": "Proje klasörü",
+      "lead": "Bu projenin kodunun bulunduğu bilgisayarındaki klasörü seç. O bilgisayardaki ajanlar ona erişim kazanır ve projenin kanallarındaki konuşmalar orada başlar.",
+      "current": "Şu an:",
+      "computer": "Bilgisayar",
+      "pickComputer": "Bir bilgisayar seç",
+      "offlineMark": "{{name}} (çevrimdışı)",
+      "noComputer": "Bir bilgisayarın klasörlerini yalnızca onu bağlayan kişi seçebilir. Önce kendi bilgisayarını bağla.",
+      "offline": "Bu bilgisayar çevrimdışı. Klasörlerine göz atmak için aç.",
+      "up": "Yukarı",
+      "home": "Ana klasör",
+      "refresh": "Yenile",
+      "hidden": "Gizlileri göster",
+      "typePath": "Bir yola git",
+      "go": "Git",
+      "loading": "Klasörler yükleniyor…",
+      "empty": "Burada klasör yok.",
+      "use": "Bu klasörü kullan",
+      "clear": "Klasörü kaldır",
+      "saved": "Proje klasörü: {{path}}"
     }
   },
   "issues": {

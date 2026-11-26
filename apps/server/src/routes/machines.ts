@@ -7,6 +7,7 @@ import {
   askMachineCliInstall,
   askMachineTool,
   authenticateMachine,
+  browseMachineFolders,
   checkMachineClis,
   computerQueue,
   computerSetup,
@@ -35,6 +36,7 @@ import {
   safeEqual,
   setAgentComputerTarget,
   setMachinePause,
+  setProjectFolder,
   startDeviceCode,
   startLinkedDeviceCode,
   syncHostComputer,
@@ -661,6 +663,91 @@ export function machineAppRoutes(deps: AppDeps) {
         c.req.valid("json").tool,
       );
       return c.json({ access }, 200);
+    },
+  );
+
+  const BrowseReply = z
+    .object({
+      path: z.string().openapi({ description: "The real path listed." }),
+      parent: z.string().nullable().openapi({ description: "The folder above; null at the top." }),
+      home: z.string().openapi({ description: "The computer's home folder." }),
+      dirs: z.array(z.string()).openapi({ description: "Names of the folders inside, sorted. Files are never named." }),
+      truncated: z.boolean(),
+    })
+    .openapi("MachineFolders");
+
+  app.openapi(
+    createRoute({
+      method: "post",
+      path: "/organizations/{orgId}/machines/{machineId}/folders/browse",
+      tags,
+      security,
+      summary: "The folders inside one folder of your own computer (to pick a project's folder)",
+      description:
+        "Only the person who connected it (`machine.not_owner`); `machine.managed_access` on the workspace's own computer; 400 `machine.access_outdated` when its app is too old; 409 `machine.offline`. No `path`: the home folder.",
+      request: {
+        params: MachineParams,
+        body: body(
+          z
+            .object({
+              path: z.string().max(1024).optional(),
+              hidden: z.boolean().optional().openapi({ description: "Hidden folders (`.name`) too." }),
+            })
+            .strict(),
+        ),
+      },
+      responses: {
+        200: json(BrowseReply),
+        ...errors,
+        409: errorResponse("The computer is offline (`machine.offline`)"),
+      },
+    }),
+    async (c) => {
+      const { orgId, machineId } = c.req.valid("param");
+      const reply = await browseMachineFolders(
+        { db, pubsub, hub: hub() },
+        c.get("user").id,
+        orgId,
+        machineId,
+        c.req.valid("json"),
+      );
+      return c.json(reply, 200);
+    },
+  );
+
+  const ProjectFolder = z
+    .object({ machineId: z.uuid(), path: z.string().min(1).max(1024) })
+    .openapi("ProjectFolder", { description: "A project's folder: a folder on one computer." });
+
+  app.openapi(
+    createRoute({
+      method: "put",
+      path: "/organizations/{orgId}/issue-projects/{projectId}/folder",
+      tags,
+      security,
+      summary: "Set or clear a project's folder; turns in its channels start there",
+      description:
+        "Setting it allows the folder on that computer for every agent working there, so only the person who connected the computer may (`machine.not_owner`); 400 `project.folder_no_agents` when no agent works there, `machine.access_outdated` when its app is too old; 409 `machine.offline`. `folder: null` clears it.",
+      request: {
+        params: OrgParams.extend({ projectId: z.uuid() }),
+        body: body(z.object({ folder: ProjectFolder.nullable() }).strict()),
+      },
+      responses: {
+        200: json(z.object({ folder: ProjectFolder.nullable() })),
+        ...errors,
+        409: errorResponse("The computer is offline (`machine.offline`)"),
+      },
+    }),
+    async (c) => {
+      const { orgId, projectId } = c.req.valid("param");
+      const folder = await setProjectFolder(
+        { db, pubsub, hub: hub() },
+        c.get("user").id,
+        orgId,
+        projectId,
+        c.req.valid("json").folder,
+      );
+      return c.json({ folder }, 200);
     },
   );
 

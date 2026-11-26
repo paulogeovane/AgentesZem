@@ -209,6 +209,7 @@ import type {
   MachineAccessReduce,
   MachineAccount,
   MachineAccountKind,
+  MachineFolders,
   MachineOutages,
   MachinePause,
   MachineTask,
@@ -278,6 +279,7 @@ import type {
   ProblemReportPreview,
   ProblemReportPreviewInput,
   ProblemReportSendInput,
+  ProjectFolder,
   ProjectTeam,
   ProjectTeamChange,
   Proposal,
@@ -1292,6 +1294,12 @@ export interface ApiClient {
     reduceAccess(orgId: string, machineId: string, input: MachineAccessReduce): Promise<MachineAccess>;
     /** Only the person who paired it: turns `tool` on there (the computer says so, with Undo). The new access. */
     allowTool(orgId: string, machineId: string, tool: MachineTool): Promise<MachineAccess>;
+    /** Only the person who paired it: the folders inside `path` there (none: its home folder). */
+    browseFolders(
+      orgId: string,
+      machineId: string,
+      input: { path?: string; hidden?: boolean },
+    ): Promise<MachineFolders>;
     /** Anyone else: asks whoever paired it to turn `tool` on (an inbox row with the same button). */
     askTool(orgId: string, machineId: string, tool: MachineTool): Promise<void>;
     /** Its PATH read again and its coding CLIs looked for now ("Já instalei, verificar de novo"). */
@@ -1606,6 +1614,8 @@ export interface ApiClient {
     ): Promise<IssueProjectRef & Pick<IssueProject, "workChannelId" | "categoryId">>;
     /** Its tasks stay, with no project; its sidebar category goes, its channels to the ones with none. */
     deleteProject(orgId: string, projectId: string): Promise<void>;
+    /** Sets (the computer's owner: allows it there for its agents) or clears (`null`) the project's folder. */
+    setProjectFolder(orgId: string, projectId: string, folder: ProjectFolder | null): Promise<ProjectFolder | null>;
     /** Each project's team: its channels I see, with who is in the ones I read. */
     projectTeams(orgId: string): Promise<ProjectTeam[]>;
     /** "Adicionar à equipe": into every channel of the project I see, each by its own rule. */

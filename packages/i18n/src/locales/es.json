@@ -8505,6 +8505,29 @@
     "tasks": {
       "board": "Abrir tablero del proyecto",
       "empty": "No hay tareas abiertas en este proyecto."
+    },
+    "folder": {
+      "button": "Carpeta",
+      "meta": "Carpeta: {{path}}",
+      "title": "Carpeta del proyecto",
+      "lead": "Elige la carpeta de tu computadora donde está el código de este proyecto. Los agentes de esa computadora obtienen acceso a ella, y las conversaciones en los canales del proyecto empiezan allí.",
+      "current": "Ahora:",
+      "computer": "Computadora",
+      "pickComputer": "Elige una computadora",
+      "offlineMark": "{{name}} (sin conexión)",
+      "noComputer": "Solo quien conectó una computadora puede elegir sus carpetas. Conecta una tuya primero.",
+      "offline": "Esta computadora está sin conexión. Enciéndela para explorar sus carpetas.",
+      "up": "Subir",
+      "home": "Inicio",
+      "refresh": "Actualizar",
+      "hidden": "Mostrar ocultas",
+      "typePath": "Ir a una ruta",
+      "go": "Ir",
+      "loading": "Cargando carpetas…",
+      "empty": "No hay carpetas aquí.",
+      "use": "Usar esta carpeta",
+      "clear": "Quitar carpeta",
+      "saved": "Carpeta del proyecto: {{path}}"
     }
   },
   "issues": {

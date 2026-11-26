@@ -112,3 +112,71 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.project-folder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.project-folder__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+.project-folder__hidden {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.project-folder__go {
+  display: flex;
+  gap: var(--space-2);
+}
+.project-folder__go > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.project-folder__here {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.project-folder__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2, 6px);
+}
+.project-folder__dir {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.project-folder__dir:hover,
+.project-folder__dir:focus-visible {
+  background: var(--hover, rgba(127, 127, 127, 0.12));
+}
+.project-folder__dir > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

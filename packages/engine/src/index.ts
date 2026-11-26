@@ -282,6 +282,7 @@ export * from "./plan-usage";
 export * from "./problem-report";
 export * from "./process-vitals";
 export * from "./profile";
+export * from "./project-folder";
 export * from "./project-scope";
 export * from "./project-team";
 export * from "./push";

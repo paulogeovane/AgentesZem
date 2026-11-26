@@ -1,4 +1,4 @@
-import { mkdirSync, realpathSync } from "node:fs";
+import { type Dirent, mkdirSync, readdirSync, realpathSync, statSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { GROK_ACCOUNT_HOMES } from "@zemagent/adapters/command-policy";
@@ -13,9 +13,11 @@ import {
   TrafficWindow,
 } from "@zemagent/adapters/host-stats";
 import {
+  ACCESS_LIMITS,
   type AccountKind,
   type AgentScope,
   ALL_AGENTS,
+  BROWSE_MAX_DIRS,
   isAccountId,
   isAccountKind,
   LOAD_SAMPLE_MS,
@@ -1638,6 +1640,8 @@ export class RunnerDaemon implements RequestObserver {
         request: (agent, req) => this.accessRequest(agent, req),
         reduce: (req) => this.accessReduce(req),
         allow: (req) => this.accessAllow(req),
+        browse: async (req) => this.foldersBrowse(req),
+        allowFolder: async (req) => this.accessAllowFolder(req),
       },
       browser,
       accounts: this.accounts,
@@ -2831,6 +2835,76 @@ export class RunnerDaemon implements RequestObserver {
       );
     }
     return { access: this.access() };
+  }
+
+  /**
+   * `folders.browse` from the apps (`FOLDER_PICK_PROTOCOL`): the folders inside one folder, names only, for the
+   * computer's owner to pick a project's folder. Symlinks to folders count as folders; files are never named.
+   */
+  foldersBrowse(req: Extract<MachineRequest, { op: "folders.browse" }>): MachineReplies["folders.browse"] {
+    const home = os.homedir();
+    const raw = typeof req.path === "string" && req.path.trim() ? req.path.trim() : home;
+    if (raw.includes("\0") || raw.length > ACCESS_LIMITS.path) throw new RunnerError("bad_request", "Invalid path");
+    const abs = path.resolve(raw === "~" ? home : raw.startsWith("~/") ? path.join(home, raw.slice(2)) : raw);
+    let real: string;
+    try {
+      real = realpathSync(abs);
+    } catch {
+      throw new RunnerError("not_found", `${abs} doesn't exist`);
+    }
+    let entries: Dirent[];
+    try {
+      entries = readdirSync(real, { withFileTypes: true });
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (code === "ENOTDIR") throw new RunnerError("bad_request", `${real} is not a folder`);
+      throw new RunnerError("not_allowed", `Can't open ${real}`);
+    }
+    const dirs: string[] = [];
+    for (const e of entries) {
+      if (!req.hidden && e.name.startsWith(".")) continue;
+      let dir = e.isDirectory();
+      if (!dir && e.isSymbolicLink()) {
+        try {
+          dir = statSync(path.join(real, e.name)).isDirectory();
+        } catch {
+          dir = false;
+        }
+      }
+      if (dir) dirs.push(e.name);
+    }
+    dirs.sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base", numeric: true }));
+    const parent = path.dirname(real);
+    return {
+      path: real,
+      parent: parent === real ? null : parent,
+      home,
+      dirs: dirs.slice(0, BROWSE_MAX_DIRS),
+      truncated: dirs.length > BROWSE_MAX_DIRS,
+    };
+  }
+
+  /**
+   * `access.allowFolder` from the apps (`FOLDER_PICK_PROTOCOL`): the computer's owner picked a project's folder there.
+   * Checked as a folder allowed on the computer (no system folder), and whoever is at the computer is told.
+   */
+  accessAllowFolder(req: Extract<MachineRequest, { op: "access.allowFolder" }>): MachineReplies["access.allowFolder"] {
+    this.requirePaired();
+    const real = checkFolder(String(req.path ?? ""), this.checkOpts());
+    const ids = Array.isArray(req.agents)
+      ? req.agents.filter((x): x is string => typeof x === "string" && x.length > 0 && x.length <= 64)
+      : [];
+    if (!ids.length) throw new RunnerError("bad_request", "Say which agents use the folder");
+    const before = this.access();
+    const next = addFolder(before, real, ids);
+    if (JSON.stringify(next) !== JSON.stringify(before)) {
+      this.writeAccess(next);
+      const byName = (typeof req.byName === "string" ? req.byName : "").slice(0, 80);
+      this.opts.print?.(
+        `${byName || "Its owner"} allowed the folder ${real} from ZemAgent. To remove it: agentes-runner folders remove ${shellWord(real)}`,
+      );
+    }
+    return { access: this.access(), path: real };
   }
 
   /** Pending requests that a new grant now covers (a terminal `folders allow`, a config edit) are granted. */

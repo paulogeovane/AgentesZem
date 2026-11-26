@@ -31,6 +31,7 @@ import type { ModelGateway } from "../gateway";
 import type { MachineStatus } from "../machine-hub";
 import { pausedMessage } from "../machines";
 import { missionTurnFor } from "../missions-engine";
+import { projectFolderCwd } from "../project-folder";
 import {
   isRightHand,
   type RightHandStandIn,
@@ -931,8 +932,18 @@ export async function resolveBrain(
             options.now ?? new Date(),
           )),
           machineId,
-          // Any other chat turn starts in the agent's folder.
-          cwd: place?.cwd ?? "",
+          // Any other chat turn starts in its project's folder (addendum 2026-11-26), else in the agent's folder.
+          cwd:
+            place?.cwd ??
+            (mission
+              ? null
+              : await projectFolderCwd(deps.db, {
+                  orgId: run.orgId,
+                  channelId: run.channelId,
+                  agentId: agent.id,
+                  machineId,
+                }).catch(() => null)) ??
+            "",
           ...(place ? { codeSession: true } : {}),
         }
       : undefined);

@@ -77,6 +77,10 @@ const ProjectChannels = {
   categoryId: z.uuid().nullable().openapi({
     description: "Its section in the sidebar: the channel category it owns, renamed and deleted with it. None yet.",
   }),
+  folder: z
+    .object({ machineId: z.uuid(), path: z.string() })
+    .nullable()
+    .openapi({ description: "Its folder on a computer: turns in its channels start there. Set with `PUT …/folder`." }),
 };
 const ProjectSaved = ProjectRef.extend(ProjectChannels).openapi("IssueProjectSaved");
 const Project = ProjectRef.extend({

@@ -7,7 +7,7 @@ import type { MergeDone } from "./command-policy";
  */
 
 /** Bumped on breaking changes; the server refuses runners older than `MIN_RUNNER_PROTOCOL`. */
-export const MACHINE_PROTOCOL_VERSION = 77;
+export const MACHINE_PROTOCOL_VERSION = 78;
 export const MIN_RUNNER_PROTOCOL = 1;
 /** From this protocol on, requests carry `agent` and each agent works in its own folder. */
 export const AGENT_FOLDERS_PROTOCOL = 2;
@@ -665,6 +665,14 @@ export const XCODE_FIX_PROTOCOL = 62;
  * Older runners answer `bad_request`: the server asks none of them.
  */
 export const ACCESS_ALLOW_PROTOCOL = 62;
+/**
+ * From this protocol on, the computer's owner picks a project's folder from the apps: `folders.browse` lists the
+ * folders inside one folder (names only, never files or their contents), and `access.allowFolder` allows the picked
+ * folder for the given agents, as the owner would on the computer itself.
+ */
+export const FOLDER_PICK_PROTOCOL = 78;
+/** Most folders one `folders.browse` answers with. */
+export const BROWSE_MAX_DIRS = 2000;
 /**
  * The iPhone guide's Developer Mode step: `phone.look` on a Mac reads its iPhones again before it answers (one turned
  * on the mode, or came back from its restart), and `xcode.open` opens Xcode there, which shows the Developer Mode
@@ -2852,6 +2860,10 @@ export type MachineRequest = (
     }
   /** `ACCESS_ALLOW_PROTOCOL`: the computer's owner turned `tool` on from the apps (`by` their user id, `byName` shown). */
   | { op: "access.allow"; tool: keyof RunnerTools; by: string; byName: string }
+  /** `FOLDER_PICK_PROTOCOL`: the folders inside `path` (absent or empty: the home folder). Hidden ones only with `hidden`. */
+  | { op: "folders.browse"; path?: string; hidden?: boolean }
+  /** `FOLDER_PICK_PROTOCOL`: the computer's owner allowed `path` for `agents` from the apps (a project's folder). */
+  | { op: "access.allowFolder"; path: string; agents: string[]; by: string; byName: string }
   | {
       op: "push";
       path: string;
@@ -3058,6 +3070,8 @@ export const MACHINE_OPS: readonly MachineOp[] = [
   "access.request",
   "access.reduce",
   "access.allow",
+  "folders.browse",
+  "access.allowFolder",
   "browser.act",
   "browser.stop",
   "browser.stream.start",
@@ -3174,6 +3188,10 @@ export interface MachineReplies {
   "access.request": { requestId: string; status: "pending" | "granted" };
   "access.reduce": { access: RunnerAccess };
   "access.allow": { access: RunnerAccess };
+  /** `path`: the real path listed; `parent`: null at the top; `dirs`: folder names, sorted; `truncated` past the cap. */
+  "folders.browse": { path: string; parent: string | null; home: string; dirs: string[]; truncated: boolean };
+  /** `path`: the real path allowed. */
+  "access.allowFolder": { access: RunnerAccess; path: string };
   /**
    * `agent-browser`'s own JSON answer: `success: false` with its `error` is a page-level failure (stale ref, covered
    * click). Protocol 45: `code` names a Vault refusal (`VAULT_TYPE_REFUSALS`).

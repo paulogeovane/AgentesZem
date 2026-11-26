@@ -8302,6 +8302,29 @@
     "tasks": {
       "board": "Projectbord openen",
       "empty": "Geen open taken in dit project."
+    },
+    "folder": {
+      "button": "Map",
+      "meta": "Map: {{path}}",
+      "title": "Projectmap",
+      "lead": "Kies de map op je computer waar de code van dit project staat. De agenten op die computer krijgen er toegang toe, en gesprekken in de kanalen van het project beginnen daar.",
+      "current": "Nu:",
+      "computer": "Computer",
+      "pickComputer": "Kies een computer",
+      "offlineMark": "{{name}} (niet verbonden)",
+      "noComputer": "Alleen wie een computer heeft verbonden, kan de mappen ervan kiezen. Verbind eerst een eigen computer.",
+      "offline": "Deze computer is niet verbonden. Zet hem aan om door zijn mappen te bladeren.",
+      "up": "Omhoog",
+      "home": "Thuismap",
+      "refresh": "Vernieuwen",
+      "hidden": "Verborgen tonen",
+      "typePath": "Naar een pad gaan",
+      "go": "Openen",
+      "loading": "Mappen laden…",
+      "empty": "Hier zijn geen mappen.",
+      "use": "Deze map gebruiken",
+      "clear": "Map verwijderen",
+      "saved": "Projectmap: {{path}}"
     }
   },
   "issues": {

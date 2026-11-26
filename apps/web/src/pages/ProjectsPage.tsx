@@ -33,6 +33,7 @@ import { useTranslation } from "react-i18next";
 import { ErrorState, LoadingCards } from "@/components/Loading";
 import { NewChannelDialog } from "@/components/NewChannelDialog";
 import { useOrg } from "@/components/org-context";
+import { ProjectFolderDialog } from "@/components/ProjectFolderDialog";
 import { ProjectTeamPanel, type Team, teamOf } from "@/components/ProjectTeam";
 import { useRightHandLook } from "@/hooks/useRightHandLook";
 import { isOpen } from "@/lib/issues";
@@ -158,6 +159,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
   const toast = useToast();
   const [tab, setTab] = useState<ProjectTab>("channels");
   const [editing, setEditing] = useState(false);
+  const [folderOpen, setFolderOpen] = useState(false);
   const project = projects.data?.projects.find((p) => p.id === projectId);
   const team = teamOf(
     teams.data?.find((x) => x.projectId === projectId),
@@ -202,6 +204,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
           t("projects.count.channels", { count: team.channels.length }),
           t("projects.count.people", { count: team.people.size }),
           t("projects.count.agents", { count: team.agents.size }),
+          project.folder ? t("projects.folder.meta", { path: project.folder.path }) : null,
         ]
           .filter(Boolean)
           .join(" · ")}
@@ -210,6 +213,9 @@ export function ProjectPage({ projectId }: { projectId: string }) {
             <>
               <Button icon="archive" onClick={archive} loading={action.isPending}>
                 {project.archived ? t("issues.projects.unarchive") : t("issues.projects.archive")}
+              </Button>
+              <Button icon="drive" onClick={() => setFolderOpen(true)}>
+                {t("projects.folder.button")}
               </Button>
               <Button icon="edit" onClick={() => setEditing(true)}>
                 {t("issues.projects.edit")}
@@ -239,6 +245,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
         </TabPanel>
       </Tabs>
       {editing && <ProjectDialog project={project} onClose={() => setEditing(false)} />}
+      {folderOpen && <ProjectFolderDialog project={project} onClose={() => setFolderOpen(false)} />}
     </div>
   );
 }

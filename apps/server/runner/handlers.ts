@@ -207,6 +207,9 @@ export const OP_ROUTES: Readonly<Record<MachineOp, "machine" | "agent">> = {
   "access.request": "machine",
   "access.reduce": "machine",
   "access.allow": "machine",
+  // Root's: it names folders anywhere the runner's user sees, and the access settings are root's.
+  "folders.browse": "machine",
+  "access.allowFolder": "machine",
   "browser.act": "agent",
   "browser.stop": "agent",
   "browser.stream.start": "agent",
@@ -276,6 +279,8 @@ export const OP_ROUTES: Readonly<Record<MachineOp, "machine" | "agent">> = {
 type AccessRequestOp = Extract<MachineRequest, { op: "access.request" }>;
 type AccessReduceOp = Extract<MachineRequest, { op: "access.reduce" }>;
 type AccessAllowOp = Extract<MachineRequest, { op: "access.allow" }>;
+type FoldersBrowseOp = Extract<MachineRequest, { op: "folders.browse" }>;
+type AllowFolderOp = Extract<MachineRequest, { op: "access.allowFolder" }>;
 
 export interface HandlerContext {
   /** Real path of the workspace folder. */
@@ -362,6 +367,10 @@ export interface HandlerContext {
     reduce(req: AccessReduceOp): Promise<MachineReplies["access.reduce"]>;
     /** `ACCESS_ALLOW_PROTOCOL`: the owner turned a tool on from the apps; absent: refused. */
     allow?(req: AccessAllowOp): Promise<MachineReplies["access.allow"]>;
+    /** `FOLDER_PICK_PROTOCOL`: the owner browses the computer's folders from the apps; absent: refused. */
+    browse?(req: FoldersBrowseOp): Promise<MachineReplies["folders.browse"]>;
+    /** `FOLDER_PICK_PROTOCOL`: the owner allows a project's folder from the apps; absent: refused. */
+    allowFolder?(req: AllowFolderOp): Promise<MachineReplies["access.allowFolder"]>;
   };
   /** Set per request (protocol 10): the folders allowed for the request's agent, as real paths. */
   grants?: string[];
@@ -742,6 +751,15 @@ async function routeRequest(ctx: HandlerContext, req: MachineRequest, scope: Req
   }
   if (req.op === "access.request" || req.op === "access.reduce" || req.op === "access.allow") {
     return handleAccess(ctx, req);
+  }
+  if (req.op === "folders.browse") {
+    if (!ctx.accessOps?.browse) throw new RunnerError("bad_request", "This runner can't list its folders for the apps");
+    return ctx.accessOps.browse(req);
+  }
+  if (req.op === "access.allowFolder") {
+    if (!ctx.accessOps?.allowFolder)
+      throw new RunnerError("bad_request", "This runner can't allow folders from the apps");
+    return ctx.accessOps.allowFolder(req);
   }
   if (req.op === "keep.start" || req.op === "keep.end") {
     if (!ctx.keep) throw new RunnerError("unsupported", KEEP_UNSUPPORTED);
@@ -1721,6 +1739,10 @@ function describeOp(req: MachineRequest): string {
       return `${req.op} ${String(req.platform)}/${String(req.serial)}${"app" in req && req.app ? ` ${String(req.app)}` : ""}`;
     case "access.allow":
       return `access.allow tool ${String(req.tool)}`;
+    case "folders.browse":
+      return `folders.browse ${String(req.path ?? "~")}`;
+    case "access.allowFolder":
+      return `access.allowFolder ${String(req.path)}`;
     case "access.reduce":
       return `access.reduce${req.removeFolder ? ` folder ${String(req.removeFolder.path ?? "")}` : ""}${req.disableTool ? ` tool ${String(req.disableTool)}` : ""}`;
     default:

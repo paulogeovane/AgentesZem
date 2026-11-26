@@ -343,7 +343,8 @@
       "codeSessions.gitTab.label",
       "codeSessions.gitTab.commits",
       "codeTerminal.label",
-      "codeSessions.tabs.terminalN"
+      "codeSessions.tabs.terminalN",
+      "projects.folder.offlineMark"
     ],
     "es": [
       "aiHub.modes.roles",
@@ -1669,7 +1670,8 @@
       "codeTerminal.label",
       "codeSessions.tabs.terminalN",
       "projects.tabs.team",
-      "home.project.board"
+      "home.project.board",
+      "projects.folder.computer"
     ],
     "it": [
       "live.sheet.args.a1",
@@ -2073,7 +2075,8 @@
       "codeSessions.files.count",
       "cliTools.files",
       "connectors.store.account",
-      "projects.tabs.team"
+      "projects.tabs.team",
+      "projects.folder.computer"
     ],
     "nl": [
       "aiHub.accounts",
@@ -2764,7 +2767,8 @@
       "drive.project.menu",
       "drive.project.field",
       "projects.filter.label",
-      "settings.section.agents"
+      "settings.section.agents",
+      "projects.folder.computer"
     ],
     "ja": [
       "live.sheet.args.k",
@@ -4184,7 +4188,10 @@
       "codeTerminal.label",
       "codeSessions.tabs.terminalN",
       "connectors.store.agents",
-      "projects.count.agents"
+      "projects.count.agents",
+      "projects.folder.button",
+      "projects.folder.meta",
+      "projects.folder.offlineMark"
     ],
     "ru": [
       "live.canvas.sizes.short.s",

@@ -155,6 +155,7 @@ import type {
   Machine,
   MachineAccess,
   MachineAccount,
+  MachineFolders,
   MachineOutages,
   MachinePause,
   MachineTask,
@@ -207,6 +208,7 @@ import type {
   PlanServes,
   Poll,
   ProblemReportPreview,
+  ProjectFolder,
   ProjectTeam,
   ProjectTeamChange,
   Proposal,
@@ -1408,6 +1410,8 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
             json: { tool },
           })
         ).access,
+      browseFolders: (orgId, machineId, input) =>
+        request<MachineFolders>(`${org(orgId)}/machines/${enc(machineId)}/folders/browse`, { json: input }),
       askTool: async (orgId, machineId, tool) => {
         await request<unknown>(`${org(orgId)}/machines/${enc(machineId)}/access/ask`, { json: { tool } });
       },
@@ -1737,6 +1741,13 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
         request<IssueProjectRef>(`${org(orgId)}/issue-projects/${enc(projectId)}`, { method: "PATCH", json: patch }),
       deleteProject: (orgId, projectId) =>
         request<void>(`${org(orgId)}/issue-projects/${enc(projectId)}`, { method: "DELETE" }),
+      setProjectFolder: async (orgId, projectId, folder) =>
+        (
+          await request<{ folder: ProjectFolder | null }>(`${org(orgId)}/issue-projects/${enc(projectId)}/folder`, {
+            method: "PUT",
+            json: { folder },
+          })
+        ).folder,
       projectTeams: async (orgId) =>
         (await request<{ teams: ProjectTeam[] }>(`${org(orgId)}/issue-projects/teams`)).teams,
       addToProjectTeam: (orgId, projectId, member) =>

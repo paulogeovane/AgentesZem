@@ -8555,6 +8555,29 @@
     "tasks": {
       "board": "Ouvrir le tableau du projet",
       "empty": "Aucune tâche ouverte dans ce projet."
+    },
+    "folder": {
+      "button": "Dossier",
+      "meta": "Dossier : {{path}}",
+      "title": "Dossier du projet",
+      "lead": "Choisis le dossier de ton ordinateur où se trouve le code de ce projet. Les agents de cet ordinateur y ont accès, et les conversations dans les canaux du projet commencent là.",
+      "current": "Actuellement :",
+      "computer": "Ordinateur",
+      "pickComputer": "Choisir un ordinateur",
+      "offlineMark": "{{name}} (hors ligne)",
+      "noComputer": "Seule la personne qui a connecté un ordinateur peut choisir ses dossiers. Connecte d'abord l'un des tiens.",
+      "offline": "Cet ordinateur est hors ligne. Allume-le pour parcourir ses dossiers.",
+      "up": "Remonter",
+      "home": "Dossier personnel",
+      "refresh": "Actualiser",
+      "hidden": "Afficher les masqués",
+      "typePath": "Aller à un chemin",
+      "go": "Aller",
+      "loading": "Chargement des dossiers…",
+      "empty": "Aucun dossier ici.",
+      "use": "Utiliser ce dossier",
+      "clear": "Retirer le dossier",
+      "saved": "Dossier du projet : {{path}}"
     }
   },
   "issues": {

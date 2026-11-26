@@ -4432,6 +4432,24 @@ export interface IssueProject extends IssueProjectRef {
   workChannelId?: string | null;
   /** Its section in the sidebar: the channel category it owns (same name), or none yet. */
   categoryId?: string | null;
+  /** Its folder on a computer: turns in its channels start there. None: the agents' own folders. */
+  folder?: ProjectFolder | null;
+}
+
+/** A project's folder: a folder on one computer (its real path). */
+export interface ProjectFolder {
+  machineId: string;
+  path: string;
+}
+
+/** The folders inside one folder of a computer (`folders/browse`): names only, sorted. */
+export interface MachineFolders {
+  path: string;
+  /** The folder above; null at the top. */
+  parent: string | null;
+  home: string;
+  dirs: string[];
+  truncated: boolean;
 }
 
 /**

@@ -818,6 +818,10 @@ export function createMockPlanning(
         for (const i of s.issues) if (i.project?.id === projectId) i.project = { ...project };
         return clone(project);
       },
+      setProjectFolder: async (_orgId, projectId, folder) => {
+        record("issues.setProjectFolder", projectId);
+        return folder;
+      },
       deleteProject: async (orgId, projectId) => {
         record("issues.deleteProject", projectId);
         const s = await store(orgId);

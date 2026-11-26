@@ -88,6 +88,12 @@ export function ProjectScreen({ projectId }: { projectId: string }) {
     ? [
         { icon: "pen", sf: "pencil", label: t("issues.projects.edit"), onPress: () => editProject(project.id) },
         {
+          icon: "drive",
+          sf: "folder",
+          label: t("projects.folder.title"),
+          onPress: () => router.push({ pathname: "/project-folder", params: { id: project.id } }),
+        },
+        {
           icon: "archive",
           sf: "archivebox",
           label: project.archived ? t("issues.projects.unarchive") : t("issues.projects.archive"),
@@ -142,6 +148,7 @@ export function ProjectScreen({ projectId }: { projectId: string }) {
             t("projects.count.channels", { count: team.channels.length }),
             t("projects.count.people", { count: team.people.size }),
             t("projects.count.agents", { count: team.agents.size }),
+            ...(project.folder ? [t("projects.folder.meta", { path: project.folder.path })] : []),
           ].join(" · ")}
         </Text>
         {project.archived ? <Tag label={t("issues.projects.archivedMark")} /> : null}

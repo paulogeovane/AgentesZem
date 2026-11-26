@@ -1228,3 +1228,60 @@ test.if(process.platform !== "win32")(
   },
   20_000,
 );
+
+test("a project's folder from the apps: folders.browse names folders only, access.allowFolder allows the pick", async () => {
+  const { home } = pairedHome();
+  const root = tempDir("browse-");
+  dirs.push(root);
+  mkdirSync(path.join(root, "code", "app"), { recursive: true });
+  mkdirSync(path.join(root, "Docs"));
+  mkdirSync(path.join(root, ".secret"));
+  writeFileSync(path.join(root, "notes.txt"), "never named");
+  const daemon = new RunnerDaemon({
+    home,
+    mode: "start",
+    log: () => {},
+    print: () => {},
+    watch: false,
+    self: SELF,
+    caffeinate: false,
+    dial: (_url, handlers) => {
+      const s = new FakeSocket(handlers);
+      sockets.push(s);
+      return s;
+    },
+    fetch: async () => new Response(null, { status: 404 }),
+  });
+  const sockets: FakeSocket[] = [];
+  void daemon.runStart();
+  await waitFor(() => sockets.length === 1);
+  const listed = daemon.foldersBrowse({ op: "folders.browse", path: root });
+  expect(listed.dirs).toEqual(["code", "Docs"]);
+  expect(listed.parent).toBe(path.dirname(listed.path));
+  expect(listed.truncated).toBe(false);
+  expect(daemon.foldersBrowse({ op: "folders.browse", path: root, hidden: true }).dirs).toEqual([
+    ".secret",
+    "code",
+    "Docs",
+  ]);
+  expect(() => daemon.foldersBrowse({ op: "folders.browse", path: path.join(root, "nope") })).toThrow();
+  const pick = path.join(root, "code", "app");
+  const allowed = daemon.accessAllowFolder({
+    op: "access.allowFolder",
+    path: pick,
+    agents: [AGENT.id],
+    by: "u1",
+    byName: "Ana",
+  });
+  expect(allowed.path).toBe(listed.path === root ? pick : path.join(listed.path, "code", "app"));
+  expect(allowed.access.folders).toContainEqual({ path: allowed.path, agents: [AGENT.id] });
+  expect(readStoredConfig(home)?.access?.folders).toContainEqual({ path: allowed.path, agents: [AGENT.id] });
+  // Never a system folder, and never without an agent.
+  expect(() =>
+    daemon.accessAllowFolder({ op: "access.allowFolder", path: "/", agents: [AGENT.id], by: "u1", byName: "" }),
+  ).toThrow();
+  expect(() =>
+    daemon.accessAllowFolder({ op: "access.allowFolder", path: pick, agents: [], by: "u1", byName: "" }),
+  ).toThrow();
+  await daemon.stop();
+});

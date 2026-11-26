@@ -39,6 +39,8 @@ export interface IssueProjectView extends IssueProjectRef {
   workChannelId: string | null;
   /** Its section in the sidebar: the channel category it owns (same name), or none yet. */
   categoryId: string | null;
+  /** Its folder on a computer (`project-folder.ts`), or none. */
+  folder: { machineId: string; path: string } | null;
 }
 
 type ProjectRow = typeof issueProjects.$inferSelect;
@@ -48,7 +50,11 @@ const projectView = (p: ProjectRow, open: number): IssueProjectView => ({
   open,
   workChannelId: p.workChannelId,
   categoryId: p.categoryId,
+  folder: folderOf(p),
 });
+
+const folderOf = (p: ProjectRow) =>
+  p.folderMachineId && p.folderPath ? { machineId: p.folderMachineId, path: p.folderPath } : null;
 
 export const projectRef = (p: ProjectRow): IssueProjectRef => ({
   id: p.id,
@@ -295,7 +301,7 @@ export async function updateIssueProject(
   orgId: string,
   projectId: string,
   patch: { name?: string; color?: string; archived?: boolean; workChannelId?: string | null; category?: boolean },
-): Promise<IssueProjectRef & Pick<IssueProjectView, "workChannelId" | "categoryId">> {
+): Promise<IssueProjectRef & Pick<IssueProjectView, "workChannelId" | "categoryId" | "folder">> {
   await requirePoster(deps.db, userId, orgId);
   const [current] = await deps.db
     .select()
@@ -318,7 +324,12 @@ export async function updateIssueProject(
   if (patch.archived !== undefined) set.archivedAt = patch.archived ? (current.archivedAt ?? new Date()) : null;
   const linking = patch.category === true && !current.categoryId;
   if (linking && !(await managesChannels(deps.db, userId, orgId))) throw categoryForbidden();
-  const saved = (p: ProjectRow) => ({ ...projectRef(p), workChannelId: p.workChannelId, categoryId: p.categoryId });
+  const saved = (p: ProjectRow) => ({
+    ...projectRef(p),
+    workChannelId: p.workChannelId,
+    categoryId: p.categoryId,
+    folder: folderOf(p),
+  });
   if (Object.keys(set).length === 0 && !linking) return saved(current);
   // A new main channel moves into its category before anything is written: one that may not move changes nothing.
   if (set.workChannelId && current.categoryId)

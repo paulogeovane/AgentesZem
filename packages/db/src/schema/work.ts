@@ -17,6 +17,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { users } from "./auth";
 import { channelCategories, channels } from "./chat";
+import { machines } from "./machines";
 import { organizations } from "./tenancy";
 
 export const issueStatusEnum = pgEnum("issue_status", ["todo", "in_progress", "in_review", "done", "canceled"]);
@@ -81,6 +82,13 @@ export const issueProjects = pgTable(
      * project's. Renamed and deleted with the project (`issue-projects.ts`); deleting the category clears it.
      */
     categoryId: uuid().references(() => channelCategories.id, { onDelete: "set null" }),
+    /**
+     * Its folder (addendum 2026-11-26): where its code lives on one computer, picked by browsing from the apps. A turn
+     * in one of its channels, by an agent on that computer the folder is allowed for, starts there.
+     */
+    folderMachineId: uuid().references(() => machines.id, { onDelete: "set null" }),
+    /** Absolute, real path on `folderMachineId`; null with it. */
+    folderPath: text(),
     archivedAt: timestamp({ withTimezone: true }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },

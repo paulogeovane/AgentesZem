@@ -199,6 +199,7 @@ import type {
   PersonLimits,
   ProblemReportPreviewInput,
   ProblemReportSendInput,
+  ProjectFolder,
   ProjectTeamChange,
   Proposal,
   ReactionCount,
@@ -5851,6 +5852,29 @@ export function useIssueColumnAction(orgId: string) {
 export const useIssueProjects = (orgId: string) => {
   const api = useApi();
   return useQuery({ queryKey: keys.issueProjects(orgId), queryFn: () => api.issues.projects(orgId) });
+};
+
+/** Sets or clears a project's folder (`setProjectFolder`); the projects list follows. */
+export function useSetProjectFolder(orgId: string) {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ projectId, folder }: { projectId: string; folder: ProjectFolder | null }) =>
+      api.issues.setProjectFolder(orgId, projectId, folder),
+    onSettled: () => void qc.invalidateQueries({ queryKey: keys.issueProjects(orgId) }),
+  });
+}
+
+/** The folders inside one folder of the person's own computer (to pick a project's folder). */
+export const useMachineFolders = (orgId: string, machineId: string | null, path: string | null, hidden = false) => {
+  const api = useApi();
+  return useQuery({
+    queryKey: ["machine-folders", orgId, machineId, path ?? "", hidden],
+    queryFn: () => api.machines.browseFolders(orgId, machineId as string, { ...(path ? { path } : {}), hidden }),
+    enabled: Boolean(machineId),
+    retry: false,
+    staleTime: 10_000,
+  });
 };
 
 type IssueProjectChange =

@@ -7974,6 +7974,29 @@
     "tasks": {
       "board": "Buka papan proyek",
       "empty": "Tidak ada tugas terbuka di proyek ini."
+    },
+    "folder": {
+      "button": "Direktori",
+      "meta": "Direktori: {{path}}",
+      "title": "Direktori proyek",
+      "lead": "Pilih direktori di komputermu tempat kode proyek ini berada. Agen di komputer itu mendapat akses ke sana, dan percakapan di kanal proyek dimulai di sana.",
+      "current": "Sekarang:",
+      "computer": "Komputer",
+      "pickComputer": "Pilih komputer",
+      "offlineMark": "{{name}} (luring)",
+      "noComputer": "Hanya orang yang menghubungkan komputer yang bisa memilih direktorinya. Hubungkan komputermu dulu.",
+      "offline": "Komputer ini sedang luring. Nyalakan untuk menjelajahi direktorinya.",
+      "up": "Naik",
+      "home": "Direktori rumah",
+      "refresh": "Muat ulang",
+      "hidden": "Tampilkan tersembunyi",
+      "typePath": "Buka jalur",
+      "go": "Buka",
+      "loading": "Memuat direktori…",
+      "empty": "Tidak ada direktori di sini.",
+      "use": "Gunakan direktori ini",
+      "clear": "Hapus direktori",
+      "saved": "Direktori proyek: {{path}}"
     }
   },
   "issues": {

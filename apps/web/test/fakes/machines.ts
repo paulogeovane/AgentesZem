@@ -285,6 +285,17 @@ export function createFakeMachines(ctx: MockContext, log: (method: string, ...ar
         m.access = { folders, tools };
         return clone(m.access);
       },
+      browseFolders: async (orgId, machineId, input) => {
+        log("machines.browseFolders", orgId, machineId, input.path ?? "");
+        const path = input.path || "/home/fake";
+        return {
+          path,
+          parent: path === "/" ? null : path.replace(/\/[^/]*$/, "") || "/",
+          home: "/home/fake",
+          dirs: ["code", "docs"],
+          truncated: false,
+        };
+      },
       allowTool: async (orgId, machineId, tool) => {
         log("machines.allowTool", orgId, machineId, tool);
         const m = find(machineId);

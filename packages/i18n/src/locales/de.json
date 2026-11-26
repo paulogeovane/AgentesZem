@@ -8264,6 +8264,29 @@
     "tasks": {
       "board": "Projektboard öffnen",
       "empty": "Keine offenen Aufgaben in diesem Projekt."
+    },
+    "folder": {
+      "button": "Ordner",
+      "meta": "Ordner: {{path}}",
+      "title": "Projektordner",
+      "lead": "Wähle den Ordner auf deinem Computer, in dem der Code dieses Projekts liegt. Die Agenten auf diesem Computer erhalten Zugriff darauf, und Unterhaltungen in den Kanälen des Projekts beginnen dort.",
+      "current": "Aktuell:",
+      "computer": "Computer",
+      "pickComputer": "Computer auswählen",
+      "offlineMark": "{{name}} (nicht verbunden)",
+      "noComputer": "Nur wer einen Computer verbunden hat, kann seine Ordner auswählen. Verbinde zuerst einen eigenen.",
+      "offline": "Dieser Computer ist nicht verbunden. Schalte ihn ein, um seine Ordner zu durchsuchen.",
+      "up": "Nach oben",
+      "home": "Startordner",
+      "refresh": "Aktualisieren",
+      "hidden": "Versteckte zeigen",
+      "typePath": "Zu einem Pfad gehen",
+      "go": "Öffnen",
+      "loading": "Ordner werden geladen…",
+      "empty": "Hier gibt es keine Ordner.",
+      "use": "Diesen Ordner verwenden",
+      "clear": "Ordner entfernen",
+      "saved": "Projektordner: {{path}}"
     }
   },
   "issues": {

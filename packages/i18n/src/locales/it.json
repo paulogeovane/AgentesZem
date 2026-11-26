@@ -8572,6 +8572,29 @@
     "tasks": {
       "board": "Apri la bacheca del progetto",
       "empty": "Nessuna attività aperta in questo progetto."
+    },
+    "folder": {
+      "button": "Cartella",
+      "meta": "Cartella: {{path}}",
+      "title": "Cartella del progetto",
+      "lead": "Scegli la cartella del tuo computer dove si trova il codice di questo progetto. Gli agenti di quel computer vi ottengono accesso, e le conversazioni nei canali del progetto iniziano lì.",
+      "current": "Ora:",
+      "computer": "Computer",
+      "pickComputer": "Scegli un computer",
+      "offlineMark": "{{name}} (non in linea)",
+      "noComputer": "Solo chi ha collegato un computer può sceglierne le cartelle. Collegane prima uno tuo.",
+      "offline": "Questo computer non è in linea. Accendilo per sfogliare le sue cartelle.",
+      "up": "Su",
+      "home": "Cartella home",
+      "refresh": "Aggiorna",
+      "hidden": "Mostra nascoste",
+      "typePath": "Vai a un percorso",
+      "go": "Vai",
+      "loading": "Caricamento cartelle…",
+      "empty": "Nessuna cartella qui.",
+      "use": "Usa questa cartella",
+      "clear": "Rimuovi cartella",
+      "saved": "Cartella del progetto: {{path}}"
     }
   },
   "issues": {
