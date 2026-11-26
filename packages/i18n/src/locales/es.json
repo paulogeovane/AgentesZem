@@ -8536,6 +8536,10 @@
       "picked": "Carpeta seleccionada:",
       "count_one": "{{count}} carpeta",
       "count_other": "{{count}} carpetas"
+    },
+    "general": {
+      "label": "General",
+      "hint": "Todo el workspace, sin filtro de proyecto."
     }
   },
   "issues": {

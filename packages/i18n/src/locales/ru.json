@@ -8849,6 +8849,10 @@
       "count_few": "{{count}} папки",
       "count_many": "{{count}} папок",
       "count_other": "{{count}} папки"
+    },
+    "general": {
+      "label": "Общее",
+      "hint": "Весь workspace, без фильтра по проекту."
     }
   },
   "issues": {

@@ -56854,5 +56854,11 @@
   },
   "newChannel.allWorkspace": {
     "value": "Everyone in the workspace."
+  },
+  "projects.general.label": {
+    "value": "General"
+  },
+  "projects.general.hint": {
+    "value": "The whole workspace, with no project filter."
   }
 }

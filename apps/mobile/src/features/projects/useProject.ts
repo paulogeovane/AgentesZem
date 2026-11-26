@@ -75,7 +75,19 @@ export function useShownProject() {
     [meId, orgId],
   );
   const channelIds = current ? channelIdsOf(current, channels) : null;
-  return { projects, all: all ?? NO_PROJECTS, current, choose, projectOf, unreadOf, channelIds, loaded: !!all };
+  // Geral (addendum 2026-11-26): the whole workspace, while it has projects and none is chosen.
+  const general = !current && projects.length > 0;
+  return {
+    projects,
+    all: all ?? NO_PROJECTS,
+    current,
+    general,
+    choose,
+    projectOf,
+    unreadOf,
+    channelIds,
+    loaded: !!all,
+  };
 }
 
 export type ShownProject = ReturnType<typeof useShownProject>;

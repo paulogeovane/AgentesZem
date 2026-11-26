@@ -1,3 +1,4 @@
+import { GENERAL_VIEW } from "@zemagent/client/lib/projects";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
@@ -26,7 +27,7 @@ export function ProjectsSheet() {
   const { t } = useTranslation();
   const c = useColors();
   const { org } = useOrg();
-  const { projects, current, choose, unreadOf } = useShownProject();
+  const { projects, current, general, choose, unreadOf } = useShownProject();
   const [q, setQ] = useState("");
   const shown = projectsMatching(projects, q);
   const pick = (id: string) => {
@@ -50,6 +51,16 @@ export function ProjectsSheet() {
           />
         </View>
       ) : null}
+      <GroupedList>
+        <GroupedRow
+          icon="home"
+          label={t("projects.general.label")}
+          sub={t("projects.general.hint")}
+          checked={general}
+          onPress={() => pick(GENERAL_VIEW)}
+        />
+      </GroupedList>
+      <View style={styles.gap} />
       {shown.length > 0 ? (
         <GroupedList>
           {shown.map((p) => {

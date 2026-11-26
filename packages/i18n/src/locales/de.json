@@ -8295,6 +8295,10 @@
       "picked": "Ausgewählter Ordner:",
       "count_one": "{{count}} Ordner",
       "count_other": "{{count}} Ordner"
+    },
+    "general": {
+      "label": "Allgemein",
+      "hint": "Der ganze Workspace, ohne Projektfilter."
     }
   },
   "issues": {

@@ -59,6 +59,8 @@ async function twoProjects() {
   await api.issues.updateProject(ORG_ID, obra.id, { categoryId: "cat-obra" } as never);
   const site = await api.issues.createProject(ORG_ID, { name: "Site", color: "rose", workChannelId: SITE_ID });
   await api.issues.updateProject(ORG_ID, site.id, { categoryId: "cat-site" } as never);
+  // Chosen in this browser: with none, the sidebar shows Geral (addendum 2026-11-26).
+  localStorage.setItem(`agentes.sidebar.project.u-walter.${ORG_ID}`, obra.id);
   api.issues.projectTeams = async () => [
     { projectId: obra.id, channels: [{ channelId: ENG_ID, count: 1, reads: true, people: [], agents: [ADA_ID] }] },
     { projectId: site.id, channels: [{ channelId: SITE_ID, count: 1, reads: true, people: [], agents: [ATLAS_ID] }] },

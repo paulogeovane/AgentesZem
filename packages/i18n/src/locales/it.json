@@ -8603,6 +8603,10 @@
       "picked": "Cartella selezionata:",
       "count_one": "{{count}} cartella",
       "count_other": "{{count}} cartelle"
+    },
+    "general": {
+      "label": "Generale",
+      "hint": "Tutto il workspace, senza filtro di progetto."
     }
   },
   "issues": {

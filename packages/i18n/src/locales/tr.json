@@ -8248,6 +8248,10 @@
       "picked": "Seçili klasör:",
       "count_one": "{{count}} klasör",
       "count_other": "{{count}} klasör"
+    },
+    "general": {
+      "label": "Genel",
+      "hint": "Tüm workspace, proje filtresi olmadan."
     }
   },
   "issues": {

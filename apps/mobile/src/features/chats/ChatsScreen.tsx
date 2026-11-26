@@ -280,7 +280,7 @@ function Home() {
     .filter((id) => {
       const a = dir.agentById.get(id);
       return (
-        a !== undefined && listsAgent(org, a) && !offline.has(id) && (!team || isRightHand(a) || team.agents.has(id))
+        a !== undefined && listsAgent(org, a) && !offline.has(id) && (!team || (!isRightHand(a) && team.agents.has(id)))
       );
     });
   const finished = useFinished(active, list.rows);
@@ -289,7 +289,8 @@ function Home() {
   const startDm = useCallback((agentId: string) => void openDm({ agentId }), [openDm]);
   // The right hand (ADR 0137): its own field under the greeting, never a row of Recentes nor a face on the strip;
   // outside its audience, none.
-  const rightHand = rightHandOf(dir.agents);
+  // In Geral only (addendum 2026-11-26): with a project shown, its team alone.
+  const rightHand = shownTeam ? undefined : rightHandOf(dir.agents);
   const pinned = rightHandPin(list.rows, rightHand && canTalk(rightHand) ? rightHand : undefined);
   // The team's agents never talked to, as ones to start (a pinned one stands on the strip): only those whose DM the
   // server opens for me (`agentStarters`), never one I only edit.

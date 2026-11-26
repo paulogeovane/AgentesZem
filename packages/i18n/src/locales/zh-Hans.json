@@ -8008,6 +8008,10 @@
       "back": "返回",
       "picked": "已选文件夹：",
       "count_other": "{{count}} 个文件夹"
+    },
+    "general": {
+      "label": "全部",
+      "hint": "整个 workspace，不按项目筛选。"
     }
   },
   "issues": {

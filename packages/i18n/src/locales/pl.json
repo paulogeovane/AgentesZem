@@ -8891,6 +8891,10 @@
       "count_few": "{{count}} foldery",
       "count_many": "{{count}} folderów",
       "count_other": "{{count}} folderu"
+    },
+    "general": {
+      "label": "Ogólne",
+      "hint": "Cały workspace, bez filtra projektu."
     }
   },
   "issues": {

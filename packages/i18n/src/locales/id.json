@@ -8004,6 +8004,10 @@
       "back": "Kembali",
       "picked": "Direktori terpilih:",
       "count_other": "{{count}} direktori"
+    },
+    "general": {
+      "label": "Umum",
+      "hint": "Seluruh workspace, tanpa filter proyek."
     }
   },
   "issues": {

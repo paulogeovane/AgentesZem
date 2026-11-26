@@ -30,6 +30,8 @@ async function withProject() {
   const project = await api.issues.createProject(ORG_ID, { name: "Obra Sul", color: "teal", workChannelId: ENG_ID });
   // The fake's update takes the fields as given: the category the server would have linked.
   await api.issues.updateProject(ORG_ID, project.id, { categoryId: "cat-obra" } as never);
+  // Chosen in this browser: with none, the sidebar shows Geral (addendum 2026-11-26).
+  localStorage.setItem(`agentes.sidebar.project.u-walter.${ORG_ID}`, project.id);
   return { state, api, project };
 }
 
@@ -55,10 +57,16 @@ async function twoProjects() {
 }
 
 const rail = () => within(nav()).getByRole("list", { name: "Projetos" });
-const tiles = () => Array.from(rail().querySelectorAll<HTMLButtonElement>("[data-project-tile]"));
+const tiles = () =>
+  Array.from(rail().querySelectorAll<HTMLButtonElement>(".project-rail__item:not([data-general]) [data-project-tile]"));
+const general = () =>
+  rail().querySelector<HTMLButtonElement>("[data-general] [data-project-tile]") as HTMLButtonElement;
 const tile = (name: string) => within(rail()).getByRole("button", { name: new RegExp(`^${name}`) });
 /** The names the column shows (wide). */
-const names = () => Array.from(rail().querySelectorAll(".project-rail__name")).map((n) => n.textContent);
+const names = () =>
+  Array.from(rail().querySelectorAll(".project-rail__item:not([data-general]) .project-rail__name")).map(
+    (n) => n.textContent,
+  );
 /** The column, and the sidebar's own head beside it. */
 const column = () => nav().querySelector(".project-rail") as HTMLElement;
 const top = () => nav().querySelector(".sidebar__top") as HTMLElement;
@@ -162,7 +170,10 @@ describe("the project column", () => {
     await act(async () => fireEvent.keyDown(tile("Obra Sul"), { key: "ArrowDown" }));
     expect(document.activeElement).toBe(tile("Site"));
     expect(tile("Site").tabIndex).toBe(0);
+    // Past the last, back to the top: Geral, then the first project.
     await act(async () => fireEvent.keyDown(tile("Site"), { key: "ArrowDown" }));
+    expect(document.activeElement).toBe(general());
+    await act(async () => fireEvent.keyDown(general(), { key: "ArrowDown" }));
     expect(document.activeElement).toBe(tile("Obra Sul"));
     const apple = isApple();
     const jump = (to: Element) =>
@@ -220,9 +231,10 @@ describe("the project column", () => {
     ).toEqual(["Abrir projeto", "Editar projeto", "Arquivar projeto"]);
     await click(within(menu).getByRole("menuitem", { name: "Arquivar projeto" }));
     await settle(6);
-    // Archived, it leaves the column: the sidebar shows the next one.
+    // Archived, it leaves the column: the sidebar shows Geral, the whole workspace.
     expect(names()).toEqual(["Site"]);
-    expect(tile("Site").getAttribute("aria-current")).toBe("true");
+    expect(general().getAttribute("aria-current")).toBe("true");
+    expect(tile("Site").getAttribute("aria-current")).toBeNull();
     expect(router.state.location.pathname).toBe(`/org/${ORG_ID}/home`);
   });
 

@@ -1,6 +1,7 @@
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { useChannelCategories, useChannels, useIssueProjects } from "@zemagent/client";
 import {
+  GENERAL_VIEW,
   inProject,
   orderedProjects,
   type ProjectUnread,
@@ -108,6 +109,7 @@ export function useSidebarProject() {
    * project's page its page; elsewhere only the sidebar changes.
    */
   const pick = (id: string) => {
+    if (id === GENERAL_VIEW) return pickGeneral();
     if (id === current?.id) return;
     const p = projects.find((x) => x.id === id);
     if (!p) return;
@@ -130,7 +132,24 @@ export function useSidebarProject() {
     }
   };
 
-  return { projects, current, choose, pick, projectOf, unreadOf };
+  /**
+   * Geral (addendum 2026-11-26): the whole workspace. The page I'm on shows everything: Tarefas and the wiki the whole
+   * board and wiki, Início, Threads, Drive and Equipe the workspace's, a project's page Início; a channel stays.
+   */
+  const pickGeneral = () => {
+    if (!current) return;
+    choose(GENERAL_VIEW);
+    const page = /^\/org\/[^/]+\/(home|threads|drive|team)\/?$/.exec(path)?.[1];
+    if (/\/org\/[^/]+\/issues\/?$/.test(path)) void navigate({ to: "/org/$orgId/issues", params: { orgId } });
+    else if (/\/org\/[^/]+\/wiki(\/|$)/.test(path)) void navigate({ to: "/org/$orgId/wiki", params: { orgId } });
+    else if (page) void navigate({ to: PROJECT_PAGES[page as keyof typeof PROJECT_PAGES], params: { orgId } });
+    else if (projectOfPath(path)) void navigate({ to: "/org/$orgId/home", params: { orgId } });
+  };
+
+  /** Geral is shown: the workspace has projects and none is chosen. */
+  const general = !current && projects.length > 0;
+
+  return { projects, current, general, choose, pick, projectOf, unreadOf };
 }
 
 export type SidebarProject = ReturnType<typeof useSidebarProject>;

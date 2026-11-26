@@ -8333,6 +8333,10 @@
       "picked": "Geselecteerde map:",
       "count_one": "{{count}} map",
       "count_other": "{{count}} mappen"
+    },
+    "general": {
+      "label": "Algemeen",
+      "hint": "De hele workspace, zonder projectfilter."
     }
   },
   "issues": {

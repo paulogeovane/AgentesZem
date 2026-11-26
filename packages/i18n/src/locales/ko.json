@@ -7968,6 +7968,10 @@
       "back": "뒤로",
       "picked": "선택한 폴더:",
       "count_other": "폴더 {{count}}개"
+    },
+    "general": {
+      "label": "전체",
+      "hint": "프로젝트 필터 없이 workspace 전체."
     }
   },
   "issues": {

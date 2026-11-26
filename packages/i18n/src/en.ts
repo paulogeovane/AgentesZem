@@ -8748,6 +8748,10 @@ export const en = {
       members_one: "{{count}} member",
       members_other: "{{count}} members",
     },
+    general: {
+      label: "General",
+      hint: "The whole workspace, with no project filter.",
+    },
     folder: {
       button: "Folder",
       meta: "Folder: {{path}}",

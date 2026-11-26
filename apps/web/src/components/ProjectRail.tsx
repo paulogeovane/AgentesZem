@@ -3,6 +3,7 @@ import type { IssueProject } from "@zemagent/client";
 import { useChannelCategories, useIssueProjectAction, usePlaceChannelCategory } from "@zemagent/client";
 import { errorText } from "@zemagent/client/lib/errors";
 import { can } from "@zemagent/client/lib/permissions";
+import { GENERAL_VIEW } from "@zemagent/client/lib/projects";
 import { badgeCount } from "@zemagent/client/lib/unread";
 import {
   type AgentColor,
@@ -204,7 +205,7 @@ export function ProjectRail({
     );
   };
 
-  if (!current) return null;
+  if (!current && !scope.general) return null;
 
   const rows = () => Array.from(list.current?.querySelectorAll<HTMLButtonElement>("[data-project-tile]") ?? []);
   const onKeyDown = (e: KeyboardEvent<HTMLUListElement>) => {
@@ -297,9 +298,34 @@ export function ProjectRail({
         </div>
       )}
       <ul ref={list} className="project-rail__list" aria-label={t("projects.rail.label")} onKeyDown={onKeyDown}>
+        {/* Geral (addendum 2026-11-26): the whole workspace, above the projects; never edited, archived or deleted. */}
+        <li className="project-rail__item" data-general="" data-active={scope.general || undefined}>
+          {tipped(
+            <span>{t("projects.general.label")}</span>,
+            <button
+              type="button"
+              className="project-rail__tile"
+              data-project-tile=""
+              aria-label={t("projects.general.label")}
+              aria-current={scope.general ? "true" : undefined}
+              title={compact ? undefined : t("projects.general.hint")}
+              tabIndex={stop === null || scope.general ? 0 : -1}
+              onClick={() => pick(GENERAL_VIEW)}
+            >
+              <span className="project-rail__mark project-rail__mark--general" aria-hidden="true">
+                <Icon name="home" size={compact ? 16 : 14} />
+              </span>
+              {!compact && (
+                <span className="project-rail__name" aria-hidden="true">
+                  {t("projects.general.label")}
+                </span>
+              )}
+            </button>,
+          )}
+        </li>
         {shown.map((p) => {
           const n = projects.indexOf(p) + 1;
-          const active = p.id === current.id;
+          const active = p.id === current?.id;
           const unread = unreadOf(p.id);
           const words = unreadWords(unread);
           const tones = ditherTones(p.color as AgentColor);

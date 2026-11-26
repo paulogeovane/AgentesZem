@@ -72,15 +72,25 @@ export function projectUnreads(
 }
 
 /**
- * The project shown: where I am first (a channel of a project, a project's page), then what I chose, then the project
- * of the last channel shown here, then the first. Null with no project (a personal workspace, or none made yet).
+ * Geral (addendum 2026-11-26): the whole workspace, above the projects. Not a project: the choice kept for it, and
+ * what `shownProject` answers with null for while projects exist. Its lists show everything, and only there the right
+ * hand is offered.
+ */
+export const GENERAL_VIEW = "general";
+
+/**
+ * The project shown: where I am first (a channel of a project, a project's page), then what I chose (Geral: none), then
+ * the project of the last channel shown here. Null: Geral, the whole workspace (also with no project at all).
  */
 export function shownProject<P extends Pick<IssueProject, "id">>(
   projects: readonly P[],
   input: { followed?: string | null | undefined; saved?: string | null | undefined; last?: P | undefined },
 ): P | null {
   const byId = (id: string | null | undefined) => (id ? projects.find((p) => p.id === id) : undefined);
-  return byId(input.followed) ?? byId(input.saved) ?? input.last ?? projects[0] ?? null;
+  const followed = byId(input.followed);
+  if (followed) return followed;
+  if (input.saved === GENERAL_VIEW) return null;
+  return byId(input.saved) ?? input.last ?? null;
 }
 
 /** Where each app keeps the choice: one per person per workspace. */

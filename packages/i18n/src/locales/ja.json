@@ -7971,6 +7971,10 @@
       "back": "戻る",
       "picked": "選択したフォルダ:",
       "count_other": "{{count}} 個のフォルダ"
+    },
+    "general": {
+      "label": "全般",
+      "hint": "workspace 全体（プロジェクトで絞り込まない）。"
     }
   },
   "issues": {

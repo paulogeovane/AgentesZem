@@ -636,7 +636,8 @@
       "codeSessions.gitTab.label",
       "codeSessions.gitTab.commits",
       "codeTerminal.label",
-      "codeSessions.tabs.terminalN"
+      "codeSessions.tabs.terminalN",
+      "projects.general.label"
     ],
     "fr": [
       "usage.kinds.routines",

@@ -8688,6 +8688,10 @@ export const ptBR = {
       members_one: "{{count}} membro",
       members_other: "{{count}} membros",
     },
+    general: {
+      label: "Geral",
+      hint: "O workspace inteiro, sem filtro de projeto.",
+    },
     folder: {
       button: "Pasta",
       meta: "Pasta: {{path}}",

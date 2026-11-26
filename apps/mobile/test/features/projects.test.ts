@@ -109,9 +109,9 @@ describe("the project the phone shows (ADR 0171, the phone)", () => {
     expect(queries).toContain("useThreadList(orgId, useListScope(true).threadFilters)");
   });
 
-  test("the agents a project shows: the right hand, always, then its team's", () => {
+  test("the agents a project shows: its team's only; the right hand only in Geral (every agent)", () => {
     const agents = [{ id: "lodi" }, { id: "a1" }, { id: "a2" }];
-    expect(scopeAgents(agents, new Set(["a2"]), "lodi").map((a) => a.id)).toEqual(["lodi", "a2"]);
+    expect(scopeAgents(agents, new Set(["a2", "lodi"]), "lodi").map((a) => a.id)).toEqual(["a2"]);
     expect(scopeAgents(agents, null, "lodi")).toHaveLength(3);
     const screen = src("features/agents/AgentsScreen.tsx");
     expect(screen).toContain("scopeAgents(");
@@ -125,7 +125,7 @@ describe("the project the phone shows (ADR 0171, the phone)", () => {
     expect(projectsMatching(projects, "  ")).toHaveLength(10);
     expect(PROJECT_SEARCH_FROM).toBe(9);
     const switcher = src("features/projects/ProjectSwitcher.tsx");
-    expect(switcher).toContain("if (!current) return null;");
+    expect(switcher).toContain("if (!current && !general) return null;");
     expect(switcher).toContain('router.push("/projects-sheet")');
     const sheet = src("features/projects/ProjectsSheet.tsx");
     expect(sheet).toContain("projects.length >= PROJECT_SEARCH_FROM ?");

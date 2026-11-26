@@ -86,14 +86,15 @@ export function scopeRows<R extends Pick<ConversationRow, "kind" | "channelId">>
   return rows.filter((r) => r.kind === "dm" || channelIds.has(r.channelId));
 }
 
-/** The agents a project's lists show: the right hand (above projects, ADR 0137), then its team's. */
+/** The agents a project's lists show: its team's (the right hand only in Geral, addendum 2026-11-26). */
 export function scopeAgents<A extends { id: string }>(
   agents: readonly A[],
   team: ReadonlySet<string> | null,
   rightHandId: string | null | undefined,
 ): A[] {
   if (!team) return [...agents];
-  return agents.filter((a) => a.id === rightHandId || team.has(a.id));
+  // The right hand is in Geral only (addendum 2026-11-26): a project lists its team alone.
+  return agents.filter((a) => a.id !== rightHandId && team.has(a.id));
 }
 
 /** A project's name as the switcher's search finds it: case and accents ignored. */

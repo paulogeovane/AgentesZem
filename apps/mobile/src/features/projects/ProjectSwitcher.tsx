@@ -21,10 +21,11 @@ export const openProjectsSheet = () => router.push("/projects-sheet");
 export function ProjectSwitcher() {
   const { t } = useTranslation();
   const c = useColors();
-  const { current, projects, unreadOf } = useShownProject();
-  if (!current) return null;
+  const { current, general, projects, unreadOf } = useShownProject();
+  if (!current && !general) return null;
+  const name = current?.name ?? t("projects.general.label");
   // What waits in the other projects: who is in this one sees its own in the list under the control.
-  const others = projects.filter((p) => p.id !== current.id).map((p) => unreadOf(p.id));
+  const others = projects.filter((p) => p.id !== current?.id).map((p) => unreadOf(p.id));
   const mentions = others.reduce((n, u) => n + u.mentions, 0);
   const unread = others.some((u) => u.unread);
   return (
@@ -33,13 +34,17 @@ export function ProjectSwitcher() {
         fill={false}
         onPress={openProjectsSheet}
         accessibilityRole="button"
-        accessibilityLabel={`${t("projects.filter.label")}: ${current.name}`}
+        accessibilityLabel={`${t("projects.filter.label")}: ${name}`}
         accessibilityHint={t("mobile.projects.switchHint")}
         contentStyle={[styles.control, { backgroundColor: c.sunken, borderColor: c.line2 }]}
       >
-        <ProjectIcon name={current.name} color={current.color} size={ICON} />
+        {current ? (
+          <ProjectIcon name={current.name} color={current.color} size={ICON} />
+        ) : (
+          <Icon name="home" size={20} color={c.ink} />
+        )}
         <Text variant="callout" numberOfLines={1} style={styles.name}>
-          {current.name}
+          {name}
         </Text>
         <Icon name="down" size={16} color={c.muted} />
         {mentions > 0 ? (

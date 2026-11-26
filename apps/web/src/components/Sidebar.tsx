@@ -384,7 +384,8 @@ export function Sidebar() {
   // …and the unread and latest ones as soon as the workspace opens.
   usePrefetchRecent(orgId);
   // The right hand (ADR 0137): the first row of AGENTES; outside its audience, none.
-  const rightHand = dir.agents.find((a) => isRightHand(a) && a.canTalk !== false);
+  // Only in Geral (addendum 2026-11-26): a project's sidebar lists its team alone.
+  const rightHand = project ? undefined : dir.agents.find((a) => isRightHand(a) && a.canTalk !== false);
   const dmOf = new Map((dms.data ?? []).map((d) => [d.with.id, d]));
   const rightHandDm = rightHand ? dmOf.get(rightHand.id) : undefined;
   // New agent: one dialog for every way in (ADR 0164); outside the shell (a test's page), the full form.
@@ -964,10 +965,10 @@ export function Sidebar() {
       data-personal={personal || undefined}
       // The project column at the left edge (ADR 0171, addendum 2026-11-30): only while there is a project to pick,
       // wide (names) or compact (squares).
-      data-projects={project ? (projectColumn.compact ? "compact" : "wide") : undefined}
+      data-projects={project || scope.general ? (projectColumn.compact ? "compact" : "wide") : undefined}
       {...drawer?.navProps}
     >
-      {project && (
+      {(project || scope.general) && (
         <ProjectRail
           scope={scope}
           compact={projectColumn.compact}
@@ -986,7 +987,7 @@ export function Sidebar() {
         />
       )}
       <div className="sidebar__top">
-        {!project && <WorkspaceSky part="side" rail={rail} />}
+        {!project && !scope.general && <WorkspaceSky part="side" rail={rail} />}
         {personal ? (
           // A personal workspace (ADR 0159): the person on top (their account, settings and workspaces in one menu),
           // Agora, the bell and the collapse beside them. The desktop app's title bar has its own Agora and collapse
@@ -1001,6 +1002,20 @@ export function Sidebar() {
             {project ? (
               // The project the sidebar shows, under the column's workspace: its name and its menu, not a picker.
               <ProjectHeader project={project} rail={rail} onEditProject={setProjectDialog} />
+            ) : scope.general ? (
+              // Geral (addendum 2026-11-26): the whole workspace, its menu already on the column above.
+              <div className="sidebar__project">
+                {rail ? (
+                  <span className="sidebar__project-rail" title={t("projects.general.label")}>
+                    <Icon name="home" />
+                  </span>
+                ) : (
+                  <>
+                    <Icon name="home" />
+                    <span className="sidebar__project-name">{t("projects.general.label")}</span>
+                  </>
+                )}
+              </div>
             ) : (
               <div className="sidebar__org">
                 <WorkspaceMenu summary={summary} />
