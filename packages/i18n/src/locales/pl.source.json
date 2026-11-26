@@ -56842,5 +56842,17 @@
       "one": "{{count}} folder",
       "other": "{{count}} folders"
     }
+  },
+  "newChannel.teamOf": {
+    "value": "{{name}}'s team."
+  },
+  "newChannel.showAll": {
+    "value": "Show everyone in the workspace"
+  },
+  "newChannel.showTeam": {
+    "value": "Only the project's team"
+  },
+  "newChannel.allWorkspace": {
+    "value": "Everyone in the workspace."
   }
 }

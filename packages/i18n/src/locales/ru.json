@@ -4518,7 +4518,11 @@
     "selected_few": "Выбрано {{count}}",
     "selected_many": "Выбрано {{count}}",
     "selected_other": "Выбрано {{count}}",
-    "create": "Создать #{{name}}"
+    "create": "Создать #{{name}}",
+    "teamOf": "Команда {{name}}.",
+    "showAll": "Показать всех в workspace",
+    "showTeam": "Только команда проекта",
+    "allWorkspace": "Все в workspace."
   },
   "channelCategories": {
     "newCategory": "Новая категория",

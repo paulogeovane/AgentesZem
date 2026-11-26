@@ -1,6 +1,14 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { type Channel, keys, type OrgRole, useChannels, useRoles } from "@zemagent/client";
+import {
+  type Channel,
+  keys,
+  type OrgRole,
+  useChannels,
+  useIssueProjects,
+  useProjectTeams,
+  useRoles,
+} from "@zemagent/client";
 import {
   accessInput,
   accessValid,
@@ -10,6 +18,7 @@ import {
 import { useHeldWhile } from "@zemagent/client/lib/hold";
 import { can } from "@zemagent/client/lib/permissions";
 import { rolePicksInSight } from "@zemagent/client/lib/personal-view";
+import { teamOf } from "@zemagent/client/lib/projects";
 import { isEveryone, sortRoles } from "@zemagent/client/lib/roles";
 import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
@@ -268,6 +277,23 @@ export function NewChannelDialog({
   const [categoryId, setCategoryId] = useState<string | null>(category);
   const [selected, setSelected] = useState<Set<PickKey>>(new Set());
   const [touched, setTouched] = useState(false);
+  // A project's category: its team (who is in its channels) is who the new channel starts with, and the list offers.
+  const projects = useIssueProjects(org.id).data?.projects ?? [];
+  const teams = useProjectTeams(org.id).data;
+  const project = categoryId ? projects.find((p) => p.categoryId === categoryId && !p.archived) : undefined;
+  const team = project
+    ? teamOf(
+        teams?.find((x) => x.projectId === project.id),
+        channels.data ?? [],
+      )
+    : null;
+  const teamKeys: Set<PickKey> | null = team
+    ? new Set<PickKey>([
+        ...[...team.agents.keys()].map((id) => `agent:${id}` as const),
+        ...[...team.people.keys()].map((id) => `person:${id}` as const),
+      ])
+    : null;
+  const teamSig = teamKeys ? [...teamKeys].sort().join(",") : "";
   const create = useMutation({
     mutationFn: async () => {
       const channel = await api.chat.createChannel(org.id, {
@@ -301,6 +327,10 @@ export function NewChannelDialog({
     setTouched(false);
     create.reset();
   }, [open, category, create.reset]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: picked again when the project (or what is known of its team) changes
+  useEffect(() => {
+    if (open && teamKeys && teamKeys.size > 0) setSelected(new Set(teamKeys));
+  }, [open, project?.id, teamSig]);
   const taken = useHeldWhile(new Set((channels.data ?? []).map((c) => c.name)), create.isPending || create.isSuccess);
   const error = channelNameError(name, taken);
 
@@ -369,6 +399,8 @@ export function NewChannelDialog({
               selected={selected}
               onChange={setSelected}
               channel
+              only={teamKeys}
+              {...(project ? { onlyLabel: t("newChannel.teamOf", { name: project.name }) } : {})}
             />
           </DialogBody>
         </Locked>

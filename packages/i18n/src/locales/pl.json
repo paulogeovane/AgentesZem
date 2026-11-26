@@ -4519,7 +4519,11 @@
     "selected_few": "Wybrano {{count}}",
     "selected_many": "Wybrano {{count}}",
     "selected_other": "Wybrano {{count}}",
-    "create": "Utwórz #{{name}}"
+    "create": "Utwórz #{{name}}",
+    "teamOf": "Zespół {{name}}.",
+    "showAll": "Pokaż wszystkich w workspace",
+    "showTeam": "Tylko zespół projektu",
+    "allWorkspace": "Wszyscy w workspace."
   },
   "channelCategories": {
     "newCategory": "Nowa kategoria",

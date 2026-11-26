@@ -4049,7 +4049,11 @@
     "membersSearch": "사람 또는 에이전트 검색",
     "membersEmpty": "“{{q}}”에 해당하는 사람이 없어요.",
     "selected_other": "{{count}}명 선택됨",
-    "create": "#{{name}} 만들기"
+    "create": "#{{name}} 만들기",
+    "teamOf": "{{name}} 팀.",
+    "showAll": "workspace의 모두 보기",
+    "showTeam": "프로젝트 팀만",
+    "allWorkspace": "workspace의 모두."
   },
   "channelCategories": {
     "newCategory": "새 카테고리",

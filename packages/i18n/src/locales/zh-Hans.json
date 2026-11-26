@@ -4051,7 +4051,11 @@
     "membersSearch": "搜索成员或智能体",
     "membersEmpty": "没有找到“{{q}}”。",
     "selected_other": "已选 {{count}} 个",
-    "create": "创建 #{{name}}"
+    "create": "创建 #{{name}}",
+    "teamOf": "{{name}} 的团队。",
+    "showAll": "显示 workspace 中的所有人",
+    "showTeam": "只看项目团队",
+    "allWorkspace": "workspace 中的所有人。"
   },
   "channelCategories": {
     "newCategory": "新建分类",

@@ -4200,7 +4200,11 @@
     "membersEmpty": "“{{q}}” için kimse bulunamadı.",
     "selected_one": "{{count}} seçildi",
     "selected_other": "{{count}} seçildi",
-    "create": "#{{name}} oluştur"
+    "create": "#{{name}} oluştur",
+    "teamOf": "{{name}} ekibi.",
+    "showAll": "Workspace'teki herkesi göster",
+    "showTeam": "Yalnızca proje ekibi",
+    "allWorkspace": "Workspace'teki herkes."
   },
   "channelCategories": {
     "newCategory": "Yeni kategori",

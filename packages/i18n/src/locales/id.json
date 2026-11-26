@@ -4067,7 +4067,11 @@
     "membersSearch": "Cari orang atau agen",
     "membersEmpty": "Tidak ada yang ditemukan untuk “{{q}}”.",
     "selected_other": "{{count}} dipilih",
-    "create": "Buat #{{name}}"
+    "create": "Buat #{{name}}",
+    "teamOf": "Tim {{name}}.",
+    "showAll": "Tampilkan semua di workspace",
+    "showTeam": "Hanya tim proyek",
+    "allWorkspace": "Semua di workspace."
   },
   "channelCategories": {
     "newCategory": "Kategori baru",

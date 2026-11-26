@@ -4220,7 +4220,11 @@
     "membersEmpty": "Niemand gefunden für „{{q}}“.",
     "selected_one": "{{count}} ausgewählt",
     "selected_other": "{{count}} ausgewählt",
-    "create": "#{{name}} erstellen"
+    "create": "#{{name}} erstellen",
+    "teamOf": "Team von {{name}}.",
+    "showAll": "Alle im Workspace zeigen",
+    "showTeam": "Nur das Projektteam",
+    "allWorkspace": "Alle im Workspace."
   },
   "channelCategories": {
     "newCategory": "Neue Kategorie",

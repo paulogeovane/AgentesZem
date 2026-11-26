@@ -4220,7 +4220,11 @@
     "membersEmpty": "Niemand gevonden voor „{{q}}”.",
     "selected_one": "{{count}} geselecteerd",
     "selected_other": "{{count}} geselecteerd",
-    "create": "#{{name}} maken"
+    "create": "#{{name}} maken",
+    "teamOf": "Team van {{name}}.",
+    "showAll": "Iedereen in de workspace tonen",
+    "showTeam": "Alleen het projectteam",
+    "allWorkspace": "Iedereen in de workspace."
   },
   "channelCategories": {
     "newCategory": "Nieuwe categorie",

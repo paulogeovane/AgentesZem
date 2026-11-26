@@ -4369,7 +4369,11 @@
     "selected_one": "{{count}} sélectionné",
     "selected_many": "{{count}} sélectionnés",
     "selected_other": "{{count}} sélectionnés",
-    "create": "Créer #{{name}}"
+    "create": "Créer #{{name}}",
+    "teamOf": "Équipe de {{name}}.",
+    "showAll": "Afficher tout le workspace",
+    "showTeam": "Seulement l'équipe du projet",
+    "allWorkspace": "Tout le workspace."
   },
   "channelCategories": {
     "newCategory": "Nouvelle catégorie",

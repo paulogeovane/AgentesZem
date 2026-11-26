@@ -2,7 +2,7 @@ import type { Agent } from "@zemagent/client";
 import { ownsAgentAs } from "@zemagent/client/lib/agent-owner";
 import { listsAgent, managesAgent } from "@zemagent/client/lib/audience";
 import { joinsChannels } from "@zemagent/client/lib/right-hand";
-import { Checkbox, InfoHint, SearchField, Token, TokenList } from "@zemagent/ui";
+import { Button, Checkbox, InfoHint, SearchField, Token, TokenList } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActorAvatar } from "@/components/AgentAvatar";
@@ -111,6 +111,8 @@ export function PeoplePicker({
   onChange,
   channel = false,
   me = false,
+  only,
+  onlyLabel,
 }: {
   label: string;
   searchLabel: string;
@@ -123,10 +125,19 @@ export function PeoplePicker({
   channel?: boolean;
   /** I am one of the rows too: `useMemberRows`'s `me`. */
   me?: boolean;
+  /**
+   * Only these rows (a project's team), plus the picked ones, until "Mostrar todos do workspace". Null or absent: all.
+   */
+  only?: ReadonlySet<PickKey> | null;
+  /** Over the narrowed list: whose they are ("Equipe de Sincom"). */
+  onlyLabel?: string;
 }) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
-  const rows = useMemberRows(query, undefined, selected, { channel, me });
+  const [everyone, setEveryone] = useState(false);
+  const narrowed = only && only.size > 0 && !everyone ? only : null;
+  const found = useMemberRows(query, undefined, selected, { channel, me });
+  const rows = narrowed ? found.filter((r) => narrowed.has(r.key) || selected.has(r.key)) : found;
   const all = useMemberRows("", undefined, selected, { channel, me });
   const picked = all.filter((r) => selected.has(r.key));
   const toggle = (key: PickKey, on: boolean) => {
@@ -173,6 +184,14 @@ export function PeoplePicker({
         onClear={() => setQuery("")}
         clearLabel={t("filters.clearSearch")}
       />
+      {only && only.size > 0 && (
+        <p className="small muted people-picker__scope">
+          {narrowed ? onlyLabel : t("newChannel.allWorkspace")}{" "}
+          <Button variant="link" type="button" onClick={() => setEveryone((on) => !on)}>
+            {narrowed ? t("newChannel.showAll") : t("newChannel.showTeam")}
+          </Button>
+        </p>
+      )}
       {/* biome-ignore lint/a11y/useSemanticElements: a scroll region, not a fieldset */}
       <div className="people-picker__results" role="region" aria-label={searchLabel}>
         {rows.length === 0 ? (
