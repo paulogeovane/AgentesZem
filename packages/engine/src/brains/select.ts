@@ -28,7 +28,7 @@ import { replyRefusal } from "../ai-accounts/reply";
 import { accountServes } from "../ai-accounts/serves";
 import type { CodeSessionContext } from "../code-sessions";
 import type { ModelGateway } from "../gateway";
-import type { MachineStatus } from "../machine-hub";
+import type { MachineCaller, MachineStatus } from "../machine-hub";
 import { pausedMessage } from "../machines";
 import { missionTurnFor } from "../missions-engine";
 import { projectFolderCwd } from "../project-folder";
@@ -779,7 +779,7 @@ async function sessionFor(
 export async function resolveBrain(
   deps: {
     db: Executor;
-    machines?: { status(machineId: string): Promise<MachineStatus | null> };
+    machines?: { status(machineId: string): Promise<MachineStatus | null> } & Partial<Pick<MachineCaller, "call">>;
     /** The API key's check, for the right hand's stand-in on it (`rightHandStandIn`); absent: no key stands in. */
     gateway?: Pick<ModelGateway, "hasModelCredential">;
   },
@@ -937,12 +937,16 @@ export async function resolveBrain(
             place?.cwd ??
             (mission
               ? null
-              : await projectFolderCwd(deps.db, {
-                  orgId: run.orgId,
-                  channelId: run.channelId,
-                  agentId: agent.id,
-                  machineId,
-                }).catch(() => null)) ??
+              : await projectFolderCwd(
+                  deps.db,
+                  {
+                    orgId: run.orgId,
+                    channelId: run.channelId,
+                    agentId: agent.id,
+                    machineId,
+                  },
+                  deps.machines?.call ? { call: deps.machines.call.bind(deps.machines) } : undefined,
+                ).catch(() => null)) ??
             "",
           ...(place ? { codeSession: true } : {}),
         }

@@ -100,6 +100,32 @@ test("the owner browses and picks a folder: allowed for the computer's agents, a
   expect(await at(site.id)).toBeNull();
 });
 
+test("an agent that came to the computer after the folder was picked is allowed it on its first turn in the project", async () => {
+  const { machineId, project, site, other } = await world();
+  const { hub, calls } = fakeHub();
+  const deps = { db: f.db, pubsub: f.pubsub, hub };
+  await setProjectFolder(deps, f.owner.id, f.org.id, project.id, { machineId, path: "/srv/code/app" });
+  const late = crypto.randomUUID();
+  const turn = (channelId: string) =>
+    projectFolderCwd(f.db, { orgId: f.org.id, channelId, agentId: late, machineId }, hub);
+  // Elsewhere nothing is asked.
+  expect(await turn(other.id)).toBeNull();
+  expect(calls.filter((c) => c.op === "access.allowFolder")).toHaveLength(1);
+  expect(await turn(site.id)).toBe("/srv/code/app");
+  expect(calls.at(-1)).toMatchObject({
+    op: "access.allowFolder",
+    path: "/srv/code/app",
+    agents: [late],
+    by: f.owner.id,
+  });
+  // Kept: the stored access has it now.
+  const [m] = await f.db
+    .select({ access: schema.machines.access })
+    .from(schema.machines)
+    .where(eq(schema.machines.id, machineId));
+  expect(m?.access?.folders.some((g) => g.agents.includes(late))).toBe(true);
+});
+
 test("only the person who connected the computer browses it or picks its folders; offline says so", async () => {
   const { machineId, project } = await world();
   const ana = await addMember(f.db, f.org.id, "member", "Ana");

@@ -1,4 +1,4 @@
-import { FOLDER_PICK_PROTOCOL, type MachineReplies } from "@zemagent/adapters";
+import { FOLDER_PICK_PROTOCOL, type MachineReplies, type RunnerAccess } from "@zemagent/adapters";
 import { and, type Database, eq, isNull, or, schema, sql } from "@zemagent/db";
 import { recordAudit } from "./audit";
 import { ForbiddenError, NotFoundError, ValidationError } from "./errors";
@@ -141,13 +141,22 @@ const within = (outer: string, inner: string) => {
  * Where a chat turn of `agentId` in `channelId` starts: the folder of the project that channel is one of (its sidebar
  * category's or its main channel), when that folder is on the agent's computer and allowed there for the agent (else
  * the runner would refuse the turn). Null: the agent's own folder, as before.
+ *
+ * The owner allowed the folder for the agents on that computer when picking it; an agent that came to the computer
+ * after (a new one, one moved there) is allowed it here, on its first turn in the project, when `hub` is given.
  */
 export async function projectFolderCwd(
   db: Database,
   input: { orgId: string; channelId: string; agentId: string; machineId: string },
+  hub?: Pick<MachineCaller, "call">,
 ): Promise<string | null> {
   const rows = await db
-    .select({ path: issueProjects.folderPath, access: schema.machines.access })
+    .select({
+      path: issueProjects.folderPath,
+      access: schema.machines.access,
+      ownerId: schema.machines.pairedByUserId,
+      protocol: schema.machines.protocol,
+    })
     .from(issueProjects)
     .innerJoin(schema.channels, eq(schema.channels.id, input.channelId))
     .innerJoin(schema.machines, eq(schema.machines.id, issueProjects.folderMachineId))
@@ -166,6 +175,21 @@ export async function projectFolderCwd(
     .limit(1);
   const row = rows[0];
   if (!row?.path) return null;
-  const allowed = agentFolders(row.access, input.agentId);
-  return allowed.some((f) => within(f, row.path as string)) ? row.path : null;
+  const path = row.path;
+  const allowedIn = (access: RunnerAccess | null | undefined) =>
+    agentFolders(access, input.agentId).some((f) => within(f, path));
+  if (allowedIn(row.access)) return path;
+  if (!hub || row.protocol < FOLDER_PICK_PROTOCOL) return null;
+  const reply = await hub
+    .call(input.machineId, {
+      op: "access.allowFolder",
+      path,
+      agents: [input.agentId],
+      by: row.ownerId ?? "",
+      byName: "",
+    })
+    .catch(() => null);
+  if (!reply) return null;
+  await storeMachineAccess({ db }, input.machineId, reply.access).catch(() => undefined);
+  return allowedIn(reply.access) ? path : null;
 }
