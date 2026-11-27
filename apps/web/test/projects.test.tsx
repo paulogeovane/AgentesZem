@@ -102,12 +102,10 @@ describe("the project column", () => {
     expect(within(nav()).queryByRole("link", { name: /^Atlas/ })).toBeNull();
     // No project sections any more: the category is not a header.
     expect(within(nav()).queryByRole("button", { name: "Obra" })).toBeNull();
-    // Tarefas opens the project's board; the owner manages channels, so #general's row says it has none.
+    // Tarefas opens the project's board. #general is Geral's: no "sem projeto" row for it.
     const tasks = within(nav()).getByRole("link", { name: /^Tarefas/ });
     expect(tasks.getAttribute("href")).toBe(`/org/${ORG_ID}/issues?project=${obra.id}`);
-    expect(within(nav()).getByRole("link", { name: "1 canal sem projeto" }).getAttribute("href")).toBe(
-      `/org/${ORG_ID}/projects`,
-    );
+    expect(within(nav()).queryByRole("link", { name: /sem projeto$/ })).toBeNull();
     // The column's end: Novo projeto and Todos os projetos, as labelled rows.
     expect(within(nav()).getByRole("button", { name: "Novo projeto" })).toBeDefined();
     expect(within(nav()).getByRole("button", { name: "Todos os projetos" })).toBeDefined();

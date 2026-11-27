@@ -640,8 +640,11 @@ export function Sidebar() {
   // With a project chosen, only its channels; the ones of no project are reached from ⌘K, links and the projects' pages,
   // and who manages channels sees how many there are, to give them one.
   const listedChannels = project ? allListed.filter((c) => scope.projectOf(c)?.id === project.id) : allListed;
+  // #general is Geral's, the whole workspace's (addendum 2026-11-26): never one waiting for a project.
   const unfiled =
-    project && can(org, "manage_channels") ? allListed.filter((c) => !c.seenAsAdmin && !scope.projectOf(c)).length : 0;
+    project && can(org, "manage_channels")
+      ? allListed.filter((c) => !c.seenAsAdmin && c.name !== "general" && !scope.projectOf(c)).length
+      : 0;
   const channelsShown = !personal || listedChannels.length > 0 || newChannelItem.length > 0;
   // A tool's link keeps the browser's menu, from the mouse and the keyboard alike.
   const spaceEvent = (e: { target: EventTarget }) => !(e.target instanceof Element && e.target.closest("a[href]"));
