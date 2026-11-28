@@ -92,7 +92,7 @@ describe("Locked", () => {
   });
 
   test("has no box of its own, and CSS can't miss a control it turned off", async () => {
-    const read = (path: string) => Bun.file(new URL(path, import.meta.url).pathname).text();
+    const read = (path: string) => Bun.file(decodeURIComponent(new URL(path, import.meta.url).pathname)).text();
     const kit = await read("../src/styles/components.css");
     expect(kit).toMatch(/\.ac-locked \{\s*display: contents;/);
     // `[disabled]` only sees the control's own attribute, never a fieldset's.
@@ -205,7 +205,9 @@ describe("RadioCard", () => {
     const head = document.querySelector(".ac-option__head");
     expect([...(head?.children ?? [])].map((c) => c.className)).toEqual(["ac-option__title", "ac-option__aside"]);
     expect(head?.nextElementSibling?.className).toBe("ac-option__desc");
-    const css = await Bun.file(new URL("../src/styles/components.css", import.meta.url).pathname).text();
+    const css = await Bun.file(
+      decodeURIComponent(new URL("../src/styles/components.css", import.meta.url).pathname),
+    ).text();
     const rule = (selector: string) => css.split(`\n${selector} {`)[1]?.split("}")[0] ?? "";
     expect(rule(".ac-option__text:has(> .ac-option__head)")).toContain("flex: 1;");
     expect(rule(".ac-option__head")).toContain("display: flex;");
@@ -335,7 +337,9 @@ describe("PickerHeading", () => {
     render(<PickerHeading label="Cargos" description="Quem tem o cargo pode falar." />);
     const head = document.querySelector(".ac-picker-head");
     expect([...(head?.children ?? [])].map((c) => c.textContent)).toEqual(["Cargos", "Quem tem o cargo pode falar."]);
-    const css = await Bun.file(new URL("../src/styles/components.css", import.meta.url).pathname).text();
+    const css = await Bun.file(
+      decodeURIComponent(new URL("../src/styles/components.css", import.meta.url).pathname),
+    ).text();
     const rule = (selector: string) => css.split(`\n${selector} {`)[1]?.split("}")[0] ?? "";
     expect(rule(".ac-picker-head")).toContain("flex-direction: column;");
     expect(rule(".ac-picker-head")).toContain("gap: var(--space-1);");

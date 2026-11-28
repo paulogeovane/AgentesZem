@@ -1,9 +1,8 @@
 import { describe, expect, test } from "bun:test";
 
-const css = (await Bun.file(new URL("../src/styles/components.css", import.meta.url).pathname).text()).replace(
-  /\/\*[\s\S]*?\*\//g,
-  "",
-);
+const css = (
+  await Bun.file(decodeURIComponent(new URL("../src/styles/components.css", import.meta.url).pathname)).text()
+).replace(/\/\*[\s\S]*?\*\//g, "");
 /** Every rule as [selector, body], at-rule blocks included. */
 const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => [(m[1] ?? "").trim(), m[2] ?? ""] as const);
 const body = (selector: string) =>

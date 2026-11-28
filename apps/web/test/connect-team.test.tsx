@@ -327,7 +327,7 @@ describe("one login per agent, one instruction at a time", () => {
 
 /** A stylesheet's text, its comments left out. */
 const stylesheet = async (path: string) =>
-  (await Bun.file(new URL(path, import.meta.url).pathname).text()).replace(/\/\*[\s\S]*?\*\//g, "");
+  (await Bun.file(decodeURIComponent(new URL(path, import.meta.url).pathname)).text()).replace(/\/\*[\s\S]*?\*\//g, "");
 
 /** The stylesheet with its `@media (…) {…}` blocks for `query` cut out, braces matched. */
 const without = (css: string, query: string) => {

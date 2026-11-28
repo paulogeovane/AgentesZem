@@ -85,10 +85,13 @@
   text-align: left;
   cursor: pointer;
 }
-.pfolder__row:hover,
-.pfolder__row:focus-visible {
+.pfolder__row:hover {
+  background: var(--surface-raised);
+}
+html:not([data-pointer]) .pfolder__row:focus-visible {
   background: var(--surface-raised);
   outline: none;
+  box-shadow: var(--focus-ring);
 }
 .pfolder__row > svg:first-child {
   color: var(--muted);

@@ -29,7 +29,8 @@ import { appColors } from "../../src/ui/palette";
 import { typeScale } from "../../src/ui/type-scale";
 import { chatScreenSource } from "./chat-screen-source";
 
-const read = (rel: string) => Bun.file(new URL(`../../src/features/${rel}`, import.meta.url).pathname).text();
+const read = (rel: string) =>
+  Bun.file(decodeURIComponent(new URL(`../../src/features/${rel}`, import.meta.url).pathname)).text();
 
 describe("the bubbles' colors", () => {
   test("light is a tint of the agent's deep color on the page, stronger on a dark page; strong is the color darkened", () => {

@@ -11,7 +11,8 @@ import { EDGE_ROOM, placeOverSelection, TIP_GAP } from "../src/floating";
 afterEach(cleanup);
 
 const body = () => within(document.body);
-const css = () => Bun.file(new URL("../src/styles/components.css", import.meta.url).pathname).text();
+const css = () =>
+  Bun.file(decodeURIComponent(new URL("../src/styles/components.css", import.meta.url).pathname)).text();
 
 const FORMAT: ComposerFormatLabels = {
   toolbar: "Formatação",

@@ -79,7 +79,8 @@ import { chatScreenSource } from "./chat-screen-source";
 import { at, message, translator } from "./fixtures";
 
 /** A screen's source, for the wiring a test can't render (React Native). */
-const source = (path: string) => Bun.file(new URL(`../../src/${path}`, import.meta.url).pathname).text();
+const source = (path: string) =>
+  Bun.file(decodeURIComponent(new URL(`../../src/${path}`, import.meta.url).pathname)).text();
 /** People typing, as `typingIn` gives them. */
 const typing = (...ids: string[]) => ids.map((id) => ({ id, kind: "typing" as const }));
 

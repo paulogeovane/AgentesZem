@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-const read = (path: string) => Bun.file(new URL(`../${path}`, import.meta.url).pathname).text();
+const read = (path: string) => Bun.file(decodeURIComponent(new URL(`../${path}`, import.meta.url).pathname)).text();
 const NO_PREFERENCE = /@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g;
 const uncommented = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, "");
 

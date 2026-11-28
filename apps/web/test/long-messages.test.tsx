@@ -19,7 +19,7 @@ import {
 } from "./fake-api";
 import { renderApp, screen, settle } from "./render";
 
-const ROOT = new URL("../../../", import.meta.url).pathname;
+const ROOT = decodeURIComponent(new URL("../../../", import.meta.url).pathname);
 const TALL = "Relatório longo do trimestre";
 
 // No layout here: the tall message's words measure past the rule's height, any other under it.

@@ -2,7 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { CHAT_RHYTHM, CHAT_STYLES } from "@zemagent/client/lib/chat-look";
 import { rowFrame } from "../../src/features/chat/logic";
 
-const read = (rel: string) => Bun.file(new URL(`../../src/features/${rel}`, import.meta.url).pathname).text();
+const read = (rel: string) =>
+  Bun.file(decodeURIComponent(new URL(`../../src/features/${rel}`, import.meta.url).pathname)).text();
 
 /** The style's body in a sheet: from its key to the next key at its depth. */
 const styleOf = (sheet: string, key: string) => {

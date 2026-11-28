@@ -378,7 +378,7 @@ test("icons only from our own path; brand colors only as #rrggbb; monograms; htt
 
 describe("Ferramentas: Salvar stays at hand", () => {
   const read = (path: string) =>
-    Bun.file(new URL(`../../src/features/connectors/${path}`, import.meta.url).pathname).text();
+    Bun.file(decodeURIComponent(new URL(`../../src/features/connectors/${path}`, import.meta.url).pathname)).text();
 
   test("Salvar is pinned outside the scroll, and no changed tool waits for an Aceitar", async () => {
     const [screen, review] = await Promise.all([read("ToolsScreen.tsx"), read("ToolReview.tsx")]);
@@ -580,7 +580,7 @@ describe("GitHub through the ZemAgent app (ADR 0156), as the web shows it", () =
 
   test("the sheet offers the app first and finishes its install itself; the link route finishes it with the app closed", async () => {
     const read = (path: string) =>
-      Bun.file(new URL(`../../src/features/connectors/${path}`, import.meta.url).pathname).text();
+      Bun.file(decodeURIComponent(new URL(`../../src/features/connectors/${path}`, import.meta.url).pathname)).text();
     const [sheet, back, app] = await Promise.all([
       read("ConnectSheet.tsx"),
       read("OAuthReturn.tsx"),

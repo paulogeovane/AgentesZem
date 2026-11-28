@@ -638,10 +638,9 @@ describe("an invitation link asks to join", () => {
   });
 
   test("at phone width the step bars take the column; wider, they start where the bubble does", async () => {
-    const css = (await Bun.file(new URL("../src/pages/invite.css", import.meta.url).pathname).text()).replace(
-      /\/\*[\s\S]*?\*\//g,
-      "",
-    );
+    const css = (
+      await Bun.file(decodeURIComponent(new URL("../src/pages/invite.css", import.meta.url).pathname)).text()
+    ).replace(/\/\*[\s\S]*?\*\//g, "");
     const phone = css.split("\n@media (max-width: 560px) {")[1]?.split("\n}")[0] ?? "";
     const rule = (selector: string, sheet = css) =>
       new RegExp(`\\n *${selector.replace(/[.>]/g, "\\$&")} \\{([^}]*)\\}`).exec(sheet)?.[1] ?? "";

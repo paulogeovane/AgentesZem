@@ -939,7 +939,9 @@ describe("what the workspace itself tells: nobody's face, its own", () => {
   });
 
   test("an unread row carries a dot under its time; Mark all as read is a button in the header while any is unread", async () => {
-    const css = await Bun.file(new URL("../src/pages/notifications.css", import.meta.url).pathname).text();
+    const css = await Bun.file(
+      decodeURIComponent(new URL("../src/pages/notifications.css", import.meta.url).pathname),
+    ).text();
     // The dot is drawn by the row's end (no element of its own), and a proposal, which has no read state, has none.
     expect(css).toMatch(
       /\.ib-row\.is-unread:not\(\.ib-row--proposal\) \.ib-row__end::after \{[^}]*border-radius: 50%[^}]*background: var\(--danger\)/,
@@ -956,7 +958,9 @@ describe("what the workspace itself tells: nobody's face, its own", () => {
   });
 
   test("a headline with no name in it carries the unread weight whole, and loses it once read", async () => {
-    const css = await Bun.file(new URL("../src/pages/notifications.css", import.meta.url).pathname).text();
+    const css = await Bun.file(
+      decodeURIComponent(new URL("../src/pages/notifications.css", import.meta.url).pathname),
+    ).text();
     expect(css).toMatch(/\.nt-what:not\(:has\(b\)\) \{[^}]*font-weight: 600/);
     // The inbox's rows (ADR 0218): a read one with nobody's name in its headline is as quiet as any read row.
     expect(css).toMatch(/\.ib-row:not\(\.is-unread\)[^{}]*:not\(:has\(b\)\)[^{}]*\{[^}]*font-weight: 500/);
@@ -977,7 +981,9 @@ describe("what the workspace itself tells: nobody's face, its own", () => {
     expect(row("n-held").querySelector(".ib-row__sub")?.textContent).toBe(line);
     // How to contest it is never cut off: the row keeps one line, the open item says it whole.
     expect(read().querySelector(".ib-read__say")?.textContent).toBe(line);
-    const css = await Bun.file(new URL("../src/pages/notifications.css", import.meta.url).pathname).text();
+    const css = await Bun.file(
+      decodeURIComponent(new URL("../src/pages/notifications.css", import.meta.url).pathname),
+    ).text();
     expect(/\n\.ib-read__say \{([^}]*)\}/.exec(css)?.[1]).not.toMatch(/line-clamp|nowrap|overflow: hidden/);
     expect(row("n-held").querySelector(".ib-row__face .nt-sys svg")).toBeTruthy();
     expect(row("n-held").getAttribute("aria-label")).toBe("Ada está em pausa, não lida");
@@ -1125,10 +1131,9 @@ describe("its computer is ready: what comes next", () => {
       "ib-row__sub",
     ]);
     expect(item.querySelector(".ib-row__end")?.textContent).toBeTruthy();
-    const css = (await Bun.file(new URL("../src/pages/notifications.css", import.meta.url).pathname).text()).replace(
-      /\/\*[\s\S]*?\*\//g,
-      "",
-    );
+    const css = (
+      await Bun.file(decodeURIComponent(new URL("../src/pages/notifications.css", import.meta.url).pathname)).text()
+    ).replace(/\/\*[\s\S]*?\*\//g, "");
     const body = (selector: string) =>
       new RegExp(`\\n *${selector.replace(/[.()>:]/g, "\\$&")} \\{([^}]*)\\}`).exec(css)?.[1] ?? "";
     // The face, the words, the time: three columns, the words taking what is left.
@@ -1297,10 +1302,9 @@ describe("Esperando você: what only points somewhere opens beside the list, wit
   });
 
   test("its geometry, from the stylesheet: the open item beside the list, one of the two at a time on a narrow screen", async () => {
-    const css = (await Bun.file(new URL("../src/pages/notifications.css", import.meta.url).pathname).text()).replace(
-      /\/\*[\s\S]*?\*\//g,
-      "",
-    );
+    const css = (
+      await Bun.file(decodeURIComponent(new URL("../src/pages/notifications.css", import.meta.url).pathname)).text()
+    ).replace(/\/\*[\s\S]*?\*\//g, "");
     const narrow = css.split("\n@media (max-width: 900px) {")[1]?.split("\n}")[0] ?? "";
     /** The body of a rule written at the top level of `sheet` (two-space indented inside a media block). */
     const rule = (selector: string, sheet = css) =>

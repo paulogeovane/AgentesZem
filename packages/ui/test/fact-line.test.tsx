@@ -6,7 +6,9 @@ setupDom();
 import { render } from "@testing-library/react";
 import { FactLine } from "../src";
 
-const css = await Bun.file(new URL("../src/styles/components.css", import.meta.url).pathname).text();
+const css = await Bun.file(
+  decodeURIComponent(new URL("../src/styles/components.css", import.meta.url).pathname),
+).text();
 /** The declarations of the first rule written exactly as `selector {`, at the top level or one block deep. */
 const rule = (selector: string) =>
   (css.split(`\n${selector} {`)[1] ?? css.split(`\n  ${selector} {`)[1])?.split("}")[0] ?? "";

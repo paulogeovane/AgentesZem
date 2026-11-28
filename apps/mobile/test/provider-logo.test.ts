@@ -145,12 +145,18 @@ describe("the marks as the phone draws them", () => {
       { id: "gemini", image: "/brands/gemini.png" },
       { id: "vscode", image: "/brands/vscode.png" },
     ]);
-    const source = await Bun.file(new URL("../src/ui/ProviderLogo.tsx", import.meta.url).pathname).text();
+    const source = await Bun.file(
+      decodeURIComponent(new URL("../src/ui/ProviderLogo.tsx", import.meta.url).pathname),
+    ).text();
     for (const { id, image } of images) {
       expect(markShapes(id, "dark", INK)).toEqual({ key: id, image: true, gradient: null, shapes: [] });
       const file = image.slice("/brands/".length);
-      const phone = await Bun.file(new URL(`../assets/images/brands/${file}`, import.meta.url).pathname).bytes();
-      const web = await Bun.file(new URL(`../../web/public${image}`, import.meta.url).pathname).bytes();
+      const phone = await Bun.file(
+        decodeURIComponent(new URL(`../assets/images/brands/${file}`, import.meta.url).pathname),
+      ).bytes();
+      const web = await Bun.file(
+        decodeURIComponent(new URL(`../../web/public${image}`, import.meta.url).pathname),
+      ).bytes();
       expect(phone).toEqual(web);
       // Bundled under the mark's id: the file just compared.
       expect(source).toContain(`${id}: require("../../assets/images/brands/${file}")`);

@@ -10,7 +10,7 @@ import { renderApp, screen, settle } from "./render";
 
 afterEach(() => cleanup());
 
-const ROOT = new URL("../../../", import.meta.url).pathname;
+const ROOT = decodeURIComponent(new URL("../../../", import.meta.url).pathname);
 
 /** A message in #eng, `minutes` before now; people by user id ("u-walter" is me), agents by agent id. */
 const said = (id: string, who: string, body: string, minutes: number, extra: Partial<Message> = {}) =>

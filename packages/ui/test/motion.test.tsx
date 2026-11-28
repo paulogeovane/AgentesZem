@@ -8,7 +8,8 @@ import { List } from "../src";
 
 afterEach(() => cleanup());
 
-const css = () => Bun.file(new URL("../src/styles/components.css", import.meta.url).pathname).text();
+const css = () =>
+  Bun.file(decodeURIComponent(new URL("../src/styles/components.css", import.meta.url).pathname)).text();
 const wait = (ms: number) => act(() => new Promise((r) => setTimeout(r, ms)));
 
 describe("motion", () => {

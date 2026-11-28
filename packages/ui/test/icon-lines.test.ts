@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
-const ROOT = new URL("../../../", import.meta.url).pathname;
+const ROOT = decodeURIComponent(new URL("../../../", import.meta.url).pathname);
 const SOURCES = ["apps/web/src", "packages/ui/src", "apps/desktop/src"];
 
 function files(dir: string, ext: string): string[] {

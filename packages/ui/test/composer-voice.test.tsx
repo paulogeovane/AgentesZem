@@ -128,7 +128,9 @@ describe("a take is a row above the text", () => {
   });
 
   test("the css hides neither the field, nor the tools, nor the pills while there is a take", async () => {
-    const css = await Bun.file(new URL("../src/styles/components.css", import.meta.url).pathname).text();
+    const css = await Bun.file(
+      decodeURIComponent(new URL("../src/styles/components.css", import.meta.url).pathname),
+    ).text();
     expect(css).not.toContain(".ac-composer[data-voice] textarea");
     expect(css).not.toContain(".ac-composer[data-voice] .ac-composer__pills");
     expect(css).not.toContain(".ac-composer[data-voice] .ac-composer__tools");

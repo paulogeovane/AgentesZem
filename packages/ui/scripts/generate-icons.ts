@@ -6,8 +6,8 @@
  */
 import { Glob } from "bun";
 
-const DIR = new URL("../../../docs/design/icons/", import.meta.url).pathname;
-const OUT = new URL("../src/icons/source.ts", import.meta.url).pathname;
+const DIR = decodeURIComponent(new URL("../../../docs/design/icons/", import.meta.url).pathname);
+const OUT = decodeURIComponent(new URL("../src/icons/source.ts", import.meta.url).pathname);
 
 /** Design files are named in Portuguese; code uses English names. */
 const NAMES: Record<string, string> = {

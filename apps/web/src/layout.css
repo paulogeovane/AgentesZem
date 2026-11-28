@@ -6766,7 +6766,6 @@ html:not([data-pointer]) .project-rail__toggle:focus-visible {
   list-style: none;
   overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-width: thin;
 }
 .project-rail[data-compact] .project-rail__list {
   align-items: center;

@@ -11,7 +11,7 @@ import { Segmented } from "../src/components/Segmented";
 
 afterEach(() => cleanup());
 
-const ROOT = new URL("../../../", import.meta.url).pathname;
+const ROOT = decodeURIComponent(new URL("../../../", import.meta.url).pathname);
 const kit = readFileSync(join(ROOT, "packages/ui/src/styles/components.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const tokens = readFileSync(join(ROOT, "packages/ui/src/styles/tokens.css"), "utf8");
 

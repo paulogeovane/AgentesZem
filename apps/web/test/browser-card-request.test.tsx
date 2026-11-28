@@ -30,7 +30,7 @@ describe("a request to open a browser card", () => {
   });
 
   test("as built, the request is read before it's cleared", async () => {
-    const path = new URL("../src/components/browser/open.ts", import.meta.url).pathname;
+    const path = decodeURIComponent(new URL("../src/components/browser/open.ts", import.meta.url).pathname);
     const js = new Bun.Transpiler({ loader: "ts" }).transformSync(await Bun.file(path).text());
     const built = transformSync(js, {
       filename: path.replace(/\.ts$/, ".js"),

@@ -593,7 +593,8 @@ test("a run's Abrir na conversa keeps off the Ver mais right above it: no slop o
 
 test("Nova rotina's templates: one row pushes the search, by area, and picking one fills the draft", async () => {
   // The screens are components the tests can't render: what they wire in, as text.
-  const read = (f: string) => Bun.file(new URL(`../../src/features/routines/${f}`, import.meta.url).pathname).text();
+  const read = (f: string) =>
+    Bun.file(decodeURIComponent(new URL(`../../src/features/routines/${f}`, import.meta.url).pathname)).text();
   const [form, picker] = await Promise.all([read("RoutineForm.tsx"), read("TemplatePicker.tsx")]);
   expect(form).toContain("<TemplatePicker value={template?.value} onPick={pickTemplate} />");
   // The person's own words are never written over unasked, and a part in brackets holds "Criar" back.
@@ -614,7 +615,7 @@ test("Nova rotina's templates: one row pushes the search, by area, and picking o
 
 test('a routine\'s runs line shows its words whole: it wraps, never ends in a "…" that hides them', async () => {
   const screen = await Bun.file(
-    new URL("../../src/features/routines/RoutineScreen.tsx", import.meta.url).pathname,
+    decodeURIComponent(new URL("../../src/features/routines/RoutineScreen.tsx", import.meta.url).pathname),
   ).text();
   expect(screen.slice(screen.indexOf("<RunStrip"))).not.toMatch(/numberOfLines=\{1\}[^>]*>\s*\{words\.caption/);
 });

@@ -253,7 +253,7 @@ describe("git requests on the phone", () => {
   test("the profile lists what it runs without asking, × for its owner and whoever decides approvals", async () => {
     // The screens are components the tests can't render: what they wire in, as text.
     const screen = await Bun.file(
-      new URL("../../src/features/agents/AgentProfileScreen.tsx", import.meta.url).pathname,
+      decodeURIComponent(new URL("../../src/features/agents/AgentProfileScreen.tsx", import.meta.url).pathname),
     ).text();
     expect(screen).toContain(
       '<AlwaysApproved agentId={id} name={name} mayRemove={mine || can(org, "approve_actions")} />',

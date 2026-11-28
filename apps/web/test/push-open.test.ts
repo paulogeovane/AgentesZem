@@ -32,7 +32,7 @@ function routePath(file: string): string {
 
 /** The pages the app has. */
 const ROUTES = new Set(
-  readdirSync(new URL("../src/routes", import.meta.url).pathname)
+  readdirSync(decodeURIComponent(new URL("../src/routes", import.meta.url).pathname))
     .filter((f) => f.endsWith(".tsx") && !f.startsWith("__"))
     .map(routePath),
 );
@@ -383,7 +383,7 @@ const fakeWindow = (url: string): FakeWindow => ({
 });
 
 async function loadWorker(windows: FakeWindow[]) {
-  const source = await Bun.file(new URL("../public/sw.js", import.meta.url).pathname).text();
+  const source = await Bun.file(decodeURIComponent(new URL("../public/sw.js", import.meta.url).pathname)).text();
   const listeners = new Map<string, (event: unknown) => void>();
   const shown: { title: string; options: { data: unknown; tag?: string } }[] = [];
   const opened: string[] = [];

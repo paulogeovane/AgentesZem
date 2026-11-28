@@ -150,7 +150,7 @@ export function CommandMenu() {
         group: goTo,
         label: t("sidebarAgents.all"),
         sub: t("settings.title"),
-        keywords: `${t("shell.team")} ${t("settings.section.agents")}`,
+        keywords: [t("shell.team"), t("settings.section.agents")].join(" "),
         mark: <Icon name="agent" size={16} />,
         onSelect: () => void navigate({ to: "/org/$orgId/settings/$section", params: { orgId, section: "agents" } }),
       });

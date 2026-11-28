@@ -344,7 +344,7 @@ test("catalog: one list of our connectors and the one-click MCP servers, one ent
   expect(byId("paypal")).toMatchObject({ iconUrl: "/brands/paypal.svg", brandColor: null });
   expect(byId("canva")).toMatchObject({ iconUrl: "/brands/canva.svg", brandColor: null });
   // Every connector in the catalog has its mark, a file in the web app: none is left a monogram.
-  const publicDir = new URL("../../web/public", import.meta.url).pathname;
+  const publicDir = decodeURIComponent(new URL("../../web/public", import.meta.url).pathname);
   for (const c of connectors) {
     expect([c.id, c.iconUrl !== null && existsSync(`${publicDir}${c.iconUrl}`)]).toEqual([c.id, true]);
   }

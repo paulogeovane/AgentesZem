@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-const ROOT = new URL("../../../", import.meta.url).pathname;
+const ROOT = decodeURIComponent(new URL("../../../", import.meta.url).pathname);
 
 /** Each rule's selectors and its `user-select`, comments left out. */
 async function userSelect(path: string) {

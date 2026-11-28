@@ -188,7 +188,9 @@ test("inside a Locked that runs it's off too: its box says so, and a press on it
 });
 
 test("on a phone or a touch screen its words are 16px, as every field's there: iOS zooms into a smaller one", async () => {
-  const css = await Bun.file(new URL("../src/styles/components.css", import.meta.url).pathname).text();
+  const css = await Bun.file(
+    decodeURIComponent(new URL("../src/styles/components.css", import.meta.url).pathname),
+  ).text();
   const touch = css.split("\n@media (max-width: 760px), (pointer: coarse) {")[1]?.split("\n}")[0] ?? "";
   const sixteen = touch.split("}").find((rule) => rule.includes("font-size: 16px;")) ?? "";
   expect(sixteen.split("{")[0]).toContain(".ac-chipfield__input");

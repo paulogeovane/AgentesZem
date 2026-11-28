@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
-const read = (path: string) => Bun.file(new URL(`../../src/${path}`, import.meta.url).pathname).text();
+const read = (path: string) =>
+  Bun.file(decodeURIComponent(new URL(`../../src/${path}`, import.meta.url).pathname)).text();
 /** A `StyleSheet.create` entry's declarations, as written. */
 const style = (source: string, name: string) => source.match(new RegExp(`\\n  ${name}: \\{([^}]*)\\}`))?.[1] ?? "";
 const HAIRLINE = "borderWidth: StyleSheet.hairlineWidth";
