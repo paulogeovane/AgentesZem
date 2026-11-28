@@ -1,9 +1,11 @@
+import type { ApiClient } from "../api/client";
 import type {
   Channel,
   ChannelCategory,
   IssueProject,
   IssueProjectRef,
   OrgSummary,
+  ProjectFolder,
   ProjectTeam,
   WikiPageSummary,
 } from "../api/types";
@@ -197,4 +199,45 @@ export function projectChange(
     ...(channelChanged ? { workChannelId: form.workChannelId } : {}),
     ...(addToSidebar ? { category: true as const } : {}),
   };
+}
+
+/** What people type → a channel name ("Mercado Ana" → "mercado-ana"), as the server's rule wants it. */
+export const toChannelName = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9_-]/g, "")
+    .slice(0, 80);
+
+/** A new project's channel name until the person edits it: its name's, with no dash at either end. */
+export const projectChannelName = (projectName: string) =>
+  toChannelName(projectName.trim()).replace(/^[-_]+|[-_]+$/g, "");
+
+/**
+ * "Novo projeto" (addendum 2026-11-26), on the web and the phone: the project, then its channel (a new one, named in
+ * the form, in its sidebar category when it got one) as its main channel, then its folder when one was picked.
+ */
+export async function createProjectWithChannel(
+  api: Pick<ApiClient, "issues" | "chat">,
+  orgId: string,
+  input: { name: string; color: string; category?: false; channelName?: string; folder?: ProjectFolder | null },
+): Promise<IssueProject> {
+  const made = await api.issues.createProject(orgId, {
+    name: input.name.trim(),
+    color: input.color,
+    ...(input.category === false ? { category: false } : {}),
+  });
+  let project = made;
+  if (input.channelName) {
+    const channel = await api.chat.createChannel(orgId, {
+      name: input.channelName,
+      ...(made.categoryId ? { categoryId: made.categoryId } : {}),
+    });
+    await api.issues.updateProject(orgId, made.id, { workChannelId: channel.id });
+    project = { ...made, workChannelId: channel.id };
+  }
+  if (input.folder) await api.issues.setProjectFolder(orgId, made.id, input.folder);
+  return project;
 }

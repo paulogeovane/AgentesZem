@@ -18,7 +18,7 @@ import {
 import { useHeldWhile } from "@zemagent/client/lib/hold";
 import { can } from "@zemagent/client/lib/permissions";
 import { rolePicksInSight } from "@zemagent/client/lib/personal-view";
-import { teamOf } from "@zemagent/client/lib/projects";
+import { teamOf, toChannelName } from "@zemagent/client/lib/projects";
 import { isEveryone, sortRoles } from "@zemagent/client/lib/roles";
 import { isPersonal, modeKey } from "@zemagent/client/lib/workspace-mode";
 import {
@@ -228,14 +228,7 @@ function ChannelRolesDialog({
 export const CHANNEL_NAME = /^[a-z0-9][a-z0-9_-]{0,79}$/;
 
 /** What people type → a channel name ("Marketing Brasil" → "marketing-brasil"). */
-export const toChannelName = (value: string) =>
-  value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9_-]/g, "")
-    .slice(0, 80);
+export { toChannelName };
 
 export function channelNameError(name: string, taken: Set<string>): "invalid" | "taken" | null {
   if (!CHANNEL_NAME.test(name)) return "invalid";

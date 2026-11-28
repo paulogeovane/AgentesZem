@@ -88,10 +88,21 @@ describe("Tarefas: projects", () => {
     expect(swatches.map((s) => s.getAttribute("aria-checked"))).toEqual(["true", ...Array(6).fill("false")]);
     await click(swatches[5] as HTMLElement);
     await type(within(dialog).getByLabelText("Nome"), "  Mercado Ana ");
+    // Its channel is a new one, named from the project's name: no list of the channels there already.
+    const channelName = within(dialog).getByLabelText("Canal principal", { selector: "input" }) as HTMLInputElement;
+    expect(channelName.tagName).toBe("INPUT");
+    expect(channelName.value).toBe("mercado-ana");
+    expect(within(dialog).queryByRole("combobox", { name: "Canal principal" })).toBeNull();
+    // A project not made yet picks its folder here too.
+    expect(within(dialog).getByRole("button", { name: "Pasta" })).toBeTruthy();
     await click(create);
     await settle(6);
     const made = (await api.issues.projects(ORG_ID)).projects;
     expect(made).toMatchObject([{ name: "Mercado Ana", color: "teal" }]);
+    const channel = (await api.chat.channels(ORG_ID)).find((c) => c.name === "mercado-ana");
+    expect(channel).toBeTruthy();
+    // It is the project's main channel (the fake hands back its own id for a new channel).
+    expect(made[0]?.workChannelId).toBeTruthy();
     expect(screen().queryByRole("dialog", { name: "Novo projeto" })).toBeNull();
     // Its own board: its URL, its name as the title, nothing in it yet and one way to add.
     expect(projectOf(router)).toBe(made[0]?.id);

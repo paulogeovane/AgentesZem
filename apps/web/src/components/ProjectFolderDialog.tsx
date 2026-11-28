@@ -1,4 +1,4 @@
-import type { IssueProject } from "@zemagent/client";
+import type { IssueProject, ProjectFolder } from "@zemagent/client";
 import { useMachineFolders, useMachines, useSetProjectFolder } from "@zemagent/client";
 import { errorText } from "@zemagent/client/lib/errors";
 import { Button, Dialog, DialogBody, DialogFooter, EmptyState, Field, Icon, Select } from "@zemagent/ui";
@@ -34,7 +34,17 @@ function crumbsOf(path: string): { name: string; path: string }[] {
  * one where the project's code lives. Picking it allows it there for the agents on that computer; turns in the
  * project's channels then start in it. Mounted while open.
  */
-export function ProjectFolderDialog({ project, onClose }: { project: IssueProject; onClose: () => void }) {
+export function ProjectFolderDialog({
+  project,
+  onPick,
+  onClose,
+}: {
+  /** The project whose folder this saves; with `onPick` (a project not created yet) only the folder it starts at. */
+  project: Pick<IssueProject, "id" | "folder"> | { id?: undefined; folder: ProjectFolder | null };
+  /** "Novo projeto": the folder picked goes back to the form, saved once the project is created. */
+  onPick?: (folder: ProjectFolder | null) => void;
+  onClose: () => void;
+}) {
   const { t } = useTranslation();
   const { org, me } = useOrg();
   const toast = useToast();
@@ -55,6 +65,10 @@ export function ProjectFolderDialog({ project, onClose }: { project: IssueProjec
   const failed = (e: unknown) => toast.show(errorText(t, e), "error");
   const pick = () => {
     if (!chosen || !here) return;
+    if (onPick || !project.id) {
+      onPick?.({ machineId: chosen.id, path: here });
+      return onClose();
+    }
     save.mutate(
       { projectId: project.id, folder: { machineId: chosen.id, path: here } },
       {
@@ -66,7 +80,11 @@ export function ProjectFolderDialog({ project, onClose }: { project: IssueProjec
       },
     );
   };
-  const clear = () =>
+  const clear = () => {
+    if (onPick || !project.id) {
+      onPick?.(null);
+      return onClose();
+    }
     save.mutate(
       { projectId: project.id, folder: null },
       {
@@ -74,6 +92,7 @@ export function ProjectFolderDialog({ project, onClose }: { project: IssueProjec
         onError: failed,
       },
     );
+  };
   const go = (to: string | null) => {
     if (here && to !== here) setHistory((h) => [...h.slice(-49), here]);
     setPath(to);

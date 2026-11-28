@@ -1,5 +1,8 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   type IssueProjectRef,
+  keys,
+  useApi,
   useChannelCategories,
   useChannels,
   useIssueProjectAction,
@@ -8,7 +11,14 @@ import {
 import { errorText } from "@zemagent/client/lib/errors";
 import { PROJECT_COLORS, PROJECT_NAME_MAX } from "@zemagent/client/lib/issue-projects";
 import { can } from "@zemagent/client/lib/permissions";
-import { freeProjectColor, mainChannelChoices, projectChange } from "@zemagent/client/lib/projects";
+import {
+  createProjectWithChannel,
+  freeProjectColor,
+  mainChannelChoices,
+  projectChange,
+  projectChannelName,
+  toChannelName,
+} from "@zemagent/client/lib/projects";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";
@@ -60,7 +70,27 @@ export function ProjectEditScreen({ projectId }: { projectId?: string | undefine
   const { here, elsewhere } = mainChannelChoices(channels, project, meId ?? undefined, org);
   const channel = channels.find((x) => x.id === workChannelId);
   const change = projectChange(project, { name, color, workChannelId, inSidebar, manages });
-  const leave = useUnsavedGuard(change !== null && !action.isPending);
+  // "Novo projeto" (addendum 2026-11-26): its channel is a new one, named here (from the project's name until edited).
+  const api = useApi();
+  const qc = useQueryClient();
+  const [channelName, setChannelName] = useState<string | null>(null);
+  const newChannel = channelName ?? projectChannelName(name);
+  const create = useMutation({
+    mutationFn: () =>
+      createProjectWithChannel(api, orgId, {
+        name,
+        color,
+        ...(manages && !inSidebar ? { category: false as const } : {}),
+        channelName: newChannel,
+      }),
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: keys.issueProjects(orgId) });
+      void qc.invalidateQueries({ queryKey: keys.channels(orgId) });
+      void qc.invalidateQueries({ queryKey: keys.channelCategories(orgId) });
+    },
+  });
+  const pending = action.isPending || create.isPending;
+  const leave = useUnsavedGuard(change !== null && !pending);
   const pickChannel = () =>
     void pickOne({
       title: t("issues.projects.channel"),
@@ -86,7 +116,19 @@ export function ProjectEditScreen({ projectId }: { projectId?: string | undefine
       if (key !== null) setWorkChannelId(key === NO_CHANNEL ? null : key);
     });
   const save = () => {
-    if (!name.trim() || action.isPending) return;
+    if (!name.trim() || pending) return;
+    if (!project) {
+      create.mutate(undefined, {
+        onSuccess: (made) => {
+          successHaptic();
+          leave();
+          choose(made.id);
+          router.replace(`/projects/${made.id}`);
+        },
+        onError: (e) => toast({ title: errorText(t, e), icon: "x" }),
+      });
+      return;
+    }
     if (!change) {
       goBack();
       return;
@@ -109,10 +151,10 @@ export function ProjectEditScreen({ projectId }: { projectId?: string | undefine
       title={t(project ? "issues.projects.edit" : "issues.projects.new")}
       action={{
         label: project ? t("common.save") : t("issues.projects.create"),
-        disabled: !name.trim() || action.isPending,
+        disabled: !name.trim() || pending,
         onPress: save,
       }}
-      locked={action.isPending}
+      locked={pending}
     >
       <View style={styles.fields}>
         <View>
@@ -146,18 +188,35 @@ export function ProjectEditScreen({ projectId }: { projectId?: string | undefine
             ))}
           </View>
         </View>
-        <View>
-          <GroupedList>
-            <GroupedRow
-              icon="hash"
-              label={t("issues.projects.channel")}
-              value={channel ? `#${channel.name}` : t("issues.projects.noChannel")}
-              chevron
-              onPress={pickChannel}
+        {project ? (
+          <View>
+            <GroupedList>
+              <GroupedRow
+                icon="hash"
+                label={t("issues.projects.channel")}
+                value={channel ? `#${channel.name}` : t("issues.projects.noChannel")}
+                chevron
+                onPress={pickChannel}
+              />
+            </GroupedList>
+            <GroupedFooter>{t("issues.projects.channelHint")}</GroupedFooter>
+          </View>
+        ) : (
+          <View>
+            <GroupedHeader>{t("issues.projects.channel")}</GroupedHeader>
+            <TextArea
+              value={newChannel}
+              onChangeText={(v) => setChannelName(toChannelName(v))}
+              placeholder={t("newChannel.namePlaceholder")}
+              accessibilityLabel={t("issues.projects.channel")}
+              multiline={false}
+              minHeight={50}
+              autoCapitalize="none"
+              autoCorrect={false}
             />
-          </GroupedList>
-          <GroupedFooter>{t("issues.projects.channelHint")}</GroupedFooter>
-        </View>
+            <GroupedFooter>{t("issues.projects.channelHint")}</GroupedFooter>
+          </View>
+        )}
         <View>
           <GroupedList>
             <GroupedRow

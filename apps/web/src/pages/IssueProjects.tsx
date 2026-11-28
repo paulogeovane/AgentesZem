@@ -1,5 +1,7 @@
-import type { IssueProject, IssueProjectRef, IssueProjects } from "@zemagent/client";
-import { useChannelCategories, useChannels, useIssueProjectAction, useIssueProjects } from "@zemagent/client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { IssueProject, IssueProjectRef, IssueProjects, ProjectFolder } from "@zemagent/client";
+import { keys, useChannelCategories, useChannels, useIssueProjectAction, useIssueProjects } from "@zemagent/client";
+import { errorText } from "@zemagent/client/lib/errors";
 import {
   NO_PROJECT,
   PROJECT_COLORS,
@@ -8,7 +10,14 @@ import {
   projectFilterRows,
 } from "@zemagent/client/lib/issue-projects";
 import { can } from "@zemagent/client/lib/permissions";
-import { freeProjectColor, mainChannelChoices, projectChange, taskChannelChoices } from "@zemagent/client/lib/projects";
+import {
+  createProjectWithChannel,
+  freeProjectColor,
+  mainChannelChoices,
+  projectChange,
+  projectChannelName,
+  taskChannelChoices,
+} from "@zemagent/client/lib/projects";
 import {
   Button,
   ColorDot,
@@ -27,11 +36,14 @@ import {
 } from "@zemagent/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useApi } from "@/api/context";
 import { useFilterCopy } from "@/components/filters";
+import { channelNameError, toChannelName } from "@/components/NewChannelDialog";
 import { PrefRow } from "@/components/NoticePrefs";
 import { useOrg } from "@/components/org-context";
 import { ProjectFolderDialog } from "@/components/ProjectFolderDialog";
 import "@/components/roles/roles.css";
+import { useToast } from "@/lib/toast";
 
 /** The first color no project wears yet, so a new one stands apart without a choice (shared with the phone). */
 const freeColor = freeProjectColor;
@@ -87,8 +99,47 @@ export function ProjectDialog({
     })),
     ...elsewhere.map((c) => ({ value: c.id, label: `#${c.name}`, group: t("issues.projects.channelsElsewhere") })),
   ];
+  // "Novo projeto" (addendum 2026-11-26): its channel is a new one, named here (from the project's name until edited),
+  // and its folder is picked here too; both are made once the project is.
+  const api = useApi();
+  const qc = useQueryClient();
+  const toast = useToast();
+  const [channelName, setChannelName] = useState<string | null>(null);
+  const newChannel = channelName ?? projectChannelName(name);
+  const takenNames = new Set(channels.map((c) => c.name));
+  const channelError = !project && newChannel ? channelNameError(newChannel, takenNames) : null;
+  const [newFolder, setNewFolder] = useState<ProjectFolder | null>(null);
+  const create = useMutation({
+    mutationFn: () =>
+      createProjectWithChannel(api, org.id, {
+        name,
+        color,
+        ...(manages && !inSidebar ? { category: false as const } : {}),
+        channelName: newChannel,
+        folder: newFolder,
+      }),
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: keys.channels(org.id) });
+      void qc.invalidateQueries({ queryKey: keys.channelCategories(org.id) });
+    },
+    // The list has it before whoever opened this picks it (a task's field, the board's chip).
+    onSuccess: async (made) => {
+      await qc.invalidateQueries({ queryKey: keys.issueProjects(org.id) });
+      onDone?.(made);
+      onClose();
+    },
+    onError: (e) => {
+      void qc.invalidateQueries({ queryKey: keys.issueProjects(org.id) });
+      toast.show(errorText(t, e), "error");
+    },
+  });
+  const pending = action.isPending || create.isPending;
   const save = () => {
-    if (!name.trim() || action.isPending) return;
+    if (!name.trim() || pending) return;
+    if (!project) {
+      if (channelError) return;
+      return create.mutate();
+    }
     // The same change the phone's "Editar projeto" sends (`projectChange`): nothing when nothing changed.
     const change = projectChange(project, { name, color, workChannelId, inSidebar, manages });
     if (!change) return onClose();
@@ -114,7 +165,7 @@ export function ProjectDialog({
           save();
         }}
       >
-        <Locked when={action.isPending}>
+        <Locked when={pending}>
           <DialogBody>
             <Field label={t("rolesPage.name")} id="issue-project-name">
               <Input
@@ -140,17 +191,39 @@ export function ProjectDialog({
                 />
               ))}
             </div>
-            <Field
-              label={t("issues.projects.channel")}
-              hint={{ name: t("issues.projects.channel"), text: t("issues.projects.channelHint") }}
-              id="issue-project-channel"
-            >
-              <Select
-                value={workChannelId ?? NO_CHANNEL}
-                onValueChange={(v) => setWorkChannelId(v === NO_CHANNEL ? null : v)}
-                options={channelOptions}
-              />
-            </Field>
+            {project ? (
+              <Field
+                label={t("issues.projects.channel")}
+                hint={{ name: t("issues.projects.channel"), text: t("issues.projects.channelHint") }}
+                id="issue-project-channel"
+              >
+                <Select
+                  value={workChannelId ?? NO_CHANNEL}
+                  onValueChange={(v) => setWorkChannelId(v === NO_CHANNEL ? null : v)}
+                  options={channelOptions}
+                />
+              </Field>
+            ) : (
+              <Field
+                label={t("issues.projects.channel")}
+                hint={{ name: t("issues.projects.channel"), text: t("issues.projects.channelHint") }}
+                id="issue-project-channel"
+                error={
+                  channelError === "invalid"
+                    ? t("newChannel.nameInvalid")
+                    : channelError === "taken"
+                      ? t("newChannel.nameTaken", { name: newChannel })
+                      : undefined
+                }
+              >
+                <Input
+                  value={newChannel}
+                  onChange={(e) => setChannelName(toChannelName(e.target.value))}
+                  placeholder={t("newChannel.namePlaceholder")}
+                  autoComplete="off"
+                />
+              </Field>
+            )}
             <PrefRow
               id="issue-project-sidebar"
               icon="layers"
@@ -167,6 +240,20 @@ export function ProjectDialog({
                 <Switch checked={inSidebar} onCheckedChange={setInSidebar} disabled={!manages || categoryId !== null} />
               }
             />
+            {!project && (
+              <PrefRow
+                id="issue-project-folder"
+                icon="drive"
+                label={t("projects.folder.title")}
+                hint={t("projects.folder.lead")}
+                status={newFolder ? <code>{newFolder.path}</code> : undefined}
+                control={
+                  <Button type="button" icon="drive" onClick={() => setFolderOpen(true)}>
+                    {t("projects.folder.button")}
+                  </Button>
+                }
+              />
+            )}
             {project && listed && (
               <PrefRow
                 id="issue-project-folder"
@@ -184,20 +271,27 @@ export function ProjectDialog({
           </DialogBody>
         </Locked>
         <DialogFooter>
-          <Button type="button" onClick={onClose} disabled={action.isPending}>
+          <Button type="button" onClick={onClose} disabled={pending}>
             {t("common.cancel")}
           </Button>
           <Button
             type="submit"
             variant="primary"
-            disabled={!name.trim() || action.isPending}
-            loading={action.isPending}
+            disabled={!name.trim() || pending || Boolean(channelError)}
+            loading={pending}
           >
             {project ? t("common.save") : t("issues.projects.create")}
           </Button>
         </DialogFooter>
       </form>
       {folderOpen && listed && <ProjectFolderDialog project={listed} onClose={() => setFolderOpen(false)} />}
+      {folderOpen && !project && (
+        <ProjectFolderDialog
+          project={{ folder: newFolder }}
+          onPick={setNewFolder}
+          onClose={() => setFolderOpen(false)}
+        />
+      )}
     </Dialog>
   );
 }
