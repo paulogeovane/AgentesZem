@@ -231,10 +231,16 @@ export async function createProjectWithChannel(
   });
   let project = made;
   if (input.channelName) {
-    const channel = await api.chat.createChannel(orgId, {
-      name: input.channelName,
-      ...(made.categoryId ? { categoryId: made.categoryId } : {}),
-    });
+    // A channel that can't be made (its name taken) takes the new project back with it: no project left without it.
+    const channel = await api.chat
+      .createChannel(orgId, {
+        name: input.channelName,
+        ...(made.categoryId ? { categoryId: made.categoryId } : {}),
+      })
+      .catch(async (error: unknown) => {
+        await api.issues.deleteProject(orgId, made.id).catch(() => undefined);
+        throw error;
+      });
     await api.issues.updateProject(orgId, made.id, { workChannelId: channel.id });
     project = { ...made, workChannelId: channel.id };
   }
