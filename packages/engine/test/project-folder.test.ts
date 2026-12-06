@@ -8,6 +8,7 @@ import {
   listIssueProjects,
   MachineOfflineError,
   projectFolderCwd,
+  projectsBlock,
   setProjectFolder,
   updateIssueProject,
 } from "../src";
@@ -139,4 +140,38 @@ test("only the person who connected the computer browses it or picks its folders
   expect(
     (await failure(browseMachineFolders(off, f.owner.id, f.org.id, machineId, {}))) instanceof MachineOfflineError,
   ).toBe(true);
+});
+
+test("a task's own conversation starts in its project's folder, and every turn says the projects and their folders", async () => {
+  const { machineId, project, site, other } = await world();
+  const { hub } = fakeHub();
+  const deps = { db: f.db, pubsub: f.pubsub, hub };
+  await setProjectFolder(deps, f.owner.id, f.org.id, project.id, { machineId, path: "/srv/code/app" });
+  const conversation = await createChannel(f.db, f.owner.id, f.org.id, { name: "task-1-abc" });
+  await f.db.update(schema.channels).set({ kind: "task" }).where(eq(schema.channels.id, conversation.id));
+  const [task] = await f.db
+    .insert(schema.issues)
+    .values({
+      orgId: f.org.id,
+      number: 1,
+      title: "Rodapé",
+      projectId: project.id,
+      conversationChannelId: conversation.id,
+      createdByType: "person",
+      createdById: f.owner.id,
+    } as never)
+    .returning({ id: schema.issues.id });
+  expect(task).toBeDefined();
+  expect(
+    await projectFolderCwd(f.db, { orgId: f.org.id, channelId: conversation.id, agentId: f.agent.id, machineId }),
+  ).toBe("/srv/code/app");
+  const here = await projectsBlock(f.db, f.org.id, site.id, machineId);
+  expect(here).toContain('This conversation belongs to the project "Clínica"');
+  expect(here).toContain("Your turns here start in its folder, `/srv/code/app` (on nasdev, your computer)");
+  expect(here).toContain("Main channel: #site.");
+  const elsewhere = await projectsBlock(f.db, f.org.id, other.id, crypto.randomUUID());
+  expect(elsewhere).not.toContain("This conversation belongs");
+  expect(elsewhere).toContain(
+    "- Clínica: `/srv/code/app` on nasdev (not your computer: you can't open it); main channel #site",
+  );
 });

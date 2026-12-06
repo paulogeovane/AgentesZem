@@ -2477,6 +2477,32 @@ export class BrainManager {
   }
 
   /**
+   * A route wants this sign-in (`brain.route`): the processes kept open on it between turns close, so the person's
+   * own plan can pick who answers (their sessions resume on their next turn). False while a turn still runs on it, or
+   * a kept process holds work: concurrent processes on one sign-in race on its refresh token.
+   */
+  async yieldIdle(account: string | null): Promise<boolean> {
+    const kept = [...this.live.values()].filter(
+      (l) => l.account === account && !l.proc.exited && !l.busy && l.persistent && !l.proc.holdsWork,
+    );
+    for (const l of kept) this.closeIdle(l, "for a route on its sign-in", "idle");
+    await Promise.all(
+      kept.map(
+        (l) =>
+          new Promise<void>((resolve) => {
+            const late = setTimeout(resolve, RECLAIM_EXIT_MS);
+            late.unref?.();
+            l.proc.onExit(() => {
+              clearTimeout(late);
+              resolve();
+            });
+          }),
+      ),
+    );
+    return !this.holds(account);
+  }
+
+  /**
    * For the MCP bridge: the token of a brain process's MCP server, the run it
    * works for now (its calls are relayed for that run) and whether a turn runs.
    */

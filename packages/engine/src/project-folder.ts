@@ -139,7 +139,7 @@ const within = (outer: string, inner: string) => {
 
 /**
  * Where a chat turn of `agentId` in `channelId` starts: the folder of the project that channel is one of (its sidebar
- * category's or its main channel), when that folder is on the agent's computer and allowed there for the agent (else
+ * category's or its main channel, or a task's conversation: its task's project), when that folder is on the agent's computer and allowed there for the agent (else
  * the runner would refuse the turn). Null: the agent's own folder, as before.
  *
  * The owner allowed the folder for the agents on that computer when picking it; an agent that came to the computer
@@ -169,6 +169,9 @@ export async function projectFolderCwd(
         or(
           eq(issueProjects.workChannelId, schema.channels.id),
           and(sql`${issueProjects.categoryId} is not null`, eq(issueProjects.categoryId, schema.channels.categoryId)),
+          // A task's own conversation (no category): its task's project.
+          sql`exists (select 1 from ${schema.issues} i where i.org_id = ${issueProjects.orgId}
+            and i.conversation_channel_id = ${schema.channels.id} and i.project_id = ${issueProjects.id})`,
         ),
       ),
     )

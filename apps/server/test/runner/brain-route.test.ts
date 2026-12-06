@@ -313,6 +313,20 @@ test.skipIf(!posix)(
 );
 
 test.skipIf(!posix)(
+  "a process only kept between turns gives way to a route; its session resumes on its next turn",
+  async () => {
+    const { home, deps, claude } = folders();
+    const { m, turn } = devBrains(home);
+    expect((await turn()).type).toBe("done");
+    expect(m.holds(ACCOUNT)).toBe(true);
+    expect(await routeWithPlan(request(), { ...deps, brains: m })).not.toHaveProperty("busy");
+    expect(claude().filter((l) => l.route)).toHaveLength(1);
+    expect(m.holds(ACCOUNT)).toBe(false);
+    expect((await turn()).type).toBe("done");
+  },
+);
+
+test.skipIf(!posix)(
   "a turn starting on that sign-in mid-route stops the route, and starts after it ended",
   async () => {
     const { home, deps, claude } = folders();

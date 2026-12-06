@@ -191,7 +191,7 @@ export interface RouteDeps {
   /** System mode, in a worker (protocol 29): what root handed this route for its account. */
   grant?: AccountGrant;
   /** The processes kept for turns: a sign-in with one open is busy. */
-  brains?: { holds(account: string | null): boolean };
+  brains?: { holds(account: string | null): boolean; yieldIdle?(account: string | null): Promise<boolean> };
   codexApp?: { holds(account: string | null): boolean };
   /** Background tasks, each with its CLI on its sign-in: its agent's account, or the computer's own (none). */
   tasks?: { runningTasks(): { executor: string; account?: string }[] };
@@ -248,7 +248,12 @@ export async function routeWithPlan(req: BrainRouteRequest, deps: RouteDeps): Pr
   const open = req.kind === "codex" ? deps.codexApp : deps.brains;
   const cli = req.kind === "codex" ? "codex" : "claude";
   const task = deps.tasks?.runningTasks().some((t) => t.executor === cli && (t.account ?? null) === account);
-  if (routesRunning.has(key) || open?.holds(account) || task) {
+  // Processes only kept open between turns give way (`yieldIdle`): with one sign-in for every agent of the computer,
+  // one is nearly always kept, and the route would never run.
+  const held =
+    open?.holds(account) === true &&
+    !(req.kind !== "codex" && !routesRunning.has(key) && !task && (await deps.brains?.yieldIdle?.(account)));
+  if (routesRunning.has(key) || held || task) {
     signIn?.release?.();
     return { busy: true };
   }

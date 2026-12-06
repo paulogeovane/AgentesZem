@@ -62,6 +62,7 @@ import { missionBrief } from "./mission-brief";
 import { handoffGuidance, noticeForOthers, noticeText } from "./notices";
 import { openRequestsBlock, openRequestsOf } from "./open-requests";
 import { parkedOnBlock } from "./parked-asks";
+import { projectsBlock } from "./project-context";
 import { reachNote, reachOf } from "./reach";
 import {
   answersForEveryone,
@@ -775,6 +776,8 @@ export async function buildRunContext(
   // Asked in the main timeline: the run answers there, not in a thread, unless its channel replies in threads (ADR 0214).
   const flat = rootIsTrigger && !run.replyInThread;
   const heldElsewhere = run.background ? null : heldHere(db, run).catch(() => null);
+  // The workspace's projects and this conversation's (ADR 0171, addendum 2026-12-06): which one, its folder, its channels.
+  const projects = projectsBlock(db, run.orgId, run.channelId, agent.machineId ?? null).catch(() => null);
   const surface = surfaceOn();
   const surfaceTurn =
     surface && channel.kind === "dm" && !run.background ? surfaceOfRun(db, run.orgId, run.id).catch(() => null) : null;
@@ -1435,6 +1438,8 @@ export async function buildRunContext(
                   : ""
               }`,
     },
+    // Per turn: a project's folder or channels change between runs, and a live computer session keeps its system text.
+    ...(await projects.then((text) => (text ? [{ turn: true, found: true, text }] : []))),
     // Per turn and read whole (after "Where you are" it would be the first thing clipped), and read again when the
     // run resumes (`teammatesNowAgain`): how they are changes while it waits.
     ...(teammatesNow ? [{ turn: true, found: true, text: teammatesNow, teammates: listed }] : []),
