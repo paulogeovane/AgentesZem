@@ -11,7 +11,7 @@ import { can, requireActiveMembership, requirePermission } from "./organizations
 const { issueProjects, agents, users } = schema;
 
 /**
- * A project's folder (addendum 2026-11-26): where its code lives on one computer. The computer's owner picks it by
+ * A project's folder (ADR 0171, addendum 2026-12-08): where its code lives on one computer. The computer's owner picks it by
  * browsing that computer's folders from the apps (`browseMachineFolders`); picking it allows it there for the agents on
  * that computer (`access.allowFolder`), as the owner would on the computer itself. A turn in one of the project's
  * channels then starts in it (`projectFolderCwd`).

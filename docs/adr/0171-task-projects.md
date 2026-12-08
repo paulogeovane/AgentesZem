@@ -409,3 +409,28 @@ The title bar's sky spans the project column and the sidebar beside it (488px), 
 projects. Under the workspace's header, in the project column, the sky is a little taller (96px) and fades out downward
 as well as to the right, so it no longer ends on a straight line. The sky still holds still while the window is away
 (unfocused, hidden or idle), as it always has (`holdSkiesWhileAway`).
+
+## Addendum (2026-12-08): a project's folder, and agents that know their project
+
+Agents worked in a project's channels without being told so. Asked "which project is this?", one guessed from the
+channel's name; asked about "the project X" in a DM, it searched the disk; a task's conversation started in the agent's
+own folder; the right hand thought projects were "only channels".
+
+- **A project's folder.** `issue_projects.folder_machine_id` and `folder_path` (migration 0341): where its code lives on
+  one computer. Only the person who connected that computer picks it, by browsing its folders from the apps
+  (`browseMachineFolders`, `POST …/machines/{machineId}/folders/browse`, runner protocol 78); picking it allows it there
+  for every agent on that computer (`access.allowFolder`), as the owner would on the computer itself. Clearing it is
+  for whoever may change the project. Managed computers, offline ones and runners too old are refused with their
+  reason. Audited as `project.folder_set`.
+- **Where a turn starts (`projectFolderCwd`).** In every channel of the project (its sidebar category's, and its main
+  channel even outside it) and in the conversation of a task of the project, a turn of an agent on that computer
+  starts in the folder. An agent that came to the computer after the pick is allowed the folder on its first turn
+  there. Elsewhere (another computer, no folder, a channel of no project) the agent keeps its own folder, as before.
+- **"# Projects" in every turn (`projectsBlock`).** A turn block after "# Where you are": the project of this
+  conversation (the same `projectOfChannel` the rest uses: its category, its main channel, or a task's project) with
+  its folder, its main channel, its channels and the agents in them; then the workspace's other projects, each with its
+  folder and main channel. A folder on another computer says the agent can't open it; a project with no folder says it
+  has none, and the agent asks where its code is instead of searching the disk. The agent names a conversation's
+  project only when the block states it. Archived projects are left out.
+- **Its cost.** No block without projects, so workspaces without them pay nothing. At most `PROJECTS_LISTED` (25) other
+  projects are listed, the rest named by count: about 3,200 characters (800 tokens) at most, pinned by a test.

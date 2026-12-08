@@ -16,7 +16,7 @@ interface ProjectLine {
 }
 
 /**
- * "# Projects" (ADR 0171, addendum 2026-12-06): the workspace's projects as the agent works in them. Turns in a
+ * "# Projects" (ADR 0171, addendum 2026-12-08): the workspace's projects as the agent works in them. Turns in a
  * project's channels start in its folder, but nothing told the agent so: asked "which project is this?", it guessed
  * from the channel's name, and asked about "the project X" in a DM, it searched the disk. Now each turn says the
  * project of this conversation (its main channel, its channels, the agents in them, its folder) and every other

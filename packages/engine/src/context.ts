@@ -776,7 +776,7 @@ export async function buildRunContext(
   // Asked in the main timeline: the run answers there, not in a thread, unless its channel replies in threads (ADR 0214).
   const flat = rootIsTrigger && !run.replyInThread;
   const heldElsewhere = run.background ? null : heldHere(db, run).catch(() => null);
-  // The workspace's projects and this conversation's (ADR 0171, addendum 2026-12-06): which one, its folder, its channels.
+  // The workspace's projects and this conversation's (ADR 0171, addendum 2026-12-08): which one, its folder, its channels.
   const projects = projectsBlock(db, run.orgId, run.channelId, agent.machineId ?? null).catch(() => null);
   const surface = surfaceOn();
   const surfaceTurn =

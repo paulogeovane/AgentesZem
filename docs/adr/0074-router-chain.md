@@ -101,3 +101,13 @@ The plan step no longer runs on new installations: the cheap pick of who answers
 A person's message that went into an agent's task in a channel, and that the triage then found for someone else (ADR 0112 addendum of 2026-11-19, 2), comes back to the router (`ROUTE_RELEASED_JOB`) with two differences (`routeMessage`'s options):
 - **`except`:** the agent whose task it left isn't a candidate. The lower bar for the agent the person was just talking to would hand it straight back.
 - **`forSomeoneElse`:** only an agent the message speaks to answers it: the step's `addressee`, or an agent the message names. Not the agent the step finds best placed to answer, and no rule supplies one: not R5's "a message for the agents always gets one", the channel's one agent (R2), a follow-up, or the fallback after a step's failure. Otherwise a line to a person the workspace doesn't know went to the best placed agent.
+
+## Addendum (2026-12-08): a process only kept between turns gives way to a route
+
+With one Claude sign-in for every agent of a computer, a process kept open after a turn (`BRAIN_IDLE_MS`) was nearly
+always there, so the plan step answered `busy` and the rules decided almost every message. A route now asks the
+runner's brains to close the processes of that sign-in that are only kept (`yieldIdle`: not busy, persistent, holding
+no work) and waits for them to exit (`RECLAIM_EXIT_MS`); then it runs. A turn running, a task, another route on the
+sign-in, or a kept process that holds work still answer `busy`, as before: two live processes on one sign-in still
+never run together. The closed sessions resume on their agents' next turns, a few seconds slower to start. Codex is
+unchanged.

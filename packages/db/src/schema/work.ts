@@ -83,7 +83,7 @@ export const issueProjects = pgTable(
      */
     categoryId: uuid().references(() => channelCategories.id, { onDelete: "set null" }),
     /**
-     * Its folder (addendum 2026-11-26): where its code lives on one computer, picked by browsing from the apps. A turn
+     * Its folder (ADR 0171, addendum 2026-12-08): where its code lives on one computer, picked by browsing from the apps. A turn
      * in one of its channels, by an agent on that computer the folder is allowed for, starts there.
      */
     folderMachineId: uuid().references(() => machines.id, { onDelete: "set null" }),

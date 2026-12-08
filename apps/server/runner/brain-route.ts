@@ -37,9 +37,10 @@ import { resolveCommand } from "./executors";
  * mode: in its worker) with the account folder's env, and is killed after `ROUTE_TIMEOUT_MS`.
  *
  * A sign-in made with a key is refused: it is neither a plan nor free. One route per sign-in at a time, and
- * none while that sign-in has a process open (a turn, or the one kept after it): concurrent processes on one
- * sign-in race on its refresh token, so the answer is `busy` at once and the server tries another. For the
- * same reason a turn or a task starting on a sign-in stops the route running there first.
+ * none while that sign-in has a turn or a task running: concurrent processes on one sign-in race on its refresh
+ * token, so the answer is `busy` at once and the server tries another. A Claude process only kept open after a
+ * turn closes first and the route runs (ADR 0074, addendum 2026-12-08). For the same reason a turn or a task
+ * starting on a sign-in stops the route running there first.
  *
  * On a Claude sign-in several agents share, root runs it as that sign-in's user (`RouteDeps.shared`): no worker holds
  * the sign-in, and with no tools the CLI has nothing to delegate.

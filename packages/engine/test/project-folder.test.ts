@@ -7,6 +7,7 @@ import {
   createIssueProject,
   listIssueProjects,
   MachineOfflineError,
+  PROJECTS_LISTED,
   projectFolderCwd,
   projectsBlock,
   setProjectFolder,
@@ -16,7 +17,7 @@ import { addMember, type Fixture, setup } from "./fixtures";
 import { pairMachine } from "./machine-fixtures";
 
 /*
- * A project's folder (addendum 2026-11-26): its computer's owner browses that computer's folders and picks one, which
+ * A project's folder (ADR 0171, addendum 2026-12-08): its computer's owner browses that computer's folders and picks one, which
  * the computer then allows for the agents working there; turns in the project's channels start in it.
  */
 
@@ -174,4 +175,46 @@ test("a task's own conversation starts in its project's folder, and every turn s
   expect(elsewhere).toContain(
     "- Clínica: `/srv/code/app` on nasdev (not your computer: you can't open it); main channel #site",
   );
+});
+
+test("every channel of a project starts in its folder and names the project, not only its main channel", async () => {
+  const { machineId, project } = await world();
+  const { hub } = fakeHub();
+  const deps = { db: f.db, pubsub: f.pubsub, hub };
+  await setProjectFolder(deps, f.owner.id, f.org.id, project.id, { machineId, path: "/srv/code/app" });
+  const [row] = await f.db
+    .select({ categoryId: schema.issueProjects.categoryId })
+    .from(schema.issueProjects)
+    .where(eq(schema.issueProjects.id, project.id));
+  expect(row?.categoryId).toBeTruthy();
+  const api = await createChannel(f.db, f.owner.id, f.org.id, {
+    name: "site-api",
+    categoryId: row?.categoryId ?? null,
+  });
+  expect(await projectFolderCwd(f.db, { orgId: f.org.id, channelId: api.id, agentId: f.agent.id, machineId })).toBe(
+    "/srv/code/app",
+  );
+  const block = await projectsBlock(f.db, f.org.id, api.id, machineId);
+  expect(block).toContain('This conversation belongs to the project "Clínica"');
+  expect(block).toContain("Main channel: #site.");
+  expect(block).toContain("#site-api");
+});
+
+test("the projects block stays small: a long list is cut at PROJECTS_LISTED and named by count", async () => {
+  const { machineId, project } = await world();
+  const { hub } = fakeHub();
+  const deps = { db: f.db, pubsub: f.pubsub, hub };
+  const path = "/PoolRaid/data/Desenvolvimento/Paulo Geovane/a-long-client-name/codigo";
+  await setProjectFolder(deps, f.owner.id, f.org.id, project.id, { machineId, path });
+  for (let i = 0; i < PROJECTS_LISTED + 5; i++) {
+    const p = await createIssueProject(deps, f.owner.id, f.org.id, { name: `Cliente ${i}`, category: false });
+    await f.db
+      .update(schema.issueProjects)
+      .set({ folderMachineId: machineId, folderPath: `${path}-${i}` })
+      .where(eq(schema.issueProjects.id, p.id));
+  }
+  const block = (await projectsBlock(f.db, f.org.id, crypto.randomUUID(), machineId)) ?? "";
+  expect(block).toContain("- and 6 more");
+  // 3,200 characters here (about 800 tokens), paid on every turn only by a workspace with that many projects.
+  expect(block.length).toBeLessThan(4_000);
 });
