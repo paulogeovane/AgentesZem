@@ -153,3 +153,13 @@ The machine-side access model, built in the runner and shown in the app and on t
 ## Addendum (2026-11-15): no API stand-in for a paused computer
 
 Section 6's `agents.brainFallback` is gone: an agent whose computer brain is on a paused computer says so and waits, whatever was stored. See ADR 0032's addendum of the same day.
+
+## Addendum (2026-12-08): builds from a public repository, read without a token
+
+§9 reads the releases of a private repository with a fine-grained token. An installation whose builds are published
+from a public repository (this fork's, `paulogeovane/AgentesZem`) needs none: with `DESKTOP_RELEASES_PUBLIC=true` the
+server reads `DESKTOP_RELEASES_REPO`'s releases with no authorization header at all, for `/api/desktop/*` (the site's
+download, the app's update check and the Tauri updater) and `/api/native/*` alike. A token, when set, is still sent.
+GitHub allows 60 unauthenticated reads an hour per address: the latest release is cached 5 minutes and a download goes
+straight to GitHub's signed address, so a small installation stays well under it. Neither set: the endpoints answer
+404 (204 for the updater), as before.

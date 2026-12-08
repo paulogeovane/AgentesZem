@@ -283,6 +283,7 @@ export function createApp(options: AppOptions) {
       createDesktopReleases({
         token: deps.config.DESKTOP_RELEASES_TOKEN,
         repo: deps.config.DESKTOP_RELEASES_REPO,
+        public: deps.config.DESKTOP_RELEASES_PUBLIC,
         fetch: deps.extras?.desktopFetch,
       }),
     );
@@ -292,6 +293,7 @@ export function createApp(options: AppOptions) {
       createNativeReleases({
         token: deps.config.DESKTOP_RELEASES_TOKEN,
         repo: deps.config.DESKTOP_RELEASES_REPO,
+        public: deps.config.DESKTOP_RELEASES_PUBLIC,
         fetch: deps.extras?.desktopFetch,
       }),
     );

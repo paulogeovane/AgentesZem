@@ -26,8 +26,11 @@ const release = (version: string, extra: Record<string, unknown> = {}) => ({
   ...extra,
 });
 
-/** A fake GitHub: releases newest first; assets redirect to a "signed" URL that must not get our token. */
-function fakeGithub(releases: Record<string, unknown>[]) {
+/**
+ * A fake GitHub: releases newest first; assets redirect to a "signed" URL that must not get our token. `open`: a public
+ * repository, read without one too.
+ */
+function fakeGithub(releases: Record<string, unknown>[], { open = false } = {}) {
   const calls: { url: string; auth: string | null }[] = [];
   const fakeFetch = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = String(input);
@@ -42,7 +45,8 @@ function fakeGithub(releases: Record<string, unknown>[]) {
       const headers = { "content-type": "application/x-apple-diskimage", "content-length": "9" };
       return new Response("DMG-BYTES", { headers });
     }
-    if (auth !== "Bearer ghp_test") return new Response("no", { status: 401 });
+    // A public repository answers without a token, as GitHub does.
+    if (!(open && auth === null) && auth !== "Bearer ghp_test") return new Response("no", { status: 401 });
     if (url.endsWith("/releases?per_page=30")) return Response.json(releases);
     const tag = url.match(/\/releases\/tags\/(.+)$/)?.[1];
     if (tag) {
@@ -370,3 +374,17 @@ test("reduce over HTTP: admins or the pairer, only removing or turning off", asy
   // A sign-up and a pairing on a fresh database: seconds on a loaded runner, and the preload's longer
   // default timeout reaches only the first test file of a run.
 }, 30_000);
+
+test("a public repository is read without a token (DESKTOP_RELEASES_PUBLIC): no authorization header at all", async () => {
+  const github = fakeGithub([release("0.2.0")], { open: true });
+  t = await createTestServer({
+    env: { DESKTOP_RELEASES_PUBLIC: "true", DESKTOP_RELEASES_REPO: "paulogeovane/AgentesZem" },
+    desktopFetch: github.fetch,
+  });
+  const res = await server().app.request("/api/desktop/latest?target=darwin&arch=arm64");
+  expect(res.status).toBe(200);
+  expect(((await res.json()) as { version: string }).version).toBe("0.2.0");
+  expect(github.calls.length).toBeGreaterThan(0);
+  expect(github.calls.every((c) => c.auth === null)).toBe(true);
+  expect(github.calls.some((c) => c.url.includes("/repos/paulogeovane/AgentesZem/releases"))).toBe(true);
+});

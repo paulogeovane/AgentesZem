@@ -1236,6 +1236,12 @@ export const envVars = {
     section: "Sandbox",
     secret: true,
   },
+  DESKTOP_RELEASES_PUBLIC: {
+    schema: z.stringbool().default(false),
+    description:
+      "The repository in `DESKTOP_RELEASES_REPO` is public: the server reads its releases without `DESKTOP_RELEASES_TOKEN` (GitHub allows 60 such reads an hour per address; the latest release is cached 5 minutes). Unset: only with the token.",
+    section: "Sandbox",
+  },
   DESKTOP_RELEASES_REPO: {
     schema: z
       .string()

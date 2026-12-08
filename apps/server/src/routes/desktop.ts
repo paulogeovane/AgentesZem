@@ -132,6 +132,8 @@ export function parseSha256(text: string): string | null {
 interface ReleaseSource {
   token: string | undefined;
   repo: string;
+  /** The repository is public: read without a token (`DESKTOP_RELEASES_PUBLIC`, ADR 0036 addendum 2026-12-08). */
+  public?: boolean;
   fetch?: typeof fetch;
   now?: () => number;
 }
@@ -163,8 +165,9 @@ function releaseReader<T, K extends string>(
   let list: { at: number; value: GitHubRelease[] } | null = null;
   const byTag = new Map<string, { at: number; value: GitHubRelease }>();
   const signed = new Map<string, { at: number; value: string }>();
+  const open = Boolean(options.token) || options.public === true;
   const headers = () => ({
-    authorization: `Bearer ${options.token}`,
+    ...(options.token ? { authorization: `Bearer ${options.token}` } : {}),
     accept: "application/vnd.github+json",
     "x-github-api-version": "2022-11-28",
     "user-agent": "ZemAgent",
@@ -225,11 +228,11 @@ function releaseReader<T, K extends string>(
   }
 
   return {
-    enabled: Boolean(options.token),
+    enabled: open,
 
     /** The newest published release of this kind with what `key` needs, as `read` makes it; null when there is none. */
     async latest(key: K): Promise<T | null> {
-      if (!options.token) return null;
+      if (!open) return null;
       const cached = latest.get(key);
       if (cached && now() - cached.at < LATEST_TTL_MS) return cached.value;
       const value = await readLatest(key);
@@ -246,7 +249,7 @@ function releaseReader<T, K extends string>(
       file: string,
       { signed: wantSigned = false } = {},
     ): Promise<{ name: string; location: string } | { name: string; response: Response } | null> {
-      if (!options.token || !SEMVER.test(version) || !FILE_NAME.test(file)) return null;
+      if (!open || !SEMVER.test(version) || !FILE_NAME.test(file)) return null;
       const release = await releaseByTag(`${options.prefix}${version}`);
       if (!release || release.draft || !ours(release)) return null;
       const asset = (release.assets ?? []).find((a) => a.name === file);
@@ -365,7 +368,7 @@ const Latest = z
 /**
  * `GET /api/desktop/latest`, `GET /api/desktop/update` (the Tauri updater) and
  * `GET /api/desktop/download/{version}/{file}` (ADR 0036 §9): public, no session;
- * 404 (204 for the updater) without `DESKTOP_RELEASES_TOKEN`.
+ * 404 (204 for the updater) without `DESKTOP_RELEASES_TOKEN` or `DESKTOP_RELEASES_PUBLIC`.
  */
 export function registerDesktopRoutes(api: OpenAPIHono, deps: AppDeps, releases: DesktopReleases) {
   const { rateLimiter } = deps.adapters;
@@ -498,7 +501,8 @@ const NativeLatest = z
 
 /**
  * `GET /api/native/latest` and `GET /api/native/download/{version}/{file}` (ADR 0060 §2): the packages
- * of ZemAgent without Docker, for the installer. Public, no session; 404 without `DESKTOP_RELEASES_TOKEN`.
+ * of ZemAgent without Docker, for the installer. Public, no session; 404 without `DESKTOP_RELEASES_TOKEN` or
+ * `DESKTOP_RELEASES_PUBLIC`.
  */
 export function registerNativeRoutes(api: OpenAPIHono, deps: AppDeps, releases: NativeReleases) {
   api.openapi(
