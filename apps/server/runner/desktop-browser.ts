@@ -193,8 +193,8 @@ function ask(socket: string, installing: () => void, timeoutMs: number): Promise
         else if (line.startsWith("error ")) return finish(REASONS.get(line.slice("error ".length)) ?? AGAIN);
       }
     });
-    conn.on("error", () => finish("ZemAgent isn't running on this computer right now. Try again in a minute."));
-    conn.on("close", () => finish("ZemAgent stopped before it opened. Try again in a minute."));
+    conn.on("error", () => finish("AgentesZem isn't running on this computer right now. Try again in a minute."));
+    conn.on("close", () => finish("AgentesZem stopped before it opened. Try again in a minute."));
   });
 }
 

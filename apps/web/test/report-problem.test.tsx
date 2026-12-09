@@ -15,7 +15,7 @@ afterEach(() => cleanup());
 const click = (el: Element) => act(async () => fireEvent.click(el));
 const button = (name: string | RegExp) => screen().getByRole("button", { name });
 
-test("nothing on ZemAgent itself", async () => {
+test("nothing on AgentesZem itself", async () => {
   await renderPage(<ReportProblem place="settings" />, { api: createFakeApi(seedState()), org: true });
   expect(screen().queryByRole("button", { name: "Enviar um relatório" })).toBeNull();
 });

@@ -16,7 +16,7 @@ import {
 } from "../src/sky/workspace";
 
 describe("which sky a server gets", () => {
-  test("ZemAgent and its subdomains are the Cloud's day", () => {
+  test("AgentesZem and its subdomains are the Cloud's day", () => {
     for (const host of ["zemagent.invalid", "app.zemagent.invalid", "ZEMAGENT.INVALID", "zemagent.invalid:443"])
       expect(skyHourOf(host)).toBe("day");
   });

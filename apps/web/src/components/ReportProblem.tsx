@@ -44,7 +44,7 @@ export const useProblemReports = () => useHealth().data?.edition === "selfhost";
 
 /**
  * "Send a report" on a self-hosted server: a quiet text button after the place's own way out. Its dialog shows
- * everything that's sent before the person sends it to the ZemAgent team, or copies it. Nothing on ZemAgent
+ * everything that's sent before the person sends it to the AgentesZem team, or copies it. Nothing on AgentesZem
  * itself, where the team reads it all already.
  */
 export function ReportProblem(props: ReportProblemProps) {

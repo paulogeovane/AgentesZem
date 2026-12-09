@@ -8,7 +8,7 @@ import { usePhoneStores } from "@/lib/phone-apps";
 import "./apps-download.css";
 
 /**
- * Configurações › Apps do ZemAgent: the desktop app for the computer this page is open on (its build, version and
+ * Configurações › Apps do AgentesZem: the desktop app for the computer this page is open on (its build, version and
  * size, the other systems in a menu, the public `/download` page for the install steps), and the phone apps
  * (`usePhoneStores`). Inside the desktop app, the computer part says so instead of offering it again.
  */

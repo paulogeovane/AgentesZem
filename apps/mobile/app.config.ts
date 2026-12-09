@@ -94,7 +94,7 @@ export const APP_LINK_PATTERNS = [
 const NATIVE = 2;
 /** The app icons (ADR 0179), one folder each: packages/ui/scripts/app-icons.mjs writes them. */
 const ICONS = "./assets/app-icons";
-// An EAS project on expo.dev only when one is named (builds here run on GitHub Actions, not ZemAgent's EAS).
+// An EAS project on expo.dev only when one is named (builds here run on GitHub Actions, not AgentesZem's EAS).
 const projectId = process.env.EAS_PROJECT_ID;
 // expo-image-picker and expo-camera both set iOS's camera text: one text for both uses.
 const CAMERA_USE = "To take pictures for your conversations and scan QR codes.";
@@ -111,7 +111,7 @@ export const LEGACY_REDIRECTS = [
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: variant === "production" ? "ZemAgent" : `ZemAgent ${variant}`,
+  name: variant === "production" ? "AgentesZem" : `AgentesZem ${variant}`,
   slug: "zemagent",
   scheme: "zemagent",
   version,

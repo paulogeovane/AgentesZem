@@ -13,13 +13,13 @@ export const ATTRIBUTION_URL = "https://agentes.chat";
 export const PUBLIC_SOURCE_URL = "https://github.com/agentes-chat/agentes-chat";
 
 /**
- * A self-hosted server: never ZemAgent Cloud, nor before the server's config arrives, so the Cloud never shows
+ * A self-hosted server: never AgentesZem Cloud, nor before the server's config arrives, so the Cloud never shows
  * what is only for self-hosting for a moment.
  */
 export const selfHosted = (server: AuthConfig | undefined) => server !== undefined && server.cloud !== true;
 
 /**
- * Whether the About screen shows: on every self-hosted server, for everyone; never on ZemAgent Cloud, which is
- * ZemAgent itself.
+ * Whether the About screen shows: on every self-hosted server, for everyone; never on AgentesZem Cloud, which is
+ * AgentesZem itself.
  */
 export const showsAbout = selfHosted;

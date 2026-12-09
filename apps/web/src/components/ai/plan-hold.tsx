@@ -18,7 +18,7 @@ export function usePlanHold() {
 }
 
 /**
- * A plan a workspace with no ZemAgent plan in force can't use, in place of its steps: why, and the way to that
+ * A plan a workspace with no AgentesZem plan in force can't use, in place of its steps: why, and the way to that
  * plan for whoever pays (anyone else reads who can). A hold stops the Model Gateway for keys too, so no key is offered
  * as a way around it.
  */

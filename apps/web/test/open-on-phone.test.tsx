@@ -15,7 +15,7 @@ afterEach(() => {
 });
 
 const click = (el: Element) => act(async () => fireEvent.click(el));
-/** On ZemAgent's own servers: the iPhone beta and Google Play. */
+/** On AgentesZem's own servers: the iPhone beta and Google Play. */
 const APP_STEP = "Instale o app agentes no celular.TestFlightGoogle Play";
 /** On any other server: Google Play, and the App Store still to come. */
 const APP_STEP_OWN_SERVER = "Instale o app agentes no celular.App StoreEm breveGoogle Play";
@@ -75,7 +75,7 @@ describe("Abrir no celular", () => {
       "Instale o Tailscale no celular e entre com a mesma conta do Tailscale deste servidor. App Store · Google Play",
       "Aponte a câmera do celular para o código.",
     ]);
-    // No iPhone beta outside ZemAgent's own servers: the App Store disabled, Google Play a link.
+    // No iPhone beta outside AgentesZem's own servers: the App Store disabled, Google Play a link.
     const [app, tailscale] = within(dialog).getAllByRole("listitem") as [HTMLElement, HTMLElement];
     expect(
       within(app)

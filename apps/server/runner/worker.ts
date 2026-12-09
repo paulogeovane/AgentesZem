@@ -210,7 +210,7 @@ export class WorkerLink {
   private end(handlers: SocketHandlers | null) {
     if (!handlers || this.session !== handlers) return;
     this.session = null;
-    this.unanswered("The computer lost its connection to ZemAgent");
+    this.unanswered("The computer lost its connection to AgentesZem");
     queueMicrotask(() => handlers.onClose(1000, ""));
   }
 

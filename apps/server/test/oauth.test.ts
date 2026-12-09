@@ -67,7 +67,7 @@ describe("discovery", () => {
         authorization_servers: [ORIGIN],
         scopes_supported: ["read", "write", "manage"],
         bearer_methods_supported: ["header"],
-        resource_name: "ZemAgent",
+        resource_name: "AgentesZem",
         resource_documentation: "https://zemagent.invalid/docs/apps-de-ia",
       });
     }

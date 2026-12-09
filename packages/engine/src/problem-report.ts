@@ -1,5 +1,5 @@
 /**
- * "Send a report" on a self-hosted server: what a person sees in full, then sends to ZemAgent with one click. The
+ * "Send a report" on a self-hosted server: what a person sees in full, then sends to AgentesZem with one click. The
  * body is the problem report contract (format 1), the same schema the receiver checks. Never content: no messages,
  * prompts, transcripts, tool arguments, page addresses, names or keys. Log lines go through `scrubLogLine`.
  */
@@ -167,7 +167,7 @@ function lineTime(line: string): number | null {
 
 /** The plain text shown in the preview and copied by Copy report: exactly what's sent, as JSON. */
 export function problemReportText(report: ProblemReport): string {
-  return `ZemAgent problem report (format ${report.format})\n\n${JSON.stringify(report, null, 2)}`;
+  return `AgentesZem problem report (format ${report.format})\n\n${JSON.stringify(report, null, 2)}`;
 }
 
 /** The facts kept from a computer's answer, which comes from the person's computer and is checked here. */

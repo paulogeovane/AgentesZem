@@ -677,14 +677,14 @@ export const EARLY_ACCESS_OTHER_EMAIL = "EARLY_ACCESS_OTHER_EMAIL";
  */
 export const ACCOUNT_NOT_LINKED = "account_not_linked";
 
-/** Where a restriction on ZemAgent Cloud is contested. */
+/** Where a restriction on AgentesZem Cloud is contested. */
 export const LEGAL_EMAIL = "legal@zemagent.invalid";
 
-/** The reason ZemAgent Cloud's automatic hold is set with: it reads as the review line, never "on hold: review". */
+/** The reason AgentesZem Cloud's automatic hold is set with: it reads as the review line, never "on hold: review". */
 const REVIEW_REASON = "review";
 
 /**
- * Mirror of what ZemAgent Cloud's automatic hold names, as `review.<category>`: the review line says it. Any other
+ * Mirror of what AgentesZem Cloud's automatic hold names, as `review.<category>`: the review line says it. Any other
  * category reads as plain `review`.
  */
 const REVIEW_FLAGGED = ["phishing_impersonation", "account_takeover", "fraud", "illegal_content"] as const;
@@ -694,13 +694,13 @@ export const reviewFlaggedOf = (reason: string) =>
   REVIEW_FLAGGED.find((category) => reason === `${REVIEW_REASON}.${category}`);
 
 /**
- * Reasons ZemAgent Cloud sets that rest on no Terms section, so nothing to contest: the automatic hold has a line
+ * Reasons AgentesZem Cloud sets that rest on no Terms section, so nothing to contest: the automatic hold has a line
  * of its own, and `ended` holds a workspace whose plan ended, a billing matter.
  */
 const UNCONTESTED: ReadonlySet<string> = new Set([REVIEW_REASON, "ended"]);
 
 /**
- * What the server says of a restriction besides its code: the reason the workspace is told, and on ZemAgent
+ * What the server says of a restriction besides its code: the reason the workspace is told, and on AgentesZem
  * Cloud `cloud` (`"true"` in a run's values, which are text) with a held agent's or a blocked account's kind.
  */
 export interface RestrictionFacts {
@@ -713,7 +713,7 @@ export interface RestrictionFacts {
  * A restriction in the person's words, the one place the apps pick it: a workspace on hold, suspended or being
  * deleted and a held agent (the API's `org.paused`, `org.suspended`, `org.deleting` and `agent.paused`, or a run's
  * `run.org_paused`…), a refused workspace (`org.create_refused`) and a blocked account (`ACCOUNT_BLOCKED`). On
- * ZemAgent Cloud the line of its kind, with the Terms section and how to contest it. Elsewhere the words it always
+ * AgentesZem Cloud the line of its kind, with the Terms section and how to contest it. Elsewhere the words it always
  * had. Null for any other code.
  */
 export function restrictionLine(
@@ -997,7 +997,7 @@ export function passwordTriesText(t: TFunction, refusal: { code?: string | null;
 }
 
 /**
- * A sign-in, sign-up or reset Better Auth refused (`{ status, code, message }`, a block's kind on ZemAgent Cloud)
+ * A sign-in, sign-up or reset Better Auth refused (`{ status, code, message }`, a block's kind on AgentesZem Cloud)
  * in the person's words: too many tries, a blocked account and the bot check by their codes, no answer (status 0, or
  * only the proxy's), else `untranslatedText`.
  */

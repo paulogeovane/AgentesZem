@@ -18,7 +18,7 @@ import {
 } from "../src/lib/server";
 
 const instance = (over: Record<string, unknown> = {}) => ({
-  name: "ZemAgent",
+  name: "AgentesZem",
   version: "1.2.0",
   api: APP_API,
   minApi: APP_API,
@@ -103,7 +103,7 @@ describe("server addresses", () => {
 });
 
 describe("help links", () => {
-  test("a page on ZemAgent in the reader's language, with only the section after it", () => {
+  test("a page on AgentesZem in the reader's language, with only the section after it", () => {
     expect(helpUrl("memory", "en")).toBe("https://zemagent.invalid/docs/memory");
     expect(helpUrl("computers", "pt-BR", "folders")).toBe("https://zemagent.invalid/pt/docs/computers#folders");
     expect(helpUrl("wiki", "en-GB")).toBe("https://zemagent.invalid/docs/wiki");
@@ -184,7 +184,7 @@ describe("connect links", () => {
 });
 
 describe("checking a server", () => {
-  test("an ZemAgent server the app can use", () => {
+  test("an AgentesZem server the app can use", () => {
     expect(readInstance("https://box.tail1234.ts.net", instance())).toMatchObject({ ok: true });
   });
 

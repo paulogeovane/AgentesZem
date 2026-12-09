@@ -18,7 +18,7 @@ export interface PhoneStore {
 
 /**
  * Where to get the phone apps from this server, iPhone first. Google Play is offered everywhere; the iPhone beta only
- * on ZemAgent's own servers (`Instance.cloud`), whose accounts are the ones it is open to.
+ * on AgentesZem's own servers (`Instance.cloud`), whose accounts are the ones it is open to.
  */
 export function phoneStores(cloud: boolean): PhoneStore[] {
   return [

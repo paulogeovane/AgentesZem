@@ -16,10 +16,10 @@ afterEach(() => {
 
 const signedOut = () => createFakeApi(seedState({ me: null }));
 const OWN = { termsUrl: "https://example.com/terms", privacyUrl: "https://example.com/privacy" };
-/** A server that isn't ZemAgent's, with these legal links of its own. */
+/** A server that isn't AgentesZem's, with these legal links of its own. */
 const ownServer = (authConfig: Partial<typeof OWN> = {}) =>
   createFakeApi(seedState({ me: null, instance: { cloud: false, url: "https://chat.example.com" }, authConfig }));
-/** ZemAgent Cloud, with the legal links its servers set by default: on another address than this browser's. */
+/** AgentesZem Cloud, with the legal links its servers set by default: on another address than this browser's. */
 const cloud = () =>
   createFakeApi(
     seedState({
@@ -32,15 +32,15 @@ const cloud = () =>
   );
 
 test("the tab reads a legal page's title while it shows, and what it read before once it's left", async () => {
-  document.title = "ZemAgent";
+  document.title = "AgentesZem";
   await renderPage(<LegalPage kind="terms" />, { api: signedOut() });
-  expect(document.title).toBe(`${legalDocument("terms", "en").title} · ZemAgent`);
+  expect(document.title).toBe(`${legalDocument("terms", "en").title} · AgentesZem`);
   cleanup();
-  expect(document.title).toBe("ZemAgent");
+  expect(document.title).toBe("AgentesZem");
 });
 
 describe("the Terms and the Privacy Policy", () => {
-  test("ZemAgent Cloud's, where the server says it is the Cloud, whatever the browser's address", async () => {
+  test("AgentesZem Cloud's, where the server says it is the Cloud, whatever the browser's address", async () => {
     expect(window.location.origin).toBe("http://localhost:3000");
     const replace = spyOn(window.location, "replace").mockImplementation(() => {});
     try {

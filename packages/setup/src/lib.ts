@@ -9,7 +9,7 @@ import { renderUnicodeCompact } from "uqr";
 
 /** The one-line installer (install.sh at the repository's root, which calls it INSTALL_URL too). */
 export const INSTALL_URL = "https://zemagent.invalid/install";
-/** Every instance serves its own build's compose file there; ZemAgent's follows main, so it can be ahead of `:latest`. */
+/** Every instance serves its own build's compose file there; AgentesZem's follows main, so it can be ahead of `:latest`. */
 export const COMPOSE_URL = `${INSTALL_URL}/docker-compose.yml`;
 /** `INSTALL_DOCS_URL` in @zemagent/i18n, as text: this MIT package bundles none of the AGPL workspace. */
 export const GUIDE_URL = "https://zemagent.invalid/docs/install-on-a-server";
@@ -200,7 +200,7 @@ function isOneOf<T extends string>(value: string, list: readonly T[]): value is 
 export const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /**
- * A command's output line as the line under a wait shows it: no colors, and no mark of the ZemAgent look,
+ * A command's output line as the line under a wait shows it: no colors, and no mark of the AgentesZem look,
  * in its ASCII form too (where the font lacks the marks, they are followed by two spaces).
  */
 export const outputLine = (line: string) =>
@@ -279,7 +279,7 @@ export function httpUrlProblem(url: string): string | null {
 }
 
 /** The name every email is sent under: the server's own default sender's (`SENDER_NAME` in packages/engine/src/email.ts). */
-const SENDER_NAME = "ZemAgent";
+const SENDER_NAME = "AgentesZem";
 
 /** A sender at `domain`, as the server's default one reads. */
 export const senderAt = (domain: string) => `${SENDER_NAME} <ping@${domain}>`;
@@ -305,7 +305,7 @@ function parseUrl(url: string): URL | null {
 // ── .env ────────────────────────────────────────────────────────────────────
 
 /** The top of a .env the setup creates. */
-export const ENV_HEADER = `# ZemAgent settings, written by npx @zemagent/setup (running it again is safe). The guide:
+export const ENV_HEADER = `# AgentesZem settings, written by npx @zemagent/setup (running it again is safe). The guide:
 # ${GUIDE_URL}. AGENTES_SECRET encrypts the keys stored in the
 # database: back it up apart from the database, and never change it.
 `;
@@ -701,7 +701,7 @@ export function diagnoseAppLogs(logs: string): Problem | null {
 
 /** The question's words are the web app's switch's (Settings → General), so every place says the same. */
 export const TELEMETRY_TEXT = [
-  "Send anonymous usage statistics to ZemAgent: counts such as people, agents,",
+  "Send anonymous usage statistics to AgentesZem: counts such as people, agents,",
   "machine sizes, AI tokens used and how much data the agents' browsers send and",
   "receive. Never messages, files, names or sites.",
 ];
@@ -789,7 +789,7 @@ export async function checkJevKey(key: string, fetchFn: typeof fetch = fetch): P
         headers: {
           authorization: `Bearer ${key}`,
           "content-type": "application/json",
-          ...(openRouter ? { "HTTP-Referer": "https://zemagent.invalid", "X-OpenRouter-Title": "ZemAgent" } : {}),
+          ...(openRouter ? { "HTTP-Referer": "https://zemagent.invalid", "X-OpenRouter-Title": "AgentesZem" } : {}),
         },
         body: JSON.stringify({
           model: openRouter ? "~typesafe/jev-latest" : "jev-latest",
@@ -845,7 +845,7 @@ export async function jevStep(p: {
     },
     unchecked: {
       ok: false,
-      text: `Jev: ${who} didn't answer, so the key wasn't checked. ZemAgent checks it when it uses it.`,
+      text: `Jev: ${who} didn't answer, so the key wasn't checked. AgentesZem checks it when it uses it.`,
     },
   }[state];
   return { value: state, entries: { TYPESAFE_API_KEY: p.flag }, said };
@@ -875,7 +875,7 @@ export interface ThisMachine {
   bpf: boolean;
   /** Whether apt-get is here: the computers' installer installs the screens' and browsers' packages with it. */
   apt: boolean;
-  /** Whether it's already connected to an ZemAgent as a computer (`connectedConfig`). */
+  /** Whether it's already connected to an AgentesZem as a computer (`connectedConfig`). */
   connected: boolean;
 }
 
@@ -945,7 +945,7 @@ export function computerOffer(
   if (machine.connected) {
     // Its service would be replaced, and the server it's connected to would lose this computer.
     return no(
-      "This machine is already connected to ZemAgent as a computer, so it can't also be this server's own.",
+      "This machine is already connected to AgentesZem as a computer, so it can't also be this server's own.",
       `Its connection stays as it is. So ${later}.`,
     );
   }
@@ -985,7 +985,7 @@ export function computerOf(content: string | null): OnOff | null {
 }
 
 /**
- * Where this machine reaches ZemAgent: the address the compose file publishes it on (`BIND_ADDRESS`,
+ * Where this machine reaches AgentesZem: the address the compose file publishes it on (`BIND_ADDRESS`,
  * `HOST_PORT`), loopback when that's every address. Root runs the installer that answers there.
  */
 export function appOnThisMachine(content: string | null): string {
@@ -1010,7 +1010,7 @@ export const SIMPLE_MODE_WHY = [
 ];
 
 export interface ComputerInstall {
-  /** Where this machine reaches ZemAgent. */
+  /** Where this machine reaches AgentesZem. */
   server: string;
   script: string;
   args: string[];
@@ -1019,7 +1019,7 @@ export interface ComputerInstall {
 }
 
 /**
- * The server's own installer for computers, run on this machine once ZemAgent answers, from where
+ * The server's own installer for computers, run on this machine once AgentesZem answers, from where
  * this machine reaches it (`appOnThisMachine`): it may not reach the address people use (a tailnet name
  * served from a container). On Linux each agent gets a user and a screen; on a Mac agents work as the person.
  */
@@ -1197,7 +1197,7 @@ export function decideComputer(p: {
       return {
         problem: {
           check: "computer",
-          error: `ZemAgent doesn't start with this machine's token (HOST_COMPUTER_TOKEN in .env) and ${conflict.now} together.`,
+          error: `AgentesZem doesn't start with this machine's token (HOST_COMPUTER_TOKEN in .env) and ${conflict.now} together.`,
           fix: `Set ${conflict.off} in .env, or run the setup again with --computer no.`,
         },
       };
@@ -1305,12 +1305,12 @@ export function hostState(log: string): HostState | null {
 export const COMPUTER_PROBLEMS = {
   off: {
     check: "computer.off",
-    error: "ZemAgent runs without this machine's token (HOST_COMPUTER_TOKEN in .env).",
+    error: "AgentesZem runs without this machine's token (HOST_COMPUTER_TOKEN in .env).",
     fix: "Run docker compose up -d --force-recreate agentes, then the setup again.",
   },
   refused: {
     check: "computer.token",
-    error: "ZemAgent refused this machine's token: host-computer-token and HOST_COMPUTER_TOKEN in .env differ.",
+    error: "AgentesZem refused this machine's token: host-computer-token and HOST_COMPUTER_TOKEN in .env differ.",
     fix: "Run the setup again: it writes the file from .env.",
   },
   no_token: {
@@ -1375,7 +1375,7 @@ export function privateStart(p: { domain: string; port: string; ssh: SshTarget }
 // ── The end ─────────────────────────────────────────────────────────────────
 
 /**
- * The link the ZemAgent phone and desktop apps open on this server (the phone from the QR code). The web
+ * The link the AgentesZem phone and desktop apps open on this server (the phone from the QR code). The web
  * app's "Abrir no celular" adds `&token=` for a one-time sign-in. SELF_HOSTING.md, "Your phone".
  */
 export const appLink = (origin: string) => `zemagent://connect?${new URLSearchParams({ server: origin })}`;
@@ -1409,7 +1409,7 @@ export function theEnd(p: {
     link,
     steps,
     result: {
-      // ZemAgent is up either way, so its address and links still follow a failure of its computer.
+      // AgentesZem is up either way, so its address and links still follow a failure of its computer.
       ok: p.failed === null,
       ...p.failed,
       network: p.network,
@@ -1473,7 +1473,7 @@ function computerStep(c: ComputerPlan): string {
 function telemetryStep(t: PlanInput["telemetry"]): string {
   if (t.kept) return `usage statistics: keep what .env has (TELEMETRY=${t.value})`;
   return t.value === "on"
-    ? "usage statistics: sent to ZemAgent (TELEMETRY=on)"
+    ? "usage statistics: sent to AgentesZem (TELEMETRY=on)"
     : "usage statistics: not sent (TELEMETRY=off)";
 }
 
@@ -1557,7 +1557,7 @@ export function planSteps(p: PlanInput): string[] {
   const linked = p.network === "proxy" ? hasAppLink(p.publicUrl.now ?? "") : p.network !== "local";
   steps.push(
     linked
-      ? "finish: the address, the link that opens the ZemAgent phone or desktop app on it with its QR code, and what to do next"
+      ? "finish: the address, the link that opens the AgentesZem phone or desktop app on it with its QR code, and what to do next"
       : "finish: the address and what to do next",
   );
   return steps;
@@ -1579,7 +1579,7 @@ export function nextSteps(p: {
   if (p.network === "tailscale") {
     steps.push(`On a computer or phone signed in to your tailnet, open ${p.url} and ${account}.`);
     steps.push(
-      `Phone: install Tailscale (${TS.download}), sign in to your tailnet, and install the ZemAgent app. Then point the camera at the QR code above, or on the app's sign-in screen ${SCAN_IN_APP}.`,
+      `Phone: install Tailscale (${TS.download}), sign in to your tailnet, and install the AgentesZem app. Then point the camera at the QR code above, or on the app's sign-in screen ${SCAN_IN_APP}.`,
     );
     steps.push(
       `People you invite need your tailnet too: invite them to it (${TS.users}, "Invite users"), or share this server with theirs (its … menu in ${TS.machines}, "Share").`,
@@ -1593,7 +1593,7 @@ export function nextSteps(p: {
     steps.push(`Open ${p.url} and ${account}.`);
     if (hasAppLink(p.url)) {
       steps.push(
-        `Phone: point the camera at the QR code above, or on the ZemAgent app's sign-in screen ${SCAN_IN_APP}.`,
+        `Phone: point the camera at the QR code above, or on the AgentesZem app's sign-in screen ${SCAN_IN_APP}.`,
       );
     }
   } else {

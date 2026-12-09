@@ -342,7 +342,7 @@ export function writeXlsx(data: WorkbookData): Uint8Array {
     ],
     [
       "docProps/app.xml",
-      `${XML_HEAD}<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>ZemAgent</Application></Properties>`,
+      `${XML_HEAD}<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>AgentesZem</Application></Properties>`,
     ],
     [
       "xl/workbook.xml",

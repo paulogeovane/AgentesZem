@@ -1248,7 +1248,7 @@ export const featureKeysEn = {
     liveActivity: "Agents in the Dynamic Island",
     liveActivityHint:
       "When an agent works on something you asked for, it shows at the top of the screen, in any app, and on the Lock Screen. With the app closed, it needs iOS 17.2 or later.",
-    version: "ZemAgent · version {{version}}",
+    version: "AgentesZem · version {{version}}",
     updateCheck: "Check for update",
     updateChecking: "Checking…",
     updateLatest: "The app is up to date",
@@ -1279,11 +1279,11 @@ export const featureKeysEn = {
     workspacesUnreachable: "No answer right now",
     addWorkspace: "Add workspace",
     addWorkspaceCreate: "Create a new workspace",
-    addWorkspaceCreateSub: "On ZemAgent",
+    addWorkspaceCreateSub: "On AgentesZem",
     addWorkspaceTeam: "Join your team's server",
     addWorkspaceTeamSub: "By its address or the QR code shown on the computer",
     teamServer: "Team server",
-    teamServerLead: "Your team's ZemAgent address, the same one shown in the browser.",
+    teamServerLead: "Your team's AgentesZem address, the same one shown in the browser.",
     teamServerFoot: "You don't leave any workspace: your team's server joins your list, with your account there.",
     /** The sheet from holding the workspace's mark in the bar, and its shorter words (ADR 0154). */
     workspacesHoldHint: "Hold to switch workspace",
@@ -1354,7 +1354,7 @@ export const featureKeysEn = {
     addPasswordFirst: "Add a password to your account on the website first, then type it here.",
     addPasswordWeb: "Add a password on the website",
     /** The owner of a server the desktop app runs, with no password: that app's sign-in is their proof. */
-    onThisComputer: "Delete it in the ZemAgent app on the computer that runs this server.",
+    onThisComputer: "Delete it in the AgentesZem app on the computer that runs this server.",
     otherAccount: "You signed in to another account. Nothing was deleted.",
     hold: "Hold to delete",
   },
@@ -2101,8 +2101,8 @@ export const featureKeysEn = {
       serverText: "One line to paste in its terminal",
       computer: "Another computer",
       computerText: "Install the app on it",
-      appNote: "On a Mac or a PC you use, the ZemAgent desktop app connects it too.",
-      appStep1: "Get the ZemAgent app on it",
+      appNote: "On a Mac or a PC you use, the AgentesZem desktop app connects it too.",
+      appStep1: "Get the AgentesZem app on it",
       appStep2: "Open it and sign in as yourself",
       appStep3: "Click Allow when it asks to let {{org}}'s agents use it",
       appShows: "It shows up here by itself, only for you until you share it.",
@@ -2125,7 +2125,7 @@ export const featureKeysEn = {
       connecting: "Connecting to {{host}}",
       computer: "Computer",
       noHost: "This phone works through a computer of yours. Connect one first.",
-      hostOffline: "{{host}} is offline. Turn it on and open ZemAgent there.",
+      hostOffline: "{{host}} is offline. Turn it on and open AgentesZem there.",
       step1: "Turn on Developer options",
       /** Android's own setting names; Samsung's own where its path differs. */
       step1Text:
@@ -2155,10 +2155,10 @@ export const featureKeysEn = {
       wifi2Text:
         "From Wireless debugging\u00a0›\u00a0Pair device with QR code. Don't use the camera: it reads the code as a Wi-Fi network and takes the phone off your Wi-Fi.",
       wifi2Hint:
-        "In ZemAgent on a computer, open Connect a device\u00a0›\u00a0Android phone\u00a0›\u00a0Over Wi-Fi and pick {{host}}.",
+        "In AgentesZem on a computer, open Connect a device\u00a0›\u00a0Android phone\u00a0›\u00a0Over Wi-Fi and pick {{host}}.",
       codeHead: "Pair with a pairing code",
       codeNote:
-        "From Wireless debugging\u00a0›\u00a0Pair device with pairing code. Open Settings and ZemAgent side by side so the code stays on screen.",
+        "From Wireless debugging\u00a0›\u00a0Pair device with pairing code. Open Settings and AgentesZem side by side so the code stays on screen.",
       wifiNote: "Wi-Fi can drop after a restart. A cable is more reliable.",
       done: "{{name}} is connected",
       openFailed: "This phone didn't open that screen. Find it in Settings.",
@@ -2229,7 +2229,7 @@ export const featureKeysEn = {
         openXcode: "Open Xcode",
         opened: "Xcode opened on {{host}}. Look in Settings again, then close Xcode there.",
         unlock: "Turned it on and it restarted? The alert with Turn On shows once this iPhone is unlocked.",
-        outdated: "The ZemAgent app on {{host}} is out of date. Update it on that Mac.",
+        outdated: "The AgentesZem app on {{host}} is out of date. Update it on that Mac.",
       },
     },
     /**
@@ -2367,9 +2367,9 @@ export const featureKeysEn = {
       more: "More in {{category}}",
     },
     fromAgent: "Connect a service",
-    /** GitHub with the ZemAgent app (ADR 0156): the app first, an account as the other way. */
+    /** GitHub with the AgentesZem app (ADR 0156): the app first, an account as the other way. */
     githubApp: {
-      useApp: "Use the ZemAgent app",
+      useApp: "Use the AgentesZem app",
       useAccount: "Use a GitHub account",
       /** The server's owner makes the app on the web (GitHub's manifest flow needs the browser's session). */
       createInBrowser: "Create in the browser",
@@ -2469,13 +2469,13 @@ export const featureKeysEn = {
     anotherTitle: "What's the new workspace called?",
     /** Its first question (ADR 0159), before the name: "For me" or "For my team". */
     anotherPurpose: "What's the new workspace for?",
-    anotherLead: "On ZemAgent. You stay in {{org}} and can switch any time.",
+    anotherLead: "On AgentesZem. You stay in {{org}} and can switch any time.",
     /** The first run's name, suggested from a work address's domain. */
     suggested: "From your {{domain}} e-mail, I suggested {{org}}.",
     create: "Create",
     /** The onboarding's plan step on the phone, which can't take the plan: into the workspace, the team asleep. */
     enter: "Go to the workspace",
-    shareMessage: "Join {{org}} on ZemAgent: {{url}}",
+    shareMessage: "Join {{org}} on AgentesZem: {{url}}",
     failed: "Couldn't save. Try again.",
   },
   ai: {

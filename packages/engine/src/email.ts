@@ -47,7 +47,7 @@ const { users, organizations, organizationInvitations, agents, approvals, channe
  * The sender's name when `EMAIL_FROM` is unset: the name on the logo and in the subjects. The self-host setup
  * writes the same into a new server's `.env` (`senderAt` in packages/setup/src/lib.ts).
  */
-const SENDER_NAME = "ZemAgent";
+const SENDER_NAME = "AgentesZem";
 
 /** The sender when `EMAIL_FROM` is unset, at this server's host (`loadConfig` sets the Cloud's: ping@zemagent.invalid). */
 export const defaultEmailFrom = (publicUrl: string) => `${SENDER_NAME} <ping@${new URL(publicUrl).hostname}>`;
@@ -548,7 +548,7 @@ function withoutQuery(url: string): string {
 
 /**
  * One email's content: our words in the subject, preheader, headline and buttons; what people typed or
- * agents wrote only in the body, made inert. `sender`: the self-hosted server's host, or null on ZemAgent.
+ * agents wrote only in the body, made inert. `sender`: the self-hosted server's host, or null on AgentesZem.
  */
 function docOf(t: EmailTemplate, sender: string | null): EmailDoc {
   const lang = emailLocale(t.locale);

@@ -32,7 +32,7 @@ export const TYPED_VALUES = { tOptions: { interpolation: { escapeValue: true } }
 const STORAGE_KEY = "agentes.locale";
 /** "1" while a choice made signed out waits for the next sign-in to reach the server. */
 const PENDING_KEY = "agentes.locale.pending";
-/** The landing's language switch (ZemAgent), shared with the app's host. */
+/** The landing's language switch (AgentesZem), shared with the app's host. */
 const LANDING_COOKIE = "agentes_locale";
 
 function browserLanguages(): readonly string[] {
@@ -182,7 +182,7 @@ export async function loadI18n(lng: LocaleCode): Promise<I18n> {
 }
 
 /** The product's name in the tabs' titles, where a registered host shows its own (ADR 0194). */
-const PRODUCT_NAME = "ZemAgent";
+const PRODUCT_NAME = "AgentesZem";
 let tabBrand: string | null = null;
 let retitle = () => {};
 const branded = (title: string) => {

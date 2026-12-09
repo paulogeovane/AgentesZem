@@ -123,7 +123,7 @@ const shown = async (t: TestServer) => ({
 
 const CLOUD = "https://app.zemagent.invalid";
 
-/** A browser at ZemAgent Cloud's address: sign-in and writes check the `Origin`. */
+/** A browser at AgentesZem Cloud's address: sign-in and writes check the `Origin`. */
 function cloudBrowser(t: TestServer): Browser {
   const b = browser(t);
   return Object.assign((path: string, init: Parameters<Browser>[1] = {}) => b(path, { origin: CLOUD, ...init }), {
@@ -141,7 +141,7 @@ async function makeWorkspace(b: Browser, name: string) {
   return res;
 }
 
-test("an invitation's link: sign-up for its address, then workspaces (ZemAgent Cloud)", async () => {
+test("an invitation's link: sign-up for its address, then workspaces (AgentesZem Cloud)", async () => {
   const t = await server({ MACHINE_PROVISIONING: "external", PUBLIC_URL: CLOUD });
   const owner = cloudBrowser(t);
   await signUp(owner, "owner@acme.test");
@@ -186,7 +186,7 @@ test("an invitation's link: sign-up for its address, then workspaces (ZemAgent C
   expect((await me(ana)).canCreateWorkspace).toBe(true);
 });
 
-test("ZemAgent Cloud: a member makes no workspace until the address is allowed and confirmed, then as many as it likes, until revoked", async () => {
+test("AgentesZem Cloud: a member makes no workspace until the address is allowed and confirmed, then as many as it likes, until revoked", async () => {
   const t = await server({ MACHINE_PROVISIONING: "external", PUBLIC_URL: CLOUD });
   const owner = cloudBrowser(t);
   await signUp(owner, "owner@acme.test");
@@ -320,7 +320,7 @@ test("ALLOW_SIGNUP forces it open; a server that is its agents' computer stays b
 });
 
 test("sign-ups that don't carry the link leave the invitation alone, and a self-hosted server never asks for one", async () => {
-  // A self-hosted server with a provisioner of its own isn't held to ZemAgent Cloud's rule.
+  // A self-hosted server with a provisioner of its own isn't held to AgentesZem Cloud's rule.
   const t = await server({ MACHINE_PROVISIONING: "external" });
   const owner = browser(t);
   await signUp(owner, "owner@acme.test");

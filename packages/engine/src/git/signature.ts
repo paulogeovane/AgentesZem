@@ -10,22 +10,22 @@ const { accounts, organizationMembers, organizationSettings, users } = schema;
 
 /**
  * What an agent writes on GitHub says whose agent it is (ADR 0156): every body ends with one line naming the agent and
- * the person it works for ("Theo, agente de Ana no ZemAgent", in the workspace owner's language), and commits
+ * the person it works for ("Theo, agente de Ana no AgentesZem", in the workspace owner's language), and commits
  * credit that person (`Co-authored-by`) when they linked GitHub to sign in, never with their email. Every commit also
  * ends with the agent's own line (`agentCoAuthor`), unless a person asked an agent to turn it off for the workspace.
  */
 
-/** The agents' address in their own line: GitHub shows the account that verified it, ZemAgent's. */
+/** The agents' address in their own line: GitHub shows the account that verified it, AgentesZem's. */
 export const AGENT_CO_AUTHOR_EMAIL = "noreply@zemagent.invalid";
 
 /** Where the line starts in a body, so an edit can replace it. */
-export const SIGNATURE_MARK = "<!-- ZemAgent -->";
+export const SIGNATURE_MARK = "<!-- AgentesZem -->";
 
 /**
  * A line of ours left in a body the agent sends again (an edit): the mark on a line of its own, then the line. One
  * quoted from another comment (`> `) is the agent's text, and so is everything around it.
  */
-const OWN_LINE = /[\r\n]*^[ \t]*<!-- ZemAgent -->[ \t]*\r?\n<sub>[^<\r\n]*<\/sub>[ \t]*$/gm;
+const OWN_LINE = /[\r\n]*^[ \t]*<!-- AgentesZem -->[ \t]*\r?\n<sub>[^<\r\n]*<\/sub>[ \t]*$/gm;
 
 /** A name as GitHub shows it: one line, no markup, no @mention, no link. */
 const escapeLine = (s: string) => s.replace(/\s+/g, " ").replace(/[&<>@#*_`~|\\[\]]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -41,7 +41,7 @@ export function signedBody(body: string, line: string) {
 
 /** One of our agents wrote this body (its line ends it): through an account's connection it isn't the app's bot. */
 export const signedByAgent = (body: string) =>
-  /(?:^|\n)[ \t]*<!-- ZemAgent -->[ \t]*\r?\n<sub>[^<\r\n]*<\/sub>$/.test(body.trimEnd());
+  /(?:^|\n)[ \t]*<!-- AgentesZem -->[ \t]*\r?\n<sub>[^<\r\n]*<\/sub>$/.test(body.trimEnd());
 
 /**
  * `message` with each trailer on a last line of its own, inside its trailer block when it ends with one; each once,
@@ -123,7 +123,7 @@ async function githubLogin(http: GitHubHttp, id: string, token?: string | null) 
     .fetch(`${http.apiUrl}/user/${id}`, {
       headers: {
         accept: "application/vnd.github+json",
-        "user-agent": "ZemAgent",
+        "user-agent": "AgentesZem",
         ...(token ? { authorization: `Bearer ${token}` } : {}),
       },
     })

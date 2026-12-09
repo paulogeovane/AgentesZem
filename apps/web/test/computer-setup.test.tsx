@@ -597,18 +597,18 @@ describe("a computer connected in system mode (each agent its own user)", () => 
     expect(system).not.toContain("/root/agentes");
     expect(system).toContain("Liberar é no próprio computador, no Terminal dele, como administrador:");
     expect(system).toContain("sudo agentes-runner folders allow <pasta> --agent <agente>");
-    expect(system).not.toContain("app do ZemAgent");
+    expect(system).not.toContain("app do AgentesZem");
 
     // One user for every agent: the folder it was connected from is theirs, and the Terminal needs no sudo.
     const single = await page(laptop.id);
     expect(single).toContain("Pasta: /home/ana/agentes");
     expect(single).toContain("Liberar é no próprio computador, no Terminal dele:");
     expect(single).not.toContain("sudo");
-    expect(single).not.toContain("app do ZemAgent");
+    expect(single).not.toContain("app do AgentesZem");
 
     // A Mac keeps the app first, the terminal as the way without it.
     const onMac = await page(mac.id);
-    expect(onMac).toContain("abra o app do ZemAgent nele (Preferências → Pastas).");
+    expect(onMac).toContain("abra o app do AgentesZem nele (Preferências → Pastas).");
     expect(onMac).toContain("Sem o app? No terminal do computador:");
   });
 });

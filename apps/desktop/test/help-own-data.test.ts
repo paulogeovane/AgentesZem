@@ -11,17 +11,17 @@ const read = (path: string) => readFileSync(join(REPO, path), "utf8");
 const lines = (b: HelpBlock): string[] => (typeof b === "string" ? [b] : "list" in b ? b.list : [b.code]);
 
 /** The folders the app keeps, as the code names them: a guide to deleting them names each one exactly. */
-const FOLDERS = [".agentes", ".agentes-runner", "ZemAgent erased", "br.com.datazam.desktop", "ZemAgent.plist"];
+const FOLDERS = [".agentes", ".agentes-runner", "AgentesZem erased", "br.com.datazam.desktop", "AgentesZem.plist"];
 
 describe("the help page on starting over and uninstalling", () => {
   test("the folders it names are the ones the code keeps", () => {
     const local = read("apps/desktop/src-tauri/src/local_server.rs");
     expect(local).toContain('const FOLDER: &str = ".agentes";');
-    expect(local).toContain('home.join(format!("ZemAgent erased {date}"))');
+    expect(local).toContain('home.join(format!("AgentesZem erased {date}"))');
     expect(read("apps/desktop/src-tauri/src/runners.rs")).toContain('home.join(".agentes-runner").join("orgs")');
     expect(JSON.parse(read("apps/desktop/src-tauri/tauri.conf.json")).identifier).toBe("br.com.datazam.desktop");
     // The login item is named after the app (`migrate_login_item` in lib.rs).
-    expect(JSON.parse(read("apps/desktop/src-tauri/tauri.conf.json")).productName).toBe("ZemAgent");
+    expect(JSON.parse(read("apps/desktop/src-tauri/tauri.conf.json")).productName).toBe("AgentesZem");
     const selfHosting = read("SELF_HOSTING.md");
     expect(FOLDERS.filter((f) => !selfHosting.includes(f))).toEqual([]);
     // A terminal install keeps running as its own service after the app quits.
@@ -56,7 +56,7 @@ describe("the help page on starting over and uninstalling", () => {
       expect({ code, missing: names.filter((n) => !text.includes(n)) }).toEqual({ code, missing: [] });
       // How an erased one comes back: its dated folder renamed to the data folder's own name.
       const paragraphs = section?.blocks.filter((b): b is string => typeof b === "string") ?? [];
-      expect(paragraphs.filter((l) => l.includes("`ZemAgent erased`") && l.includes("`.agentes`"))).toHaveLength(1);
+      expect(paragraphs.filter((l) => l.includes("`AgentesZem erased`") && l.includes("`.agentes`"))).toHaveLength(1);
       // Quitting comes before any deleting.
       const steps = section?.blocks.find((b): b is { list: string[] } => typeof b === "object" && "list" in b);
       expect(steps?.list.findIndex((l) => l.includes(`**${d.tray.quit}**`))).toBe(1);

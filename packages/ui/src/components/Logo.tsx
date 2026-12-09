@@ -71,7 +71,7 @@ export interface LogoProps {
   style?: CSSProperties;
 }
 
-/** "ZemAgent" logo: mark + wordmark in Funnel Display light. Accessible name "ZemAgent" in both variants. */
+/** "AgentesZem" logo: mark + wordmark in Funnel Display light. Accessible name "AgentesZem" in both variants. */
 export function Logo({ variant = "main", mono, size = 24, className, style }: LogoProps) {
   const expanded = variant === "expanded";
   return (
@@ -79,15 +79,15 @@ export function Logo({ variant = "main", mono, size = 24, className, style }: Lo
       className={cx("ac-logo", mono && "ac-logo--mono", className)}
       style={{ fontSize: size, ...style }}
       role="img"
-      aria-label="ZemAgent"
+      aria-label="AgentesZem"
     >
       <LogoMark />
       {expanded ? (
         <span className="ac-logo__word" aria-hidden="true">
-          <span>ZemAgent</span>
+          <span>AgentesZem</span>
         </span>
       ) : (
-        <span aria-hidden="true">ZemAgent</span>
+        <span aria-hidden="true">AgentesZem</span>
       )}
     </span>
   );

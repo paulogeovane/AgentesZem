@@ -65,7 +65,7 @@ test("Cloudflare's test keys pass on any host; a real answer passes only for its
   answer = { success: true, hostname: "zemagent.invalid", action: "sign-up" };
   expect(await check.verify(TOKEN, "sign-up", "203.0.113.7")).toBeNull();
   expect(await check.verify(TOKEN, "sign-in", "203.0.113.7")).toBe("human_check");
-  answer = { success: true, hostname: "ZemAgent.evil.example", action: "sign-up" };
+  answer = { success: true, hostname: "AgentesZem.evil.example", action: "sign-up" };
   expect(await check.verify(TOKEN, "sign-up", "203.0.113.7")).toBe("human_check");
   // Three tokens passed. The last answers carry no test secret's mark, so `testing` is off.
   expect(check.status()).toMatchObject({ state: "ok", passed: 3, testing: false });

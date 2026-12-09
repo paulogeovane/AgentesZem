@@ -88,7 +88,7 @@ export function General() {
   // Read when pressed: a toast's action keeps the render it was made in.
   const askFirst = useRef(false);
   askFirst.current = works || local.run;
-  /** While agents work here or ZemAgent runs here, asks first, as Quit does. */
+  /** While agents work here or AgentesZem runs here, asks first, as Quit does. */
   const reopen = () => (askFirst.current ? setAskReopen(true) : void reopenNow());
 
   /** The drawing mode changes only on a new start: reopen now, or say it will. */
@@ -155,7 +155,7 @@ export function General() {
     }
   };
 
-  // Open at login has an ⓘ only where it changes something: ZemAgent running here, or agents working here.
+  // Open at login has an ⓘ only where it changes something: AgentesZem running here, or agents working here.
   const launchHint = local.run || works;
   const launchRow = (
     <PrefRow

@@ -74,7 +74,7 @@ describe("the address", () => {
     );
   });
 
-  test("private addresses: on by default, off on ZemAgent Cloud, the flag wins", () => {
+  test("private addresses: on by default, off on AgentesZem Cloud, the flag wins", () => {
     expect(allowsPrivateEndpoints({ PUBLIC_URL: "https://chat.example.com" })).toBe(true);
     expect(allowsPrivateEndpoints({ PUBLIC_URL: "https://app.zemagent.invalid" })).toBe(false);
     expect(allowsPrivateEndpoints({ PUBLIC_URL: "https://chat.example.com", ALLOW_SIGNUP: true })).toBe(false);

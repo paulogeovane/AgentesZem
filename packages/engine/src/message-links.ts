@@ -26,7 +26,7 @@ const LOOPBACK = /^(localhost|127(\.\d+){3}|\[::1\])$/;
 
 /**
  * Whether an address or a sentence names our own app: this server's address (`PUBLIC_URL`, unless loopback), or
- * ZemAgent and its subdomains. An email address on those domains (an agent's own mailbox) doesn't count; a URL's
+ * AgentesZem and its subdomains. An email address on those domains (an agent's own mailbox) doesn't count; a URL's
  * `user@` does not hide its host, nor do width forms or an ideographic full stop (browsers read them as dots).
  */
 export function namesOwnApp(text: string): boolean {

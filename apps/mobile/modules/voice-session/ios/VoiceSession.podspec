@@ -6,7 +6,7 @@ Pod::Spec.new do |s|
   s.summary        = 'Haptics and the start sound while a voice message records.'
   s.description    = s.summary
   s.license        = 'AGPL-3.0-only'
-  s.author         = 'ZemAgent'
+  s.author         = 'AgentesZem'
   s.homepage       = 'https://zemagent.invalid'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'

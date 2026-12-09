@@ -403,7 +403,7 @@ export interface BrainOption {
   models: BrainModelOption[];
   defaultModel: string | null;
   /**
-   * Antigravity: the newest Gemini (`ANTIGRAVITY_NEON`) isn't among its models, and why: the computer's ZemAgent
+   * Antigravity: the newest Gemini (`ANTIGRAVITY_NEON`) isn't among its models, and why: the computer's AgentesZem
    * is too old to bring a CLI that runs it (`app_old`), its CLI predates it where the computer's setup installs it
    * (`cli_old`, system mode), or no account signed in there has a plan that includes it (`plan`).
    */

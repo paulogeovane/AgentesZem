@@ -5,7 +5,7 @@ import type { Database } from "@zemagent/db";
 import type { ModelProvider } from "@zemagent/providers";
 
 /**
- * Which build of ZemAgent is running.
+ * Which build of AgentesZem is running.
  * - `selfhost`: the open-source server, started by `apps/server/src/main.ts`.
  * - `cloud`: our hosted service: this same server, with Cloud-only behavior
  *   switched on by environment variables (ADR 0002 §5).

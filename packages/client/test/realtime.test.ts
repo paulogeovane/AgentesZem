@@ -82,7 +82,7 @@ describe("RealtimeConnection", () => {
     );
     expect(realtimeUrl("https://app.zemagent.invalid/", "o1")).toBe("wss://app.zemagent.invalid/api/ws?orgId=o1");
     expect(realtimeUrl("http://192.168.0.2:3000", "o1")).toBe("ws://192.168.0.2:3000/api/ws?orgId=o1");
-    expect(() => realtimeUrl("ZemAgent", "o1")).toThrow();
+    expect(() => realtimeUrl("AgentesZem", "o1")).toThrow();
   });
 
   test("watches agents' browsers answering frames: on the realtime socket, then on their own frame socket", async () => {

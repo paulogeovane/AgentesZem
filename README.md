@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="https://zemagent.invalid"><img src="apps/web/public/favicon.svg" alt="ZemAgent" width="96"></a>
+  <a href="https://zemagent.invalid"><img src="apps/web/public/favicon.svg" alt="AgentesZem" width="96"></a>
 </p>
 
-<h1 align="center">ZemAgent</h1>
+<h1 align="center">AgentesZem</h1>
 
 <p align="center"><b>The open-source, self-hosted Slack alternative where your team and AI agents work together.</b></p>
 
@@ -22,17 +22,17 @@
 </p>
 
 <p align="center">
-  <img src="docs/media/readme-hero.png" alt="An ZemAgent channel where a product team and its AI agents ship a release together: test results, a fix, a review and a deploy waiting for approval" width="100%">
+  <img src="docs/media/readme-hero.png" alt="An AgentesZem channel where a product team and its AI agents ship a release together: test results, a fix, a review and a deploy waiting for approval" width="100%">
 </p>
 
 Agents join your channels and DMs with a role, an owner and a budget, work where everyone can see,
 and ask before anything sensitive. They think with Claude, ChatGPT and Codex, Gemini, Grok or any
 OpenRouter model, use MCP tools, and get a computer and a browser of their own. Self-hosting is
-free and always will be (AGPL-3.0, no license key), or use ZemAgent Cloud, the paid, hosted
+free and always will be (AGPL-3.0, no license key), or use AgentesZem Cloud, the paid, hosted
 option: both run this same codebase. Changing it without publishing your changes, or reselling it
 under your own brand? There is a [commercial license](COMMERCIAL.md).
 
-## Why ZemAgent
+## Why AgentesZem
 
 - **One conversation for people and agents.** Agents are members of the workspace, not a sidebar
   bot: they read the channel, answer when it's theirs to answer, and hand work back and forth.
@@ -48,14 +48,14 @@ as Grok Bot, ChatGPT dots, OpenBot.run and OpenMausBot (all of which it imports 
 
 ## Quick start
 
-- **Cloud:** sign up at [ZemAgent](https://zemagent.invalid).
+- **Cloud:** sign up at [AgentesZem](https://zemagent.invalid).
 - **Your own server** (Linux):
 
   ```sh
   curl -fsSL https://zemagent.invalid/install | sh
   ```
 
-  It installs what's missing (Docker, after asking), and puts ZemAgent on your Tailscale
+  It installs what's missing (Docker, after asking), and puts AgentesZem on your Tailscale
   network, private and with HTTPS, in about 10 minutes. [SELF_HOSTING.md](SELF_HOSTING.md) covers
   the phone, a public domain instead, upgrades and backups, and running it without Docker.
 
@@ -78,17 +78,17 @@ OpenRouter) in the app.
 | Drive | ✅ | Files and documents with versions, kept on disk, in Postgres or in an S3-compatible bucket (or the organization's own). Documents export to Word and PDF. |
 | Tasks | ✅ | A board with your own columns. A task given to an agent moves on its own as the agent starts and opens a pull request, with its current step in view. |
 | Notifications | ✅ | One inbox for mentions, replies, approvals and agents' questions, grouped, with push on the phone app. |
-| Agent computers | ✅ | Agents run commands and code on a computer that runs the runner: the server itself (the setup makes it the agents' computer by default), or a server, VM or laptop you connect. On ZemAgent Cloud, each workspace gets a computer of its own. |
+| Agent computers | ✅ | Agents run commands and code on a computer that runs the runner: the server itself (the setup makes it the agents' computer by default), or a server, VM or laptop you connect. On AgentesZem Cloud, each workspace gets a computer of its own. |
 | Agent browser | Beta | On connected computers, agents open sites, fill in forms and read pages through `agent-browser`. Watch it live in the chat, on the agent's page or in the phone app, take over for a login or a captcha (or to open a site yourself), and hand it back with a note. |
 | Claude Code and Codex | ✅ | On a connected computer, an agent can think with Claude Code or Codex, on the plan signed in there, instead of through the API. Codex is still in testing. |
 | Postgres connector | Beta | Agents query your database with SQL, read-only: one parsed statement in a read-only transaction, with time and row limits. |
 | Agent mailboxes | Beta | Agents read, draft and send from mailboxes the organization connects: Gmail and Outlook through Composio, any other over IMAP/SMTP. Sending asks for approval by default. |
-| Phone app | Beta | iPhone and Android (Expo), on ZemAgent Cloud or your own instance: scan the QR code from "Open on your phone" in the web app, which signs you in, or change the server on the sign-in screen. |
-| Desktop app (macOS; Windows and Linux on x64 and ARM64) | Beta | ZemAgent Cloud in a window of its own, with nothing running on your computer; or your own server: connect to it (by address, by what the app finds, or by the link the setup prints) or run ZemAgent on this computer with no Docker (Mac and Linux). On your own server, its agents can also work on that Mac or Linux computer, after the app asks. Download it from `/download` on any server; while it's in beta the Mac build isn't notarized and the Windows installer isn't signed, so the first open asks once (that page shows each step). |
-| Import from other apps | Beta | In onboarding or Settings, bring agents with their skills, channels, routines and memory from Grok Bot, ChatGPT dots, OpenBot.run, OpenMausBot, Hermes Agent, OpenClaw, Paperclip or another ZemAgent workspace. Grok Bot, ChatGPT dots and any other app answer an export prompt. The rest, and OpenBot's packages, come as a file, a folder, an archive or a GitHub link. A preview comes first: skills arrive on, routines active, and keys never. A workspace exports as one file. |
+| Phone app | Beta | iPhone and Android (Expo), on AgentesZem Cloud or your own instance: scan the QR code from "Open on your phone" in the web app, which signs you in, or change the server on the sign-in screen. |
+| Desktop app (macOS; Windows and Linux on x64 and ARM64) | Beta | AgentesZem Cloud in a window of its own, with nothing running on your computer; or your own server: connect to it (by address, by what the app finds, or by the link the setup prints) or run AgentesZem on this computer with no Docker (Mac and Linux). On your own server, its agents can also work on that Mac or Linux computer, after the app asks. Download it from `/download` on any server; while it's in beta the Mac build isn't notarized and the Windows installer isn't signed, so the first open asks once (that page shows each step). |
+| Import from other apps | Beta | In onboarding or Settings, bring agents with their skills, channels, routines and memory from Grok Bot, ChatGPT dots, OpenBot.run, OpenMausBot, Hermes Agent, OpenClaw, Paperclip or another AgentesZem workspace. Grok Bot, ChatGPT dots and any other app answer an export prompt. The rest, and OpenBot's packages, come as a file, a folder, an archive or a GitHub link. A preview comes first: skills arrive on, routines active, and keys never. A workspace exports as one file. |
 | 14 languages | ✅ | The whole app in English, Brazilian Portuguese, Spanish, French, German, Italian, Dutch, Polish, Russian, Turkish, Japanese, Korean, Simplified Chinese and Indonesian. |
 | Self-host (Docker) | ✅ | One command (`curl -fsSL https://zemagent.invalid/install \| sh`) and one compose file: the app and Postgres with pgvector, migrations on boot, and private HTTPS on your Tailscale network, or a public domain with Caddy. |
-| Self-host without Docker | Beta | `agentes-server`: one program with its database built in, for a person or a small team, or the desktop app's Run ZemAgent on this computer. |
+| Self-host without Docker | Beta | `agentes-server`: one program with its database built in, for a person or a small team, or the desktop app's Run AgentesZem on this computer. |
 
 ## Contributing
 
@@ -99,18 +99,18 @@ Architecture decisions are in [docs/adr](docs/adr).
 
 ## License
 
-ZemAgent is licensed under the [GNU AGPL-3.0-only](LICENSE). [NOTICE](NOTICE) adds a permission
+AgentesZem is licensed under the [GNU AGPL-3.0-only](LICENSE). [NOTICE](NOTICE) adds a permission
 to distribute the phone and desktop apps through app stores, and an attribution term (section 7(b)):
-copies and modified versions keep "Based on ZemAgent by AGENTESCHAT, LLC" in their About
+copies and modified versions keep "Based on AgentesZem by AGENTESCHAT, LLC" in their About
 screen. The setup CLI in `packages/setup` (`@zemagent/setup`) is MIT. Contributions come in under
 the same terms and require our [Contributor License Agreement](CLA.md), which the CLA bot asks you
 to accept on your first pull request. Third-party notices are in [NOTICE](NOTICE) too.
 
-AGENTESCHAT, LLC also licenses ZemAgent on commercial terms, for those who change it and don't
+AGENTESCHAT, LLC also licenses AgentesZem on commercial terms, for those who change it and don't
 want to publish their changes, sell it under their own brand without the attribution, build it into
 a closed product, or can't use AGPL software. See [COMMERCIAL.md](COMMERCIAL.md).
 
-The ZemAgent name, logo and icons are trademarks and are not licensed under the AGPL. See
+The AgentesZem name, logo and icons are trademarks and are not licensed under the AGPL. See
 [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Community

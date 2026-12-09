@@ -223,7 +223,7 @@ describe("sending", () => {
     expect(http.calls).toEqual([]);
   });
 
-  test("ZemAgent's own server always sends, whatever TELEMETRY and the switch say", async () => {
+  test("AgentesZem's own server always sends, whatever TELEMETRY and the switch say", async () => {
     const { clock, http } = await start({ PUBLIC_URL: "https://zemagent.invalid", TELEMETRY: "off" });
     await setTelemetryEnabled(db, false);
     await clock.fire(FIRST_REPORT_MS);
@@ -345,7 +345,7 @@ describe("the switch in Settings", () => {
     expect(view).toMatchObject({ enabled: true, envOff: true });
   });
 
-  test("on ZemAgent itself nobody has it", async () => {
+  test("on AgentesZem itself nobody has it", async () => {
     const origin = "https://zemagent.invalid";
     t = await createTestServer({ env: { ALLOW_SIGNUP: "true", PUBLIC_URL: origin } });
     const first = browser(t);

@@ -65,7 +65,7 @@ export const desktopEn = {
         tabs: "switching tabs",
       },
     },
-    label: "ZemAgent",
+    label: "AgentesZem",
     now: "Now",
     seeAll: "See all",
     background: "In the background",
@@ -85,12 +85,12 @@ export const desktopEn = {
     /** The pause menu with several workspaces: every one of them, then each on its own. */
     pauseAll: "All workspaces",
     pauseHint: "What is already running finishes normally.",
-    /** With the ZemAgent this computer runs: pausing the agents leaves it up (ADR 0158). */
+    /** With the AgentesZem this computer runs: pausing the agents leaves it up (ADR 0158). */
     pauseHintServer: "What is already running finishes normally. The server stays up.",
     resume: "Resume the agents",
-    open: "Open ZemAgent",
+    open: "Open AgentesZem",
     prefs: "Preferences…",
-    quit: "Quit ZemAgent",
+    quit: "Quit AgentesZem",
     pausedFor1h: "Paused for 1 hour",
     pausedTomorrow: "Paused until tomorrow at 9 AM",
     pausedManual: "Paused until you resume",
@@ -120,7 +120,7 @@ export const desktopEn = {
     refusedBody: "Reconnect to come back with the same agents and permissions.",
     reconnectMac: "Reconnect this {{device}}",
     incompatibleTitle: "Install the app again",
-    incompatibleBody: "One part of the app doesn't match the other. Download the latest version at ZemAgent.",
+    incompatibleBody: "One part of the app doesn't match the other. Download the latest version at AgentesZem.",
     requests: "Requests",
     wantsFolder: "{{agent}} wants to use a folder",
     allowFor: "Allow for",
@@ -132,24 +132,24 @@ export const desktopEn = {
     allowedAll: "{{folder}} allowed for all agents",
     denied: "Declined. {{agent}} lets them know in the chat.",
     notifTitle: "{{agent}} wants to use the folder {{folder}}",
-    allowedTitle: "{{name}} turned on {{tool}} from ZemAgent",
+    allowedTitle: "{{name}} turned on {{tool}} from AgentesZem",
     allowedBody: "If it wasn't you, undo it here.",
     allowedUndo: "Undo",
     allowedOk: "OK",
     allowedUndone: "Off again: {{tool}}",
-    quitTitle: "Quit ZemAgent?",
+    quitTitle: "Quit AgentesZem?",
     quitBody:
       "Agents can't use this {{device}} while the app is closed. What is already running finishes and sends the result when you open it again.",
     quitHereBody:
-      "ZemAgent stops on this {{device}}: nobody can use it, here, on your phone or your teammates', until you open the app again.",
+      "AgentesZem stops on this {{device}}: nobody can use it, here, on your phone or your teammates', until you open the app again.",
     quitConfirm: "Quit",
   },
   first: {
     /** The welcome window opened by the site's "Add workspace" (ADR 0154). */
     addTitle: "Add a workspace",
     addLead: "The ones you have stay here, each with its own sign-in.",
-    addCloud: "Create a workspace on ZemAgent",
-    /** Adding a workspace, under "Sign in to ZemAgent": a new one instead. */
+    addCloud: "Create a workspace on AgentesZem",
+    /** Adding a workspace, under "Sign in to AgentesZem": a new one instead. */
     addNew: "Want a new workspace?",
     addNewLink: "Create one",
   },
@@ -158,7 +158,7 @@ export const desktopEn = {
     title: "Where will your workspace live?",
     lead: "Your agents work wherever it is. You can change it later.",
     recommended: "Recommended",
-    cloud: "In the ZemAgent cloud",
+    cloud: "In the AgentesZem cloud",
     cloudText: "Always on. We take care of everything, you just use it.",
     here: "On this {{device}}",
     hereText: "Your agents work while the app is open.",
@@ -181,7 +181,7 @@ export const desktopEn = {
     copy: "Copy the instructions",
     copied: "Instructions copied",
     /** What "Copy the instructions" puts on the clipboard, to send to whoever installs it. */
-    text: "To install ZemAgent on a server or VPS (or a computer that stays on, like a Mac mini):\n\n1. On the server, open the Terminal (or connect over SSH) and paste this:\n{{command}}\n\n2. At the end a link shows up. Send it to me: it opens the workspace in the app.",
+    text: "To install AgentesZem on a server or VPS (or a computer that stays on, like a Mac mini):\n\n1. On the server, open the Terminal (or connect over SSH) and paste this:\n{{command}}\n\n2. At the end a link shows up. Send it to me: it opens the workspace in the app.",
   },
   connect: {
     title: "Sign in to a workspace that already exists",
@@ -193,7 +193,7 @@ export const desktopEn = {
     found: "Found",
     looking: "Looking for your server…",
     foundTailnet: "On your team's network",
-    foundHere: "ZemAgent is running here",
+    foundHere: "AgentesZem is running here",
     /** A server found on this computer that still waits for its owner account (the app opens its owner page). */
     foundNoOwner: "Waiting for its owner account",
     use: "Use",
@@ -215,9 +215,9 @@ export const desktopEn = {
     /** The same, for a server on a Tailscale network (its address ends in .ts.net). */
     unreachableTailnet:
       "We can't reach {{host}}, which is on your Tailscale network. Open Tailscale on this {{device}}, connect and try again.",
-    unreachableHere: "Nothing answers at {{host}} on this {{device}}. Start ZemAgent here, then try again.",
+    unreachableHere: "Nothing answers at {{host}} on this {{device}}. Start AgentesZem here, then try again.",
     certificate: "The certificate of {{host}} isn't valid. Talk to whoever runs the server.",
-    notAgentes: "{{host}} isn't an ZemAgent server. Check the address.",
+    notAgentes: "{{host}} isn't an AgentesZem server. Check the address.",
     serverTooOld: "{{host}} needs an update to work with this app.",
     appTooOld: "Update the app to use {{host}}.",
   },
@@ -232,7 +232,7 @@ export const desktopEn = {
     emailNeeded: "Write your email, like ana@example.com.",
     reach: "Reach it from your phone and teammates",
     reachText:
-      "With Tailscale, a private network for your devices: your phone and the people you invite join it, and nobody else can reach ZemAgent.",
+      "With Tailscale, a private network for your devices: your phone and the people you invite join it, and nobody else can reach AgentesZem.",
     reachOff: "Tailscale isn't connected.",
     reachOffTerminal: "Tailscale isn't connected. Connect it in the terminal:",
     reachTray: "Tailscale isn't connected. Connect it from its icon by the clock.",
@@ -243,14 +243,14 @@ export const desktopEn = {
       sharing: "Asking Tailscale to share it…",
       approve:
         "Tailscale asks for HTTPS to be turned on in your network. Turn it on in its page: the rest goes on by itself.",
-      restarting: "Restarting ZemAgent at its new address…",
+      restarting: "Restarting AgentesZem at its new address…",
       signingIn: "Signing in again at the new address…",
     },
     approveOpen: "Open Tailscale's page",
     approveStop: "Stop waiting",
     openTailscale: "Open Tailscale",
     getTailscale: "Get Tailscale",
-    usage: "Send anonymous usage statistics to ZemAgent",
+    usage: "Send anonymous usage statistics to AgentesZem",
     usageText:
       "Counts such as people, agents, machine sizes, AI tokens used and how much data the agents' browsers send and receive. Never messages, files, names or sites.",
     start: "Start",
@@ -260,7 +260,7 @@ export const desktopEn = {
     step: {
       database: "Making room for your data",
       databaseNote: "first time only",
-      start: "Turning ZemAgent on",
+      start: "Turning AgentesZem on",
       account: "Creating your account",
       computer: "Calling your agents",
       reach: "Turning on access from your phone",
@@ -273,7 +273,7 @@ export const desktopEn = {
       warn: "needs your attention",
     },
     fail: {
-      start: "ZemAgent didn't start on this {{device}}.",
+      start: "AgentesZem didn't start on this {{device}}.",
       database: "The database wasn't prepared.",
       account: "Your account wasn't created.",
       retry: "Try again in Preferences",
@@ -283,10 +283,10 @@ export const desktopEn = {
       serve: "Tailscale on this {{device}} can't share it",
       operator: "Tailscale needs your permission first",
       stopped: "you stopped waiting for HTTPS to be turned on",
-      start: "ZemAgent didn't answer again at its new address",
+      start: "AgentesZem didn't answer again at its new address",
       notConnected: "Tailscale isn't connected on this {{device}}",
       /** Turning access off failed: a whole sentence (never after "didn't turn on"). */
-      back: "ZemAgent didn't answer again on this {{device}} after access from your devices was turned off.",
+      back: "AgentesZem didn't answer again on this {{device}} after access from your devices was turned off.",
     },
     serveFix: "Install Tailscale from tailscale.com.",
     connectTray: "Connect it from its icon by the clock.",
@@ -294,18 +294,18 @@ export const desktopEn = {
     turnOn: "Turn it on",
     copyDetails: "Copy details",
     slow: "Taking a little longer than expected",
-    notifyFailed: "Setting up ZemAgent on this {{device}} didn't finish",
-    notifyFailedBody: "Open ZemAgent to see what happened.",
-    already: "ZemAgent is already installed on this {{device}}",
+    notifyFailed: "Setting up AgentesZem on this {{device}} didn't finish",
+    notifyFailedBody: "Open AgentesZem to see what happened.",
+    already: "AgentesZem is already installed on this {{device}}",
     alreadyText: "It runs on its own, installed from the terminal. Use it in this app.",
     /** The same, for the Docker install answering on this computer. */
     alreadyDocker: "It runs on its own, installed with Docker. Use it in this app.",
     useIt: "Use it",
-    notRunning: "ZemAgent is installed on this {{device}}, but it isn't running",
+    notRunning: "AgentesZem is installed on this {{device}}, but it isn't running",
     /** The command to copy follows. */
     notRunningText:
       "It was installed from the terminal, in {{path}}. To start it, run this in the terminal, then try again:",
-    running: "ZemAgent already runs on this {{device}}",
+    running: "AgentesZem already runs on this {{device}}",
     runningText: "This app runs it. Open it to sign in.",
     openIt: "Open it",
   },
@@ -320,18 +320,18 @@ export const desktopEn = {
     open: "Open",
     continue: "Continue",
     checking: "Checking the server…",
-    notALink: "This link isn't from an ZemAgent server.",
+    notALink: "This link isn't from an AgentesZem server.",
     chipTailnet: "Tailscale",
     chipHere: "This {{device}}",
-    /** The ZemAgent this computer runs, named in large type instead of its address. */
-    thisServer: "ZemAgent on this {{device}}",
+    /** The AgentesZem this computer runs, named in large type instead of its address. */
+    thisServer: "AgentesZem on this {{device}}",
     /** Under a server on a Tailscale network. */
     tailnetHelp: "It's on a Tailscale network: it only opens on devices connected to Tailscale with the same account.",
   },
   servers: {
     title: "Servers",
-    lead: "Where this app opens ZemAgent.",
-    cloud: "ZemAgent",
+    lead: "Where this app opens AgentesZem.",
+    cloud: "AgentesZem",
     cloudSub: "Cloud",
     ownSub: "Your server",
     ownTailnet: "Your server · on your Tailscale network",
@@ -365,7 +365,7 @@ export const desktopEn = {
     newsMany: "{{n}} new notifications",
   },
   server: {
-    title: "ZemAgent on this {{device}}",
+    title: "AgentesZem on this {{device}}",
     running: "Running",
     starting: "Starting",
     stopped: "Stopped",
@@ -380,7 +380,7 @@ export const desktopEn = {
     phone: "On your phone",
     phoneOff: "Turn on reach first.",
     showQr: "Show QR code",
-    usageRestart: "Changing it restarts ZemAgent for a moment.",
+    usageRestart: "Changing it restarts AgentesZem for a moment.",
     jev: "Jev",
     jevText:
       "A fast model by TypeSafe that picks who answers, keeps memory tidy and lets agents see the screen. Optional, with your own key.",
@@ -393,7 +393,7 @@ export const desktopEn = {
     stop: "Stop",
     restart: "Restart",
     stopHere: "Stop running it here…",
-    stopHereTitle: "Stop ZemAgent on this {{device}}?",
+    stopHereTitle: "Stop AgentesZem on this {{device}}?",
     stopHereBody: "It stops now and no longer starts with the app. Its data stays in {{path}}.",
     stopHereConfirm: "Stop it",
     /** Stop, with how long (ADR 0158): it no longer starts with the app until Start, or for an hour. */
@@ -402,11 +402,11 @@ export const desktopEn = {
     stopUntilStart: "Stop until I start it",
     stopForget: "Don't start it with the app…",
     stopNote: "Stopping cuts everyone off, the phone included.",
-    stopTitle: "Stop ZemAgent on this {{device}}?",
+    stopTitle: "Stop AgentesZem on this {{device}}?",
     stopBody: "The phone and the team lose access until it's back.",
     stoppedUntil: "Stopped · back at {{time}}",
     stoppedHeld: "Stopped until you start it",
-    reachRestart: "Turning it on or off restarts ZemAgent for a moment.",
+    reachRestart: "Turning it on or off restarts AgentesZem for a moment.",
     reachOffTitle: "Turn off access from your devices?",
     reachOffBody: "The phone and the team lose access. Only this {{device}} keeps using it.",
     reachOffConfirm: "Turn off",
@@ -416,18 +416,18 @@ export const desktopEn = {
     gotIt: "Got it",
     notHere: "Not running here. Its data is still in {{path}}.",
     startHere: "Start it here",
-    stoppedBanner: "ZemAgent stopped on this {{device}}",
+    stoppedBanner: "AgentesZem stopped on this {{device}}",
     stoppedBody: "Nobody can use it until it starts again.",
-    failingBanner: "ZemAgent isn't starting on this {{device}}",
+    failingBanner: "AgentesZem isn't starting on this {{device}}",
     /** The notification's body under "isn't starting"; clicking it opens the popover. */
     failingBody: "Open the app to see what happened and try again.",
     /** It restarted by itself 3 times in a few minutes (a notification). */
-    restartedBanner: "ZemAgent restarted 3 times on this {{device}}",
+    restartedBanner: "AgentesZem restarted 3 times on this {{device}}",
     restartedBody: "It comes back by itself. If it keeps happening, open the app to see why.",
     installedVersion: "Installed package version",
     internalVersion: "Internal server version",
-    updatesWithApp: "Updating the app updates ZemAgent on this {{device}} too.",
-    updateBack: "The update didn't start. ZemAgent is back on {{version}}.",
+    updatesWithApp: "Updating the app updates AgentesZem on this {{device}} too.",
+    updateBack: "The update didn't start. AgentesZem is back on {{version}}.",
     updateBackBody: "The new version is tried again with the app's next update.",
     backups: "Backups",
     nightly: "Back up every night",
@@ -447,16 +447,16 @@ export const desktopEn = {
     restore: "Restore…",
     restoreTitle: "Restore a backup?",
     restoreBody:
-      "ZemAgent on this {{device}} goes back to that backup: messages, files and settings. It stops for a minute. What's there now is kept in the backups folder.",
+      "AgentesZem on this {{device}} goes back to that backup: messages, files and settings. It stops for a minute. What's there now is kept in the backups folder.",
     restoreWhich: "Backup to restore",
     backupOf: "Backup from {{time}}",
     restoreConfirm: "Restore",
     restored: "Restored the backup from {{time}}",
-    restoreFailed: "That backup didn't start, so ZemAgent is back as it was. Try the other backup.",
+    restoreFailed: "That backup didn't start, so AgentesZem is back as it was. Try the other backup.",
     restoreUnreadable: "That backup can't be opened. Try the other one.",
     /** Preferences › Servers: it stops, its folder moves whole to a dated folder in the home folder, its agents' homes here (browser profiles, sign-ins, machine tokens) are deleted, and a new setup starts. */
     erase: "Erase and start over…",
-    eraseTitle: "Erase ZemAgent on this {{device}}?",
+    eraseTitle: "Erase AgentesZem on this {{device}}?",
     eraseBody:
       "Its workspaces go for everyone who uses them, on every device. Its data moves to {{path}} and stays there. What its agents kept on this {{device}}, such as their browsers and sign-ins, is deleted. The agents' files in ~/agentes are yours and stay where they are. Then you set it up again with a new owner.",
     eraseConfirm: "Erase it",
@@ -464,7 +464,8 @@ export const desktopEn = {
     eraseMoveFailed:
       "Its data couldn't be moved, so nothing was erased and it stays in {{path}}. It's stopped until you start it again.",
     /** Another agentes-server, started outside the app, holds the folder's lock, so the folder can't move. */
-    eraseHeld: "Another ZemAgent server is using its folder, so nothing was erased. Stop that server, then try again.",
+    eraseHeld:
+      "Another AgentesZem server is using its folder, so nothing was erased. Stop that server, then try again.",
     noPassword: "Add a password to sign in from your phone and other computers.",
     addPassword: "Add a password",
     keep: "Keep it running",
@@ -472,14 +473,14 @@ export const desktopEn = {
     keepLoginOn: "Turn on",
     keepAutoLogin: "Signs in by itself after a restart",
     keepAutoLoginText:
-      "After a restart, this {{device}} waits at its sign-in screen and ZemAgent doesn't open. Turn on automatic login in Users & Groups.",
+      "After a restart, this {{device}} waits at its sign-in screen and AgentesZem doesn't open. Turn on automatic login in Users & Groups.",
     keepAutoLoginOpen: "Open Users & Groups",
     keepPower: "Starts after a power failure",
     keepPowerText:
       "After a power cut, this {{device}} stays off until someone presses its button. Energy settings can start it by itself.",
     keepPowerOpen: "Open Energy settings",
     keepAwake: "Doesn't sleep while serving",
-    keepAwakeText: "This {{device}} stays awake while ZemAgent runs here. Start ZemAgent to keep it awake.",
+    keepAwakeText: "This {{device}} stays awake while AgentesZem runs here. Start AgentesZem to keep it awake.",
     keepOn: "Done",
     keepOff: "Not yet",
   },
@@ -494,7 +495,7 @@ export const desktopEn = {
     notNow: "Not now",
     /** Shown once after sign-in, for a workspace this computer doesn't work for yet. */
     offerTitle: "Let {{org}}'s agents use this {{device}}?",
-    keepReady: "Keep it ready: open ZemAgent at login",
+    keepReady: "Keep it ready: open AgentesZem at login",
     /** The offer for a server elsewhere that this computer only opens: pairing lends it, it isn't needed to get in. */
     offerOnlyIf:
       "Only if you want this {{device}} to do agents' work too. With Not now you still use {{org}} here as usual.",
@@ -529,7 +530,7 @@ export const desktopEn = {
     disk: "Full Disk Access",
     diskDesc: "Lets agents open your files without macOS asking for each folder.",
     /** No prompt can ask for Full Disk Access: the person turns the app on in its list, or adds it with the + button. */
-    diskHow: "In Settings, turn on ZemAgent in the list, or add it with +.",
+    diskHow: "In Settings, turn on AgentesZem in the list, or add it with +.",
     /** macOS's Local Network permission, which Android phones paired over Wi-Fi need. */
     network: "Local network (phones over Wi-Fi)",
     networkDesc: "Lets agents find and use Android phones on your Wi-Fi.",
@@ -542,8 +543,8 @@ export const desktopEn = {
     /** System Settings › Privacy & Security, where a refused permission is turned on. */
     openSettings: "Open Settings",
     /** Once Screen Recording or Full Disk Access was asked: macOS applies it only after the app opens again. */
-    reopen: "When macOS asks to Quit & Reopen, choose it. ZemAgent opens again right here.",
-    tookEffect: "ZemAgent opened again with your changes.",
+    reopen: "When macOS asks to Quit & Reopen, choose it. AgentesZem opens again right here.",
+    tookEffect: "AgentesZem opened again with your changes.",
     skip: "Skip for now",
     prefsTitle: "Permissions",
     prefsHint: "macOS may turn these off when the app updates. Turn them on again here.",
@@ -570,17 +571,17 @@ export const desktopEn = {
     commandsDesc: "Tests, builds and other Terminal commands. Each one shows in Activity.",
     commandsWarn: "Commands can reach the rest of this {{device}}, not only the allowed folders.",
     commandsWarnOrgs: "Commands can reach the rest of this {{device}}, other workspaces' folders included.",
-    commandsWarnHere: "Commands run as you and can reach the rest of this {{device}}, ZemAgent's own data included.",
+    commandsWarnHere: "Commands run as you and can reach the rest of this {{device}}, AgentesZem's own data included.",
     commandsSome: "On only for {{orgs}}. Turn it on for every workspace here.",
     commandsAbout:
-      "Tests, builds and other Terminal commands. Each one shows in Activity. Commands run as you. They can read anything you can on this {{device}}, ZemAgent's database and keys included. Turn them on only for workspaces you trust with all of it.",
+      "Tests, builds and other Terminal commands. Each one shows in Activity. Commands run as you. They can read anything you can on this {{device}}, AgentesZem's database and keys included. Turn them on only for workspaces you trust with all of it.",
     commandsReach:
-      "Commands run as you. They can read anything you can on this {{device}}, ZemAgent's database and keys included. Turn them on only for workspaces you trust with all of it.",
+      "Commands run as you. They can read anything you can on this {{device}}, AgentesZem's database and keys included. Turn them on only for workspaces you trust with all of it.",
     commandsAsk: "Turn on Commands for {{org}}?",
     commandsTurnOn: "Turn on",
     checkAgain: "Check again",
-    lookPath: "ZemAgent looks in your login shell's PATH.",
-    lookPathWindows: "ZemAgent looks in PATH.",
+    lookPath: "AgentesZem looks in your login shell's PATH.",
+    lookPathWindows: "AgentesZem looks in PATH.",
     stillMissing: "{{tool}} still isn't found. Run the command above, then check again.",
     install: "Install for me",
     installing: "Installing {{tool}}. It takes about a minute.",
@@ -606,7 +607,7 @@ export const desktopEn = {
     pausedBody: "Nothing new starts here until you resume.",
     resume: "Resume",
     open: "Open",
-    openApp: "Open ZemAgent",
+    openApp: "Open AgentesZem",
     someAgent: "An agent",
   },
   prefs: {
@@ -640,7 +641,7 @@ export const desktopEn = {
       behavior: "Behavior",
       launchTitle: "Open at login",
       launchDesc: "Agents only use this {{device}} while the app is open.",
-      launchHere: "ZemAgent on this {{device}} runs only while the app is open.",
+      launchHere: "AgentesZem on this {{device}} runs only while the app is open.",
       launchWork: "Agents work only while the app is open.",
       notifySiteTitle: "Let me know about messages and requests",
       notifySiteDesc: "Mentions, direct messages and what waits for you, while the app is in the background.",
@@ -663,8 +664,8 @@ export const desktopEn = {
       /** Behind the ⓘ while WEBKIT_DISABLE_DMABUF_RENDERER was set when the app started: the switch can't change it. */
       compatOwn:
         "WEBKIT_DISABLE_DMABUF_RENDERER decides this now. To choose here, quit the app and open it without that variable.",
-      /** Asked before Reopen now while agents work on this computer or ZemAgent runs here. */
-      reopenTitle: "Reopen ZemAgent?",
+      /** Asked before Reopen now while agents work on this computer or AgentesZem runs here. */
+      reopenTitle: "Reopen AgentesZem?",
       reopenBody: "Agents can't use this computer until the app opens again. What is already running finishes first.",
     },
     thisMac: {
@@ -695,11 +696,11 @@ export const desktopEn = {
       signedOut: "Sign in to {{server}} in the app to see who can use this {{device}}.",
       unreachable: "Couldn't reach {{server}}. Check the connection and try again.",
       placeHere: "On this {{device}}",
-      placeCloud: "ZemAgent Cloud",
+      placeCloud: "AgentesZem Cloud",
       more: "More for {{org}}",
       otherWorkspace: "Another workspace",
       otherWorkspaceDesc:
-        "Let a workspace on ZemAgent Cloud or on another server use this {{device}} too. Each one keeps its own sign-in.",
+        "Let a workspace on AgentesZem Cloud or on another server use this {{device}} too. Each one keeps its own sign-in.",
       addWorkspace: "Add a workspace…",
     },
     folders: {
@@ -789,9 +790,9 @@ export const desktopEn = {
         "The server and agents restart for a minute. If the new version doesn't start, it goes back by itself.",
       download: "Download version {{version}}",
       howTitle: "Update by hand",
-      step1: "Quit ZemAgent (⌘Q).",
-      step2: "Delete the old ZemAgent from the Applications folder.",
-      step3: "Open the downloaded file and drag the new ZemAgent into Applications.",
+      step1: "Quit AgentesZem (⌘Q).",
+      step2: "Delete the old AgentesZem from the Applications folder.",
+      step3: "Open the downloaded file and drag the new AgentesZem into Applications.",
       installerNote: "Open the downloaded file: it installs the new version over the old one.",
       keepNote: "Your servers and settings stay.",
       whatsNew: "What's new in {{version}}",
@@ -876,7 +877,7 @@ export const desktopEn = {
     account: "Apple Account in Xcode",
     checking: "Looking at this {{device}}…",
     /** The app's own helper on this computer didn't answer for a while. */
-    checkingStall: "This {{device}} isn't answering yet. Quit ZemAgent from its menu bar icon and open it again.",
+    checkingStall: "This {{device}} isn't answering yet. Quit AgentesZem from its menu bar icon and open it again.",
     xcodeText: "Install Xcode from the App Store. This step goes on by itself when it's there.",
     updateXcode: "Update Xcode",
     toolsStarting: "Starting the download…",
@@ -904,11 +905,11 @@ export const desktopEn = {
     offline: "No internet connection · trying again…",
     unreachable: "Can't reach {{host}} · trying again…",
     tailnet: "Is Tailscale connected on this {{device}}?",
-    starting: "Starting ZemAgent on this {{device}}…",
-    migrating: "Updating ZemAgent on this {{device}}. This can take a minute.",
-    stopped: "ZemAgent stopped on this {{device}}",
-    failing: "ZemAgent isn't starting on this {{device}}",
-    tailnetOff: "Connect Tailscale on this {{device}} to open ZemAgent.",
+    starting: "Starting AgentesZem on this {{device}}…",
+    migrating: "Updating AgentesZem on this {{device}}. This can take a minute.",
+    stopped: "AgentesZem stopped on this {{device}}",
+    failing: "AgentesZem isn't starting on this {{device}}",
+    tailnetOff: "Connect Tailscale on this {{device}} to open AgentesZem.",
     tailnetUp: "In the terminal: sudo tailscale up",
     tailnetTray: "Open it from its icon by the clock.",
     onlyHere: "Use only on this {{device}}",
@@ -918,12 +919,12 @@ export const desktopEn = {
     retry: "Try again",
     openTailscale: "Open Tailscale",
     otherServer: "Use another server",
-    stuck: "ZemAgent didn't open. Try again, or see the page as it is.",
+    stuck: "AgentesZem didn't open. Try again, or see the page as it is.",
     showAnyway: "Show it anyway",
     copyFailed: "Couldn't copy",
     /** Stopped by the person to stay stopped (until Start, or until a time). */
-    held: "ZemAgent is stopped on this {{device}} until you start it.",
-    heldUntil: "ZemAgent is stopped on this {{device}}. It comes back by itself at {{time}}.",
+    held: "AgentesZem is stopped on this {{device}} until you start it.",
+    heldUntil: "AgentesZem is stopped on this {{device}}. It comes back by itself at {{time}}.",
     startNow: "Start now",
     /** Another server of the app's list, by its name. */
     openOther: "Open {{server}}",
@@ -933,7 +934,7 @@ export const desktopEn = {
   /** "Send a report" from the app (the cover over a server that won't start, Preferences › Activity). */
   report: {
     button: "Send a report",
-    title: "Send a report to ZemAgent",
+    title: "Send a report to AgentesZem",
     noteLabel: "What happened? (optional)",
     notePlaceholder: "What you were doing when it stopped",
     emailLabel: "Email for a reply (optional)",
@@ -950,26 +951,26 @@ export const desktopEn = {
     copyCode: "Copy code",
     done: "Done",
     errorRate: "Too many reports in a short time. Try again in {{minutes}} min, or copy the report.",
-    errorUnreachable: "ZemAgent didn't answer. Try again, or copy the report.",
-    errorRefused: "ZemAgent didn't accept this report (it may be from an older version). Copy the report instead.",
+    errorUnreachable: "AgentesZem didn't answer. Try again, or copy the report.",
+    errorRefused: "AgentesZem didn't accept this report (it may be from an older version). Copy the report instead.",
     emailInvalid: "That email doesn't look right. Fix it or leave it empty.",
     coverLead:
-      "The ZemAgent team gets this app's version, the server's setup steps and the last lines of its log. No names, addresses or keys.",
+      "The AgentesZem team gets this app's version, the server's setup steps and the last lines of its log. No names, addresses or keys.",
     computerLead:
-      "The ZemAgent team gets this computer's app version, its state and the last lines of its log. No names, addresses or keys.",
-    oldApp: "This computer's ZemAgent app is too old to add its details. Update it, then try again.",
+      "The AgentesZem team gets this computer's app version, its state and the last lines of its log. No names, addresses or keys.",
+    oldApp: "This computer's AgentesZem app is too old to add its details. Update it, then try again.",
     offApp: "Sending is off in this app (PROBLEM_REPORT_URL=off). Copy the report to share it.",
   },
   menu: {
-    about: "About ZemAgent",
+    about: "About AgentesZem",
     updates: "Check for updates…",
     prefs: "App preferences…",
     orgSettings: "Workspace settings",
     services: "Services",
-    hide: "Hide ZemAgent",
+    hide: "Hide AgentesZem",
     hideOthers: "Hide others",
     showAll: "Show all",
-    quit: "Quit ZemAgent",
+    quit: "Quit AgentesZem",
     servers: "Servers",
     file: "File",
     newChannel: "New channel",

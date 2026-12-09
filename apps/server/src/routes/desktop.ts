@@ -170,7 +170,7 @@ function releaseReader<T, K extends string>(
     ...(options.token ? { authorization: `Bearer ${options.token}` } : {}),
     accept: "application/vnd.github+json",
     "x-github-api-version": "2022-11-28",
-    "user-agent": "ZemAgent",
+    "user-agent": "AgentesZem",
   });
 
   async function getJson<R>(path: string): Promise<R | null> {
@@ -501,7 +501,7 @@ const NativeLatest = z
 
 /**
  * `GET /api/native/latest` and `GET /api/native/download/{version}/{file}` (ADR 0060 §2): the packages
- * of ZemAgent without Docker, for the installer. Public, no session; 404 without `DESKTOP_RELEASES_TOKEN` or
+ * of AgentesZem without Docker, for the installer. Public, no session; 404 without `DESKTOP_RELEASES_TOKEN` or
  * `DESKTOP_RELEASES_PUBLIC`.
  */
 export function registerNativeRoutes(api: OpenAPIHono, deps: AppDeps, releases: NativeReleases) {
@@ -510,7 +510,7 @@ export function registerNativeRoutes(api: OpenAPIHono, deps: AppDeps, releases: 
       method: "get",
       path: "/native/latest",
       tags: ["Native install"],
-      summary: "The newest ZemAgent packages that run without Docker, and their signature",
+      summary: "The newest AgentesZem packages that run without Docker, and their signature",
       responses: {
         200: json(NativeLatest),
         404: errorResponse("No packages yet (or releases are not configured)"),

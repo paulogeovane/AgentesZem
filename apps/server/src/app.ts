@@ -140,7 +140,7 @@ export interface AppOptions {
  * - `/api/machines/*`     connected computers' runner: device-code connection, uploads, install.sh, a connect link's info (ADR 0025, 0036)
  * - `/api/desktop/*`      public: the desktop app's latest build and its download (ADR 0036)
  * - `/api/app-updates/*`  public: the phone app's updates over the air (Expo Updates protocol)
- * - `/api/native/*`       public: the packages that run ZemAgent without Docker, for the installer (ADR 0060)
+ * - `/api/native/*`       public: the packages that run AgentesZem without Docker, for the installer (ADR 0060)
  * - `/api/hooks/*`        public: a webhook routine's own address (its chosen methods, ADR 0106)
  * - `/api/waitlist`       public: join the waiting list and confirm the email (the landing page, only with LANDING_URL)
  * - `/api/partners/waitlist` public: join the partner program's waiting list (the landing page, only with LANDING_URL)
@@ -173,7 +173,7 @@ export function createApp(options: AppOptions) {
 
   registerHealth(api, {
     version,
-    // ZemAgent itself runs the self-host image: its apps must still hide what only a self-hosted server has.
+    // AgentesZem itself runs the self-host image: its apps must still hide what only a self-hosted server has.
     edition: options.services && isAgentesCloud(options.services.config.PUBLIC_URL) ? "cloud" : options.edition,
     modules: options.modules.map((m) => m.name),
     pingDatabase: options.pingDatabase,
@@ -328,7 +328,7 @@ export function createApp(options: AppOptions) {
   api.doc31("/openapi.json", {
     openapi: "3.1.0",
     info: {
-      title: "ZemAgent API",
+      title: "AgentesZem API",
       version,
       description: "Workspace where people and AI agents work together.",
     },
@@ -336,7 +336,7 @@ export function createApp(options: AppOptions) {
   // The interactive explorer loads its bundle from a CDN; keep it off the production origin, where a
   // compromised CDN would run on the session's origin. The OpenAPI document itself stays available everywhere.
   if (options.services?.config.NODE_ENV !== "production") {
-    api.get("/reference", Scalar({ url: "/api/openapi.json", pageTitle: "ZemAgent API" }));
+    api.get("/reference", Scalar({ url: "/api/openapi.json", pageTitle: "AgentesZem API" }));
   }
 
   const app = new OpenAPIHono();

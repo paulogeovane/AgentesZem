@@ -781,7 +781,10 @@ export class RunnerDaemon implements RequestObserver {
   async openBrowser(agent: AgentScope, installing: () => void): Promise<void> {
     const session = this.session;
     if (!session) {
-      throw new RunnerError("internal", "This computer isn't connected to ZemAgent right now. Try again in a minute.");
+      throw new RunnerError(
+        "internal",
+        "This computer isn't connected to AgentesZem right now. Try again in a minute.",
+      );
     }
     const { tools } = this.access();
     if (tools.browser !== true || tools.desktop !== true) {
@@ -2831,7 +2834,7 @@ export class RunnerDaemon implements RequestObserver {
       const byName = (typeof req.byName === "string" ? req.byName : "").slice(0, 80);
       this.emit({ kind: "access.allowed", tool, byName });
       this.opts.print?.(
-        `${byName || "Its owner"} turned on ${tool} from ZemAgent. To turn it off: agentes-runner tools disable ${tool}`,
+        `${byName || "Its owner"} turned on ${tool} from AgentesZem. To turn it off: agentes-runner tools disable ${tool}`,
       );
     }
     return { access: this.access() };
@@ -2901,7 +2904,7 @@ export class RunnerDaemon implements RequestObserver {
       this.writeAccess(next);
       const byName = (typeof req.byName === "string" ? req.byName : "").slice(0, 80);
       this.opts.print?.(
-        `${byName || "Its owner"} allowed the folder ${real} from ZemAgent. To remove it: agentes-runner folders remove ${shellWord(real)}`,
+        `${byName || "Its owner"} allowed the folder ${real} from AgentesZem. To remove it: agentes-runner folders remove ${shellWord(real)}`,
       );
     }
     return { access: this.access(), path: real };

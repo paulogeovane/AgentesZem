@@ -1,5 +1,5 @@
-# ZemAgent image: API, WebSocket, workers and the web app in one Bun process.
-# Self-hosting runs it with docker-compose.yml; ZemAgent Cloud runs the same image.
+# AgentesZem image: API, WebSocket, workers and the web app in one Bun process.
+# Self-hosting runs it with docker-compose.yml; AgentesZem Cloud runs the same image.
 FROM oven/bun:1.4.4
 WORKDIR /app
 # A named volume mounted on an empty image directory takes its owner: FILES_DIR in docker-compose.yml.

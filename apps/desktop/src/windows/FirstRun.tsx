@@ -1,7 +1,7 @@
 /**
  * The welcome window: how the app finds its server. "Onde fica o seu workspace?" first, the Cloud chosen and one's
  * own server beside it; one's own server leads to Connect (an address, or one found on this computer or the Tailscale
- * network, and the one-command setup for a server that has none yet) or to running ZemAgent on this
+ * network, and the one-command setup for a server that has none yet) or to running AgentesZem on this
  * computer. A connect link (`zemagent://connect`) opens here
  * too: the server in large type, nothing changes before Connect. Choosing a server opens the main window there
  * and closes this one. A pair link (`zemagent://pair`) asks to connect this computer instead (`PairLinkSheet`).
@@ -79,7 +79,7 @@ export function FirstRun() {
   const [screen, setScreen] = useState<FirstScreen>("choose");
   // Opened by the site's "Add a workspace" (ADR 0154): its first screen says so.
   const [adding, setAdding] = useState(false);
-  // Adding a workspace with ZemAgent already signed in here: making one is the big button, not signing in.
+  // Adding a workspace with AgentesZem already signed in here: making one is the big button, not signing in.
   const [cloudSignedIn, setCloudSignedIn] = useState(false);
   const [trail, setTrail] = useState<FirstScreen[]>([]);
   // `typed`: the sheet confirms an address typed or picked in Connect, so Cancel goes back there with it.
@@ -88,7 +88,7 @@ export function FirstRun() {
   );
   // This build carries the server: "On this computer" is offered.
   const [canRunHere, setCanRunHere] = useState(false);
-  // The ZemAgent this computer runs (the app's, or one from the terminal): named as such, never by its address,
+  // The AgentesZem this computer runs (the app's, or one from the terminal): named as such, never by its address,
   // and its owner page opened directly while it waits for one.
   const [local, setLocal] = useState<LocalServerStatus | null>(null);
   // Connect's address: it stays when a sheet about it is cancelled (the screen comes back new).
@@ -316,12 +316,12 @@ export function FirstRun() {
 
 /**
  * "Where will your workspace live?" (ADR 0066 §1, amended 2026-11-14 and 2026-11-21): the drawing on the left follows the
- * place pointed at or focused on the right: the Cloud (recommended, the ZemAgent agent on a cloud), this computer
+ * place pointed at or focused on the right: the Cloud (recommended, the AgentesZem agent on a cloud), this computer
  * (where the build carries the server: the agents work while the app is open) or a server or VPS (the one-command
  * install). Each place is a row that goes on by itself, a chevron at its end: one click, no pick then a button. Each
  * says what happens to the agents. A line under them signs in to one that exists already. `adding` (the site's "Add a
  * workspace", ADR 0154): its own title, the Cloud's row signs in to the workspaces an account has (a new workspace the
- * line under it); with ZemAgent already signed in here, making one is the Cloud's row.
+ * line under it); with AgentesZem already signed in here, making one is the Cloud's row.
  */
 function Choose({
   adding,
@@ -357,7 +357,7 @@ function Choose({
         <PlaceScene place={shown} computer={host.platform} shape="tall" />
         <span className="dk-choose__brand" aria-hidden="true">
           <BrandFace size="sm" />
-          ZemAgent
+          AgentesZem
         </span>
       </div>
       <div className="dk-choose__main">
@@ -528,7 +528,7 @@ function Connect({
   onBack: () => void;
   /** "Don't have one yet?": the always-on install. */
   onInstall: () => void;
-  /** The ZemAgent this computer runs or has from the terminal (its owner claim, while it waits for one). */
+  /** The AgentesZem this computer runs or has from the terminal (its owner claim, while it waits for one). */
   local: LocalServerStatus | null;
   /** Its addresses (`ownAddresses`). */
   own: readonly string[];
@@ -730,7 +730,7 @@ function Connect({
 }
 
 /**
- * ZemAgent on this computer, inside the app: the owner's name and email (until the owner exists), reach
+ * AgentesZem on this computer, inside the app: the owner's name and email (until the owner exists), reach
  * through Tailscale (off), usage statistics (on; as they were, for one that ran here before), then Start, and the
  * steps as the app runs them, each problem on its own step. One installed from the terminal already runs here:
  * Use it (its owner page while it waits for one); installed but not running: it starts there. The app runs it
@@ -977,7 +977,7 @@ function RunHere({
         <p className="dk-fr__rest">
           <Avatar
             kind="agent"
-            name="ZemAgent"
+            name="AgentesZem"
             appearance={{ color: "sky" }}
             size="md"
             framed={false}
@@ -1167,7 +1167,7 @@ function HereSetup({
 }
 
 /**
- * L: a server in large type, asked about before anything changes. The ZemAgent this computer runs reads as such
+ * L: a server in large type, asked about before anything changes. The AgentesZem this computer runs reads as such
  * (at its local or its Tailscale address alike), never as an address; one on a Tailscale network says what that means.
  */
 function LinkSheet({

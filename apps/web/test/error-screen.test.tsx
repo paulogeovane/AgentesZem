@@ -204,7 +204,7 @@ describe("the error screen (ADR 0104)", () => {
 const UNREACHABLE = "Ele pode estar reiniciando. Esta página abre sozinha assim que ele voltar.";
 
 describe("a request that got no answer, or only the proxy's", () => {
-  test("no network or only the proxy: Sem conexão com o ZemAgent and Tentar de novo, no report, no code", async () => {
+  test("no network or only the proxy: Sem conexão com o AgentesZem and Tentar de novo, no report, no code", async () => {
     const { sent, load } = fakeSdk();
     await startErrorReports(CONFIG, load);
     for (const error of [
@@ -213,7 +213,7 @@ describe("a request that got no answer, or only the proxy's", () => {
       new ApiError(502, "http_502", "Bad Gateway"),
     ]) {
       await renderPage(broken(error), { api: createFakeApi() });
-      expect(screen().getByRole("heading", { name: "Sem conexão com o ZemAgent" })).toBeTruthy();
+      expect(screen().getByRole("heading", { name: "Sem conexão com o AgentesZem" })).toBeTruthy();
       expect(screen().getByText(UNREACHABLE)).toBeTruthy();
       expect(screen().getByRole("button", { name: "Tentar de novo" })).toBeTruthy();
       expect(document.body.textContent).not.toMatch(/código|Bad Gateway|Failed to fetch|Service Unavailable/);
@@ -238,7 +238,7 @@ describe("a request that got no answer, or only the proxy's", () => {
       expect(screen().getByRole("button", { name: "Tentar de novo" })).toBeTruthy();
       online = true;
       await act(async () => window.dispatchEvent(new Event("online")));
-      expect(screen().getByRole("heading", { name: "Sem conexão com o ZemAgent" })).toBeTruthy();
+      expect(screen().getByRole("heading", { name: "Sem conexão com o AgentesZem" })).toBeTruthy();
     } finally {
       if (own) Object.defineProperty(navigator, "onLine", own);
       else delete (navigator as { onLine?: boolean }).onLine;
@@ -278,7 +278,7 @@ describe("a request that got no answer, or only the proxy's", () => {
       return text;
     };
     expect(await said(new NetworkError(new TypeError("Failed to fetch")))).toBe(
-      "Sem conexão com o ZemAgent agora. Tente de novo em instantes.",
+      "Sem conexão com o AgentesZem agora. Tente de novo em instantes.",
     );
     expect(await said(new TypeError("Cannot read properties of undefined"))).toBe("Algo deu errado. Tente de novo.");
     const failedLoad = "Não foi possível carregar. Confira a conexão e tente de novo.";

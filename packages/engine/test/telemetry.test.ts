@@ -378,7 +378,7 @@ test("the instance id is made once and kept; the switch and the Cloud decide wha
   expect(telemetrySends(cloud, false)).toBe(true);
   expect(isAgentesCloud("https://www.zemagent.invalid")).toBe(true);
   expect(isAgentesCloud("https://zemagent.invalid.example.com")).toBe(false);
-  expect(isAgentesCloud("https://notZemAgent")).toBe(false);
+  expect(isAgentesCloud("https://notAgentesZem")).toBe(false);
 });
 
 test("the server's own computer is one machine, however many organizations it serves", async () => {

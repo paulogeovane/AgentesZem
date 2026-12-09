@@ -231,7 +231,7 @@ export function WorkspacesPage() {
 
 /**
  * Adicionar workspace, a short sheet (the system's form sheet, sized to its rows): on a server of one's own, a new one
- * there first; a new one on ZemAgent, or the team's own server; one line under them says nothing is lost.
+ * there first; a new one on AgentesZem, or the team's own server; one line under them says nothing is lost.
  */
 export function AddWorkspacePage() {
   const { t } = useTranslation();
@@ -259,7 +259,7 @@ export function AddWorkspacePage() {
         <GroupedRow
           icon="person"
           label={t("mobile.me.addAccount")}
-          sub={t("mobile.me.addAccountSub", { host: server === CLOUD_SERVER ? "ZemAgent" : serverHost(server) })}
+          sub={t("mobile.me.addAccountSub", { host: server === CLOUD_SERVER ? "AgentesZem" : serverHost(server) })}
           chevron
           onPress={() => void addAccount(server)}
         />

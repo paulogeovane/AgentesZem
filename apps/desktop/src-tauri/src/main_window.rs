@@ -1,4 +1,4 @@
-//! The main window: the server open now, inside the app (ZemAgent, or a server of the person's own,
+//! The main window: the server open now, inside the app (AgentesZem, or a server of the person's own,
 //! `servers.rs`). It loads the server's pages itself, so every change to the web shows here at once, and
 //! gets no access to this computer: no app command, only dragging the window by its title bar and `this_mac`
 //! (capabilities/main.json, and the same one added at runtime for another server's origin). Links to
@@ -59,7 +59,7 @@ pub const PLATFORM: &str = if cfg!(target_os = "macos") {
     "linux"
 };
 
-/// Whether agents may work on this computer for `origin`: any server elsewhere, ZemAgent included (people bring
+/// Whether agents may work on this computer for `origin`: any server elsewhere, AgentesZem included (people bring
 /// their own computers there too), never a server on this computer itself, the server here included at its
 /// Tailscale address (`server_here`: its own computer is set up with it).
 /// Another server on this computer at its address for people is `discover::served_here`, which asks it.
@@ -205,7 +205,7 @@ pub fn open(app: &AppHandle, url: Option<Url>) -> Result<(), String> {
         .and_then(|w| w.theme().ok())
         .unwrap_or(Theme::Light);
     let builder = WebviewWindowBuilder::new(app, LABEL, WebviewUrl::External(url.unwrap_or_else(|| site.clone())))
-        .title("ZemAgent")
+        .title("AgentesZem")
         .min_inner_size(960.0, 600.0)
         // As the person left it (window_state.rs), on a screen that is still there.
         .inner_size(saved.width.unwrap_or(1240.0), saved.height.unwrap_or(800.0))
@@ -344,8 +344,8 @@ pub fn open(app: &AppHandle, url: Option<Url>) -> Result<(), String> {
 /// The window's name for the page's title: the site's own long title (sign-in, the landing) is just the app's.
 fn window_title(title: &str) -> &str {
     let title = title.trim();
-    if title.is_empty() || title.starts_with("ZemAgent ·") {
-        "ZemAgent"
+    if title.is_empty() || title.starts_with("AgentesZem ·") {
+        "AgentesZem"
     } else {
         title
     }
@@ -750,7 +750,7 @@ fn quarantine(path: &Path) {
         .map(|d| d.as_secs())
         .unwrap_or(0);
     let _ = std::process::Command::new("/usr/bin/xattr")
-        .args(["-w", "com.apple.quarantine", &format!("0081;{now:x};ZemAgent;")])
+        .args(["-w", "com.apple.quarantine", &format!("0081;{now:x};AgentesZem;")])
         .arg(path)
         .status();
 }
@@ -1387,8 +1387,8 @@ mod tests {
             Some(r#"(window.__agentesNavigate || ((p) => location.assign(p)))("/org/o1/c/c1?m=9#x")"#)
         );
         assert_eq!(window_title("#loja · Acme"), "#loja · Acme");
-        assert_eq!(window_title("ZemAgent · Your team and your agents"), "ZemAgent");
-        assert_eq!(window_title("  "), "ZemAgent");
+        assert_eq!(window_title("AgentesZem · Your team and your agents"), "AgentesZem");
+        assert_eq!(window_title("  "), "AgentesZem");
     }
 
     #[test]
@@ -1446,7 +1446,7 @@ mod tests {
 
     #[test]
     fn agents_work_here_only_for_a_server_elsewhere() {
-        assert!(agents_here("https://app.zemagent.invalid", false), "ZemAgent too");
+        assert!(agents_here("https://app.zemagent.invalid", false), "AgentesZem too");
         assert!(!agents_here("http://127.0.0.1:4310", false));
         assert!(!agents_here("http://localhost:3000", false));
         assert!(agents_here("https://agentes.tail1234.ts.net", false));

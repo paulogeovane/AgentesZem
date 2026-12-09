@@ -2,32 +2,32 @@ import { plural } from "@zemagent/i18n/format";
 import { atHost, sentences, type Words } from "./en";
 
 export const ptBR: Words = {
-  sentBy: (host) => (host ? atHost("Enviado pelo servidor do ZemAgent", "em", host) : "Enviado pelo ZemAgent."),
+  sentBy: (host) => (host ? atHost("Enviado pelo servidor do AgentesZem", "em", host) : "Enviado pelo AgentesZem."),
   fallback: "O botão não funcionou? Copie e cole este endereço no navegador:",
   role: { owner: "dono", member: "membro" },
   anAgent: "Um agente",
   someone: "Alguém",
   verify: {
-    subject: "Confirme seu e-mail no ZemAgent",
+    subject: "Confirme seu e-mail no AgentesZem",
     preheader: "Um clique para confirmar este endereço. O link vale por uma hora.",
     headline: "Confirme seu e-mail",
     body: "Falta um passo: confirmar que este endereço é seu.",
     button: "Confirmar e-mail",
     small: "O link vale por uma hora. Se não foi você que se cadastrou, pode ignorar este e-mail.",
-    why: "Você recebeu este e-mail porque este endereço foi usado para criar uma conta no ZemAgent.",
+    why: "Você recebeu este e-mail porque este endereço foi usado para criar uma conta no AgentesZem.",
   },
   reset: {
-    subject: "Redefina sua senha do ZemAgent",
+    subject: "Redefina sua senha do AgentesZem",
     preheader: "Escolha uma senha nova. O link vale por uma hora.",
     headline: "Escolha uma senha nova",
     body: "Recebemos um pedido para redefinir a senha deste endereço.",
     button: "Escolher senha nova",
     note: "Não pediu isso? Ignore este e-mail. Sua senha continua a mesma.",
     small: "O link vale por uma hora.",
-    why: "Você recebeu este e-mail porque alguém pediu para redefinir a senha deste endereço no ZemAgent.",
+    why: "Você recebeu este e-mail porque alguém pediu para redefinir a senha deste endereço no AgentesZem.",
   },
   invitation: {
-    subject: "Você recebeu um convite para um workspace no ZemAgent",
+    subject: "Você recebeu um convite para um workspace no AgentesZem",
     preheader: "Aceite em até 7 dias, com este endereço de e-mail.",
     headline: "Você recebeu um convite",
     body: (inviter, email, org, role) =>
@@ -37,7 +37,7 @@ export const ptBR: Words = {
     starts: (channels, agents) =>
       sentences(channels && ["Você já entra em ", ...channels, "."], agents && ["Vai trabalhar com ", ...agents, "."]),
     more: (n) => `mais ${n}`,
-    what: "O ZemAgent é onde pessoas e agentes de IA trabalham juntos.",
+    what: "O AgentesZem é onde pessoas e agentes de IA trabalham juntos.",
     noteFrom: (inviter, note) => [{ b: inviter ? `${inviter}: ` : "Recado: " }, `“${note}”`],
     button: "Aceitar convite",
     small: "O convite vale por 7 dias. Aceite com este endereço de e-mail.",
@@ -46,8 +46,8 @@ export const ptBR: Words = {
     personal: {
       body: (inviter, email) =>
         inviter
-          ? [{ b: inviter }, `${email ? ` (${email})` : ""} convidou você para um workspace pessoal no ZemAgent.`]
-          : "Você recebeu um convite para um workspace pessoal no ZemAgent.",
+          ? [{ b: inviter }, `${email ? ` (${email})` : ""} convidou você para um workspace pessoal no AgentesZem.`]
+          : "Você recebeu um convite para um workspace pessoal no AgentesZem.",
       why: () =>
         "Você recebeu este e-mail porque alguém convidou este endereço para um workspace pessoal. Se não conhece essa pessoa, ignore. Nada acontece até você aceitar.",
     },
@@ -84,40 +84,40 @@ export const ptBR: Words = {
     },
   },
   waitlist: {
-    subject: "Confirme seu lugar na lista do ZemAgent",
+    subject: "Confirme seu lugar na lista do AgentesZem",
     preheader: "Um clique e seu lugar está guardado.",
     headline: "Confirme seu lugar na lista",
     body: (email) =>
       email
-        ? ["Recebemos um pedido para colocar ", { b: email }, " na lista de espera do ZemAgent."]
-        : "Recebemos um pedido para colocar este endereço na lista de espera do ZemAgent.",
+        ? ["Recebemos um pedido para colocar ", { b: email }, " na lista de espera do AgentesZem."]
+        : "Recebemos um pedido para colocar este endereço na lista de espera do AgentesZem.",
     approve: "Aqui, nada importante acontece sem uma pessoa aprovar. Isso vale para este pedido também.",
     button: "Confirmar meu e-mail",
     small: "O link vale por 48 horas. Não foi você? Ignore este e-mail. Sem o clique, o endereço não entra na lista.",
-    why: "Você recebeu este e-mail porque este endereço foi informado na lista de espera do ZemAgent.",
+    why: "Você recebeu este e-mail porque este endereço foi informado na lista de espera do AgentesZem.",
   },
   earlyAccess: {
-    subject: "Seu convite para o ZemAgent chegou",
+    subject: "Seu convite para o AgentesZem chegou",
     preheader: (days) => `Crie sua conta em até ${days} dias, com este endereço de e-mail.`,
     headline: "Seu acesso está pronto",
-    body: (email) => [{ b: email }, " já pode criar uma conta e um workspace no ZemAgent."],
-    what: "O ZemAgent é onde pessoas e agentes de IA trabalham juntos.",
+    body: (email) => [{ b: email }, " já pode criar uma conta e um workspace no AgentesZem."],
+    what: "O AgentesZem é onde pessoas e agentes de IA trabalham juntos.",
     button: "Criar minha conta",
     small: (days) =>
       `O link vale por ${days} dias, só para este endereço. Cadastre-se com uma senha, ou com Google, GitHub ou Apple neste mesmo endereço.`,
-    why: "Você recebeu este e-mail porque este endereço está na lista de espera do ZemAgent, ou foi convidado para o ZemAgent. Nada acontece até você se cadastrar.",
+    why: "Você recebeu este e-mail porque este endereço está na lista de espera do AgentesZem, ou foi convidado para o AgentesZem. Nada acontece até você se cadastrar.",
   },
   earlyAccessAllowed: {
     subject: "Agora você pode criar o seu workspace",
     preheader: "Entre com a conta que você já tem e monte o seu.",
     headline: "Crie o seu workspace",
     body: (email) => [
-      "Agora você pode criar o seu workspace no ZemAgent com ",
+      "Agora você pode criar o seu workspace no AgentesZem com ",
       { b: email },
       ", a conta que você já tem.",
     ],
     button: "Criar meu workspace",
-    why: "Você recebeu este e-mail porque esta conta ganhou acesso antecipado ao ZemAgent.",
+    why: "Você recebeu este e-mail porque esta conta ganhou acesso antecipado ao AgentesZem.",
   },
   budget: {
     subject: {
@@ -199,7 +199,7 @@ export const ptBR: Words = {
     },
     button: { ai: "Conectar sua IA", task: "Passar a primeira tarefa", create: "Criar um agente" },
     why: (org) =>
-      `Você recebeu este e-mail porque é dono da ${org} no ZemAgent. É o único e-mail sobre este computador.`,
+      `Você recebeu este e-mail porque é dono da ${org} no AgentesZem. É o único e-mail sobre este computador.`,
     personal: {
       body: () =>
         "Obrigado por esperar. O computador dos seus agentes está ligado e configurado, com um usuário só para cada agente. Ele fica ligado dia e noite, para os agentes trabalharem a qualquer hora.",
@@ -207,7 +207,7 @@ export const ptBR: Words = {
         task: ["Passe a primeira tarefa.", "Abra uma conversa com um dos seus agentes e diga do que precisa."],
       },
       why: () =>
-        "Você recebeu este e-mail porque este workspace no ZemAgent é seu. É o único e-mail sobre este computador.",
+        "Você recebeu este e-mail porque este workspace no AgentesZem é seu. É o único e-mail sobre este computador.",
     },
   },
   joinRequest: {
@@ -256,7 +256,7 @@ export const ptBR: Words = {
       reason: (reason) => [{ b: "Recado: " }, `“${reason}”`],
       small: "Se acha que foi engano, peça a alguém de lá para convidar você por e-mail.",
     },
-    why: (org) => `Você recebeu este e-mail porque este endereço pediu para entrar na ${org} no ZemAgent.`,
+    why: (org) => `Você recebeu este e-mail porque este endereço pediu para entrar na ${org} no AgentesZem.`,
     personal: {
       joined: { body: (who) => `${who} aprovou seu pedido. Agora você está no workspace.` },
       invited: { body: (who) => `${who} aprovou seu pedido para entrar no workspace.` },
@@ -265,21 +265,21 @@ export const ptBR: Words = {
         body: () => "A pessoa para quem você pediu viu seu pedido e não aprovou.",
         small: "Se acha que foi engano, peça para ela convidar você por e-mail.",
       },
-      why: () => "Você recebeu este e-mail porque este endereço pediu para entrar num workspace pessoal no ZemAgent.",
+      why: () => "Você recebeu este e-mail porque este endereço pediu para entrar num workspace pessoal no AgentesZem.",
     },
   },
   joinCode: {
-    subject: (code) => `${code} é seu código do ZemAgent`,
+    subject: (code) => `${code} é seu código do AgentesZem`,
     preheader: "Digite na página para pedir para entrar. Vale por 10 minutos.",
     headline: "Seu código",
     body: (org) => ["Digite este código na página para pedir para entrar na ", { b: org }, "."],
     small: ["Vale por 10 minutos. Se não foi você, ", { nobr: "ignore este e-mail." }],
     why: (org) =>
-      `Você recebeu este e-mail porque alguém digitou este endereço para pedir para entrar na ${org} no ZemAgent.`,
+      `Você recebeu este e-mail porque alguém digitou este endereço para pedir para entrar na ${org} no AgentesZem.`,
     personal: {
       body: () => "Digite este código na página para pedir para entrar neste workspace.",
       why: () =>
-        "Você recebeu este e-mail porque alguém digitou este endereço para pedir para entrar num workspace pessoal no ZemAgent.",
+        "Você recebeu este e-mail porque alguém digitou este endereço para pedir para entrar num workspace pessoal no AgentesZem.",
     },
   },
   deletionCode: {
@@ -291,8 +291,8 @@ export const ptBR: Words = {
       { b: org },
       ". Os agentes, as conversas, os arquivos e a memória dele são apagados na hora, sem volta, e ele começa de novo como um workspace novo.",
     ],
-    whyReset: (org) => `Você recebeu este e-mail porque sua conta pediu para recomeçar ${org} no ZemAgent.`,
-    preheader: "Digite no ZemAgent para confirmar. Vale por 10 minutos.",
+    whyReset: (org) => `Você recebeu este e-mail porque sua conta pediu para recomeçar ${org} no AgentesZem.`,
+    preheader: "Digite no AgentesZem para confirmar. Vale por 10 minutos.",
     headline: "Seu código",
     workspace: (org) => [
       "Digite este código para apagar o workspace ",
@@ -312,8 +312,8 @@ export const ptBR: Words = {
     noSupport:
       "Vale por 10 minutos, e nada é apagado sem ele. Se não foi você, não passe para ninguém e avise quem cuida deste servidor.",
     whyWorkspace: (org) =>
-      `Você recebeu este e-mail porque sua conta pediu para apagar o workspace ${org} no ZemAgent.`,
-    whyAccount: "Você recebeu este e-mail porque sua conta pediu para ser apagada no ZemAgent.",
+      `Você recebeu este e-mail porque sua conta pediu para apagar o workspace ${org} no AgentesZem.`,
+    whyAccount: "Você recebeu este e-mail porque sua conta pediu para ser apagada no AgentesZem.",
     personal: {
       workspace: (org) => [
         "Digite este código para apagar o seu workspace ",
@@ -325,7 +325,7 @@ export const ptBR: Words = {
   emailChange: {
     code: {
       subject: (code) => `${code} é seu código para mudar seu e-mail`,
-      preheader: "Digite no ZemAgent para confirmar. Vale por 10 minutos.",
+      preheader: "Digite no AgentesZem para confirmar. Vale por 10 minutos.",
       headline: "Seu código",
       body: (email, newEmail) => [
         "Digite este código para mudar o e-mail da conta ",
@@ -341,19 +341,19 @@ export const ptBR: Words = {
       ],
       noSupport:
         "Vale por 10 minutos, e o seu e-mail não muda sem ele. Se não foi você, não passe para ninguém e avise quem cuida deste servidor.",
-      why: "Você recebeu este e-mail porque sua conta pediu para mudar o e-mail no ZemAgent.",
+      why: "Você recebeu este e-mail porque sua conta pediu para mudar o e-mail no AgentesZem.",
     },
     link: {
-      subject: "Confirme seu novo e-mail no ZemAgent",
+      subject: "Confirme seu novo e-mail no AgentesZem",
       preheader: "Um clique para entrar com este endereço daqui em diante. O link vale por uma hora.",
       headline: "Confirme seu novo e-mail",
       body: "Falta um passo: confirmar que este endereço é seu. Daí em diante, sua conta entra com ele.",
       button: "Confirmar novo e-mail",
       small: "O link vale por uma hora. Se não foi você que pediu, pode ignorar este e-mail.",
-      why: "Você recebeu este e-mail porque alguém pediu para usar este endereço numa conta do ZemAgent.",
+      why: "Você recebeu este e-mail porque alguém pediu para usar este endereço numa conta do AgentesZem.",
     },
     changed: {
-      subject: "O e-mail da sua conta do ZemAgent mudou",
+      subject: "O e-mail da sua conta do AgentesZem mudou",
       preheader: "Se não foi você, dá para trazer este endereço de volta por 7 dias.",
       headline: "Seu e-mail mudou",
       body: (email, newEmail) => ["A conta ", { b: email }, " agora entra com ", { b: newEmail }, "."],
@@ -361,7 +361,7 @@ export const ptBR: Words = {
         "Não foi você? Aperte o botão em até 7 dias. Este endereço volta, todas as sessões são encerradas, os apps de IA são desconectados e jeitos de entrar adicionados desde então deixam de valer. A senha também é apagada, e “Esqueci a senha” cria a próxima.",
       button: "Não fui eu",
       small: "Se foi você, não precisa fazer nada.",
-      why: "Você recebeu este e-mail porque este endereço era o e-mail de uma conta do ZemAgent.",
+      why: "Você recebeu este e-mail porque este endereço era o e-mail de uma conta do AgentesZem.",
     },
   },
   deleting: {
@@ -377,10 +377,10 @@ export const ptBR: Words = {
     owner: "Mudou de ideia? Restaure antes disso.",
     button: "Restaurar o workspace",
     member: "Se foi um engano, peça para um dono restaurar.",
-    why: (org) => `Você recebeu este e-mail porque está na ${org} no ZemAgent.`,
+    why: (org) => `Você recebeu este e-mail porque está na ${org} no AgentesZem.`,
     personal: {
       member: "Se foi um engano, peça para quem apagou restaurar.",
-      why: () => "Você recebeu este e-mail porque está neste workspace no ZemAgent.",
+      why: () => "Você recebeu este e-mail porque está neste workspace no AgentesZem.",
     },
   },
   restored: {
@@ -389,27 +389,27 @@ export const ptBR: Words = {
     headline: "O workspace voltou",
     body: (by, org) => [{ b: by }, " restaurou ", { b: org }, ". Ele voltou a funcionar."],
     button: "Abrir o workspace",
-    why: (org) => `Você recebeu este e-mail porque está na ${org} no ZemAgent.`,
+    why: (org) => `Você recebeu este e-mail porque está na ${org} no AgentesZem.`,
     personal: {
-      why: () => "Você recebeu este e-mail porque está neste workspace no ZemAgent.",
+      why: () => "Você recebeu este e-mail porque está neste workspace no AgentesZem.",
     },
   },
   appConnected: {
-    subject: "Um app foi conectado à sua conta do ZemAgent",
+    subject: "Um app foi conectado à sua conta do AgentesZem",
     preheader: "Ele pode ler e mandar tarefas aos agentes em seu nome em um workspace.",
     headline: "Um app foi conectado",
     body: (app, org) => [{ b: app }, " agora tem acesso à sua conta na ", { b: org }, "."],
     note: "Não foi você? Desconecte agora e troque sua senha.",
     button: "Ver apps conectados",
-    why: (org) => `Você recebeu este e-mail porque um app foi conectado à sua conta na ${org} no ZemAgent.`,
+    why: (org) => `Você recebeu este e-mail porque um app foi conectado à sua conta na ${org} no AgentesZem.`,
     personal: {
       body: (app) => [{ b: app }, " agora tem acesso à sua conta no seu workspace pessoal."],
       why: () =>
-        "Você recebeu este e-mail porque um app foi conectado à sua conta no seu workspace pessoal no ZemAgent.",
+        "Você recebeu este e-mail porque um app foi conectado à sua conta no seu workspace pessoal no AgentesZem.",
     },
   },
   accountDeleting: {
-    subject: (day) => `Sua conta do ZemAgent vai ser apagada em ${day}`,
+    subject: (day) => `Sua conta do AgentesZem vai ser apagada em ${day}`,
     preheader: "Você tem 7 dias para mudar de ideia.",
     headline: "Sua conta está sendo apagada",
     body: (email, day, time) => [
@@ -427,10 +427,10 @@ export const ptBR: Words = {
     ],
     undo: "Mudou de ideia? Entre antes dessa data e aperte Restaurar.",
     button: "Entrar para restaurar",
-    why: "Você recebeu este e-mail porque este endereço tem uma conta no ZemAgent.",
+    why: "Você recebeu este e-mail porque este endereço tem uma conta no AgentesZem.",
   },
   accountDeleted: {
-    subject: "Sua conta do ZemAgent foi apagada",
+    subject: "Sua conta do AgentesZem foi apagada",
     preheader: "Ela saiu de todos os aparelhos e não entra mais.",
     headline: "Sua conta foi apagada",
     body: (email) => ["Apagamos a conta ", { b: email }, "."],
@@ -444,7 +444,7 @@ export const ptBR: Words = {
     ],
     support: (address) => ["Se não foi você, escreva para ", { mail: address }, "."],
     noSupport: "Se não foi você, avise quem cuida deste servidor.",
-    why: "Você recebeu este e-mail porque este endereço tinha uma conta no ZemAgent.",
+    why: "Você recebeu este e-mail porque este endereço tinha uma conta no AgentesZem.",
   },
   autonomy: {
     subject: (day, stalls, noise) => `Agentes em ${day}: ${stalls} travas, ${noise} execuções à toa`,
@@ -553,32 +553,32 @@ export const ptBR: Words = {
   },
   planWaiting: {
     subject: "Seu time está esperando",
-    preheader: "Seu workspace está pronto. Falta um plano do ZemAgent para ele começar.",
+    preheader: "Seu workspace está pronto. Falta um plano do AgentesZem para ele começar.",
     headline: "Seu time está esperando",
     body: (agents, channels, routines) => {
       const a = plural("pt-BR", agents, { one: `1 agente`, other: `${agents} agentes` });
       const c = plural("pt-BR", channels, { one: `1 canal`, other: `${channels} canais` });
       const r = plural("pt-BR", routines, { one: `1 rotina`, other: `${routines} rotinas` });
       return routines > 0
-        ? `${a}, ${c} e ${r} estão prontos. Falta um plano do ZemAgent para eles começarem.`
-        : `${a} e ${c} estão prontos. Falta um plano do ZemAgent para eles começarem.`;
+        ? `${a}, ${c} e ${r} estão prontos. Falta um plano do AgentesZem para eles começarem.`
+        : `${a} e ${c} estão prontos. Falta um plano do AgentesZem para eles começarem.`;
     },
-    button: "Ver planos do ZemAgent",
-    why: (org) => `Você recebeu este e-mail porque administra ${org} no ZemAgent. São só dois avisos como este.`,
+    button: "Ver planos do AgentesZem",
+    why: (org) => `Você recebeu este e-mail porque administra ${org} no AgentesZem. São só dois avisos como este.`,
     personal: {
       subject: "Seus agentes estão esperando",
       headline: "Seus agentes estão esperando",
       body: (agents, _channels, routines) => {
         const a = plural("pt-BR", agents, { one: `1 agente`, other: `${agents} agentes` });
         const r = plural("pt-BR", routines, { one: `1 rotina`, other: `${routines} rotinas` });
-        return `Tudo pronto: ${routines > 0 ? `${a} e ${r}` : a}. Só falta um plano do ZemAgent.`;
+        return `Tudo pronto: ${routines > 0 ? `${a} e ${r}` : a}. Só falta um plano do AgentesZem.`;
       },
-      why: () => "Você recebeu este e-mail porque este workspace no ZemAgent é seu. São só dois avisos como este.",
+      why: () => "Você recebeu este e-mail porque este workspace no AgentesZem é seu. São só dois avisos como este.",
     },
   },
   surface: {
     linked: {
-      subject: (surface) => `${surface} foi vinculado à sua conta do ZemAgent`,
+      subject: (surface) => `${surface} foi vinculado à sua conta do AgentesZem`,
       preheader: "Seu assistente responde você por lá agora. Se não foi você, desvincule.",
       headline: (surface) => `${surface} foi vinculado`,
       body: (surface, display, org) => [
@@ -590,22 +590,22 @@ export const ptBR: Words = {
       notYou: "Não foi você? Desvincule. As mensagens de lá param de chegar à sua conta na hora.",
       button: "Desvincular",
       small: "Se foi você, não precisa fazer nada. Dá para desvincular quando quiser em Configurações.",
-      why: (surface) => `Você recebeu este e-mail porque ${surface} foi vinculado à sua conta do ZemAgent.`,
+      why: (surface) => `Você recebeu este e-mail porque ${surface} foi vinculado à sua conta do AgentesZem.`,
       picture: "Seu assistente, agora também no seu celular",
     },
     unlinked: {
-      subject: (surface) => `${surface} foi desvinculado da sua conta do ZemAgent`,
+      subject: (surface) => `${surface} foi desvinculado da sua conta do AgentesZem`,
       preheader: "A identidade mudou. Vincule de novo em Configurações se foi você.",
       headline: (surface) => `${surface} foi desvinculado`,
       body: (surface, display) => [{ b: display }, ` no ${surface} foi desvinculado porque a identidade mudou.`],
       small: "Vincule de novo em Configurações se foi você.",
-      why: (surface) => `Você recebeu este e-mail porque ${surface} estava vinculado à sua conta do ZemAgent.`,
+      why: (surface) => `Você recebeu este e-mail porque ${surface} estava vinculado à sua conta do AgentesZem.`,
       picture: "Seu assistente, não mais no seu celular",
     },
   },
   supportReply: {
     subject: "Uma resposta ao seu pedido de ajuda",
-    preheader: "Sobre a ajuda que você pediu no ZemAgent.",
+    preheader: "Sobre a ajuda que você pediu no AgentesZem.",
     headline: "Uma resposta ao seu pedido de ajuda",
     answers: {
       received: "Recebemos seu pedido e já estamos vendo.",
@@ -614,9 +614,9 @@ export const ptBR: Words = {
       handed_over: "Uma pessoa já está com o seu pedido e vai responder a você.",
     },
     from: (host) =>
-      host ? atHost("Respondido por quem cuida do servidor do ZemAgent", "em", host) : "Respondido pelo ZemAgent.",
+      host ? atHost("Respondido por quem cuida do servidor do AgentesZem", "em", host) : "Respondido pelo AgentesZem.",
     ai: "Um assistente de IA escreveu esta resposta.",
     reply: (address) => ["Para responder, escreva para ", { mail: address }, "."],
-    why: "Você recebeu este e-mail porque pediu ajuda no ZemAgent.",
+    why: "Você recebeu este e-mail porque pediu ajuda no AgentesZem.",
   },
 };

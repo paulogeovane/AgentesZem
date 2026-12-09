@@ -600,7 +600,7 @@ pub fn account_news(before: &[ServerWorkspaces], after: &[ServerWorkspaces]) -> 
     told
 }
 
-/// How a server is named to people: ZemAgent for the Cloud, the app's own server by what it is (never its
+/// How a server is named to people: AgentesZem for the Cloud, the app's own server by what it is (never its
 /// local or Tailscale address), its host otherwise.
 pub fn server_name(server: &str, cloud_name: &str, here_name: Option<&str>) -> String {
     if server == servers::CLOUD {
@@ -970,8 +970,8 @@ mod tests {
     #[test]
     fn notice_words() {
         let labels: HashMap<String, String> = [
-            ("serversCloud", "ZemAgent"),
-            ("serverTitle", "O ZemAgent neste Mac"),
+            ("serversCloud", "AgentesZem"),
+            ("serverTitle", "O AgentesZem neste Mac"),
             ("workspaceNewsOne", "1 notificação nova"),
             ("workspaceNewsMany", "{count} notificações novas"),
         ]
@@ -984,12 +984,12 @@ mod tests {
         );
         assert_eq!(
             notice_text(&labels, servers::CLOUD, false, "Acme", 1),
-            Some(("Acme · ZemAgent".into(), "1 notificação nova".into()))
+            Some(("Acme · AgentesZem".into(), "1 notificação nova".into()))
         );
         // The app's own server by what it is, at its local or its Tailscale address alike.
         assert_eq!(
             notice_text(&labels, "https://macbook-air.tail1234.ts.net", true, "Oficina", 1),
-            Some(("Oficina · O ZemAgent neste Mac".into(), "1 notificação nova".into()))
+            Some(("Oficina · O AgentesZem neste Mac".into(), "1 notificação nova".into()))
         );
         assert_eq!(notice_text(&HashMap::new(), servers::CLOUD, false, "Acme", 1), None, "before the labels arrived");
     }

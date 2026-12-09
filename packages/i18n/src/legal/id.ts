@@ -5,7 +5,7 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
   terms: {
     title: "Ketentuan Penggunaan",
     summary:
-      "Perjanjian untuk menggunakan ZemAgent: ruang kerja Anda, agen Anda, dan apa yang menjadi tanggung jawab masing-masing pihak.",
+      "Perjanjian untuk menggunakan AgentesZem: ruang kerja Anda, agen Anda, dan apa yang menjadi tanggung jawab masing-masing pihak.",
     courtesy:
       "Dokumen ini adalah terjemahan yang disediakan semata-mata untuk kemudahan. Apabila terdapat perbedaan dengan versi bahasa Inggris, versi bahasa Inggris yang berlaku.",
     updated: "2026-11-20",
@@ -14,7 +14,7 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
         id: "agreement",
         heading: "1. Perjanjian",
         blocks: [
-          'Ketentuan Penggunaan ini ("Ketentuan") merupakan perjanjian yang mengikat antara AGENTESCHAT, LLC, sebuah perusahaan dengan tanggung jawab terbatas (limited liability company) Delaware yang menjalankan usaha dengan nama ZemAgent ("ZemAgent", "kami"), dan orang atau entitas yang membuat akun atau ruang kerja ("Anda"). Dengan membuat akun, bergabung dengan ruang kerja, atau dengan cara lain menggunakan ZemAgent di web, aplikasi Mac, atau aplikasi ponsel ("Layanan"), Anda menerima Ketentuan ini dan Kebijakan Privasi kami. Apabila Anda menggunakan Layanan atas nama perusahaan atau entitas lain, Anda menyatakan bahwa Anda berwenang untuk mengikat entitas tersebut.',
+          'Ketentuan Penggunaan ini ("Ketentuan") merupakan perjanjian yang mengikat antara AGENTESCHAT, LLC, sebuah perusahaan dengan tanggung jawab terbatas (limited liability company) Delaware yang menjalankan usaha dengan nama AgentesZem ("AgentesZem", "kami"), dan orang atau entitas yang membuat akun atau ruang kerja ("Anda"). Dengan membuat akun, bergabung dengan ruang kerja, atau dengan cara lain menggunakan AgentesZem di web, aplikasi Mac, atau aplikasi ponsel ("Layanan"), Anda menerima Ketentuan ini dan Kebijakan Privasi kami. Apabila Anda menggunakan Layanan atas nama perusahaan atau entitas lain, Anda menyatakan bahwa Anda berwenang untuk mengikat entitas tersebut.',
           "Anda harus berusia sekurang-kurangnya 18 tahun dan cakap untuk membuat kontrak agar dapat menggunakan Layanan.",
         ],
       },
@@ -96,7 +96,7 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
         id: "fees",
         heading: "10. Paket, pembayaran, dan penggunaan wajar",
         blocks: [
-          "Setiap ruang kerja membayar paket ZemAgent-nya sendiri. Ketentuan berikut berlaku untuk setiap paket:",
+          "Setiap ruang kerja membayar paket AgentesZem-nya sendiri. Ketentuan berikut berlaku untuk setiap paket:",
           {
             list: [
               "**Penjual.** Setiap pembelian dilakukan dari, dan ditagih oleh, AGENTESCHAT, LLC, perusahaan Amerika Serikat yang didirikan di Delaware.",
@@ -116,7 +116,7 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
         id: "ip",
         heading: "11. Kekayaan intelektual dan masukan",
         blocks: [
-          "Kecuali Konten Ruang Kerja Anda, kami dan pemberi lisensi kami mempertahankan seluruh hak, kepemilikan, dan kepentingan atas Layanan, termasuk perangkat lunak, desain, serta nama dan merek ZemAgent. Masukan yang Anda pilih untuk dikirimkan kepada kami dapat digunakan tanpa kewajiban apa pun kepada Anda.",
+          "Kecuali Konten Ruang Kerja Anda, kami dan pemberi lisensi kami mempertahankan seluruh hak, kepemilikan, dan kepentingan atas Layanan, termasuk perangkat lunak, desain, serta nama dan merek AgentesZem. Masukan yang Anda pilih untuk dikirimkan kepada kami dapat digunakan tanpa kewajiban apa pun kepada Anda.",
         ],
       },
       {
@@ -165,7 +165,7 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
         id: "contact",
         heading: "18. Kontak",
         blocks: [
-          "AGENTESCHAT, LLC, yang menjalankan usaha dengan nama ZemAgent. Pemberitahuan: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · legal@zemagent.invalid · Bantuan terkait Layanan: support@zemagent.invalid · Hal lainnya: hello@zemagent.invalid",
+          "AGENTESCHAT, LLC, yang menjalankan usaha dengan nama AgentesZem. Pemberitahuan: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · legal@zemagent.invalid · Bantuan terkait Layanan: support@zemagent.invalid · Hal lainnya: hello@zemagent.invalid",
         ],
       },
     ],
@@ -182,7 +182,7 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
         id: "overview",
         heading: "1. Ikhtisar",
         blocks: [
-          'AGENTESCHAT, LLC, sebuah perusahaan dengan tanggung jawab terbatas (limited liability company) Delaware yang menjalankan usaha dengan nama ZemAgent ("ZemAgent", "kami"), mengoperasikan ZemAgent: ruang kerja tempat manusia dan agen AI bekerja bersama, yang tersedia di web, sebagai aplikasi Mac, dan sebagai aplikasi ponsel ("Layanan"). Kebijakan ini membedakan tiga peran:',
+          'AGENTESCHAT, LLC, sebuah perusahaan dengan tanggung jawab terbatas (limited liability company) Delaware yang menjalankan usaha dengan nama AgentesZem ("AgentesZem", "kami"), mengoperasikan AgentesZem: ruang kerja tempat manusia dan agen AI bekerja bersama, yang tersedia di web, sebagai aplikasi Mac, dan sebagai aplikasi ponsel ("Layanan"). Kebijakan ini membedakan tiga peran:',
           {
             list: [
               "Untuk **data akun**, yaitu informasi yang diberikan orang kepada kami untuk membuat dan menggunakan akun, kami adalah pengendali data.",
@@ -201,11 +201,11 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
               "**Data akun:** nama, alamat email, hash kata sandi, foto profil, bahasa, dan zona waktu. Apabila Anda masuk dengan Google, Apple, atau GitHub, kami menerima nama, alamat email, dan pengenal akun Anda dari penyedia tersebut, tidak pernah kata sandinya.",
               "**Data ruang kerja:** nama ruang kerja, anggota, peran, dan undangannya.",
               "**Permintaan dukungan:** apa yang Anda kirimkan kepada kami ketika Anda meminta bantuan: kata-kata Anda, hal yang Anda laporkan dan apa isinya, layar tempat Anda berada, serta gambar atau video apa pun yang Anda lampirkan.",
-              "**Data penagihan:** untuk ruang kerja dengan paket ZemAgent, nama, alamat email, alamat penagihan, dan nomor identitas pajak orang yang membayar, paketnya, serta faktur dan pembayarannya. Pembayaran diproses oleh Stripe, yang menangani detail kartu: detail tersebut tidak pernah sampai kepada kami.",
+              "**Data penagihan:** untuk ruang kerja dengan paket AgentesZem, nama, alamat email, alamat penagihan, dan nomor identitas pajak orang yang membayar, paketnya, serta faktur dan pembayarannya. Pembayaran diproses oleh Stripe, yang menangani detail kartu: detail tersebut tidak pernah sampai kepada kami.",
               "**Data penggunaan dan log:** alamat IP, peramban dan perangkat, sesi masuk, peristiwa keamanan, permintaan API, dan catatan setiap pemanggilan model (model, token, dan biaya, beserta ruang kerja dan agen terkait), yang kami simpan untuk menegakkan anggaran dan menampilkan penggunaan. Ketika terjadi kerusakan, kami mencatat galatnya, tanpa isi pesan, untuk memperbaikinya. Kami juga menyimpan catatan setiap kali tim kami atau asisten AI yang bekerja untuk tim kami membaca Konten Ruang Kerja dengan alat-alat atau konsol yang diuraikan dalam Bagian 6: siapa atau apa yang membaca, item yang mana, kapan, dan mengapa, tidak pernah konten itu sendiri.",
               "**Perangkat:** untuk aplikasi ponsel, token notifikasi push dari setiap perangkat tempat Anda masuk. Untuk komputer yang terhubung dan aplikasi Mac, nama komputer, sistem operasi, dan versi aplikasinya.",
-              "**Daftar tunggu:** alamat email dan bahasa yang Anda berikan kepada kami di ZemAgent, dan apakah Anda telah mengonfirmasinya.",
-              "**Analitik situs:** di ZemAgent (situs publik, bukan ruang kerja), halaman yang dilihat, situs perujuk, jenis perangkat, dan perkiraan lokasi yang diturunkan dari alamat IP, yang dikumpulkan dengan Himetrica.",
+              "**Daftar tunggu:** alamat email dan bahasa yang Anda berikan kepada kami di AgentesZem, dan apakah Anda telah mengonfirmasinya.",
+              "**Analitik situs:** di AgentesZem (situs publik, bukan ruang kerja), halaman yang dilihat, situs perujuk, jenis perangkat, dan perkiraan lokasi yang diturunkan dari alamat IP, yang dikumpulkan dengan Himetrica.",
             ],
           },
         ],
@@ -243,7 +243,7 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
               "**Konektor.** Ketika ruang kerja menghubungkan suatu layanan (seperti GitHub, Google, Linear, Sentry, kotak masuk email, atau server MCP apa pun), kami menyimpan token aksesnya dalam keadaan terenkripsi dan membaca atau menulis ke layanan tersebut hanya dalam cakupan yang diberikan ruang kerja kepada setiap agen. Layanan yang terhubung memproses data tersebut berdasarkan ketentuannya sendiri. Sambungan ke kotak masuk Gmail dan Outlook, serta ke Google Drive, Google Calendar, Google Sheets, Google Docs, Slack, Microsoft Teams, OneDrive, HubSpot, Salesforce, Zendesk, Asana, Figma, Intercom, Dropbox, Square, Instagram, Facebook, LinkedIn, YouTube, Pinterest, Reddit, dan WhatsApp, melewati Composio, yang memproses apa yang dibaca dan ditulis agen di sana.",
               "**Basis data.** Sambungan basis data bersifat hanya-baca. Kredensial disimpan dalam keadaan terenkripsi dan setiap kueri diperiksa sebelum dijalankan.",
               "**Komputer yang terhubung.** Ketika seseorang menghubungkan komputer, agen dapat menjalankan perintah dan menggunakan peramban di sana, dalam batas folder dan izin yang ditetapkan di komputer tersebut. Tampilan langsung peramban agen melewati penyedia jaringan kami dan memori server kami, dan tidak direkam. Ringkasan langkah-langkah yang diambil agen (seperti alamat yang dikunjungi dan tindakan) disimpan bersama pekerjaannya agar tim dapat melihat apa yang dilakukannya.",
-              "**Komputer ruang kerja.** Di ZemAgent Cloud, agen suatu ruang kerja bekerja pada komputer yang kami jalankan untuk ruang kerja tersebut, di server kami atau di server penyedia hosting, di Uni Eropa atau di Amerika Serikat. Kami menghitung berapa banyak data yang dikirim dan diterima per hari oleh peramban, alat AI, dan program lain setiap agen di sana. Lalu lintas peramban dan program agen di sana keluar melalui alamat yang kami sewa dari penyedia proksi, yang menyalurkannya. Komputer tersebut dihapus setelah paket ZemAgent ruang kerja berakhir, sebagaimana diuraikan dalam Ketentuan Penggunaan.",
+              "**Komputer ruang kerja.** Di AgentesZem Cloud, agen suatu ruang kerja bekerja pada komputer yang kami jalankan untuk ruang kerja tersebut, di server kami atau di server penyedia hosting, di Uni Eropa atau di Amerika Serikat. Kami menghitung berapa banyak data yang dikirim dan diterima per hari oleh peramban, alat AI, dan program lain setiap agen di sana. Lalu lintas peramban dan program agen di sana keluar melalui alamat yang kami sewa dari penyedia proksi, yang menyalurkannya. Komputer tersebut dihapus setelah paket AgentesZem ruang kerja berakhir, sebagaimana diuraikan dalam Ketentuan Penggunaan.",
               "**Dukungan, gangguan, dan keamanan.** Ketika kami menelaah permintaan dukungan, gangguan, atau dugaan penyalahgunaan (Bagian 6), asisten AI yang bekerja untuk tim kami dapat membaca item yang bersangkutan. Item tersebut kemudian dikirim ke penyedia model asisten itu, pembuat Claude, yang memprosesnya di Amerika Serikat, dan di negara lain ketika penyedia tersebut merutekan suatu permintaan ke sana, berdasarkan perjanjian bisnis kami dengannya: penyedia tersebut tidak boleh menggunakannya untuk pelatihan, dan menghapusnya dalam waktu 30 hari, kecuali apa yang ditandai oleh pemeriksaan penyalahgunaannya sendiri, yang dapat disimpannya hingga dua tahun. Ketika seseorang di tim kami membaca item tersebut dengan alat AI yang digunakannya sendiri, item itu dikirim ke penyedia yang sama melalui alat tersebut.",
               "**Penyimpanan, email, dan notifikasi.** Berkas yang diunggah dan cadangan disimpan di penyedia penyimpanan kami. Email dan notifikasi ponsel yang mengutip suatu pesan melewati penyedia email kami serta melewati Apple dan Google. Permintaan dukungan yang Anda kirimkan kepada kami, beserta apa yang Anda lampirkan, sampai kepada tim kami melalui email.",
               "**Pemeriksaan penyalahgunaan.** Penilai otomatis yang berjalan di TypeSafe membaca sampel dari apa yang dilakukan agen. Kami hanya menyimpan putusannya.",
@@ -257,7 +257,7 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
       },
       {
         id: "staff-access",
-        heading: "6. Kapan staf ZemAgent dapat melihat Konten Ruang Kerja",
+        heading: "6. Kapan staf AgentesZem dapat melihat Konten Ruang Kerja",
         blocks: [
           "Kami tidak menelusuri ruang kerja. Di luar kegiatan menjalankan ruang kerja Anda yang diuraikan dalam Bagian 4 dan 5, tim kami dan asisten AI yang bekerja untuk tim kami membaca Konten Ruang Kerja hanya:",
           {
@@ -269,7 +269,7 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
             ],
           },
           "Atas permintaan Anda dan untuk memperbaiki gangguan, kami bertindak berdasarkan instruksi ruang kerja. Untuk kepercayaan dan keamanan, kami mengandalkan kepentingan sah kami dalam menjaga keamanan Layanan dan orang lain (Pasal 6(1)(f) GDPR dan Pasal 7(IX) LGPD) dan, apabila diwajibkan oleh hukum, kewajiban hukum tersebut. Anda dapat mengajukan keberatan sebagaimana diuraikan dalam Bagian 11 dan 12.",
-          "Tim kami dan asisten AI yang bekerja untuknya membaca dengan alat-alat yang memberikan satu item setiap kali. Setiap pembacaan yang dilakukan dengan alat-alat tersebut dilakukan karena salah satu alasan ini dan dicatat sebelum terjadi: siapa atau apa yang membaca, item yang mana, kapan, dan mengapa. Orang-orang yang menjalankan ZemAgent menerima catatan tersebut setiap pagi. Pembacaan atas apa yang ditulis ruang kerja Anda, yang dilakukan dengan alat-alat tersebut atas permintaan Anda atau untuk memperbaiki gangguan, juga muncul dalam log audit ruang kerja Anda: itemnya, alasan yang mana di antara alasan-alasan ini, dan, untuk suatu permintaan, permintaan siapa (untuk pesan langsung, hanya bahwa suatu pembacaan terjadi dan atas permintaan siapa). Pembacaan yang dilakukan dengan alat-alat tersebut untuk kepercayaan dan keamanan dicantumkan di sana ketika penyelidikan berakhir, dan selambat-lambatnya tujuh hari setelah pembacaan, kecuali hukum melarang kami menyampaikannya. Ketika alat-alat tersebut memberikan sebuah nama atau teks suatu galat dari catatan akun dan penggunaan yang diuraikan dalam Bagian 3, pembacaan itu dicatat hanya di sisi kami. Seseorang di tim kami juga dapat membuka, di konsol operator kami dan dengan alasan yang dicatat, apa yang dinilai oleh pemeriksaan penyalahgunaan kami di suatu ruang kerja. Pembacaan itu dicatat di sisi kami.",
+          "Tim kami dan asisten AI yang bekerja untuknya membaca dengan alat-alat yang memberikan satu item setiap kali. Setiap pembacaan yang dilakukan dengan alat-alat tersebut dilakukan karena salah satu alasan ini dan dicatat sebelum terjadi: siapa atau apa yang membaca, item yang mana, kapan, dan mengapa. Orang-orang yang menjalankan AgentesZem menerima catatan tersebut setiap pagi. Pembacaan atas apa yang ditulis ruang kerja Anda, yang dilakukan dengan alat-alat tersebut atas permintaan Anda atau untuk memperbaiki gangguan, juga muncul dalam log audit ruang kerja Anda: itemnya, alasan yang mana di antara alasan-alasan ini, dan, untuk suatu permintaan, permintaan siapa (untuk pesan langsung, hanya bahwa suatu pembacaan terjadi dan atas permintaan siapa). Pembacaan yang dilakukan dengan alat-alat tersebut untuk kepercayaan dan keamanan dicantumkan di sana ketika penyelidikan berakhir, dan selambat-lambatnya tujuh hari setelah pembacaan, kecuali hukum melarang kami menyampaikannya. Ketika alat-alat tersebut memberikan sebuah nama atau teks suatu galat dari catatan akun dan penggunaan yang diuraikan dalam Bagian 3, pembacaan itu dicatat hanya di sisi kami. Seseorang di tim kami juga dapat membuka, di konsol operator kami dan dengan alasan yang dicatat, apa yang dinilai oleh pemeriksaan penyalahgunaan kami di suatu ruang kerja. Pembacaan itu dicatat di sisi kami.",
           "Orang-orang yang mengoperasikan infrastruktur kami, dan alat-alat yang mereka gunakan untuk mengoperasikannya, dapat menjangkau server dan basis data yang menyimpan Konten Ruang Kerja. Mereka menggunakan akses tersebut hanya untuk menjaga Layanan tetap berjalan, seperti memulihkan cadangan, atau untuk memenuhi kewajiban hukum. Tidak satu pun dari jalur ini digunakan untuk membuat profil, iklan, atau data pelatihan.",
         ],
       },
@@ -280,7 +280,7 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
           {
             list: [
               "**Data akun:** selama akun ada. Ketika Anda menghapus akun di aplikasi, akun tersebut segera keluar dari semua perangkat dan dihapus 7 hari kemudian, kecuali Anda memulihkannya sebelum itu, lalu keluar dari cadangan kami dalam waktu 30 hari setelahnya, kecuali catatan yang wajib kami simpan menurut hukum. Setiap ruang kerja tempat Anda menjadi satu-satunya anggota ditutup pada saat yang sama, dan kontennya dihapus 7 hari kemudian sebagaimana diuraikan berikut ini. Ruang kerja tempat Anda pernah berada tetap menyimpan nama dan alamat email Anda dalam log auditnya selama masing-masing ruang kerja itu ada.",
-              "**Konten Ruang Kerja:** selama ruang kerja ada, dan lebih awal apabila ruang kerja menghapus konten tertentu. Ketika paket ZemAgent suatu ruang kerja berakhir, kontennya tetap tersedia selama 90 hari dan kemudian dihapus. Ketika seorang pemilik menghapus ruang kerja, ruang kerja itu segera ditutup bagi semua orang dan kontennya dihapus 7 hari kemudian, kecuali seorang pemilik memulihkannya sebelum itu, dan keluar dari cadangan kami dalam waktu 30 hari setelahnya, kecuali konten yang wajib kami simpan menurut hukum atau sebagai catatan penyalahgunaan (di bawah), dan kecuali petikan yang kami baca untuk dukungan atau suatu penyelidikan, yang mengikuti butirnya sendiri di bawah.",
+              "**Konten Ruang Kerja:** selama ruang kerja ada, dan lebih awal apabila ruang kerja menghapus konten tertentu. Ketika paket AgentesZem suatu ruang kerja berakhir, kontennya tetap tersedia selama 90 hari dan kemudian dihapus. Ketika seorang pemilik menghapus ruang kerja, ruang kerja itu segera ditutup bagi semua orang dan kontennya dihapus 7 hari kemudian, kecuali seorang pemilik memulihkannya sebelum itu, dan keluar dari cadangan kami dalam waktu 30 hari setelahnya, kecuali konten yang wajib kami simpan menurut hukum atau sebagai catatan penyalahgunaan (di bawah), dan kecuali petikan yang kami baca untuk dukungan atau suatu penyelidikan, yang mengikuti butirnya sendiri di bawah.",
               "**Log:** log permintaan dan keamanan hingga 90 hari. Catatan penggunaan model (token dan biaya) selama ruang kerja ada, karena anggaran dan laporan penggunaan bergantung padanya.",
               "**Permintaan dukungan:** apa yang Anda kirimkan kepada kami ketika meminta bantuan, selama 90 hari. Email yang membawa permintaan tersebut tetap berada di kotak surat tim kami selama 90 hari. Gambar dan video selama 30 hari (tidak termasuk salinan di dalam email tersebut).",
               "**Dukungan dan penyelidikan:** apa yang kami baca untuk menjawab permintaan dukungan atau untuk menelaah gangguan atau dugaan penyalahgunaan, dan setiap salinannya dalam utas kerja kami, hingga 90 hari setelah kami membacanya, bahkan jika ruang kerja menghapusnya lebih awal, kecuali hal itu merupakan catatan penyalahgunaan (di bawah). Kesimpulan kami tentang suatu kasus, yang tidak memuat konten itu sedikit pun, tetap tersimpan bersama catatan kasus tersebut. Catatan kami atas setiap pembacaan yang dilakukan dengan alat-alat yang diuraikan dalam Bagian 6 (siapa, kapan, item yang mana, dan mengapa, tidak pernah kontennya) selama satu tahun.",
@@ -353,8 +353,8 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
         id: "cookies",
         heading: "14. Cookie dan penyimpanan lokal",
         blocks: [
-          "Ruang kerja hanya menggunakan cookie dan penyimpanan lokal yang diperlukan untuk menjaga Anda tetap masuk, melindungi formulir, dan mengingat preferensi seperti tema dan bahasa. Situs publik ZemAgent mengingat bahasa yang Anda pilih dan menggunakan analitik Himetrica (Bagian 2). Kami tidak menggunakan cookie iklan atau pelacakan lintas situs.",
-          "**Cookie referal:** saat Anda membuka tautan referal ke ZemAgent, layanan penagihan kami menyimpan referal tersebut dalam satu cookie di browser Anda selama 60 hari, agar orang yang mengirim tautan mendapat kredit jika Anda berlangganan. Di Wilayah Ekonomi Eropa, Inggris, dan Swiss, kami hanya memasangnya setelah Anda menyetujuinya di ZemAgent. Untuk melupakan referal di perangkat ini, buka https://zemagent.invalid/id/privacy?forget-referral#cookies.",
+          "Ruang kerja hanya menggunakan cookie dan penyimpanan lokal yang diperlukan untuk menjaga Anda tetap masuk, melindungi formulir, dan mengingat preferensi seperti tema dan bahasa. Situs publik AgentesZem mengingat bahasa yang Anda pilih dan menggunakan analitik Himetrica (Bagian 2). Kami tidak menggunakan cookie iklan atau pelacakan lintas situs.",
+          "**Cookie referal:** saat Anda membuka tautan referal ke AgentesZem, layanan penagihan kami menyimpan referal tersebut dalam satu cookie di browser Anda selama 60 hari, agar orang yang mengirim tautan mendapat kredit jika Anda berlangganan. Di Wilayah Ekonomi Eropa, Inggris, dan Swiss, kami hanya memasangnya setelah Anda menyetujuinya di AgentesZem. Untuk melupakan referal di perangkat ini, buka https://zemagent.invalid/id/privacy?forget-referral#cookies.",
         ],
       },
       {
@@ -375,7 +375,7 @@ export const legalId: Partial<Record<LegalKind, LegalDocument>> = {
         id: "contact",
         heading: "17. Kontak",
         blocks: [
-          "AGENTESCHAT, LLC, yang menjalankan usaha dengan nama ZemAgent. Pemberitahuan: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@zemagent.invalid. Pertanyaan pelindungan data dari UE, Inggris, dan Brasil akan diterima oleh tim privasi kami di alamat yang sama. Untuk bantuan terkait Layanan, kirimkan email ke support@zemagent.invalid. Untuk hal lainnya, kirimkan email ke hello@zemagent.invalid.",
+          "AGENTESCHAT, LLC, yang menjalankan usaha dengan nama AgentesZem. Pemberitahuan: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@zemagent.invalid. Pertanyaan pelindungan data dari UE, Inggris, dan Brasil akan diterima oleh tim privasi kami di alamat yang sama. Untuk bantuan terkait Layanan, kirimkan email ke support@zemagent.invalid. Untuk hal lainnya, kirimkan email ke hello@zemagent.invalid.",
         ],
       },
     ],

@@ -3,7 +3,7 @@
     "value": "agentes"
   },
   "app.tabTitle": {
-    "value": "ZemAgent · Your team and your agents, in the same conversation"
+    "value": "AgentesZem · Your team and your agents, in the same conversation"
   },
   "common.close": {
     "value": "Close"
@@ -81,7 +81,7 @@
     "value": "Your session ended. Sign in again to continue."
   },
   "common.newVersion": {
-    "value": "A new version of ZemAgent is out."
+    "value": "A new version of AgentesZem is out."
   },
   "common.reload": {
     "value": "Reload"
@@ -150,7 +150,7 @@
     "value": "You're offline. Check your connection and try again."
   },
   "common.unreachable": {
-    "value": "Can't reach ZemAgent right now. Try again in a moment."
+    "value": "Can't reach AgentesZem right now. Try again in a moment."
   },
   "roles.owner": {
     "value": "Owner"
@@ -1266,7 +1266,7 @@
     "value": "Free · open source"
   },
   "hosting.cloud.name": {
-    "value": "ZemAgent Cloud"
+    "value": "AgentesZem Cloud"
   },
   "hosting.cloud.short": {
     "value": "Always on, nothing to install."
@@ -1320,7 +1320,7 @@
     "value": "That isn't an address. Write it as in the browser, for example agentes.example.com."
   },
   "hosting.own.unreachable": {
-    "value": "We didn't find ZemAgent at {{host}}. Check the address and that the server is on."
+    "value": "We didn't find AgentesZem at {{host}}. Check the address and that the server is on."
   },
   "hosting.own.none": {
     "value": "Don't have one yet?"
@@ -1506,7 +1506,7 @@
     "value": "."
   },
   "auth.poweredBy": {
-    "value": "Powered by ZemAgent"
+    "value": "Powered by AgentesZem"
   },
   "auth.signOut": {
     "value": "Sign out"
@@ -1638,7 +1638,7 @@
     "value": "Open this server's owner link (it ends in /owner#claim=…), on this computer or on your phone."
   },
   "auth.flow.noPassword": {
-    "value": "This account signs in from the ZemAgent app."
+    "value": "This account signs in from the AgentesZem app."
   },
   "auth.flow.noPasswordLead": {
     "value": "On the computer that runs this server, open the app and choose Add a password in Settings › Your account."
@@ -1650,7 +1650,7 @@
     "value": "Back to {{name}}"
   },
   "auth.flow.toAuthorizeApp": {
-    "value": "To connect an app to ZemAgent."
+    "value": "To connect an app to AgentesZem."
   },
   "auth.desktop.browser": {
     "value": "Continue in your browser"
@@ -1677,7 +1677,7 @@
     "value": "Is this your app?"
   },
   "auth.desktop.confirmLead": {
-    "value": "This code should match the one shown by the ZemAgent app on your computer."
+    "value": "This code should match the one shown by the AgentesZem app on your computer."
   },
   "auth.desktop.confirmYes": {
     "value": "Yes, sign the app in"
@@ -1737,22 +1737,22 @@
     "value": "Continue on this {{device}}"
   },
   "auth.desktopOwner.text": {
-    "value": "You set up ZemAgent on this {{device}}: no password needed."
+    "value": "You set up AgentesZem on this {{device}}: no password needed."
   },
   "auth.desktopOwner.gone": {
     "value": "This server's owner deleted their account, so Continue on this {{device}} can't sign anyone in. Sign in with your own email instead."
   },
   "auth.desktopOwner.none": {
-    "value": "No account is left on the ZemAgent on this {{device}}. Make its new owner in the window that opened."
+    "value": "No account is left on the AgentesZem on this {{device}}. Make its new owner in the window that opened."
   },
   "auth.server.into": {
     "value": "Signing in to <b>{{server}}</b>"
   },
   "auth.server.intoHere": {
-    "value": "Signing in to the ZemAgent <b>on this {{device}}</b>"
+    "value": "Signing in to the AgentesZem <b>on this {{device}}</b>"
   },
   "auth.server.intoCloud": {
-    "value": "Signing in to <b>ZemAgent Cloud</b>"
+    "value": "Signing in to <b>AgentesZem Cloud</b>"
   },
   "auth.server.change": {
     "value": "Change server"
@@ -1761,7 +1761,7 @@
     "value": "You don't need a password here."
   },
   "auth.forgotHere.ownerLead": {
-    "value": "You set up ZemAgent on this {{device}}. Sign in here, then create a new password."
+    "value": "You set up AgentesZem on this {{device}}. Sign in here, then create a new password."
   },
   "auth.forgotHere.notOwner": {
     "value": "Not the account of whoever set it up? Ask an owner of your workspace for a new-password link."
@@ -2442,7 +2442,7 @@
     "value": "What do you work on?"
   },
   "onboarding.flow.you.areaHint": {
-    "value": "Optional. Just so we know who uses ZemAgent."
+    "value": "Optional. Just so we know who uses AgentesZem."
   },
   "onboarding.flow.area.options.dev": {
     "value": "Development"
@@ -2616,7 +2616,7 @@
     "value": "<b>{{name}} plan</b>"
   },
   "onboarding.flow.plan.generic": {
-    "value": "An ZemAgent plan"
+    "value": "An AgentesZem plan"
   },
   "onboarding.flow.plan.cancel": {
     "value": "Cancel anytime"
@@ -2763,13 +2763,13 @@
     "value": "your company"
   },
   "onboarding.purpose.title": {
-    "value": "What will you use ZemAgent for?"
+    "value": "What will you use AgentesZem for?"
   },
   "onboarding.purpose.lead": {
     "value": "You can switch the workspace mode anytime in Settings, without losing anything."
   },
   "onboarding.purpose.pick": {
-    "value": "Choose how you want to see ZemAgent."
+    "value": "Choose how you want to see AgentesZem."
   },
   "onboarding.purpose.switchTitle": {
     "value": "Switch anytime."
@@ -2952,7 +2952,7 @@
     "value": "Paste this request into the app:"
   },
   "onboarding.import.aiApp.prompt": {
-    "value": "Use the ZemAgent MCP server you just connected ({{url}}) to move what you have to ZemAgent. First call import_summary to see what is already there, so nothing is duplicated. Then, for every agent, instruction, skill and routine you have, create the equivalent with create_agent, create_skill and create_routine, and save what each agent should remember with add_memory."
+    "value": "Use the AgentesZem MCP server you just connected ({{url}}) to move what you have to AgentesZem. First call import_summary to see what is already there, so nothing is duplicated. Then, for every agent, instruction, skill and routine you have, create the equivalent with create_agent, create_skill and create_routine, and save what each agent should remember with add_memory."
   },
   "onboarding.import.aiApp.promptLabel": {
     "value": "Request for your AI app"
@@ -3255,7 +3255,7 @@
     "value": "Another app"
   },
   "onboarding.import.agenteschatName": {
-    "value": "ZemAgent"
+    "value": "AgentesZem"
   },
   "onboarding.import.where.openbotrun": {
     "value": "Drop openbot-import.json (from Migrator by OpenBot) or openbot-transfer.json (from the instance transfer), or the .zip it came in."
@@ -4152,10 +4152,10 @@
     "value": "Sign in with your AI plan: no API key needed."
   },
   "onboarding.keyStep.paid": {
-    "value": "Your ZemAgent plan is active. Their computer is on its way."
+    "value": "Your AgentesZem plan is active. Their computer is on its way."
   },
   "onboarding.keyStep.confirming": {
-    "value": "Confirming the payment for this workspace's ZemAgent plan."
+    "value": "Confirming the payment for this workspace's AgentesZem plan."
   },
   "onboarding.keyStep.leadNoComputer": {
     "value": "Your agents think with an API key, or with your AI plan on a computer you connect."
@@ -4176,7 +4176,7 @@
     "value": "/month"
   },
   "onboarding.budget.noteKey": {
-    "value": "Only for API usage, charged by the key's provider, not by ZemAgent. When an agent reaches it, it stops and tells you. Plans don't count here."
+    "value": "Only for API usage, charged by the key's provider, not by AgentesZem. When an agent reaches it, it stops and tells you. Plans don't count here."
   },
   "onboarding.budget.notePlatform": {
     "value": "Only for API usage. When an agent reaches it, it stops and tells you."
@@ -4317,7 +4317,7 @@
     "value": "Who else works with you?"
   },
   "onboarding.team.payment": {
-    "value": "You can invite your team once you choose an ZemAgent plan."
+    "value": "You can invite your team once you choose an AgentesZem plan."
   },
   "onboarding.team.lead": {
     "value": "Invite them by email, or share the link."
@@ -4617,7 +4617,7 @@
     "value": "Right click"
   },
   "contextMenu.lookOurs": {
-    "value": "ZemAgent"
+    "value": "AgentesZem"
   },
   "contextMenu.lookSystem": {
     "value": "System"
@@ -4683,10 +4683,10 @@
     "value": "<b>The app is in beta.</b> So the first time, your Mac asks you to confirm:"
   },
   "install.mac.drag": {
-    "value": "Drag ZemAgent to Applications."
+    "value": "Drag AgentesZem to Applications."
   },
   "install.mac.dragLong": {
-    "value": "Open the downloaded file and drag ZemAgent to Applications."
+    "value": "Open the downloaded file and drag AgentesZem to Applications."
   },
   "install.mac.blocked": {
     "value": "Open the app and click Done."
@@ -4755,7 +4755,7 @@
     "value": "Double-click the downloaded file and click Install, or paste this in the terminal:"
   },
   "install.linux.open": {
-    "value": "Open ZemAgent from your apps."
+    "value": "Open AgentesZem from your apps."
   },
   "install.linux.otherTitle": {
     "value": "On Arch, Fedora or another system that doesn't take a .deb?"
@@ -4767,10 +4767,10 @@
     "value": "Download the AppImage"
   },
   "install.page.docTitle": {
-    "value": "Download the app · ZemAgent"
+    "value": "Download the app · AgentesZem"
   },
   "install.page.title": {
-    "value": "Download the ZemAgent app"
+    "value": "Download the AgentesZem app"
   },
   "install.page.beta": {
     "value": "Beta"
@@ -4779,7 +4779,7 @@
     "value": "Your workspace in a window of its own, with your system's notifications. With one click, agents work on this computer, in folders of their own."
   },
   "install.page.open": {
-    "value": "Open ZemAgent"
+    "value": "Open AgentesZem"
   },
   "install.page.version": {
     "value": "Version {{version}}"
@@ -4809,7 +4809,7 @@
     "value": "Why does my computer ask to confirm?"
   },
   "install.page.whyText": {
-    "value": "ZemAgent is in beta: the Mac version isn't notarized by Apple yet, and the Windows installer doesn't carry a Microsoft certificate yet. Without them, your computer asks once before it opens an app downloaded from the internet. After that, it opens straight away and updates itself. Before the beta ends, this step goes away."
+    "value": "AgentesZem is in beta: the Mac version isn't notarized by Apple yet, and the Windows installer doesn't carry a Microsoft certificate yet. Without them, your computer asks once before it opens an app downloaded from the internet. After that, it opens straight away and updates itself. Before the beta ends, this step goes away."
   },
   "install.page.openSource": {
     "value": "Open source"
@@ -5583,7 +5583,7 @@
     "value": "Your server"
   },
   "shell.serverHere": {
-    "value": "The ZemAgent on this {{device}}"
+    "value": "The AgentesZem on this {{device}}"
   },
   "shell.serverStopped": {
     "value": "stopped"
@@ -6048,13 +6048,13 @@
     "value": "This server only opens on the computer it runs on, so your phone can't reach it."
   },
   "openOnPhone.localOnlyHow": {
-    "value": "In the ZemAgent app on that computer, turn on Reach it from your phone and teammates in Preferences › Servers. Then come back here."
+    "value": "In the AgentesZem app on that computer, turn on Reach it from your phone and teammates in Preferences › Servers. Then come back here."
   },
   "openOnPhone.localOnlyHere": {
     "value": "Turn on Reach it from your phone and teammates. Then come back here."
   },
   "surface.link.consent": {
-    "value": "{{assistant}} by ZemAgent may message you on {{surface}} about your workspaces, and call you only when something is urgent and you allow it. Write stop to turn this off."
+    "value": "{{assistant}} by AgentesZem may message you on {{surface}} about your workspaces, and call you only when something is urgent and you allow it. Write stop to turn this off."
   },
   "surface.link.title": {
     "value": "Talk to {{assistant}} on {{surface}}"
@@ -7365,10 +7365,10 @@
     "value": "I create your agents and connect your apps. Nothing changes unless you ask."
   },
   "rightHand.intro.heldLead": {
-    "value": "Pick what your business does and the team shows up here. The agents start working once the workspace has an ZemAgent plan."
+    "value": "Pick what your business does and the team shows up here. The agents start working once the workspace has an AgentesZem plan."
   },
   "rightHand.intro.heldLeadPersonal": {
-    "value": "Pick what you want help with and your agents show up here. They start working once you have an ZemAgent plan."
+    "value": "Pick what you want help with and your agents show up here. They start working once you have an AgentesZem plan."
   },
   "rightHand.intro.connect.title": {
     "value": "Connect an AI for the team"
@@ -8522,7 +8522,7 @@
     "value": "{{name}} can't answer now: the program on the plan's computer needs an update."
   },
   "noAi.rightHand.plan_tools": {
-    "value": "{{name}} stopped before answering: the plan's AI on that computer didn't stay within ZemAgent's tools."
+    "value": "{{name}} stopped before answering: the plan's AI on that computer didn't stay within AgentesZem's tools."
   },
   "noAi.rightHand.model_limit": {
     "value": "{{name}} can't answer now: {{model}} reached its own limit on the plan. The plan's other models still work."
@@ -8546,16 +8546,16 @@
     "value": "I kept your message"
   },
   "noAi.kept.wait.payment": {
-    "value": "I'll answer here once the workspace has an ZemAgent plan."
+    "value": "I'll answer here once the workspace has an AgentesZem plan."
   },
   "noAi.kept.wait.unpaid": {
-    "value": "I'll answer here once the ZemAgent plan's payment goes through."
+    "value": "I'll answer here once the AgentesZem plan's payment goes through."
   },
   "noAi.kept.wait.ended": {
-    "value": "I'll answer here once the workspace subscribes to ZemAgent again."
+    "value": "I'll answer here once the workspace subscribes to AgentesZem again."
   },
   "noAi.kept.askAdmin": {
-    "value": "I'll answer here once an admin sorts out the ZemAgent plan."
+    "value": "I'll answer here once an admin sorts out the AgentesZem plan."
   },
   "noAi.kept.plan": {
     "value": "The plan brings the agents' computer. The AI is the one you already pay for: Claude, ChatGPT and more, or an API key."
@@ -8570,7 +8570,7 @@
     "value": "Kept"
   },
   "noAi.kept.channel": {
-    "value": "Kept. The agents answer once the workspace has an ZemAgent plan."
+    "value": "Kept. The agents answer once the workspace has an AgentesZem plan."
   },
   "noAi.receipt": {
     "value": "Nobody will answer: no AI connected"
@@ -8639,7 +8639,7 @@
     "value": "{{program}} is on {{computer}}, but it won't start: {{message}}"
   },
   "connectAi.cli.outdated": {
-    "value": "Update the ZemAgent app on {{computer}} to install from here."
+    "value": "Update the AgentesZem app on {{computer}} to install from here."
   },
   "connectAi.cli.asked": {
     "value": "Request sent. {{name}} gets a button to install it."
@@ -8834,10 +8834,10 @@
     "value": "Only me"
   },
   "connectAi.billing": {
-    "value": "A plan signs in on the workspace's computer, and the computer comes with an active ZemAgent plan."
+    "value": "A plan signs in on the workspace's computer, and the computer comes with an active AgentesZem plan."
   },
   "connectAi.billingWeb": {
-    "value": "Choose one on the web, at ZemAgent."
+    "value": "Choose one on the web, at AgentesZem."
   },
   "connectAi.orPayGo": {
     "value": "Or pay as you go"
@@ -8969,7 +8969,7 @@
     "value": "Saved, but {{provider}} didn't answer, so we couldn't check the key. If it fails, the chat says why."
   },
   "connectAi.key.closed": {
-    "value": "API keys open with the workspace's ZemAgent plan."
+    "value": "API keys open with the workspace's AgentesZem plan."
   },
   "connectAi.key.notPlan": {
     "value": "A coding plan's key goes in its own option above."
@@ -10724,7 +10724,7 @@
     "value": "Clears {{when}}"
   },
   "presence.help.auto": {
-    "value": "Online while ZemAgent is open."
+    "value": "Online while AgentesZem is open."
   },
   "presence.help.away": {
     "value": "Out for a while: people know answers may take time."
@@ -12065,7 +12065,7 @@
     "value": "Connections to {{name}}"
   },
   "vault.connections.note": {
-    "value": "Your agents read what is there when they need it. Nothing is copied into ZemAgent but names and addresses."
+    "value": "Your agents read what is there when they need it. Nothing is copied into AgentesZem but names and addresses."
   },
   "vault.connections.error.auth_failed": {
     "value": "Sign-in refused"
@@ -13946,7 +13946,7 @@
     "value": "The exact action"
   },
   "approvals.panel.builtIn": {
-    "value": "ZemAgent tool"
+    "value": "AgentesZem tool"
   },
   "approvals.panel.orgConnector": {
     "value": "Your workspace's connector"
@@ -15078,7 +15078,7 @@
     "value": "Waiting"
   },
   "agentPage.work.steps.one": {
-    "value": "Click the ZemAgent icon by the clock"
+    "value": "Click the AgentesZem icon by the clock"
   },
   "agentPage.work.steps.two": {
     "value": "Preferences"
@@ -16889,7 +16889,7 @@
     "value": "Turn the team on."
   },
   "agentSetup.firstRun.plan.todoDesc": {
-    "value": "With an ZemAgent plan, the agents start working."
+    "value": "With an AgentesZem plan, the agents start working."
   },
   "agentSetup.firstRun.plan.action": {
     "value": "See plans"
@@ -16898,7 +16898,7 @@
     "value": "Turn your agents on."
   },
   "agentSetup.firstRun.plan.todoDescPersonal": {
-    "value": "With an ZemAgent plan, your agents start working."
+    "value": "With an AgentesZem plan, your agents start working."
   },
   "agentSetup.firstRun.about.action": {
     "value": "Tell"
@@ -19490,7 +19490,7 @@
     "value": "If you ask for help, give the code {{id}}."
   },
   "empty.unreachableTitle": {
-    "value": "Can't reach ZemAgent"
+    "value": "Can't reach AgentesZem"
   },
   "empty.unreachableText": {
     "value": "It may be restarting. This page opens by itself as soon as it's back."
@@ -19508,7 +19508,7 @@
     "value": "If it was just connected, try again in a few minutes."
   },
   "empty.unknownHostTab": {
-    "value": "Address not set up · ZemAgent"
+    "value": "Address not set up · AgentesZem"
   },
   "scopes.context_read.label": {
     "value": "Read context"
@@ -23754,7 +23754,7 @@
     "value": "File"
   },
   "missions.files.missionSub": {
-    "value": "Plan and rules · updated by ZemAgent"
+    "value": "Plan and rules · updated by AgentesZem"
   },
   "missions.files.decisionsSub": {
     "value": "Approved decisions"
@@ -23931,7 +23931,7 @@
     "value": "Goal"
   },
   "missions.new.goalPlaceholder": {
-    "value": "E.g. build the ZemAgent mobile app in Expo, based on the current web app."
+    "value": "E.g. build the AgentesZem mobile app in Expo, based on the current web app."
   },
   "missions.new.agent": {
     "value": "Agent"
@@ -26253,7 +26253,7 @@
     "value": "Jev"
   },
   "jev.about": {
-    "value": "A fast model by TypeSafe, made for quick decisions. ZemAgent asks it small questions, like who should answer. You pay TypeSafe directly, or through OpenRouter at the same price."
+    "value": "A fast model by TypeSafe, made for quick decisions. AgentesZem asks it small questions, like who should answer. You pay TypeSafe directly, or through OpenRouter at the same price."
   },
   "jev.lead": {
     "value": "Helps your agents work as a team."
@@ -26741,7 +26741,7 @@
     "value": "{{program}} is being installed on {{computer}}. This changes by itself when it's done."
   },
   "aiAccounts.connect.needsCloud.runnerOld": {
-    "value": "The ZemAgent program on {{computer}} is out of date and an update is on its way. This changes by itself when it's done."
+    "value": "The AgentesZem program on {{computer}} is out of date and an update is on its way. This changes by itself when it's done."
   },
   "aiAccounts.connect.needsCloud.execOff": {
     "value": "{{computer}} can't run {{program}} yet. We're on it, and this changes by itself."
@@ -26768,7 +26768,7 @@
     "value": "Your plans"
   },
   "aiAccounts.page.hint": {
-    "value": "Each plan stays on the computer it was connected on, and whoever runs that computer can reach it. ZemAgent keeps only its name, email and usage."
+    "value": "Each plan stays on the computer it was connected on, and whoever runs that computer can reach it. AgentesZem keeps only its name, email and usage."
   },
   "aiAccounts.page.emptyTitle": {
     "value": "Use the AI plan you already pay for"
@@ -30632,7 +30632,7 @@
     "value": "The computer was connected without permission to run programs."
   },
   "brain.reasons.runner_old": {
-    "value": "Update the ZemAgent program on the computer to use it."
+    "value": "Update the AgentesZem program on the computer to use it."
   },
   "brain.reasons.tool_offOne": {
     "value": "{{program}} is turned off on {{computer}}."
@@ -30716,7 +30716,7 @@
     "value": "Other free models run through OpenCode on the agent's computer."
   },
   "brain.missingModel.app_old": {
-    "value": "Update the ZemAgent app on the agent's computer to use {{model}}."
+    "value": "Update the AgentesZem app on the agent's computer to use {{model}}."
   },
   "brain.missingModel.cli_old": {
     "value": "{{model}} needs a newer Antigravity CLI on the agent's computer. Run agy update there."
@@ -32087,7 +32087,7 @@
     "value": "Where to keep files"
   },
   "storage.agentes": {
-    "value": "ZemAgent storage"
+    "value": "AgentesZem storage"
   },
   "storage.agentesText": {
     "value": "Your files stay in our storage, kept apart per workspace."
@@ -32111,7 +32111,7 @@
     "value": "Show the folder"
   },
   "storage.place.agentes": {
-    "value": "ZemAgent storage"
+    "value": "AgentesZem storage"
   },
   "storage.place.server": {
     "value": "this server"
@@ -32390,7 +32390,7 @@
     "value": "Create the access key"
   },
   "storage.connect.step.userTitle": {
-    "value": "Create a user just for ZemAgent"
+    "value": "Create a user just for AgentesZem"
   },
   "storage.connect.step.r2Bucket": {
     "value": "In Cloudflare's dashboard, open <b>R2</b> and click <b>Create bucket</b>. Any name works."
@@ -32594,10 +32594,10 @@
     "value": "GitHub repositories"
   },
   "githubApp.text": {
-    "value": "Where the ZemAgent app is installed, agents open pull requests, issues, comments and commits as the app, with the agent's name and who asked."
+    "value": "Where the AgentesZem app is installed, agents open pull requests, issues, comments and commits as the app, with the agent's name and who asked."
   },
   "githubApp.install": {
-    "value": "Install the ZemAgent app"
+    "value": "Install the AgentesZem app"
   },
   "githubApp.installMore": {
     "value": "Install on another account"
@@ -32606,7 +32606,7 @@
     "value": "No GitHub account yet."
   },
   "githubApp.usingAccount": {
-    "value": "Today agents show up on GitHub as {{account}}. Install the app so they show up as the ZemAgent app."
+    "value": "Today agents show up on GitHub as {{account}}. Install the app so they show up as the AgentesZem app."
   },
   "githubApp.allRepos": {
     "value": "All repositories"
@@ -32633,7 +32633,7 @@
     "value": "Remove the app from {{account}}?"
   },
   "githubApp.removeText": {
-    "value": "The ZemAgent app is uninstalled from {{account}} on GitHub, and agents stop using that account's repositories through it."
+    "value": "The AgentesZem app is uninstalled from {{account}} on GitHub, and agents stop using that account's repositories through it."
   },
   "githubApp.removeLast": {
     "value": "It's the last one, so agents lose GitHub until someone installs the app or connects an account."
@@ -32648,7 +32648,7 @@
     "value": "Open"
   },
   "githubApp.installed": {
-    "value": "ZemAgent app installed."
+    "value": "AgentesZem app installed."
   },
   "githubApp.requested": {
     "value": "Only the GitHub account's owner can install the app. Ask them to install it from Connectors › GitHub in this workspace."
@@ -32660,7 +32660,7 @@
     "value": "That GitHub account is already linked to another workspace. Remove the app there before installing it here."
   },
   "githubApp.installedOutside": {
-    "value": "The app was installed on that GitHub account outside ZemAgent. Remove it on GitHub and install it again from Connectors › GitHub."
+    "value": "The app was installed on that GitHub account outside AgentesZem. Remove it on GitHub and install it again from Connectors › GitHub."
   },
   "githubApp.ownerUnknown": {
     "value": "GitHub didn't say who owns that organization. Whoever runs the server needs to add the organization permission Members (read-only) to the GitHub app, then you install it again."
@@ -32675,22 +32675,22 @@
     "value": "This server's owner can create its GitHub app here in Connectors."
   },
   "githubApp.viaApp": {
-    "value": "Through the ZemAgent app on {{accounts}}"
+    "value": "Through the AgentesZem app on {{accounts}}"
   },
   "githubApp.disconnectApp": {
-    "value": "The ZemAgent app is also uninstalled from {{accounts}} on GitHub."
+    "value": "The AgentesZem app is also uninstalled from {{accounts}} on GitHub."
   },
   "githubApp.disconnectKeepsApp": {
-    "value": "Agents stay on GitHub through the ZemAgent app on {{accounts}}."
+    "value": "Agents stay on GitHub through the AgentesZem app on {{accounts}}."
   },
   "githubApp.keptApp": {
-    "value": "GitHub account disconnected. Agents stay on GitHub through the ZemAgent app."
+    "value": "GitHub account disconnected. Agents stay on GitHub through the AgentesZem app."
   },
   "githubApp.signature.forPerson": {
-    "value": "{{agent}}, agent for {{person}} on ZemAgent"
+    "value": "{{agent}}, agent for {{person}} on AgentesZem"
   },
   "githubApp.signature.alone": {
-    "value": "{{agent}}, an agent on ZemAgent"
+    "value": "{{agent}}, an agent on AgentesZem"
   },
   "githubApp.manifestPage.title": {
     "value": "Creating the GitHub app"
@@ -37134,7 +37134,7 @@
     "value": "How agents reach GitHub"
   },
   "connectFlow.github.app": {
-    "value": "The ZemAgent app"
+    "value": "The AgentesZem app"
   },
   "connectFlow.github.recommended": {
     "value": "Recommended"
@@ -37191,7 +37191,7 @@
     "value": "This server doesn't support OAuth. Connect with an API key."
   },
   "connectFlow.notApproved": {
-    "value": "{{name}} only lets apps it approved sign in, and ZemAgent isn't approved yet. If it gives you an API key, you can connect with that."
+    "value": "{{name}} only lets apps it approved sign in, and AgentesZem isn't approved yet. If it gives you an API key, you can connect with that."
   },
   "connectFlow.serverSaid": {
     "value": "The server answered: {{detail}}"
@@ -37200,7 +37200,7 @@
     "value": "Use your own OAuth app"
   },
   "connectFlow.ownClient.notApproved": {
-    "value": "{{name}} only lets in apps it approved, and ZemAgent isn't one yet. You can connect it with your own app there."
+    "value": "{{name}} only lets in apps it approved, and AgentesZem isn't one yet. You can connect it with your own app there."
   },
   "connectFlow.ownClient.askAdmin": {
     "value": "An admin can connect it with the workspace's own app."
@@ -38850,7 +38850,7 @@
     "value": "This link isn't waiting anymore: it ran out after 10 minutes or was canceled. Make a new code to start again."
   },
   "errors.surface.taken": {
-    "value": "That sender is linked to another ZemAgent account. Unlink it there, then send a new code."
+    "value": "That sender is linked to another AgentesZem account. Unlink it there, then send a new code."
   },
   "errors.surface.undoGone": {
     "value": "This undo link was already used or ran out. Unlink in your notification settings instead."
@@ -38982,7 +38982,7 @@
     "value": "Couldn't connect to the MCP server. Check its address and try again."
   },
   "errors.said.notApproved": {
-    "value": "This service hasn't approved ZemAgent yet."
+    "value": "This service hasn't approved AgentesZem yet."
   },
   "errors.said.alreadyInvited": {
     "value": "This person already has an invitation."
@@ -39417,7 +39417,7 @@
     "value": "Commands are turned off on that computer."
   },
   "errors.mission.runnerOutdated": {
-    "value": "The program on the computer is too old for missions: update the ZemAgent app there, or run its install command again."
+    "value": "The program on the computer is too old for missions: update the AgentesZem app there, or run its install command again."
   },
   "errors.mission.exists": {
     "value": "This thread already has a mission."
@@ -39759,7 +39759,7 @@
     "value": "You can do this here yourself."
   },
   "errors.machine.accountMethodUnsupported": {
-    "value": "This computer can't connect Claude this way yet. Update the ZemAgent program on it, or use an API key."
+    "value": "This computer can't connect Claude this way yet. Update the AgentesZem program on it, or use an API key."
   },
   "errors.machine.brainUnavailable": {
     "value": "This AI isn't set up on {{computer}} yet. Set it up there, or choose another one."
@@ -40140,7 +40140,7 @@
     "value": "On at {{machine}}."
   },
   "machines.oneClick.outdated": {
-    "value": "Update the ZemAgent app on {{machine}} to turn it on from here."
+    "value": "Update the AgentesZem app on {{machine}} to turn it on from here."
   },
   "machines.oneClick.offline": {
     "value": "{{machine}} is offline. Once it's back, the button turns on {{tool}}."
@@ -40176,7 +40176,7 @@
     "value": "Paused by {{name}} until {{time}}."
   },
   "machines.remotePause.outdated": {
-    "value": "Update the ZemAgent app on this computer to pause it from here."
+    "value": "Update the AgentesZem app on this computer to pause it from here."
   },
   "machines.remotePause.paused": {
     "value": "{{name}} is paused"
@@ -40326,13 +40326,13 @@
     "value": "This server's computer"
   },
   "machines.host.desc": {
-    "value": "Where ZemAgent is installed."
+    "value": "Where AgentesZem is installed."
   },
   "machines.host.descUsers": {
-    "value": "Where ZemAgent is installed, one user per agent."
+    "value": "Where AgentesZem is installed, one user per agent."
   },
   "machines.host.descShared": {
-    "value": "The computer ZemAgent is installed on. Agents work as the person who installed it."
+    "value": "The computer AgentesZem is installed on. Agents work as the person who installed it."
   },
   "machines.host.stop": {
     "value": "Stop using it in this workspace"
@@ -40359,7 +40359,7 @@
     "value": "Connect another computer"
   },
   "machines.download.text": {
-    "value": "Install the ZemAgent app on the computer."
+    "value": "Install the AgentesZem app on the computer."
   },
   "machines.download.mac": {
     "value": "Download the app for {{system}}"
@@ -40392,7 +40392,7 @@
     "value": "The first time"
   },
   "machines.download.step1": {
-    "value": "Open the downloaded file and drag ZemAgent to Applications."
+    "value": "Open the downloaded file and drag AgentesZem to Applications."
   },
   "machines.download.step1Install": {
     "value": "Open the downloaded file to install it."
@@ -40463,7 +40463,7 @@
     "value": "No extra folders. Each agent only uses its own folder."
   },
   "machines.access.noReport": {
-    "value": "This computer hasn't said what it allows yet. Update ZemAgent on it."
+    "value": "This computer hasn't said what it allows yet. Update AgentesZem on it."
   },
   "machines.access.hidden": {
     "value": "Only admins and whoever connected it see this computer's folders and tools."
@@ -40586,7 +40586,7 @@
     "value": "To allow more"
   },
   "machines.access.grantText": {
-    "value": "Allowing happens on the computer itself: open the ZemAgent app there (Preferences → Folders)."
+    "value": "Allowing happens on the computer itself: open the AgentesZem app there (Preferences → Folders)."
   },
   "machines.access.grantTextTerminal": {
     "value": "Allowing happens on the computer itself, in its Terminal:"
@@ -40874,7 +40874,7 @@
     "value": "The app on {{host}} is too old for this"
   },
   "devices.screen.outdatedText": {
-    "value": "Update ZemAgent on {{host}}, then try again."
+    "value": "Update AgentesZem on {{host}}, then try again."
   },
   "devices.screen.unavailable": {
     "value": "This screen can't be shown"
@@ -41303,7 +41303,7 @@
     "value": "This computer"
   },
   "devices.choose.thisLine": {
-    "value": "Through the ZemAgent app"
+    "value": "Through the AgentesZem app"
   },
   "devices.choose.openApp": {
     "value": "Open the app"
@@ -41342,7 +41342,7 @@
     "value": "Connect another computer"
   },
   "devices.computer.step1": {
-    "value": "Get the ZemAgent app on it:"
+    "value": "Get the AgentesZem app on it:"
   },
   "devices.computer.step2": {
     "value": "Open it and sign in as yourself."
@@ -41366,10 +41366,10 @@
     "value": "Can't install the app on it? Use a terminal line"
   },
   "devices.thisApp.text": {
-    "value": "The ZemAgent app connects it in one click, and asks you first."
+    "value": "The AgentesZem app connects it in one click, and asks you first."
   },
   "devices.thisApp.open": {
-    "value": "Open the ZemAgent app"
+    "value": "Open the AgentesZem app"
   },
   "devices.thisApp.browserAsks": {
     "value": "Your browser asks to open it: choose Open, and Always allow if it offers."
@@ -41378,7 +41378,7 @@
     "value": "Don't have the app?"
   },
   "devices.thisApp.afterInstall": {
-    "value": "After installing, press Open the ZemAgent app again. The link works once, for 10 minutes."
+    "value": "After installing, press Open the AgentesZem app again. The link works once, for 10 minutes."
   },
   "devices.thisApp.waiting": {
     "value": "Waiting for the app on this computer…"
@@ -41579,7 +41579,7 @@
     "value": "Do it from your phone"
   },
   "devices.android.qrCaption": {
-    "value": "Scan to open these steps in the ZemAgent app, with buttons for each setting."
+    "value": "Scan to open these steps in the AgentesZem app, with buttons for each setting."
   },
   "devices.android.buildNumber": {
     "value": "Build number"
@@ -41690,13 +41690,13 @@
     "value": "{{computer}} can't look for phones on the Wi-Fi. Update Android platform-tools there, or use a cable."
   },
   "devices.wifiPair.fail.mdns_offMac": {
-    "value": "{{computer}} can't look for phones on the Wi-Fi. On that Mac, turn on ZemAgent in System Settings › Privacy & Security › Local Network, then try again."
+    "value": "{{computer}} can't look for phones on the Wi-Fi. On that Mac, turn on AgentesZem in System Settings › Privacy & Security › Local Network, then try again."
   },
   "devices.wifiPair.fail.same_wifi": {
     "value": "Couldn't reach the phone. It's not on the same network as {{computer}}. Put it on the same Wi-Fi and try again."
   },
   "devices.wifiPair.fail.same_wifiMac": {
-    "value": "Couldn't reach the phone. Put it on the same Wi-Fi as {{computer}}. On that Mac, also turn on ZemAgent in System Settings › Privacy & Security › Local Network."
+    "value": "Couldn't reach the phone. Put it on the same Wi-Fi as {{computer}}. On that Mac, also turn on AgentesZem in System Settings › Privacy & Security › Local Network."
   },
   "devices.wifiPair.fail.refused": {
     "value": "The phone stopped the pairing. Keep its pairing screen open and try again."
@@ -41708,7 +41708,7 @@
     "value": "No phone paired in 2 minutes. If the camera scanned the code or the phone left the Wi-Fi, put it on the same Wi-Fi as {{computer}} and scan from Wireless debugging."
   },
   "devices.wifiPair.fail.timed_outMac": {
-    "value": "No phone paired in 2 minutes. If the camera scanned the code or the phone left the Wi-Fi, put it on the same Wi-Fi as {{computer}} and scan from Wireless debugging. On that Mac, also turn on ZemAgent in System Settings › Privacy & Security › Local Network."
+    "value": "No phone paired in 2 minutes. If the camera scanned the code or the phone left the Wi-Fi, put it on the same Wi-Fi as {{computer}} and scan from Wireless debugging. On that Mac, also turn on AgentesZem in System Settings › Privacy & Security › Local Network."
   },
   "devices.wifiPair.fail.outdated": {
     "value": "Wi-Fi pairing needs Android 14 or newer with the May 2026 security update. Update the phone, or use a cable."
@@ -41717,7 +41717,7 @@
     "value": "{{computer}} has no Android platform-tools. Install Android Studio there, then try again."
   },
   "devices.wifiPair.fail.update": {
-    "value": "Wi-Fi pairing needs a newer ZemAgent on {{computer}}. Update it, then try again."
+    "value": "Wi-Fi pairing needs a newer AgentesZem on {{computer}}. Update it, then try again."
   },
   "devices.wifiPair.fail.canceled": {
     "value": "The pairing stopped. Try again."
@@ -41729,7 +41729,7 @@
     "value": "Connect an iPhone"
   },
   "devices.iphone.lead": {
-    "value": "iPhones connect through a Mac, where the ZemAgent app does the setup."
+    "value": "iPhones connect through a Mac, where the AgentesZem app does the setup."
   },
   "devices.iphone.mac": {
     "value": "Mac"
@@ -41831,13 +41831,13 @@
     "value": "The fix ran, but Xcode on {{mac}} still waits for its license to be accepted. Try again, or run this in Terminal, it asks for the Mac's password."
   },
   "devices.iphone.xcodeFix.outdated": {
-    "value": "Update the ZemAgent app on {{mac}} to fix it with one click. Or run this in its Terminal, it asks for the Mac's password."
+    "value": "Update the AgentesZem app on {{mac}} to fix it with one click. Or run this in its Terminal, it asks for the Mac's password."
   },
   "devices.iphone.xcodeFix.follows": {
     "value": "This window moves on by itself once the Mac is done."
   },
   "devices.iphone.xcodeFix.window": {
-    "value": "ZemAgent wants to put Xcode in use to connect iPhones."
+    "value": "AgentesZem wants to put Xcode in use to connect iPhones."
   },
   "devices.iphone.xcodeFix.ok": {
     "value": "OK"
@@ -41909,7 +41909,7 @@
     "value": "Turned it on and the iPhone restarted? Unlock it. The alert with Turn On shows only after that."
   },
   "devices.iphone.devModeMissing.outdated": {
-    "value": "The ZemAgent app on {{mac}} is out of date. Update the app, or run this in Terminal if you installed it there."
+    "value": "The AgentesZem app on {{mac}} is out of date. Update the app, or run this in Terminal if you installed it there."
   },
   "devices.iphone.uiAutomationText": {
     "value": "In Settings › Developer, after the restart."
@@ -42707,7 +42707,7 @@
     "value": "Open Customize › Connectors on claude.ai or Claude Desktop."
   },
   "apps.dialog.claude.step2": {
-    "value": "Click + Add, then Add custom connector, name it ZemAgent, paste the address and click Continue."
+    "value": "Click + Add, then Add custom connector, name it AgentesZem, paste the address and click Continue."
   },
   "apps.dialog.claude.step3": {
     "value": "Choose Sign in now, click Add and authorize on the page that opens."
@@ -42770,13 +42770,13 @@
     "value": "Click {{button}}, then {{next}}."
   },
   "apps.dialog.step.name": {
-    "value": "Name it ZemAgent and paste the address."
+    "value": "Name it AgentesZem and paste the address."
   },
   "apps.dialog.step.nameDescribe": {
-    "value": "Name it ZemAgent and add a description."
+    "value": "Name it AgentesZem and add a description."
   },
   "apps.dialog.step.nameConnect": {
-    "value": "Name it ZemAgent and click {{button}}."
+    "value": "Name it AgentesZem and click {{button}}."
   },
   "apps.dialog.step.paste": {
     "value": "Paste the address."
@@ -42839,10 +42839,10 @@
     "value": "To sign in, type <code>{{command}}</code> in the app."
   },
   "apps.dialog.step.signIn": {
-    "value": "Sign in with your ZemAgent account on the page that opens."
+    "value": "Sign in with your AgentesZem account on the page that opens."
   },
   "apps.dialog.step.signInManage": {
-    "value": "Sign in with your ZemAgent account on the page that opens, and pick {{access}}."
+    "value": "Sign in with your AgentesZem account on the page that opens, and pick {{access}}."
   },
   "apps.dialog.step.mention": {
     "value": "In the chat, type <code>@</code> and pick <code>{{name}}</code>."
@@ -42974,7 +42974,7 @@
     "value": "Never"
   },
   "apps.consent.neverApprove": {
-    "value": "Approve agents' actions. Approvals stay with people in ZemAgent."
+    "value": "Approve agents' actions. Approvals stay with people in AgentesZem."
   },
   "apps.consent.neverSettings": {
     "value": "Change settings, members or permissions."
@@ -43016,7 +43016,7 @@
     "value": "Nothing was shared."
   },
   "apps.consent.goHome": {
-    "value": "Go to ZemAgent"
+    "value": "Go to AgentesZem"
   },
   "apps.consent.language": {
     "value": "Language"
@@ -43190,7 +43190,7 @@
     "value": "Whoever runs this server"
   },
   "audit.operatorRead.who.cloud": {
-    "value": "ZemAgent support"
+    "value": "AgentesZem support"
   },
   "audit.operatorRead.what.message": {
     "value": "a message"
@@ -43679,7 +43679,7 @@
     "value": "Notifications"
   },
   "settings.section.download": {
-    "value": "ZemAgent apps"
+    "value": "AgentesZem apps"
   },
   "settings.section.general": {
     "value": "General"
@@ -43745,7 +43745,7 @@
     "value": "Approvals"
   },
   "settings.section.about": {
-    "value": "About ZemAgent"
+    "value": "About AgentesZem"
   },
   "settings.section.generalPersonal": {
     "value": "About you"
@@ -44246,7 +44246,7 @@
     "value": "Usage statistics"
   },
   "settings.telemetry.label": {
-    "value": "Send anonymous usage statistics to ZemAgent"
+    "value": "Send anonymous usage statistics to AgentesZem"
   },
   "settings.telemetry.help": {
     "value": "Counts such as people, agents, machine sizes, AI tokens used and how much data the agents' browsers send and receive. Never messages, files, names or sites."
@@ -44255,10 +44255,10 @@
     "value": "Turned off in this server's settings (TELEMETRY=off)."
   },
   "settings.telemetry.envOffDesktop": {
-    "value": "Turned off in the ZemAgent app on this server's computer (Preferences › Servers)."
+    "value": "Turned off in the AgentesZem app on this server's computer (Preferences › Servers)."
   },
   "settings.telemetry.envOffHere": {
-    "value": "Turned off in the ZemAgent app on this computer."
+    "value": "Turned off in the AgentesZem app on this computer."
   },
   "settings.telemetry.see": {
     "value": "See what is sent"
@@ -45863,7 +45863,7 @@
     "value": "{{who}} commented on discussion #{{number}} ({{repo}}) on GitHub"
   },
   "chat.notice.github.opened": {
-    "value": "{{who}} called the ZemAgent app in #{{number}} ({{repo}}) on GitHub"
+    "value": "{{who}} called the AgentesZem app in #{{number}} ({{repo}}) on GitHub"
   },
   "chat.notice.github.reviewed": {
     "value": "{{who}} reviewed PR #{{number}} ({{repo}}) on GitHub"
@@ -47119,7 +47119,7 @@
     "value": "I can't answer now: the program on my plan's computer needs an update."
   },
   "chat.body.no_ai_plan_tools": {
-    "value": "I stopped before answering: my plan's AI on that computer didn't stay within ZemAgent's tools."
+    "value": "I stopped before answering: my plan's AI on that computer didn't stay within AgentesZem's tools."
   },
   "chat.body.no_ai_model_limit": {
     "value": "I can't answer now: {{model}} reached its own limit on my plan."
@@ -47140,7 +47140,7 @@
     "value": "I can't answer yet: my AI's program isn't installed on my computer."
   },
   "chat.body.no_ai_plan_hold": {
-    "value": "I kept your message. I'll answer here once the workspace has an ZemAgent plan and an AI connected."
+    "value": "I kept your message. I'll answer here once the workspace has an AgentesZem plan and an AI connected."
   },
   "chat.body.no_ai_no_computer": {
     "value": "I can't answer yet: my AI needs a computer and I have none."
@@ -48130,7 +48130,7 @@
     "value": "Off"
   },
   "browser.machine.offHelp": {
-    "value": "Whoever connected the computer turns it on here or in the ZemAgent app on it: Preferences → Tools."
+    "value": "Whoever connected the computer turns it on here or in the AgentesZem app on it: Preferences → Tools."
   },
   "browser.machine.needsCommand": {
     "value": "Needs a command"
@@ -48779,7 +48779,7 @@
     "value": "You can't create a workspace right now."
   },
   "standing.createUnpaid": {
-    "value": "You already have a workspace waiting for an ZemAgent plan. Choose its plan before creating another."
+    "value": "You already have a workspace waiting for an AgentesZem plan. Choose its plan before creating another."
   },
   "standing.createUnpaidOpen": {
     "value": "Open {{name}}"
@@ -48830,28 +48830,28 @@
     "value": "{{name}} is paused"
   },
   "standing.notification.billing.payment": {
-    "value": "The workspace needs an ZemAgent plan"
+    "value": "The workspace needs an AgentesZem plan"
   },
   "standing.notification.billing.unpaid": {
-    "value": "The ZemAgent plan payment didn't go through"
+    "value": "The AgentesZem plan payment didn't go through"
   },
   "standing.notification.billing.ended": {
-    "value": "The workspace's ZemAgent plan ended"
+    "value": "The workspace's AgentesZem plan ended"
   },
   "standing.billing.payment": {
-    "value": "This workspace doesn't have an ZemAgent plan yet. Its agents start working once it does."
+    "value": "This workspace doesn't have an AgentesZem plan yet. Its agents start working once it does."
   },
   "standing.billing.unpaid": {
-    "value": "This workspace's ZemAgent plan payment didn't go through, and its agents stopped."
+    "value": "This workspace's AgentesZem plan payment didn't go through, and its agents stopped."
   },
   "standing.billing.ended": {
-    "value": "This workspace's ZemAgent plan ended, and its agents stopped. Its conversations and files are still here to read and download."
+    "value": "This workspace's AgentesZem plan ended, and its agents stopped. Its conversations and files are still here to read and download."
   },
   "standing.billing.sub": {
-    "value": "You can still read and write here. The agents come back once the ZemAgent plan is in order."
+    "value": "You can still read and write here. The agents come back once the AgentesZem plan is in order."
   },
   "standing.billing.cta.payment": {
-    "value": "See ZemAgent plans"
+    "value": "See AgentesZem plans"
   },
   "standing.billing.cta.unpaid": {
     "value": "Update payment"
@@ -48863,13 +48863,13 @@
     "value": "Whoever runs this workspace can sort this out."
   },
   "standing.billing.paid": {
-    "value": "Payment received. The ZemAgent plan starts in a moment."
+    "value": "Payment received. The AgentesZem plan starts in a moment."
   },
   "standing.billing.teamReady": {
-    "value": "Your team is ready. It needs an ZemAgent plan to start."
+    "value": "Your team is ready. It needs an AgentesZem plan to start."
   },
   "standing.billing.invites": {
-    "value": "Invitations open with the ZemAgent plan."
+    "value": "Invitations open with the AgentesZem plan."
   },
   "standing.cloud.review": {
     "value": "Paused for a safety review, until our team looks at it. Our automated checks flagged activity that may break our Terms (section 5). To contest it, write to {{email}}."
@@ -49235,7 +49235,7 @@
     "value": "Couldn't open it now. Try again in a moment."
   },
   "billing.adminsOnly": {
-    "value": "Only the workspace's owners and admins manage its ZemAgent plan."
+    "value": "Only the workspace's owners and admins manage its AgentesZem plan."
   },
   "billing.seeOptions": {
     "value": "See options"
@@ -49277,10 +49277,10 @@
     "value": "This workspace has {{members}} of {{limit}} people."
   },
   "limits.members.fullOne": {
-    "value": "This workspace's ZemAgent plan fits 1 person."
+    "value": "This workspace's AgentesZem plan fits 1 person."
   },
   "limits.members.fullAdmin": {
-    "value": "To bring more people in, see the ZemAgent plan's options."
+    "value": "To bring more people in, see the AgentesZem plan's options."
   },
   "limits.members.fullMember": {
     "value": "Ask whoever runs the workspace to make room."
@@ -49322,7 +49322,7 @@
     "value": "Uploads paused at {{limit}}. Nothing was deleted."
   },
   "limits.storage.fullAdmin": {
-    "value": "Change the ZemAgent plan, delete files you no longer use, or connect your own bucket."
+    "value": "Change the AgentesZem plan, delete files you no longer use, or connect your own bucket."
   },
   "limits.storage.dailyFull": {
     "value": "Today's uploads reached {{limit}}. You can upload again in a few hours."
@@ -52335,7 +52335,7 @@
     "value": "Sign in"
   },
   "linkErrors.action.open": {
-    "value": "Open ZemAgent"
+    "value": "Open AgentesZem"
   },
   "linkErrors.action.latest": {
     "value": "Open the latest version"
@@ -52782,7 +52782,7 @@
     "value": "You're early. We're glad."
   },
   "arrival.beta.text": {
-    "value": "ZemAgent is in beta: you can already do real work with it, and we're still polishing."
+    "value": "AgentesZem is in beta: you can already do real work with it, and we're still polishing."
   },
   "arrival.beta.weekly.title": {
     "value": "It gets better every week"
@@ -52851,7 +52851,7 @@
     "value": "What was missing, broke or got in your way?"
   },
   "feedback.goesCloud": {
-    "value": "What you write goes by email to the ZemAgent team, who may use an AI assistant to look into it."
+    "value": "What you write goes by email to the AgentesZem team, who may use an AI assistant to look into it."
   },
   "feedback.goesServer": {
     "value": "What you write goes by email to whoever runs this server."
@@ -52926,7 +52926,7 @@
     "value": "<b>Report ready</b>: {{summary}}"
   },
   "feedback.offer.goesCloud": {
-    "value": "Goes in your name to the ZemAgent team"
+    "value": "Goes in your name to the AgentesZem team"
   },
   "feedback.offer.goesServer": {
     "value": "Goes in your name to whoever runs this server"
@@ -52947,7 +52947,7 @@
     "value": "The answer comes to your email."
   },
   "feedback.offer.sentCloud": {
-    "value": "<b>Report sent</b> to the ZemAgent team"
+    "value": "<b>Report sent</b> to the AgentesZem team"
   },
   "feedback.offer.sentServer": {
     "value": "<b>Report sent</b> to whoever runs this server"
@@ -52971,10 +52971,10 @@
     "value": "Send a report"
   },
   "problemReport.title": {
-    "value": "Send a report to ZemAgent"
+    "value": "Send a report to AgentesZem"
   },
   "problemReport.lead": {
-    "value": "The ZemAgent team gets: versions, which settings are set (never their values), what failed, and the last lines of the logs. No messages, pages, names or keys."
+    "value": "The AgentesZem team gets: versions, which settings are set (never their values), what failed, and the last lines of the logs. No messages, pages, names or keys."
   },
   "problemReport.noteLabel": {
     "value": "What happened? (optional)"
@@ -53028,7 +53028,7 @@
     "value": "{{computer}} didn't answer, so its log isn't included."
   },
   "problemReport.oldRunner": {
-    "value": "The ZemAgent app on {{computer}} is too old to include its log. Update it there to include it."
+    "value": "The AgentesZem app on {{computer}} is too old to include its log. Update it there to include it."
   },
   "problemReport.noServerLines": {
     "value": "The server's log lines are included only when the installation's owner sends a report."
@@ -53040,10 +53040,10 @@
     "value": "Too many reports in a short time. Try again in {{minutes}} min, or copy the report."
   },
   "problemReport.errorUnreachable": {
-    "value": "ZemAgent didn't answer. Try again, or copy the report."
+    "value": "AgentesZem didn't answer. Try again, or copy the report."
   },
   "problemReport.errorRefused": {
-    "value": "ZemAgent didn't accept this report (it may be from an older version). Copy the report instead."
+    "value": "AgentesZem didn't accept this report (it may be from an older version). Copy the report instead."
   },
   "problemReport.errorPreview": {
     "value": "Couldn't gather the details: {{reason}}"
@@ -53055,7 +53055,7 @@
     "value": "Something not working?"
   },
   "problemReport.settingsText": {
-    "value": "Send the technical details to the ZemAgent team."
+    "value": "Send the technical details to the AgentesZem team."
   },
   "live.slides.rail.label": {
     "value": "Slides"

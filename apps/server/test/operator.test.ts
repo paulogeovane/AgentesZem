@@ -627,7 +627,7 @@ test("user block: signed out at once, refused everywhere, no sign-in; unblocked,
   expect(await body(await op(`/users/${biaId}`))).toMatchObject({ blockedAt: null, blockedReason: null });
 });
 
-test("on ZemAgent Cloud a blocked sign-in says the block's kind, never its reason", async () => {
+test("on AgentesZem Cloud a blocked sign-in says the block's kind, never its reason", async () => {
   setRestrictionNotices("https://zemagent.invalid");
   try {
     const cid = browser(t);

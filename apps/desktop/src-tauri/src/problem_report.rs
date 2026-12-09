@@ -10,7 +10,7 @@ pub const MAX_BYTES: usize = 256 * 1024;
 const TIMEOUT: Duration = Duration::from_secs(15);
 
 /// Where reports go: the app process's `PROBLEM_REPORT_URL` when set to an address; else nowhere (self-hosted:
-/// nothing goes to ZemAgent), and the button only copies the report.
+/// nothing goes to AgentesZem), and the button only copies the report.
 fn target() -> Option<String> {
     match std::env::var("PROBLEM_REPORT_URL") {
         Ok(url) if url.trim() == "off" || url.trim().is_empty() => None,

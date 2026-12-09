@@ -502,7 +502,7 @@ describe("the steps", () => {
   });
 });
 
-describe("the plan step (ZemAgent Cloud)", () => {
+describe("the plan step (AgentesZem Cloud)", () => {
   test("the team asleep, the plan with its price from the billing service, the link to that plan's Checkout", async () => {
     const state = newcomer(true);
     const asked = plans(PLANS);
@@ -555,7 +555,7 @@ describe("the plan step (ZemAgent Cloud)", () => {
     const state = newcomer(true);
     plans(null);
     await throughTheTeam(state);
-    expect(document.querySelector(".onb__plan-price")?.textContent).toContain("Um plano do ZemAgent");
+    expect(document.querySelector(".onb__plan-price")?.textContent).toContain("Um plano do AgentesZem");
     expect(screen().queryByRole("button", { name: "Ver todos os planos" })).toBeNull();
     await click(within(planCard()).getByRole("button", { name: "Ligar o time" }), 6);
     expect(calls(state, "orgs.billingLink").map((c) => c.args.length)).toEqual([2]);
@@ -1133,7 +1133,7 @@ describe("for me (ADR 0159)", () => {
     const { router } = await renderApp("/onboarding", { api });
     const landed = landings(router);
     await settle(10);
-    expect(heading()).toBe("Para que você vai usar o ZemAgent?");
+    expect(heading()).toBe("Para que você vai usar o AgentesZem?");
     expect((button("Continuar") as HTMLButtonElement).disabled).toBe(true);
     // "For me", not "For my team", whose words start the same in Portuguese.
     await click(answer(/^Para mim(?!ha)/), 4);
@@ -1209,7 +1209,7 @@ describe("the first question and the way out (ADR 0162, amended 2026-11-21)", ()
   test("two answers that say what each view is, a note that it can change, and an agent saying what it does", async () => {
     await renderApp("/onboarding", { api: createFakeApi(newcomer(false)) });
     await settle(10);
-    expect(document.querySelector(".onb__lead")?.textContent).toBe("Escolha como você quer ver o ZemAgent.");
+    expect(document.querySelector(".onb__lead")?.textContent).toBe("Escolha como você quer ver o AgentesZem.");
     expect(answer(/^Para mim(?!ha)/).textContent).toContain("Uma visão mais simples, com todos os recursos.");
     expect(answer(/Para meu time/).textContent).toContain("A visão completa, com canais e pessoas.");
     // Between the answers and Continue, where the person hesitates.

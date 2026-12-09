@@ -67,7 +67,7 @@ export interface CatalogEntry {
   category: ConnectorCategory | "email";
   connected: boolean;
   available: boolean;
-  /** Not connected, and the vendor hasn't approved ZemAgent yet: greyed out with a lock, its row opens nothing. */
+  /** Not connected, and the vendor hasn't approved AgentesZem yet: greyed out with a lock, its row opens nothing. */
   soon: boolean;
   icon: (size: "md" | "lg") => ReactNode;
   brandColor: string | null;

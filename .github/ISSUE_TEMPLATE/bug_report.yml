@@ -14,7 +14,7 @@ body:
     attributes:
       label: Deployment
       options:
-        - ZemAgent Cloud
+        - AgentesZem Cloud
         - Self-hosted
         - Not applicable
     validations:

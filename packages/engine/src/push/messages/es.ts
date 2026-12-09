@@ -37,7 +37,7 @@ export const strings: Partial<PushStrings> = {
   browserHandoffBody: "Toca para abrir la pantalla.",
   desktopHandoffTitle: (a) => `${a} te necesita en la computadora`,
   desktopHandoffReminderTitle: (a) => `${a} aún te necesita en la computadora`,
-  desktopHandoffBody: "Abre ZemAgent en una laptop para ayudar.",
+  desktopHandoffBody: "Abre AgentesZem en una laptop para ayudar.",
   secretTitle: (a) => `${a} necesita un secreto tuyo`,
   secretBody: "Toca para enviarlo de forma segura.",
   widgetAlertTitle: (a, w) => (w ? `${a}: ${w}` : `${a} marcó un widget`),

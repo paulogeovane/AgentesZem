@@ -727,7 +727,7 @@ export async function operatorReveal(
         purpose,
         assistedByAi,
         ...facts,
-        // Who "the operator" is to the workspace's people: the apps name ZemAgent's own support there.
+        // Who "the operator" is to the workspace's people: the apps name AgentesZem's own support there.
         ...cloudNotice(),
       },
       onBehalfOfUserId: member,
@@ -787,7 +787,7 @@ export async function operatorDisclose(db: Database, orgId: string, input: Discl
       actor: { type: "system", id: null },
       action: CONTENT_REVIEW_DISCLOSED,
       target: { type: "organization", id: null },
-      // Who "the operator" is to the workspace's people: the apps name ZemAgent's own support there.
+      // Who "the operator" is to the workspace's people: the apps name AgentesZem's own support there.
       details: { ...period, count: input.count, ...cloudNotice() },
     });
     return { ...period, count: input.count };

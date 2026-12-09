@@ -37,8 +37,8 @@ describe("what looks unread", () => {
   });
 
   test("the tab title carries the total in front, replaced, gone at zero, 99+ past 99", () => {
-    expect(titledWithUnread("ZemAgent", 3)).toEqual({ title: "(3) ZemAgent", prefix: "(3) " });
-    expect(titledWithUnread("(3) ZemAgent", 5, "(3) ").title).toBe("(5) ZemAgent");
+    expect(titledWithUnread("AgentesZem", 3)).toEqual({ title: "(3) AgentesZem", prefix: "(3) " });
+    expect(titledWithUnread("(3) AgentesZem", 5, "(3) ").title).toBe("(5) AgentesZem");
     expect(titledWithUnread("(99+) #geral", 0, "(99+) ").title).toBe("#geral");
     expect(titledWithUnread("#geral", 120).title).toBe("(99+) #geral");
     // A page's own count (the Notifications page) stays, whatever the total.

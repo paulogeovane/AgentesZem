@@ -67,7 +67,7 @@ export function ConnectorStorePage({ service }: { service?: string }) {
     connected: connectedIds(items),
     onPick: (def) => {
       // Connected already: a server by address takes another account, a catalog connector a new sign-in. GitHub
-      // through the ZemAgent app alone has no sign-in: it offers the app on another account, or an account.
+      // through the AgentesZem app alone has no sign-in: it offers the app on another account, or an account.
       const item = items.find((i) => i.def?.id === def.id);
       setFlow(
         item && !item.viaGithubApp

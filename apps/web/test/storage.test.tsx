@@ -118,15 +118,15 @@ describe("Configurações → Armazenamento", () => {
     expect(within(section()).queryByRole("button", { name: "Mostrar a pasta" })).toBeNull();
   });
 
-  test("on the Cloud, ZemAgent storage keeps its words", async () => {
+  test("on the Cloud, AgentesZem storage keeps its words", async () => {
     const api = createFakeApi(seedState());
     fakeMachinesOf.get(api)?.setSetup({ state: "ready", machineId: "machine_1" });
     await renderApp(`/org/${ORG_ID}/settings/storage`, { api });
     await settle(5);
-    const ours = within(section()).getByRole("radio", { name: /Armazenamento do ZemAgent/ });
+    const ours = within(section()).getByRole("radio", { name: /Armazenamento do AgentesZem/ });
     expect(ours.getAttribute("aria-checked")).toBe("true");
     expect(text(ours.closest("label"))).toBe(
-      "Armazenamento do ZemAgentSeus arquivos ficam no nosso armazenamento, separados por workspace.Nenhum arquivo",
+      "Armazenamento do AgentesZemSeus arquivos ficam no nosso armazenamento, separados por workspace.Nenhum arquivo",
     );
     expect(section().textContent).not.toContain("Este servidor");
   });
@@ -502,11 +502,11 @@ describe("Configurações → Armazenamento", () => {
 
     await back(true);
     expect(section().textContent).toContain(
-      "Copia para o seu bucket os arquivos que o armazenamento do ZemAgent ainda guarda.",
+      "Copia para o seu bucket os arquivos que o armazenamento do AgentesZem ainda guarda.",
     );
-    await click(within(section()).getByRole("button", { name: "Voltar para o armazenamento do ZemAgent" }));
-    const cloud = screen().getByRole("dialog", { name: "Voltar para o armazenamento do ZemAgent?" });
-    expect(cloud.textContent).toContain("Novos arquivos voltam para o armazenamento do ZemAgent.");
+    await click(within(section()).getByRole("button", { name: "Voltar para o armazenamento do AgentesZem" }));
+    const cloud = screen().getByRole("dialog", { name: "Voltar para o armazenamento do AgentesZem?" });
+    expect(cloud.textContent).toContain("Novos arquivos voltam para o armazenamento do AgentesZem.");
   });
 });
 

@@ -234,7 +234,7 @@ export const agyChatAgent = (): string =>
   [
     "---",
     `name: ${AGY_CHAT_AGENT}`,
-    "description: Answers the team in ZemAgent through the agentes tools only.",
+    "description: Answers the team in AgentesZem through the agentes tools only.",
     "tools: []",
     "mainAgent: true",
     "subagent: false",

@@ -1,6 +1,6 @@
 /**
  * The workspace's own sky: behind its header in the sidebar (and the Mac app's title bar above it) and behind
- * Conversas' title on the phone. The Cloud's (ZemAgent) is the day sky, with pixel clouds drifting by; a server
+ * Conversas' title on the phone. The Cloud's (AgentesZem) is the day sky, with pixel clouds drifting by; a server
  * of one's own is the same sky at dusk, lilac with a few slow stars. Light tones: it is always on screen.
  *
  * DOM-free: the web draws it on its canvas sky (apps/web Sky.tsx `WorkspaceSky`), the phone app mirrors these
@@ -11,7 +11,7 @@ import { bayerAt, mix, parseColor } from "./math";
 
 export type SkyHour = "day" | "dusk";
 
-/** ZemAgent and its subdomains are the Cloud (as the server's `isAgentesCloud`); any other host is one's own. */
+/** AgentesZem and its subdomains are the Cloud (as the server's `isAgentesCloud`); any other host is one's own. */
 export function skyHourOf(host: string): SkyHour {
   const name = host.toLowerCase().replace(/:\d+$/, "");
   return name === "zemagent.invalid" || name.endsWith(".zemagent.invalid") ? "day" : "dusk";

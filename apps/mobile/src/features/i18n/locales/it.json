@@ -1232,7 +1232,7 @@
     "notificationsKindsHint": "Attività recenti tiene tutto. Vale per questo spazio di lavoro, su tutti i tuoi dispositivi.",
     "liveActivity": "Agenti nella Dynamic Island",
     "liveActivityHint": "Quando un agente lavora a qualcosa che hai chiesto, appare in cima allo schermo, in qualsiasi app, e nella schermata di blocco. Con l'app chiusa serve iOS 17.2 o successivo.",
-    "version": "ZemAgent · versione {{version}}",
+    "version": "AgentesZem · versione {{version}}",
     "updateCheck": "Cerca aggiornamenti",
     "updateChecking": "Verifica…",
     "updateLatest": "L'app è aggiornata",
@@ -1257,11 +1257,11 @@
     "workspacesUnreachable": "Nessuna risposta ora",
     "addWorkspace": "Aggiungi workspace",
     "addWorkspaceCreate": "Crea un nuovo workspace",
-    "addWorkspaceCreateSub": "Su ZemAgent",
+    "addWorkspaceCreateSub": "Su AgentesZem",
     "addWorkspaceTeam": "Entra nel server del tuo team",
     "addWorkspaceTeamSub": "Con il suo indirizzo o il codice QR mostrato sul computer",
     "teamServer": "Server del team",
-    "teamServerLead": "L’indirizzo ZemAgent del tuo team, lo stesso che vedi nel browser.",
+    "teamServerLead": "L’indirizzo AgentesZem del tuo team, lo stesso che vedi nel browser.",
     "teamServerFoot": "Non esci da nessun workspace: il server del tuo team entra nella tua lista, con il tuo account lì.",
     "workspacesHoldHint": "Tieni premuto per cambiare spazio di lavoro",
     "workspacesSheetFoot": "Resti connesso a tutti. Le notifiche di ciascuno ti arrivano qui.",
@@ -1322,7 +1322,7 @@
     "blocked": "Sei l'unico proprietario di {{names}}. Sul sito, in Persone, rendi proprietario qualcun altro, poi torna qui.",
     "addPasswordFirst": "Prima aggiungi una password al tuo account sul sito, poi scrivila qui.",
     "addPasswordWeb": "Aggiungi una password sul sito",
-    "onThisComputer": "Eliminalo nell'app ZemAgent sul computer su cui gira questo server.",
+    "onThisComputer": "Eliminalo nell'app AgentesZem sul computer su cui gira questo server.",
     "otherAccount": "Hai fatto l'accesso con un altro account. Non è stato eliminato nulla.",
     "hold": "Tieni premuto per eliminare"
   },
@@ -2059,8 +2059,8 @@
       "serverText": "Una riga da incollare nel suo terminale",
       "computer": "Un altro computer",
       "computerText": "Installa l'app lì",
-      "appNote": "Su un Mac o un PC che usi, lo collega anche l'app desktop di ZemAgent.",
-      "appStep1": "Installa lì l'app ZemAgent",
+      "appNote": "Su un Mac o un PC che usi, lo collega anche l'app desktop di AgentesZem.",
+      "appStep1": "Installa lì l'app AgentesZem",
       "appStep2": "Aprila e accedi con il tuo account",
       "appStep3": "Fai clic su Consenti quando chiede di far usare il computer agli agenti di {{org}}",
       "appShows": "Compare qui da solo, solo per te finché non lo condividi.",
@@ -2083,7 +2083,7 @@
       "connecting": "Connessione a {{host}}",
       "computer": "Computer",
       "noHost": "Questo telefono funziona tramite un tuo computer. Collegane prima uno.",
-      "hostOffline": "{{host}} è offline. Accendilo e apri ZemAgent lì.",
+      "hostOffline": "{{host}} è offline. Accendilo e apri AgentesZem lì.",
       "step1": "Attiva Opzioni sviluppatore",
       "step1Text": "Tocca 7 volte Numero build, poi inserisci il PIN. Sui Samsung: Informazioni software › Numero build.",
       "openAbout": "Apri Informazioni sul telefono",
@@ -2108,9 +2108,9 @@
       "wifi1Text": "Spunta Consenti sempre su questa rete, poi tocca Consenti.",
       "wifi2": "Scansiona il codice su un computer",
       "wifi2Text": "Da Debug wireless › Accoppia dispositivo con codice QR. Non usare la fotocamera: legge il codice come una rete Wi-Fi e toglie il telefono dalla tua rete.",
-      "wifi2Hint": "In ZemAgent su un computer, apri Collega un dispositivo › Telefono Android › Tramite Wi-Fi e scegli {{host}}.",
+      "wifi2Hint": "In AgentesZem su un computer, apri Collega un dispositivo › Telefono Android › Tramite Wi-Fi e scegli {{host}}.",
       "codeHead": "Accoppia con un codice di accoppiamento",
-      "codeNote": "Da Debug wireless › Accoppia dispositivo con codice di accoppiamento. Apri Impostazioni e ZemAgent affiancati, così il codice resta sullo schermo.",
+      "codeNote": "Da Debug wireless › Accoppia dispositivo con codice di accoppiamento. Apri Impostazioni e AgentesZem affiancati, così il codice resta sullo schermo.",
       "wifiNote": "Il Wi-Fi può cadere dopo un riavvio. Un cavo è più affidabile.",
       "done": "{{name}} è collegato",
       "openFailed": "Questo telefono non ha aperto quella schermata. Cercala in Impostazioni."
@@ -2167,7 +2167,7 @@
         "openXcode": "Apri Xcode",
         "opened": "Xcode si è aperto su {{host}}. Guarda di nuovo in Impostazioni, poi chiudi Xcode lì.",
         "unlock": "L'hai attivata e si è riavviato? L'avviso con Attiva compare quando questo iPhone è sbloccato.",
-        "outdated": "L'app ZemAgent su {{host}} non è aggiornata. Aggiornala su quel Mac."
+        "outdated": "L'app AgentesZem su {{host}} non è aggiornata. Aggiornala su quel Mac."
       }
     },
     "notice": {
@@ -2289,7 +2289,7 @@
     },
     "fromAgent": "Collega un servizio",
     "githubApp": {
-      "useApp": "Usa l'app ZemAgent",
+      "useApp": "Usa l'app AgentesZem",
       "useAccount": "Usa un account GitHub",
       "createInBrowser": "Crea nel browser"
     },
@@ -2384,11 +2384,11 @@
     "zoneTitle": "Fuso orario",
     "anotherTitle": "Come si chiama il nuovo spazio di lavoro?",
     "anotherPurpose": "A cosa serve il nuovo spazio di lavoro?",
-    "anotherLead": "Su ZemAgent. Resti in {{org}} e puoi cambiare quando vuoi.",
+    "anotherLead": "Su AgentesZem. Resti in {{org}} e puoi cambiare quando vuoi.",
     "suggested": "In base alla tua email di {{domain}}, ho suggerito {{org}}.",
     "create": "Crea",
     "enter": "Entra nello spazio di lavoro",
-    "shareMessage": "Entra in {{org}} su ZemAgent: {{url}}",
+    "shareMessage": "Entra in {{org}} su AgentesZem: {{url}}",
     "failed": "Non è stato possibile salvare. Riprova."
   },
   "ai": {

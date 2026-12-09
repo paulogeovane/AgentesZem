@@ -63,7 +63,7 @@ export interface AppExtras {
   /** The installation's Jev key, for its owner's routes (ADR 0073); absent = those routes answer 404. */
   jevKey?: JevKey;
   /**
-   * The installation's GIPHY key, for its owner's routes (ADR 0091, amended 2026-10-31); absent (ZemAgent's own
+   * The installation's GIPHY key, for its owner's routes (ADR 0091, amended 2026-10-31); absent (AgentesZem's own
    * servers) = those routes answer 404.
    */
   gifKey?: GifKey;

@@ -1080,7 +1080,7 @@
     "notificationsKindsHint": "“动态”会保留所有内容。此设置适用于此工作区，在你的所有设备上生效。",
     "liveActivity": "灵动岛中的智能体",
     "liveActivityHint": "智能体处理你交代的事情时,会显示在屏幕顶部(任何 App 中)和锁定屏幕上。App 关闭时需要 iOS 17.2 或更高版本。",
-    "version": "ZemAgent · 版本 {{version}}",
+    "version": "AgentesZem · 版本 {{version}}",
     "updateCheck": "检查更新",
     "updateChecking": "正在检查…",
     "updateLatest": "应用已是最新版本",
@@ -1102,11 +1102,11 @@
     "workspacesUnreachable": "暂时没有响应",
     "addWorkspace": "添加工作区",
     "addWorkspaceCreate": "创建新工作区",
-    "addWorkspaceCreateSub": "在 ZemAgent 上",
+    "addWorkspaceCreateSub": "在 AgentesZem 上",
     "addWorkspaceTeam": "加入你团队的服务器",
     "addWorkspaceTeamSub": "通过它的地址或电脑上显示的二维码",
     "teamServer": "团队服务器",
-    "teamServerLead": "你团队的 ZemAgent 地址,和浏览器里显示的一样。",
+    "teamServerLead": "你团队的 AgentesZem 地址,和浏览器里显示的一样。",
     "teamServerFoot": "你不会退出任何工作区:团队的服务器会加入你的列表,使用你在那里的账号。",
     "workspacesHoldHint": "长按以切换工作区",
     "workspacesSheetFoot": "你在所有工作区都保持登录。每个工作区的通知都会发到这里。",
@@ -1167,7 +1167,7 @@
     "blocked": "你是 {{names}} 的唯一所有者。请在网站的“成员”中将其他人设为所有者，然后再回来。",
     "addPasswordFirst": "请先在网站上为你的账号添加密码，然后在这里输入。",
     "addPasswordWeb": "在网站上添加密码",
-    "onThisComputer": "请在运行此服务器的电脑上的 ZemAgent 应用中删除。",
+    "onThisComputer": "请在运行此服务器的电脑上的 AgentesZem 应用中删除。",
     "otherAccount": "你登录了另一个账号。没有删除任何内容。",
     "hold": "长按以删除"
   },
@@ -1864,8 +1864,8 @@
       "serverText": "在它的终端里粘贴一行命令",
       "computer": "另一台电脑",
       "computerText": "在上面安装应用",
-      "appNote": "在你使用的 Mac 或 PC 上，ZemAgent 桌面应用也可以连接它。",
-      "appStep1": "在那台电脑上安装 ZemAgent 应用",
+      "appNote": "在你使用的 Mac 或 PC 上，AgentesZem 桌面应用也可以连接它。",
+      "appStep1": "在那台电脑上安装 AgentesZem 应用",
       "appStep2": "打开应用，用你自己的账号登录",
       "appStep3": "当它询问是否让 {{org}} 的智能体使用它时，点击“允许”",
       "appShows": "它会自动出现在这里，在你共享之前只有你能用。",
@@ -1888,7 +1888,7 @@
       "connecting": "正在连接 {{host}}",
       "computer": "电脑",
       "noHost": "这台手机需要通过你的一台电脑工作。请先连接一台电脑。",
-      "hostOffline": "{{host}} 已离线。请打开它，并在上面打开 ZemAgent。",
+      "hostOffline": "{{host}} 已离线。请打开它，并在上面打开 AgentesZem。",
       "step1": "打开开发者选项",
       "step1Text": "点按“版本号”7 次，然后输入你的 PIN 码。三星手机：软件信息 › 编译编号。",
       "openAbout": "打开“关于手机”",
@@ -1913,9 +1913,9 @@
       "wifi1Text": "勾选“一律允许通过此网络进行调试”，然后点按“允许”。",
       "wifi2": "扫描电脑上的二维码",
       "wifi2Text": "在 无线调试 › 使用二维码配对设备 中扫描。不要用相机：它会把二维码当成 Wi-Fi 网络，让手机断开你的 Wi-Fi。",
-      "wifi2Hint": "在电脑上的 ZemAgent 中打开 连接设备 › Android 手机 › 通过 Wi-Fi，然后选择 {{host}}。",
+      "wifi2Hint": "在电脑上的 AgentesZem 中打开 连接设备 › Android 手机 › 通过 Wi-Fi，然后选择 {{host}}。",
       "codeHead": "使用配对码配对",
-      "codeNote": "在 无线调试 › 使用配对码配对设备 中查看。请分屏同时打开“设置”和 ZemAgent，让配对码一直显示在屏幕上。",
+      "codeNote": "在 无线调试 › 使用配对码配对设备 中查看。请分屏同时打开“设置”和 AgentesZem，让配对码一直显示在屏幕上。",
       "wifiNote": "重启后 Wi-Fi 连接可能会断开。数据线更可靠。",
       "done": "{{name}} 已连接",
       "openFailed": "这台手机没有打开那个界面。请在“设置”中找到它。"
@@ -1972,7 +1972,7 @@
         "openXcode": "打开 Xcode",
         "opened": "Xcode 已在 {{host}} 上打开。请再看看设置，之后关闭那台 Mac 上的 Xcode。",
         "unlock": "已经打开并且重新启动了？解锁这台 iPhone 后，带有“打开”的提示就会出现。",
-        "outdated": "{{host}} 上的 ZemAgent 应用已过时。请在那台 Mac 上更新。"
+        "outdated": "{{host}} 上的 AgentesZem 应用已过时。请在那台 Mac 上更新。"
       }
     },
     "notice": {
@@ -2088,7 +2088,7 @@
     },
     "fromAgent": "连接服务",
     "githubApp": {
-      "useApp": "使用 ZemAgent 应用",
+      "useApp": "使用 AgentesZem 应用",
       "useAccount": "使用 GitHub 账号",
       "createInBrowser": "在浏览器中创建"
     },
@@ -2181,11 +2181,11 @@
     "zoneTitle": "时区",
     "anotherTitle": "新工作区叫什么名字？",
     "anotherPurpose": "新工作区用来做什么？",
-    "anotherLead": "在 ZemAgent 上创建。你仍留在 {{org}}，随时可以切换。",
+    "anotherLead": "在 AgentesZem 上创建。你仍留在 {{org}}，随时可以切换。",
     "suggested": "根据你的 {{domain}} 邮箱，我建议用 {{org}}。",
     "create": "创建",
     "enter": "进入工作区",
-    "shareMessage": "在 ZemAgent 上加入 {{org}}：{{url}}",
+    "shareMessage": "在 AgentesZem 上加入 {{org}}：{{url}}",
     "failed": "无法保存，请重试。"
   },
   "ai": {

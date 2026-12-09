@@ -140,7 +140,7 @@ const Notification = z
         .openapi({ description: "`org_standing` to `agent_hold`: `network` or `operator`, never the hold's reason." }),
       cloud: z.boolean().optional().openapi({
         description:
-          "`org_standing` on ZemAgent Cloud: the apps read `text` as the restriction, with how to contest it.",
+          "`org_standing` on AgentesZem Cloud: the apps read `text` as the restriction, with how to contest it.",
       }),
       still: z.number().optional().openapi({
         description:

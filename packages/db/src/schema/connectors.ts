@@ -156,7 +156,7 @@ export const oauthStates = pgTable(
 );
 
 /**
- * OAuth clients ZemAgent registered with an MCP server's authorization
+ * OAuth clients AgentesZem registered with an MCP server's authorization
  * server (Dynamic Client Registration, RFC 7591), one per org and issuer, or
  * one an admin pasted (`provided_by_person`) for a server that takes only
  * clients it approved. A client secret is sealed like other secrets.

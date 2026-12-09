@@ -5,7 +5,9 @@
     "linux": {
       "deb": {
         "depends": ["libwebkit2gtk-4.1-0", "libayatana-appindicator3-1"],
-        "recommends": ["fonts-noto-cjk"]
+        "recommends": ["fonts-noto-cjk"],
+        "conflicts": ["zem-agent"],
+        "replaces": ["zem-agent"]
       }
     }
   }

@@ -8,33 +8,33 @@ import type { EmailWords } from "./index";
 export const words: EmailWords = {
   sentBy: (host) =>
     host
-      ? ["このメールは ", { nobr: host }, " の ZemAgent サーバーから送信されました。"]
-      : "このメールは ZemAgent から送信されました。",
+      ? ["このメールは ", { nobr: host }, " の AgentesZem サーバーから送信されました。"]
+      : "このメールは AgentesZem から送信されました。",
   fallback: "ボタンが動かない場合は、このアドレスをブラウザにコピーしてください:",
   role: { owner: "オーナー", member: "メンバー" },
   anAgent: "エージェント",
   someone: "誰か",
   verify: {
-    subject: "ZemAgent のメールアドレスを確認してください",
+    subject: "AgentesZem のメールアドレスを確認してください",
     preheader: "ワンクリックでこのアドレスを確認できます。リンクの有効期限は1時間です。",
     headline: "メールアドレスを確認してください",
     body: "あと一歩です。このアドレスがあなたのものか確認してください。",
     button: "メールアドレスを確認",
     small: "リンクの有効期限は1時間です。登録した覚えがない場合は、このメールを無視してください。",
-    why: "このアドレスで ZemAgent に登録があったため、このメールをお送りしています。",
+    why: "このアドレスで AgentesZem に登録があったため、このメールをお送りしています。",
   },
   reset: {
-    subject: "ZemAgent のパスワードを再設定してください",
+    subject: "AgentesZem のパスワードを再設定してください",
     preheader: "新しいパスワードを設定してください。リンクの有効期限は1時間です。",
     headline: "新しいパスワードを設定",
     body: "このアドレスのパスワード再設定のリクエストを受け付けました。",
     button: "新しいパスワードを設定",
     note: "心当たりがない場合は、このメールを無視してください。パスワードは変わりません。",
     small: "リンクの有効期限は1時間です。",
-    why: "ZemAgent でこのアドレスのパスワード再設定がリクエストされたため、このメールをお送りしています。",
+    why: "AgentesZem でこのアドレスのパスワード再設定がリクエストされたため、このメールをお送りしています。",
   },
   invitation: {
-    subject: "ZemAgent のワークスペースに招待されました",
+    subject: "AgentesZem のワークスペースに招待されました",
     preheader: "7日以内に、このメールアドレスで承諾してください。",
     headline: "ワークスペースに招待されました",
     body: (inviter, email, org, role) =>
@@ -46,7 +46,7 @@ export const words: EmailWords = {
       ...(agents ? [...agents, " と一緒に働きます。"] : []),
     ],
     more: (n) => `ほか${n}件`,
-    what: "ZemAgent は、人と AI エージェントが一緒に働く場所です。",
+    what: "AgentesZem は、人と AI エージェントが一緒に働く場所です。",
     noteFrom: (inviter, note) => [{ b: inviter ? `${inviter}: ` : "メッセージ: " }, `「${note}」`],
     button: "招待を承諾",
     small: "招待の有効期限は7日間です。このメールアドレスで承諾してください。",
@@ -55,8 +55,8 @@ export const words: EmailWords = {
     personal: {
       body: (inviter, email) =>
         inviter
-          ? [{ b: inviter }, `${email ? ` (${email})` : ""} から、ZemAgent の個人ワークスペースに招待されました。`]
-          : "ZemAgent の個人ワークスペースに招待されました。",
+          ? [{ b: inviter }, `${email ? ` (${email})` : ""} から、AgentesZem の個人ワークスペースに招待されました。`]
+          : "AgentesZem の個人ワークスペースに招待されました。",
       why: () =>
         "誰かがこのアドレスを個人ワークスペースに招待したため、このメールをお送りしています。心当たりがなければ無視してください。承諾するまで何も起こりません。",
     },
@@ -94,29 +94,29 @@ export const words: EmailWords = {
     },
   },
   waitlist: {
-    subject: "ZemAgent の待機リストへの登録を確認してください",
+    subject: "AgentesZem の待機リストへの登録を確認してください",
     preheader: "ワンクリックで登録が確定します。",
     headline: "待機リストへの登録を確認",
     body: (email) =>
       email
-        ? [{ b: email }, " を ZemAgent の待機リストに追加するリクエストを受け付けました。"]
-        : "このアドレスを ZemAgent の待機リストに追加するリクエストを受け付けました。",
-    approve: "ZemAgent では、大事なことは人が承認するまで何も起こりません。このリクエストも同じです。",
+        ? [{ b: email }, " を AgentesZem の待機リストに追加するリクエストを受け付けました。"]
+        : "このアドレスを AgentesZem の待機リストに追加するリクエストを受け付けました。",
+    approve: "AgentesZem では、大事なことは人が承認するまで何も起こりません。このリクエストも同じです。",
     button: "メールアドレスを確認",
     small:
       "リンクの有効期限は48時間です。心当たりがない場合は、このメールを無視してください。クリックしない限り、アドレスがリストに載ることはありません。",
-    why: "このアドレスが ZemAgent の待機リストに入力されたため、このメールをお送りしています。",
+    why: "このアドレスが AgentesZem の待機リストに入力されたため、このメールをお送りしています。",
   },
   earlyAccess: {
-    subject: "ZemAgent への招待が届きました",
+    subject: "AgentesZem への招待が届きました",
     preheader: (days) => `${days}日以内に、このメールアドレスでアカウントを作成してください。`,
     headline: "利用の準備ができました",
-    body: (email) => [{ b: email }, " で ZemAgent のアカウントとワークスペースを作成できるようになりました。"],
-    what: "ZemAgent は、人と AI エージェントが一緒に働く場所です。",
+    body: (email) => [{ b: email }, " で AgentesZem のアカウントとワークスペースを作成できるようになりました。"],
+    what: "AgentesZem は、人と AI エージェントが一緒に働く場所です。",
     button: "アカウントを作成",
     small: (days) =>
       `リンクの有効期限は${days}日間で、このアドレス専用です。パスワードで登録するか、同じアドレスの Google、GitHub、Apple で登録してください。`,
-    why: "このアドレスが ZemAgent の待機リストに登録されているか、ZemAgent に招待されたため、このメールをお送りしています。登録するまで何も起こりません。",
+    why: "このアドレスが AgentesZem の待機リストに登録されているか、AgentesZem に招待されたため、このメールをお送りしています。登録するまで何も起こりません。",
   },
   earlyAccessAllowed: {
     subject: "自分のワークスペースを作成できるようになりました",
@@ -125,10 +125,10 @@ export const words: EmailWords = {
     body: (email) => [
       "今お持ちのアカウント ",
       { b: email },
-      " で、ZemAgent に自分のワークスペースを作成できるようになりました。",
+      " で、AgentesZem に自分のワークスペースを作成できるようになりました。",
     ],
     button: "ワークスペースを作成",
-    why: "このアカウントに ZemAgent の早期アクセスが付与されたため、このメールをお送りしています。",
+    why: "このアカウントに AgentesZem の早期アクセスが付与されたため、このメールをお送りしています。",
   },
   budget: {
     subject: {
@@ -205,7 +205,7 @@ export const words: EmailWords = {
     },
     button: { ai: "AI を接続", task: "最初のタスクを渡す", create: "エージェントを作成" },
     why: (org) =>
-      `ZemAgent で ${org} のオーナーであるため、このメールをお送りしています。このコンピューターについてのメールはこれだけです。`,
+      `AgentesZem で ${org} のオーナーであるため、このメールをお送りしています。このコンピューターについてのメールはこれだけです。`,
     personal: {
       body: () =>
         "お待たせしました。あなたのエージェントのコンピューターは起動済みで設定も完了し、エージェントごとに専用のユーザーがあります。昼も夜も起動したままなので、エージェントはいつでも作業できます。",
@@ -213,7 +213,7 @@ export const words: EmailWords = {
         task: ["最初のタスクを渡す", "どれかのエージェントとの会話を開いて、してほしいことを伝えてください。"],
       },
       why: () =>
-        "ZemAgent のこのワークスペースはあなたのものであるため、このメールをお送りしています。このコンピューターについてのメールはこれだけです。",
+        "AgentesZem のこのワークスペースはあなたのものであるため、このメールをお送りしています。このコンピューターについてのメールはこれだけです。",
     },
   },
   joinRequest: {
@@ -261,7 +261,8 @@ export const words: EmailWords = {
       reason: (reason) => [{ b: "メッセージ: " }, `「${reason}」`],
       small: "間違いだと思う場合は、そのワークスペースの人にメールで招待してもらってください。",
     },
-    why: (org) => `このアドレスから ZemAgent の ${org} への参加がリクエストされたため、このメールをお送りしています。`,
+    why: (org) =>
+      `このアドレスから AgentesZem の ${org} への参加がリクエストされたため、このメールをお送りしています。`,
     personal: {
       joined: { body: (who) => `${who} がリクエストを承認しました。これでワークスペースに参加しています。` },
       invited: { body: (who) => `${who} がワークスペースへの参加リクエストを承認しました。` },
@@ -271,20 +272,21 @@ export const words: EmailWords = {
         small: "間違いだと思う場合は、その人にメールで招待してもらってください。",
       },
       why: () =>
-        "このアドレスから ZemAgent の個人ワークスペースへの参加がリクエストされたため、このメールをお送りしています。",
+        "このアドレスから AgentesZem の個人ワークスペースへの参加がリクエストされたため、このメールをお送りしています。",
     },
   },
   joinCode: {
-    subject: (code) => `ZemAgent の確認コード: ${code}`,
+    subject: (code) => `AgentesZem の確認コード: ${code}`,
     preheader: "ページに入力すると参加をリクエストできます。有効期限は10分です。",
     headline: "確認コード",
     body: (org) => ["このコードをページに入力すると、", { b: org }, " への参加をリクエストできます。"],
     small: "有効期限は10分です。心当たりがない場合は、このメールを無視してください。",
-    why: (org) => `ZemAgent の ${org} への参加リクエストでこのアドレスが入力されたため、このメールをお送りしています。`,
+    why: (org) =>
+      `AgentesZem の ${org} への参加リクエストでこのアドレスが入力されたため、このメールをお送りしています。`,
     personal: {
       body: () => "このコードをページに入力すると、このワークスペースへの参加をリクエストできます。",
       why: () =>
-        "ZemAgent の個人ワークスペースへの参加リクエストでこのアドレスが入力されたため、このメールをお送りしています。",
+        "AgentesZem の個人ワークスペースへの参加リクエストでこのアドレスが入力されたため、このメールをお送りしています。",
     },
   },
   deletionCode: {
@@ -297,8 +299,8 @@ export const words: EmailWords = {
       " がリセットされます。エージェント、会話、ファイル、メモリはすぐに完全に消去され、新しいワークスペースとして始まります。",
     ],
     whyReset: (org) =>
-      `このメールは、あなたのアカウントが ZemAgent の ${org} のリセットをリクエストしたため送信されました。`,
-    preheader: "ZemAgent に入力して確定してください。有効期限は10分です。",
+      `このメールは、あなたのアカウントが AgentesZem の ${org} のリセットをリクエストしたため送信されました。`,
+    preheader: "AgentesZem に入力して確定してください。有効期限は10分です。",
     headline: "確認コード",
     workspace: (org) => [
       "このコードを入力すると、ワークスペース ",
@@ -318,9 +320,9 @@ export const words: EmailWords = {
     noSupport:
       "有効期限は10分で、このコードがなければ何も削除されません。心当たりがない場合は、コードを誰にも教えず、このサーバーの管理者に知らせてください。",
     whyWorkspace: (org) =>
-      `あなたのアカウントから ZemAgent の ${org} の削除がリクエストされたため、このメールをお送りしています。`,
+      `あなたのアカウントから AgentesZem の ${org} の削除がリクエストされたため、このメールをお送りしています。`,
     whyAccount:
-      "あなたのアカウントから ZemAgent のアカウント削除がリクエストされたため、このメールをお送りしています。",
+      "あなたのアカウントから AgentesZem のアカウント削除がリクエストされたため、このメールをお送りしています。",
     personal: {
       workspace: (org) => [
         "このコードを入力すると、あなたのワークスペース ",
@@ -332,7 +334,7 @@ export const words: EmailWords = {
   emailChange: {
     code: {
       subject: (code) => `メールアドレス変更の確認コード: ${code}`,
-      preheader: "ZemAgent に入力して確定してください。有効期限は10分です。",
+      preheader: "AgentesZem に入力して確定してください。有効期限は10分です。",
       headline: "確認コード",
       body: (email, newEmail) => [
         "このコードを入力すると、アカウント ",
@@ -348,19 +350,19 @@ export const words: EmailWords = {
       ],
       noSupport:
         "有効期限は10分で、このコードがなければメールアドレスは変わりません。心当たりがない場合は、コードを誰にも教えず、このサーバーの管理者に知らせてください。",
-      why: "あなたのアカウントから ZemAgent のメールアドレス変更がリクエストされたため、このメールをお送りしています。",
+      why: "あなたのアカウントから AgentesZem のメールアドレス変更がリクエストされたため、このメールをお送りしています。",
     },
     link: {
-      subject: "ZemAgent の新しいメールアドレスを確認してください",
+      subject: "AgentesZem の新しいメールアドレスを確認してください",
       preheader: "クリックすると、これからはこのアドレスでログインします。リンクの有効期限は1時間です。",
       headline: "新しいメールアドレスを確認してください",
       body: "あと一歩です。このアドレスがあなたのものか確認してください。確認後は、このアドレスでアカウントにログインします。",
       button: "新しいメールアドレスを確認",
       small: "リンクの有効期限は1時間です。心当たりがない場合は、このメールを無視してください。",
-      why: "ZemAgent のアカウントでこのアドレスを使うリクエストがあったため、このメールをお送りしています。",
+      why: "AgentesZem のアカウントでこのアドレスを使うリクエストがあったため、このメールをお送りしています。",
     },
     changed: {
-      subject: "ZemAgent アカウントのメールアドレスが変更されました",
+      subject: "AgentesZem アカウントのメールアドレスが変更されました",
       preheader: "心当たりがない場合は、7日以内ならこのアドレスに戻せます。",
       headline: "メールアドレスが変更されました",
       body: (email, newEmail) => [
@@ -374,7 +376,7 @@ export const words: EmailWords = {
         "心当たりがない場合は、7日以内にボタンを押してください。このアドレスに戻し、すべてのセッションをログアウトさせ、AIアプリの接続を解除し、その後に追加されたログイン方法を使えなくします。パスワードも消去され、次のパスワードは「パスワードを忘れた場合」から設定します。",
       button: "自分ではありません",
       small: "ご自身で変更した場合は、何もする必要はありません。",
-      why: "このアドレスが ZemAgent アカウントのメールアドレスだったため、このメールをお送りしています。",
+      why: "このアドレスが AgentesZem アカウントのメールアドレスだったため、このメールをお送りしています。",
     },
   },
   deleting: {
@@ -390,10 +392,10 @@ export const words: EmailWords = {
     owner: "気が変わりましたか? それまでに復元してください。",
     button: "ワークスペースを復元",
     member: "間違いの場合は、オーナーに復元を頼んでください。",
-    why: (org) => `ZemAgent の ${org} に参加しているため、このメールをお送りしています。`,
+    why: (org) => `AgentesZem の ${org} に参加しているため、このメールをお送りしています。`,
     personal: {
       member: "間違いの場合は、削除した人に復元を頼んでください。",
-      why: () => "ZemAgent のこのワークスペースに参加しているため、このメールをお送りしています。",
+      why: () => "AgentesZem のこのワークスペースに参加しているため、このメールをお送りしています。",
     },
   },
   restored: {
@@ -402,27 +404,27 @@ export const words: EmailWords = {
     headline: "ワークスペースが復元されました",
     body: (by, org) => [{ b: by }, " が ", { b: org }, " を復元しました。また使えるようになっています。"],
     button: "ワークスペースを開く",
-    why: (org) => `ZemAgent の ${org} に参加しているため、このメールをお送りしています。`,
+    why: (org) => `AgentesZem の ${org} に参加しているため、このメールをお送りしています。`,
     personal: {
-      why: () => "ZemAgent のこのワークスペースに参加しているため、このメールをお送りしています。",
+      why: () => "AgentesZem のこのワークスペースに参加しているため、このメールをお送りしています。",
     },
   },
   appConnected: {
-    subject: "ZemAgent のアカウントにアプリが接続されました",
+    subject: "AgentesZem のアカウントにアプリが接続されました",
     preheader: "1つのワークスペースで、あなたとしてエージェントのタスクを閲覧・送信できます。",
     headline: "アプリが接続されました",
     body: (app, org) => [{ b: app }, " が ", { b: org }, " のあなたのアカウントにアクセスできるようになりました。"],
     note: "接続した覚えがない場合は、すぐに接続を解除してパスワードを変更してください。",
     button: "接続中のアプリを見る",
-    why: (org) => `ZemAgent の ${org} であなたのアカウントにアプリが接続されたため、このメールをお送りしています。`,
+    why: (org) => `AgentesZem の ${org} であなたのアカウントにアプリが接続されたため、このメールをお送りしています。`,
     personal: {
       body: (app) => [{ b: app }, " が、個人ワークスペースのあなたのアカウントにアクセスできるようになりました。"],
       why: () =>
-        "ZemAgent の個人ワークスペースであなたのアカウントにアプリが接続されたため、このメールをお送りしています。",
+        "AgentesZem の個人ワークスペースであなたのアカウントにアプリが接続されたため、このメールをお送りしています。",
     },
   },
   accountDeleting: {
-    subject: (day) => `ZemAgent のアカウントは ${day}に削除されます`,
+    subject: (day) => `AgentesZem のアカウントは ${day}に削除されます`,
     preheader: "考え直せる期間は7日間です。",
     headline: "アカウントを削除しています",
     body: (email, day, time) => [
@@ -437,10 +439,10 @@ export const words: EmailWords = {
     ],
     undo: "考え直しましたか？その日より前にログインして、「復元」を押してください。",
     button: "ログインして復元",
-    why: "このアドレスに ZemAgent のアカウントがあるため、このメールをお送りしています。",
+    why: "このアドレスに AgentesZem のアカウントがあるため、このメールをお送りしています。",
   },
   accountDeleted: {
-    subject: "ZemAgent のアカウントが削除されました",
+    subject: "AgentesZem のアカウントが削除されました",
     preheader: "すべての端末からログアウトされ、今後ログインすることはできません。",
     headline: "アカウントが削除されました",
     body: (email) => ["アカウント ", { b: email }, " を削除しました。"],
@@ -451,7 +453,7 @@ export const words: EmailWords = {
     ],
     support: (address) => ["心当たりがない場合は、", { mail: address }, " までご連絡ください。"],
     noSupport: "心当たりがない場合は、このサーバーの管理者に知らせてください。",
-    why: "このアドレスで ZemAgent のアカウントが作成されていたため、このメールをお送りしています。",
+    why: "このアドレスで AgentesZem のアカウントが作成されていたため、このメールをお送りしています。",
   },
   autonomy: {
     subject: (day, stalls, noise) => `${day} のエージェント: 停滞 ${stalls} 件、空回り ${noise} 件`,
@@ -562,33 +564,33 @@ export const words: EmailWords = {
   },
   planWaiting: {
     subject: "チームが待っています",
-    preheader: "ワークスペースの準備ができました。開始にはZemAgentのプランが必要です。",
+    preheader: "ワークスペースの準備ができました。開始にはAgentesZemのプランが必要です。",
     headline: "チームが待っています",
     body: (agents, channels, routines) => {
       const a = `エージェント${agents}体`;
       const c = `チャンネル${channels}件`;
       const r = `ルーティン${routines}件`;
       return routines > 0
-        ? `${a}、${c}、${r}の準備ができています。開始にはZemAgentのプランが必要です。`
-        : `${a}、${c}の準備ができています。開始にはZemAgentのプランが必要です。`;
+        ? `${a}、${c}、${r}の準備ができています。開始にはAgentesZemのプランが必要です。`
+        : `${a}、${c}の準備ができています。開始にはAgentesZemのプランが必要です。`;
     },
-    button: "ZemAgentのプランを見る",
-    why: (org) => `ZemAgentで${org}を管理しているため、このメールをお送りしています。このお知らせは2回だけです。`,
+    button: "AgentesZemのプランを見る",
+    why: (org) => `AgentesZemで${org}を管理しているため、このメールをお送りしています。このお知らせは2回だけです。`,
     personal: {
       subject: "エージェントが待っています",
       headline: "エージェントが待っています",
       body: (agents, _channels, routines) => {
         const a = `エージェント${agents}体`;
         const r = `ルーティン${routines}件`;
-        return `${routines > 0 ? `${a}と${r}` : a}の準備ができています。あとはZemAgentのプランだけです。`;
+        return `${routines > 0 ? `${a}と${r}` : a}の準備ができています。あとはAgentesZemのプランだけです。`;
       },
       why: () =>
-        "ZemAgentのこのワークスペースはあなたのものであるため、このメールをお送りしています。このお知らせは2回だけです。",
+        "AgentesZemのこのワークスペースはあなたのものであるため、このメールをお送りしています。このお知らせは2回だけです。",
     },
   },
   surface: {
     linked: {
-      subject: (surface) => `${surface} が ZemAgent アカウントに連携されました`,
+      subject: (surface) => `${surface} が AgentesZem アカウントに連携されました`,
       preheader: "これからはアシスタントがそちらで返信します。心当たりがなければ連携を解除してください。",
       headline: (surface) => `${surface} が連携されました`,
       body: (surface, display, org) => [
@@ -601,22 +603,22 @@ export const words: EmailWords = {
         "心当たりがありませんか？連携を解除してください。そこからのメッセージはすぐにアカウントに届かなくなります。",
       button: "連携を解除",
       small: "ご自身で行った場合は何もする必要はありません。連携はいつでも設定から解除できます。",
-      why: (surface) => `${surface} が ZemAgent アカウントに連携されたため、このメールをお送りしています。`,
+      why: (surface) => `${surface} が AgentesZem アカウントに連携されたため、このメールをお送りしています。`,
       picture: "スマートフォンでも話せるアシスタント",
     },
     unlinked: {
-      subject: (surface) => `${surface} と ZemAgent アカウントの連携が解除されました`,
+      subject: (surface) => `${surface} と AgentesZem アカウントの連携が解除されました`,
       preheader: "相手側の ID が変わりました。ご自身なら設定からもう一度連携してください。",
       headline: (surface) => `${surface} の連携が解除されました`,
       body: (surface, display) => [{ b: display }, `（${surface}）は ID が変わったため連携が解除されました。`],
       small: "ご自身なら設定からもう一度連携してください。",
-      why: (surface) => `${surface} が ZemAgent アカウントに連携されていたため、このメールをお送りしています。`,
+      why: (surface) => `${surface} が AgentesZem アカウントに連携されていたため、このメールをお送りしています。`,
       picture: "スマートフォンからは外れたアシスタント",
     },
   },
   supportReply: {
     subject: "お問い合わせへの回答",
-    preheader: "ZemAgent でご依頼いただいた件についてのお知らせです。",
+    preheader: "AgentesZem でご依頼いただいた件についてのお知らせです。",
     headline: "お問い合わせへの回答",
     answers: {
       received: "ご依頼を受け取りました。現在確認しています。",
@@ -627,10 +629,10 @@ export const words: EmailWords = {
     },
     from: (host) =>
       host
-        ? ["この回答は ", { nobr: host }, " の ZemAgent サーバーの管理者からお送りしています。"]
-        : "この回答は ZemAgent からお送りしています。",
+        ? ["この回答は ", { nobr: host }, " の AgentesZem サーバーの管理者からお送りしています。"]
+        : "この回答は AgentesZem からお送りしています。",
     ai: "この回答は AI アシスタントが作成しました。",
     reply: (address) => ["返信する場合は、", { mail: address }, " までご連絡ください。"],
-    why: "ZemAgent でお問い合わせいただいたため、このメールをお送りしています。",
+    why: "AgentesZem でお問い合わせいただいたため、このメールをお送りしています。",
   },
 };

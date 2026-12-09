@@ -1435,7 +1435,7 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
             { json: input === "resume" ? {} : input },
           )
         ).paused,
-      // Only this server's own builds (`DESKTOP_RELEASES_TOKEN`): nothing is asked of ZemAgent.
+      // Only this server's own builds (`DESKTOP_RELEASES_TOKEN`): nothing is asked of AgentesZem.
       desktopLatest: (target, arch) =>
         nullOn(404, () => request<DesktopRelease>("/api/desktop/latest", { query: { target, arch } })),
       outages: (orgId) => request<MachineOutages>(`${org(orgId)}/machines/outages`),

@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "agentes",
-    "tabTitle": "ZemAgent · Il tuo team e i tuoi agenti, nella stessa conversazione"
+    "tabTitle": "AgentesZem · Il tuo team e i tuoi agenti, nella stessa conversazione"
   },
   "common": {
     "close": "Chiudi",
@@ -29,7 +29,7 @@
     "overLimit": "Il testo ha {{length}} caratteri e il limite è {{max}}. Accorcialo.",
     "ourSide": "Qualcosa è andato storto da parte nostra. Riprova tra poco.",
     "signedOut": "La sessione è scaduta. Accedi di nuovo per continuare.",
-    "newVersion": "È disponibile una nuova versione di ZemAgent.",
+    "newVersion": "È disponibile una nuova versione di AgentesZem.",
     "reload": "Ricarica",
     "copy": "Copia",
     "copied": "Copiato",
@@ -52,7 +52,7 @@
     "notAllowed": "Non hai i permessi per farlo.",
     "tooMany": "Troppi tentativi. Riprova più tardi.",
     "offline": "Sei offline. Controlla la connessione e riprova.",
-    "unreachable": "Impossibile raggiungere ZemAgent ora. Riprova tra poco."
+    "unreachable": "Impossibile raggiungere AgentesZem ora. Riprova tra poco."
   },
   "roles": {
     "owner": "Proprietario",
@@ -550,7 +550,7 @@
     "recommended": "Consigliato",
     "free": "Gratis · open source",
     "cloud": {
-      "name": "ZemAgent Cloud",
+      "name": "AgentesZem Cloud",
       "short": "Sempre acceso, niente da installare.",
       "on": "Il computer degli agenti sempre acceso",
       "care": "Aggiornamenti e backup a carico nostro",
@@ -570,7 +570,7 @@
       "address": "Indirizzo del server",
       "connect": "Connetti",
       "invalid": "Questo non è un indirizzo. Scrivilo come nel browser, per esempio agentes.example.com.",
-      "unreachable": "Non abbiamo trovato ZemAgent su {{host}}. Controlla l'indirizzo e che il server sia acceso.",
+      "unreachable": "Non abbiamo trovato AgentesZem su {{host}}. Controlla l'indirizzo e che il server sia acceso.",
       "none": "Non ne hai ancora uno?",
       "noneLink": "Scopri come averne uno tuo, gratis"
     },
@@ -645,7 +645,7 @@
     "termsMiddle": " e l'",
     "privacy": "Informativa sulla privacy",
     "termsAfter": ".",
-    "poweredBy": "Realizzato con ZemAgent",
+    "poweredBy": "Realizzato con AgentesZem",
     "signOut": "Esci",
     "earlyAccess": {
       "otherEmail": "Questo invito è per un altro indirizzo. Registrati con l'indirizzo a cui è stato inviato.",
@@ -692,11 +692,11 @@
       "openMail": "Apri {{app}}",
       "ownerWaits": "Questo server aspetta il suo proprietario.",
       "ownerWaitsLead": "Apri il link del proprietario di questo server (finisce con /owner#claim=…), su questo computer o sul telefono.",
-      "noPassword": "Questo account accede dall'app ZemAgent.",
+      "noPassword": "Questo account accede dall'app AgentesZem.",
       "noPasswordLead": "Sul computer che fa girare questo server, apri l'app e scegli Aggiungi una password in Impostazioni › Il tuo account.",
       "backToSignIn": "Torna all'accesso",
       "backToAccount": "Torna a {{name}}",
-      "toAuthorizeApp": "Per collegare un'app ad ZemAgent."
+      "toAuthorizeApp": "Per collegare un'app ad AgentesZem."
     },
     "desktop": {
       "browser": "Continua nel browser",
@@ -707,7 +707,7 @@
       "otherServer": "Usa un altro server",
       "opening": "Apertura di {{provider}}…",
       "confirm": "È la tua app?",
-      "confirmLead": "Questo codice deve corrispondere a quello mostrato dall'app ZemAgent sul tuo computer.",
+      "confirmLead": "Questo codice deve corrispondere a quello mostrato dall'app AgentesZem sul tuo computer.",
       "confirmYes": "Sì, fai accedere l'app",
       "confirmNo": "Non sono stato io",
       "done": "Tutto pronto.",
@@ -731,19 +731,19 @@
     },
     "desktopOwner": {
       "continue": "Continua su questo {{device}}",
-      "text": "Hai configurato ZemAgent su questo {{device}}: non serve una password.",
+      "text": "Hai configurato AgentesZem su questo {{device}}: non serve una password.",
       "gone": "Il proprietario di questo server ha eliminato il suo account, quindi «Continua su questo {{device}}» non può far accedere nessuno. Accedi invece con la tua email.",
-      "none": "Nell’ZemAgent di questo {{device}} non è rimasto nessun account. Crea il nuovo proprietario nella finestra che si è aperta."
+      "none": "Nell’AgentesZem di questo {{device}} non è rimasto nessun account. Crea il nuovo proprietario nella finestra che si è aperta."
     },
     "server": {
       "into": "Accesso a <b>{{server}}</b>",
-      "intoHere": "Accesso all’ZemAgent <b>di questo {{device}}</b>",
-      "intoCloud": "Accesso a <b>ZemAgent Cloud</b>",
+      "intoHere": "Accesso all’AgentesZem <b>di questo {{device}}</b>",
+      "intoCloud": "Accesso a <b>AgentesZem Cloud</b>",
       "change": "Cambia server"
     },
     "forgotHere": {
       "ownerTitle": "Qui non ti serve una password.",
-      "ownerLead": "Hai installato ZemAgent su questo {{device}}. Entra da qui e poi crea una nuova password.",
+      "ownerLead": "Hai installato AgentesZem su questo {{device}}. Entra da qui e poi crea una nuova password.",
       "notOwner": "Non è l’account di chi l’ha installato? Chiedi a un proprietario del tuo workspace un link per una nuova password.",
       "title": "Questo server non invia email.",
       "lead": "Chiedi a un proprietario del tuo workspace un link per una nuova password. Lo crea in Membri, e il link vale 1 ora.",
@@ -998,7 +998,7 @@
         "edit": "Modifica avatar",
         "upload": "Carica una foto",
         "area": "Di cosa ti occupi?",
-        "areaHint": "Facoltativo. Solo per capire chi usa ZemAgent."
+        "areaHint": "Facoltativo. Solo per capire chi usa AgentesZem."
       },
       "area": {
         "options": {
@@ -1076,7 +1076,7 @@
         "asleep": "Dorme fino al piano",
         "price": "<b>Piano {{name}}</b> · {{price}} al mese",
         "name": "<b>Piano {{name}}</b>",
-        "generic": "Un piano ZemAgent",
+        "generic": "Un piano AgentesZem",
         "cancel": "Disdici quando vuoi",
         "cta": "Attiva il team",
         "all": "Vedi tutti i piani",
@@ -1142,9 +1142,9 @@
     },
     "yourCompany": "la tua azienda",
     "purpose": {
-      "title": "Per cosa userai ZemAgent?",
+      "title": "Per cosa userai AgentesZem?",
       "lead": "Puoi cambiare la modalità dello spazio di lavoro in qualsiasi momento nelle Impostazioni, senza perdere nulla.",
-      "pick": "Scegli come vuoi vedere ZemAgent.",
+      "pick": "Scegli come vuoi vedere AgentesZem.",
       "switchTitle": "Cambia quando vuoi.",
       "switchText": "La modalità dello spazio di lavoro si cambia nelle Impostazioni, e non si perde nulla.",
       "personal": "Per me",
@@ -1228,7 +1228,7 @@
         "leadDots": "MCP permette al tuo dot di accedere a questo spazio di lavoro con un plugin che aggiungi in ChatGPT, così crea gli agenti qui da solo.",
         "howTo": "Come collegarla, app per app",
         "paste": "Incolla questa richiesta nell'app:",
-        "prompt": "Usa il server MCP di ZemAgent che hai appena collegato ({{url}}) per portare quello che hai su ZemAgent. Prima chiama import_summary per vedere cosa esiste già, così non duplichi nulla. Poi, per ogni agente, istruzione, skill e routine che hai, crea l'equivalente con create_agent, create_skill e create_routine, e salva quello che ogni agente deve ricordare con add_memory.",
+        "prompt": "Usa il server MCP di AgentesZem che hai appena collegato ({{url}}) per portare quello che hai su AgentesZem. Prima chiama import_summary per vedere cosa esiste già, così non duplichi nulla. Poi, per ogni agente, istruzione, skill e routine che hai, crea l'equivalente con create_agent, create_skill e create_routine, e salva quello che ogni agente deve ricordare con add_memory.",
         "promptLabel": "Richiesta per la tua app di IA",
         "copy": "Copia la richiesta",
         "copied": "Ora incollala nella tua app di IA.",
@@ -1366,7 +1366,7 @@
         "see": "Vedi cosa è arrivato"
       },
       "otherName": "Un'altra app",
-      "agenteschatName": "ZemAgent",
+      "agenteschatName": "AgentesZem",
       "where": {
         "openbotrun": "Trascina qui openbot-import.json (da Migrator di OpenBot) o openbot-transfer.json (dal trasferimento dell'istanza), oppure il .zip in cui è arrivato.",
         "openmausbot": "In OpenMausBot: clic destro sul team → Condividi team… → Salva file.",
@@ -1759,8 +1759,8 @@
     "keyStep": {
       "title": "Quale IA useranno?",
       "lead": "Accedi con il tuo piano di IA: nessuna chiave API necessaria.",
-      "paid": "Il tuo piano ZemAgent è attivo. Il loro computer è in arrivo.",
-      "confirming": "Conferma del pagamento per il piano ZemAgent di questo spazio di lavoro.",
+      "paid": "Il tuo piano AgentesZem è attivo. Il loro computer è in arrivo.",
+      "confirming": "Conferma del pagamento per il piano AgentesZem di questo spazio di lavoro.",
       "leadNoComputer": "I tuoi agenti pensano con una chiave API, o con il tuo piano di IA su un computer che colleghi."
     },
     "jev": {
@@ -1771,7 +1771,7 @@
       "title": "Limite di spesa per agente",
       "label": "Limite mensile per agente, in dollari",
       "perMonth": "/mese",
-      "noteKey": "Solo per l'uso dell'API, addebitato dal provider della chiave, non da ZemAgent. Quando un agente lo raggiunge, si ferma e te lo dice. I piani non contano qui.",
+      "noteKey": "Solo per l'uso dell'API, addebitato dal provider della chiave, non da AgentesZem. Quando un agente lo raggiunge, si ferma e te lo dice. I piani non contano qui.",
       "notePlatform": "Solo per l'uso dell'API. Quando un agente lo raggiunge, si ferma e te lo dice."
     },
     "keySite": "Crea la chiave su {{site}}.",
@@ -1828,7 +1828,7 @@
     },
     "team": {
       "title": "Chi altro lavora con te?",
-      "payment": "Potrai invitare il tuo team dopo aver scelto un piano ZemAgent.",
+      "payment": "Potrai invitare il tuo team dopo aver scelto un piano AgentesZem.",
       "lead": "Invitali via email o condividi il link.",
       "leadLink": "Condividi con loro il link di invito.",
       "emails": "Email",
@@ -1945,7 +1945,7 @@
     "reload": "Ricarica",
     "search": "Cerca o chiedi…",
     "look": "Clic destro",
-    "lookOurs": "ZemAgent",
+    "lookOurs": "AgentesZem",
     "lookSystem": "Sistema",
     "markRead": "Segna come letto",
     "muteChannel": "Silenzia canale",
@@ -1970,8 +1970,8 @@
     "copied": "Copiato. Incollalo nel terminale.",
     "mac": {
       "why": "<b>L'app è in beta.</b> Per questo, la prima volta, il Mac ti chiede di confermare:",
-      "drag": "Trascina ZemAgent in Applicazioni.",
-      "dragLong": "Apri il file scaricato e trascina ZemAgent in Applicazioni.",
+      "drag": "Trascina AgentesZem in Applicazioni.",
+      "dragLong": "Apri il file scaricato e trascina AgentesZem in Applicazioni.",
       "blocked": "Apri l'app e fai clic su Fine.",
       "blockedSub": "Non fare clic su Sposta nel Cestino.",
       "settings": "In Impostazioni › Privacy e sicurezza, fai clic su Apri comunque.",
@@ -1998,17 +1998,17 @@
       "why": "Per Ubuntu, Debian e sistemi simili (x64). Linux non chiede nient'altro:",
       "apt": "Installa il .deb con un doppio clic, o dal terminale.",
       "aptLong": "Fai doppio clic sul file scaricato e poi su Installa, o incolla questo nel terminale:",
-      "open": "Apri ZemAgent dalle tue app.",
+      "open": "Apri AgentesZem dalle tue app.",
       "otherTitle": "Usi Arch, Fedora o un altro sistema che non accetta i .deb?",
       "otherText": "Scarica l'AppImage: funziona su qualsiasi distribuzione e si aggiorna da sola. Poi incolla questo nel terminale, nella cartella in cui l'hai salvata:",
       "appImage": "Scarica l'AppImage"
     },
     "page": {
-      "docTitle": "Scarica l'app · ZemAgent",
-      "title": "Scarica l'app ZemAgent",
+      "docTitle": "Scarica l'app · AgentesZem",
+      "title": "Scarica l'app AgentesZem",
       "beta": "Beta",
       "text": "Il tuo spazio di lavoro in una finestra tutta sua, con le notifiche del tuo sistema. Con un clic, gli agenti lavorano su questo computer, in cartelle tutte loro.",
-      "open": "Apri ZemAgent",
+      "open": "Apri AgentesZem",
       "version": "Versione {{version}}",
       "versionSize": "Versione {{version}} · {{size}}",
       "soon": "Non c'è ancora una versione per {{system}}.",
@@ -2018,7 +2018,7 @@
       "installOn": "Installa su {{system}}",
       "system": "Sistema",
       "whyTitle": "Perché il mio computer chiede di confermare?",
-      "whyText": "ZemAgent è in beta: la versione per Mac non è ancora autenticata da Apple, e il programma di installazione per Windows non ha ancora un certificato Microsoft. Senza di essi, il computer chiede una volta prima di aprire un'app scaricata da internet. Dopo, si apre subito e si aggiorna da sola. Prima della fine della beta, questo passaggio sparirà.",
+      "whyText": "AgentesZem è in beta: la versione per Mac non è ancora autenticata da Apple, e il programma di installazione per Windows non ha ancora un certificato Microsoft. Senza di essi, il computer chiede una volta prima di aprire un'app scaricata da internet. Dopo, si apre subito e si aggiorna da sola. Prima della fine della beta, questo passaggio sparirà.",
       "openSource": "Codice aperto",
       "onlyHere": "Pubblicata solo qui e nelle release del progetto",
       "signedUpdates": "Aggiornamenti firmati"
@@ -2335,7 +2335,7 @@
     "addAccount": "Aggiungi account",
     "addAccountHint": "Accedi a un altro account senza uscire da questo",
     "yourServer": "Il tuo server",
-    "serverHere": "L’ZemAgent di questo {{device}}",
+    "serverHere": "L’AgentesZem di questo {{device}}",
     "serverStopped": "fermo",
     "serverOffline": "offline dalle {{time}}",
     "serverSignedOut": "senza accesso",
@@ -2516,12 +2516,12 @@
     "private": "Chi scansiona questo codice accede come te.",
     "failed": "Non è stato possibile creare il codice.",
     "localOnly": "Questo server si apre solo sul computer dove gira, quindi il telefono non lo raggiunge.",
-    "localOnlyHow": "Nell'app ZemAgent di quel computer, attiva Raggiungilo dal telefono e dai colleghi in Preferenze › Server. Poi torna qui.",
+    "localOnlyHow": "Nell'app AgentesZem di quel computer, attiva Raggiungilo dal telefono e dai colleghi in Preferenze › Server. Poi torna qui.",
     "localOnlyHere": "Attiva Raggiungilo dal telefono e dai colleghi. Poi torna qui."
   },
   "surface": {
     "link": {
-      "consent": "{{assistant}} di ZemAgent può scriverti su {{surface}} riguardo ai tuoi spazi di lavoro, e chiamarti solo quando qualcosa è urgente e tu lo permetti. Scrivi stop per disattivarlo.",
+      "consent": "{{assistant}} di AgentesZem può scriverti su {{surface}} riguardo ai tuoi spazi di lavoro, e chiamarti solo quando qualcosa è urgente e tu lo permetti. Scrivi stop per disattivarlo.",
       "title": "Parla con {{assistant}} su {{surface}}",
       "qr": "Codice QR che apre {{surface}} con il tuo codice già scritto",
       "making": "Creazione del tuo codice",
@@ -3076,8 +3076,8 @@
       "greetingPersonal": "Ciao, sono {{name}}. Preparo i tuoi agenti con te.",
       "lead": "Creo gli agenti, collego le app e invito le persone. Nulla cambia se non lo chiedi, e faccio solo quello che puoi fare tu.",
       "leadPersonal": "Creo i tuoi agenti e collego le tue app. Nulla cambia se non lo chiedi.",
-      "heldLead": "Scegli di cosa si occupa la tua azienda e il team appare qui. Gli agenti iniziano a lavorare quando il workspace ha un piano ZemAgent.",
-      "heldLeadPersonal": "Scegli in cosa vuoi aiuto e i tuoi agenti appaiono qui. Iniziano a lavorare quando hai un piano ZemAgent.",
+      "heldLead": "Scegli di cosa si occupa la tua azienda e il team appare qui. Gli agenti iniziano a lavorare quando il workspace ha un piano AgentesZem.",
+      "heldLeadPersonal": "Scegli in cosa vuoi aiuto e i tuoi agenti appaiono qui. Iniziano a lavorare quando hai un piano AgentesZem.",
       "connect": {
         "title": "Collega un’IA per il team",
         "titlePersonal": "Collega un'IA per i tuoi agenti",
@@ -3587,7 +3587,7 @@
       "plans_not_yours": "Il {{plan}} qui è solo di {{owner}}. Collega il tuo e rispondo.",
       "plan_unattended": "{{name}} non ha risposto: la richiesta non veniva da una persona, e il piano del workspace risponde solo al suo proprietario.",
       "runner_outdated": "{{name}} non può rispondere ora: il programma sul computer del piano va aggiornato.",
-      "plan_tools": "{{name}} si è fermato prima di rispondere: l'IA del piano su quel computer non è rimasta negli strumenti di ZemAgent.",
+      "plan_tools": "{{name}} si è fermato prima di rispondere: l'IA del piano su quel computer non è rimasta negli strumenti di AgentesZem.",
       "model_limit": "{{name}} non può rispondere ora: {{model}} ha raggiunto il proprio limite nel piano. Gli altri modelli del piano continuano a funzionare.",
       "model_region": "{{name}} non può rispondere: {{model}} ha bisogno della regione Global attivata in OpenCode (Settings › Privacy).",
       "model_off": "{{name}} non può rispondere: OpenCode ha rifiutato {{model}} con questa chiave. Attiva il modello o l'account in OpenCode, oppure scegli un altro modello.",
@@ -3598,16 +3598,16 @@
     "kept": {
       "title": "Ho conservato il tuo messaggio",
       "wait": {
-        "payment": "Risponderò qui quando il workspace avrà un piano ZemAgent.",
-        "unpaid": "Risponderò qui quando il pagamento del piano ZemAgent andrà a buon fine.",
-        "ended": "Risponderò qui quando il workspace si abbonerà di nuovo ad ZemAgent."
+        "payment": "Risponderò qui quando il workspace avrà un piano AgentesZem.",
+        "unpaid": "Risponderò qui quando il pagamento del piano AgentesZem andrà a buon fine.",
+        "ended": "Risponderò qui quando il workspace si abbonerà di nuovo ad AgentesZem."
       },
-      "askAdmin": "Risponderò qui quando un admin avrà sistemato il piano ZemAgent.",
+      "askAdmin": "Risponderò qui quando un admin avrà sistemato il piano AgentesZem.",
       "plan": "Il piano porta il computer degli agenti. L'IA è quella che paghi già: Claude, ChatGPT e altre, o una chiave API.",
       "activeTitle": "Piano attivo",
       "activeLine": "Collega un'IA e {{name}} risponde qui.",
       "receipt": "Conservato",
-      "channel": "Conservato. Gli agenti rispondono quando il workspace ha un piano ZemAgent."
+      "channel": "Conservato. Gli agenti rispondono quando il workspace ha un piano AgentesZem."
     },
     "receipt": "Nessuno risponderà: nessuna IA collegata",
     "notYours": {
@@ -3638,7 +3638,7 @@
       "gitMissing": "{{program}} ha bisogno di Git for Windows su {{computer}}.",
       "getGit": "Scarica Git for Windows",
       "cantStart": "{{program}} è su {{computer}}, ma non si avvia: {{message}}",
-      "outdated": "Aggiorna l'app ZemAgent su {{computer}} per installare da qui.",
+      "outdated": "Aggiorna l'app AgentesZem su {{computer}} per installare da qui.",
       "asked": "Richiesta inviata. {{name}} riceve un pulsante per installarlo.",
       "runThis": "Esegui questo comando lì per installarlo.",
       "missingSystem": "{{program}} non è ancora su {{computer}} per gli agenti, che lavorano ognuno come un proprio utente. Esegui questo comando lì per installarlo per tutti.",
@@ -3721,8 +3721,8 @@
         "unshare": "Solo per me"
       }
     },
-    "billing": "Un piano accede sul computer del workspace, e il computer arriva con un piano ZemAgent attivo.",
-    "billingWeb": "Scegline uno sul web, su ZemAgent.",
+    "billing": "Un piano accede sul computer del workspace, e il computer arriva con un piano AgentesZem attivo.",
+    "billingWeb": "Scegline uno sul web, su AgentesZem.",
     "orPayGo": "Oppure paga a consumo",
     "pay": {
       "label": "Come paghi?",
@@ -3793,7 +3793,7 @@
       "untested": "Nessun modello di {{name}} ha ancora superato un test.",
       "testModels": "Prova i modelli",
       "savedUnchecked": "Salvata, ma {{provider}} non ha risposto, quindi non siamo riusciti a verificare la chiave. Se fallisce, la conversazione dice perché.",
-      "closed": "Le chiavi API si aprono con il piano ZemAgent del workspace.",
+      "closed": "Le chiavi API si aprono con il piano AgentesZem del workspace.",
       "notPlan": "La chiave di un piano di coding va nella sua opzione qui sopra.",
       "billing": "Attiva la fatturazione per il progetto della chiave. Senza fatturazione, Google può usare quello che inviano i tuoi agenti.",
       "privacy": "{{provider}} passa ciò che inviano i tuoi agenti all'azienda che crea o ospita il modello, secondo i termini e le impostazioni sulla privacy di {{provider}}."
@@ -4537,7 +4537,7 @@
     "clearsAt": "Si cancella alle {{time}}",
     "clearsOn": "Si cancella {{when}}",
     "help": {
-      "auto": "Online mentre ZemAgent è aperto.",
+      "auto": "Online mentre AgentesZem è aperto.",
       "away": "Via per un po': gli altri sanno che le risposte possono tardare.",
       "busy": "Tutti vedono che è meglio non interromperti ora.",
       "out": "Lontano dal lavoro (ferie, giorno libero): tutti lo vedono finché il tuo stato non sparisce.",
@@ -5076,7 +5076,7 @@
       "removeText_other": "I suoi {{count}} elementi escono dal Vault e i tuoi agenti smettono di usarli. In {{name}} non cambia niente.",
       "removed": "{{name}} scollegato",
       "listOf": "Collegamenti a {{name}}",
-      "note": "I tuoi agenti leggono ciò che c'è lì quando serve. In ZemAgent non viene copiato niente oltre a nomi e indirizzi.",
+      "note": "I tuoi agenti leggono ciò che c'è lì quando serve. In AgentesZem non viene copiato niente oltre a nomi e indirizzi.",
       "error": {
         "auth_failed": "Accesso rifiutato",
         "locked": "Password sbagliata",
@@ -5889,7 +5889,7 @@
       "eyebrow": "Richiesta di approvazione",
       "close": "Chiudi",
       "exact": "L'azione esatta",
-      "builtIn": "Strumento di ZemAgent",
+      "builtIn": "Strumento di AgentesZem",
       "orgConnector": "Connettore del tuo spazio di lavoro",
       "bound": "Solo per questi valori: qualsiasi modifica richiede una nuova approvazione.",
       "why": "Perché",
@@ -6359,7 +6359,7 @@
       "steps": {
         "title": "Manca un passaggio, su {{computer}} stesso",
         "waiting": "In attesa",
-        "one": "Fai clic sull'icona di ZemAgent vicino all'orologio",
+        "one": "Fai clic sull'icona di AgentesZem vicino all'orologio",
         "two": "Preferenze",
         "three": "Attiva Browser",
         "done": "Fatto. Questa pagina se ne accorge da sola, non serve ricaricare.",
@@ -7127,10 +7127,10 @@
       "afterPlanNext": "È il passo che viene dopo il piano.",
       "plan": {
         "todo": "Attiva il team.",
-        "todoDesc": "Con un piano ZemAgent, gli agenti iniziano a lavorare.",
+        "todoDesc": "Con un piano AgentesZem, gli agenti iniziano a lavorare.",
         "action": "Vedi i piani",
         "todoPersonal": "Attiva i tuoi agenti.",
-        "todoDescPersonal": "Con un piano ZemAgent, i tuoi agenti iniziano a lavorare."
+        "todoDescPersonal": "Con un piano AgentesZem, i tuoi agenti iniziano a lavorare."
       },
       "about": {
         "action": "Racconta",
@@ -8271,13 +8271,13 @@
     "crashTitle": "Qualcosa è andato storto",
     "crashText": "Ricarica la pagina per continuare.",
     "crashCode": "Se chiedi aiuto, indica il codice {{id}}.",
-    "unreachableTitle": "Impossibile raggiungere ZemAgent",
+    "unreachableTitle": "Impossibile raggiungere AgentesZem",
     "unreachableText": "Potrebbe essere in riavvio. Questa pagina si riapre da sola appena torna disponibile.",
     "offlineTitle": "Sei offline",
     "offlineText": "Questa pagina si riapre da sola quando torni online.",
     "unknownHostTitle": "Questo indirizzo non è ancora configurato",
     "unknownHostText": "Se è stato appena collegato, riprova tra qualche minuto.",
-    "unknownHostTab": "Indirizzo non configurato · ZemAgent"
+    "unknownHostTab": "Indirizzo non configurato · AgentesZem"
   },
   "scopes": {
     "context_read": {
@@ -10200,7 +10200,7 @@
       "title": "File della missione",
       "folder": "cartella",
       "tabs": "File",
-      "missionSub": "Piano e regole · aggiornati da ZemAgent",
+      "missionSub": "Piano e regole · aggiornati da AgentesZem",
       "decisionsSub": "Decisioni approvate",
       "notesSub": "Note di {{executor}}",
       "notesSub_female": "Note di {{executor}}",
@@ -10280,7 +10280,7 @@
       "title": "Nuova missione",
       "text": "Un progetto lungo per un agente. Propone un piano, lavora sul suo computer e chiede decisioni e revisioni nel thread.",
       "goal": "Obiettivo",
-      "goalPlaceholder": "Es. crea l'app mobile di ZemAgent in Expo, partendo dall'app web attuale.",
+      "goalPlaceholder": "Es. crea l'app mobile di AgentesZem in Expo, partendo dall'app web attuale.",
       "agent": "Agente",
       "computer": "Computer",
       "noMachine": "Nessuno collegato",
@@ -11258,7 +11258,7 @@
   },
   "jev": {
     "title": "Jev",
-    "about": "Un modello veloce di TypeSafe, pensato per decisioni rapide. ZemAgent gli fa piccole domande, come chi deve rispondere. Paghi TypeSafe direttamente, oppure tramite OpenRouter allo stesso prezzo.",
+    "about": "Un modello veloce di TypeSafe, pensato per decisioni rapide. AgentesZem gli fa piccole domande, come chi deve rispondere. Paghi TypeSafe direttamente, oppure tramite OpenRouter allo stesso prezzo.",
     "lead": "Aiuta i tuoi agenti a lavorare in team.",
     "how": "Come funziona Jev",
     "why": {
@@ -11482,7 +11482,7 @@
       "needsCloud": {
         "online": "{{computer}} si sta riavviando o riconnettendo. Questo cambia da solo appena torna.",
         "installing": "{{program}} è in installazione su {{computer}}. Questo cambia da solo quando ha finito.",
-        "runnerOld": "Il programma ZemAgent su {{computer}} non è aggiornato e l'aggiornamento è in arrivo. Questo cambia da solo quando ha finito.",
+        "runnerOld": "Il programma AgentesZem su {{computer}} non è aggiornato e l'aggiornamento è in arrivo. Questo cambia da solo quando ha finito.",
         "execOff": "{{computer}} non può ancora eseguire {{program}}. Ci stiamo lavorando, e questo cambia da solo.",
         "toolOff": "{{program}} non è ancora consentito su {{computer}}. Dipende da noi: riprova più tardi.",
         "preparing": "{{computer}} si sta preparando. Questo cambia da solo quando ha finito.",
@@ -11496,7 +11496,7 @@
     },
     "page": {
       "title": "I tuoi piani",
-      "hint": "Ogni piano resta sul computer su cui è stato collegato, e chi gestisce quel computer può accedervi. ZemAgent conserva solo il nome, l'email e l'utilizzo.",
+      "hint": "Ogni piano resta sul computer su cui è stato collegato, e chi gestisce quel computer può accedervi. AgentesZem conserva solo il nome, l'email e l'utilizzo.",
       "emptyTitle": "Usa il piano IA che già paghi",
       "emptyViewer": "Chi si occupa dell'IA dello spazio di lavoro collega un piano, e compare qui.",
       "connect": "Collega un'IA",
@@ -13090,7 +13090,7 @@
     "reasons": {
       "no_computer": "Scegli un computer collegato in Computer per usarlo.",
       "exec_off": "Il computer è stato collegato senza il permesso di eseguire programmi.",
-      "runner_old": "Aggiorna il programma ZemAgent sul computer per usarlo.",
+      "runner_old": "Aggiorna il programma AgentesZem sul computer per usarlo.",
       "tool_offOne": "{{program}} è disattivato su {{computer}}.",
       "not_installed": "{{program}} non è installato su {{computer}}.",
       "cant_start": "{{program}} è su {{computer}}, ma non si avvia.",
@@ -13126,7 +13126,7 @@
     "free": "Gratis",
     "opencodeFreeHint": "Gli altri modelli gratuiti funzionano con OpenCode sul computer dell'agente.",
     "missingModel": {
-      "app_old": "Aggiorna l'app ZemAgent sul computer dell'agente per usare {{model}}.",
+      "app_old": "Aggiorna l'app AgentesZem sul computer dell'agente per usare {{model}}.",
       "cli_old": "{{model}} richiede una versione più recente di Antigravity CLI sul computer dell'agente. Esegui agy update lì.",
       "plan": "{{model}} è incluso in Google AI Pro e Ultra. Nessun account Gemini sul computer dell'agente ha quel piano."
     },
@@ -13696,7 +13696,7 @@
   "storage": {
     "title": "Archiviazione",
     "options": "Dove conservare i file",
-    "agentes": "Archiviazione ZemAgent",
+    "agentes": "Archiviazione AgentesZem",
     "agentesText": "I tuoi file restano nel nostro archivio, separati per spazio di lavoro.",
     "server": "Questo server",
     "serverText": {
@@ -13707,7 +13707,7 @@
     },
     "showFolder": "Mostra la cartella",
     "place": {
-      "agentes": "l'archiviazione ZemAgent",
+      "agentes": "l'archiviazione AgentesZem",
       "server": "questo server"
     },
     "s3": "La tua archiviazione",
@@ -13819,7 +13819,7 @@
       "step": {
         "bucketTitle": "Crea un bucket",
         "keyTitle": "Crea la chiave di accesso",
-        "userTitle": "Crea un utente solo per ZemAgent",
+        "userTitle": "Crea un utente solo per AgentesZem",
         "r2Bucket": "Nella dashboard di Cloudflare, apri <b>R2</b> e clicca su <b>Create bucket</b>. Va bene qualsiasi nome.",
         "r2Key": "Nella pagina di R2, sotto <b>API Tokens</b>, clicca su <b>Manage</b> e poi su <b>Create API Token</b>. Scegli il permesso <b>Object Read & Write</b> e il tuo bucket. Alla fine, Cloudflare mostra i tre valori qui sotto una sola volta.",
         "s3Bucket": "Nella console AWS, apri <b>S3</b> e clicca su <b>Create bucket</b>. Annota la regione che scegli.",
@@ -13897,11 +13897,11 @@
   },
   "githubApp": {
     "title": "Repository GitHub",
-    "text": "Dove l'app ZemAgent è installata, gli agenti aprono pull request, issue, commenti e commit come l'app, con il nome dell'agente e di chi l'ha chiesto.",
-    "install": "Installa l'app ZemAgent",
+    "text": "Dove l'app AgentesZem è installata, gli agenti aprono pull request, issue, commenti e commit come l'app, con il nome dell'agente e di chi l'ha chiesto.",
+    "install": "Installa l'app AgentesZem",
     "installMore": "Installa su un altro account",
     "none": "Ancora nessun account GitHub.",
-    "usingAccount": "Oggi gli agenti compaiono su GitHub come {{account}}. Installa l'app perché compaiano come l'app ZemAgent.",
+    "usingAccount": "Oggi gli agenti compaiono su GitHub come {{account}}. Installa l'app perché compaiano come l'app AgentesZem.",
     "allRepos": "Tutti i repository",
     "someRepos": "Repository selezionati",
     "suspended": "Sospeso su GitHub",
@@ -13910,27 +13910,27 @@
     "remove": "Rimuovi",
     "removeName": "Rimuovi {{account}}",
     "removeTitle": "Rimuovere l'app da {{account}}?",
-    "removeText": "L'app ZemAgent viene disinstallata da {{account}} su GitHub, e gli agenti smettono di usare tramite lei i repository di quell'account.",
+    "removeText": "L'app AgentesZem viene disinstallata da {{account}} su GitHub, e gli agenti smettono di usare tramite lei i repository di quell'account.",
     "removeLast": "È l'ultimo, quindi gli agenti restano senza GitHub finché qualcuno non installa l'app o collega un account.",
     "removed": "App rimossa da {{account}} e disinstallata su GitHub.",
     "notUninstalled": "App rimossa qui, ma GitHub non ha confermato la disinstallazione da {{account}}. Disinstallala lì.",
     "openPage": "Apri",
-    "installed": "App ZemAgent installata.",
+    "installed": "App AgentesZem installata.",
     "requested": "Solo il titolare dell'account GitHub può installare l'app. Chiedigli di installarla da Connettori › GitHub in questo spazio di lavoro.",
     "notVisible": "Il tuo account GitHub non vede quell'installazione. Installala con un account che vi abbia accesso.",
     "otherWorkspace": "Questo account GitHub è già collegato a un altro spazio di lavoro. Rimuovi l'app da lì prima di installarla qui.",
-    "installedOutside": "L'app è stata installata su questo account GitHub fuori da ZemAgent. Rimuovila su GitHub e installala di nuovo da Connettori › GitHub.",
+    "installedOutside": "L'app è stata installata su questo account GitHub fuori da AgentesZem. Rimuovila su GitHub e installala di nuovo da Connettori › GitHub.",
     "ownerUnknown": "GitHub non ha detto chi è proprietario di questa organizzazione. Chi gestisce il server deve aggiungere il permesso dell'organizzazione Members (sola lettura) all'app GitHub, poi la installi di nuovo.",
     "misconfigured": "L'app GitHub ha la chiave segreta sbagliata sul server, quindi l'installazione non può finire. Chi gestisce il server deve sostituire la chiave nelle impostazioni dell'app.",
     "connectAccount": "Collega un account GitHub",
     "ownerHint": "Il proprietario di questo server può creare l'app GitHub qui in Connettori.",
-    "viaApp": "Tramite l'app ZemAgent su {{accounts}}",
-    "disconnectApp": "L'app ZemAgent viene disinstallata anche da {{accounts}} su GitHub.",
-    "disconnectKeepsApp": "Gli agenti restano su GitHub tramite l'app ZemAgent su {{accounts}}.",
-    "keptApp": "Account GitHub scollegato. Gli agenti restano su GitHub tramite l'app ZemAgent.",
+    "viaApp": "Tramite l'app AgentesZem su {{accounts}}",
+    "disconnectApp": "L'app AgentesZem viene disinstallata anche da {{accounts}} su GitHub.",
+    "disconnectKeepsApp": "Gli agenti restano su GitHub tramite l'app AgentesZem su {{accounts}}.",
+    "keptApp": "Account GitHub scollegato. Gli agenti restano su GitHub tramite l'app AgentesZem.",
     "signature": {
-      "forPerson": "{{agent}}, agente di {{person}} su ZemAgent",
-      "alone": "{{agent}}, un agente su ZemAgent"
+      "forPerson": "{{agent}}, agente di {{person}} su AgentesZem",
+      "alone": "{{agent}}, un agente su AgentesZem"
     },
     "manifestPage": {
       "title": "Creazione dell'app GitHub",
@@ -15690,7 +15690,7 @@
     "continueInComposio": "Continua su Composio",
     "github": {
       "how": "Come gli agenti raggiungono GitHub",
-      "app": "L'app ZemAgent",
+      "app": "L'app AgentesZem",
       "recommended": "Consigliato",
       "appText": "Gli agenti compaiono come l'app, e scegli i repository su GitHub.",
       "account": "Un account GitHub",
@@ -15712,11 +15712,11 @@
     "or": "oppure",
     "withKey": "Collega con una chiave API",
     "needsKey": "Questo server non supporta OAuth. Collegalo con una chiave API.",
-    "notApproved": "{{name}} consente l'accesso solo alle app che ha approvato, e ZemAgent non è ancora approvato. Se ti fornisce una chiave API, puoi collegarti con quella.",
+    "notApproved": "{{name}} consente l'accesso solo alle app che ha approvato, e AgentesZem non è ancora approvato. Se ti fornisce una chiave API, puoi collegarti con quella.",
     "serverSaid": "Il server ha risposto: {{detail}}",
     "ownClient": {
       "title": "Usa la tua app OAuth",
-      "notApproved": "{{name}} fa entrare solo le app che ha approvato, e ZemAgent non è ancora tra queste. Puoi collegarlo con la tua app.",
+      "notApproved": "{{name}} fa entrare solo le app che ha approvato, e AgentesZem non è ancora tra queste. Puoi collegarlo con la tua app.",
       "askAdmin": "Un admin può collegarlo con l'app propria del workspace.",
       "help": "Crea un'app presso il provider, registra lì questo URI di reindirizzamento e incolla il suo ID client. Da quel momento ogni accesso lì dal workspace usa la tua app.",
       "guide": {
@@ -16441,7 +16441,7 @@
       "noAssistant": "L'assistente di questo spazio di lavoro non è impostato per parlare con te. Scegli un altro spazio di lavoro da collegare.",
       "noWorkspace": "Non sei più in questo spazio di lavoro. Scegli un altro spazio di lavoro da collegare.",
       "linkGone": "Questo collegamento non è più in attesa: è scaduto dopo 10 minuti o è stato annullato. Crea un nuovo codice per ricominciare.",
-      "taken": "Questo mittente è collegato a un altro account ZemAgent. Scollegalo lì, poi invia un nuovo codice.",
+      "taken": "Questo mittente è collegato a un altro account AgentesZem. Scollegalo lì, poi invia un nuovo codice.",
       "undoGone": "Questo link per annullare è già stato usato o è scaduto. Scollega invece dalle impostazioni delle notifiche.",
       "codeGone": "Questo codice è sbagliato, già usato o scaduto dopo 10 minuti. Crea un nuovo codice e invialo di nuovo."
     },
@@ -16491,7 +16491,7 @@
       "generalKept": "#general non si può eliminare.",
       "generalStays": "Tutti restano in #general.",
       "mcpUnreachable": "Impossibile collegarsi al server MCP. Controlla il suo indirizzo e riprova.",
-      "notApproved": "Questo servizio non ha ancora approvato ZemAgent.",
+      "notApproved": "Questo servizio non ha ancora approvato AgentesZem.",
       "alreadyInvited": "Questa persona ha già un invito.",
       "alreadyAsked": "Qualcuno ha già chiesto per questa persona.",
       "mailboxConnected": "Questa casella è già collegata.",
@@ -16672,7 +16672,7 @@
       "noComputer": "Questo agente non ha ancora un computer per le missioni.",
       "computerOffline": "Il computer dell'agente è offline.",
       "execDisabled": "I comandi sono disattivati su quel computer.",
-      "runnerOutdated": "Il programma sul computer è troppo vecchio per le missioni: aggiorna lì l'app ZemAgent, oppure esegui di nuovo il comando di installazione.",
+      "runnerOutdated": "Il programma sul computer è troppo vecchio per le missioni: aggiorna lì l'app AgentesZem, oppure esegui di nuovo il comando di installazione.",
       "exists": "Questo thread ha già una missione.",
       "closed": "Questa missione è chiusa.",
       "wrongStatus": "La missione non è in uno stato che lo consente.",
@@ -16808,7 +16808,7 @@
       "notOwner": "Solo chi ha collegato questo computer attiva i suoi strumenti. Chiedi a questa persona.",
       "askSelf": "È il tuo computer: attivalo con il pulsante.",
       "adminAskSelf": "Puoi farlo tu stesso qui.",
-      "accountMethodUnsupported": "Questo computer non può ancora collegare Claude in questo modo. Aggiorna il programma ZemAgent che ha installato, oppure usa una chiave API.",
+      "accountMethodUnsupported": "Questo computer non può ancora collegare Claude in questo modo. Aggiorna il programma AgentesZem che ha installato, oppure usa una chiave API.",
       "brainUnavailable": "Questa IA non è ancora configurata su {{computer}}. Configurala lì, oppure scegline un'altra.",
       "offline": "{{name}} è offline in questo momento. Riprova quando torna disponibile.",
       "paused": "{{name}} è in pausa: non parte nulla di nuovo finché non riprende.",
@@ -16968,7 +16968,7 @@
       "ask": "Chiedi a {{name}}",
       "asked": "Richiesta inviata. {{name}} riceve un pulsante per attivarlo.",
       "done": "Attivato su {{machine}}.",
-      "outdated": "Aggiorna l'app ZemAgent su {{machine}} per attivarlo da qui.",
+      "outdated": "Aggiorna l'app AgentesZem su {{machine}} per attivarlo da qui.",
       "offline": "{{machine}} è offline. Appena torna, il pulsante attiva {{tool}}."
     },
     "remotePause": {
@@ -16982,7 +16982,7 @@
       "byYouUntil": "Messo in pausa da te fino alle {{time}}.",
       "byName": "Messo in pausa da {{name}}.",
       "byNameUntil": "Messo in pausa da {{name}} fino alle {{time}}.",
-      "outdated": "Aggiorna l'app ZemAgent su questo computer per metterlo in pausa da qui.",
+      "outdated": "Aggiorna l'app AgentesZem su questo computer per metterlo in pausa da qui.",
       "paused": "{{name}} è in pausa",
       "resumed": "{{name}} è di nuovo al lavoro"
     },
@@ -17040,9 +17040,9 @@
     },
     "host": {
       "label": "Il computer di questo server",
-      "desc": "Dove è installato ZemAgent.",
-      "descUsers": "Dove è installato ZemAgent, un utente per agente.",
-      "descShared": "Il computer su cui è installato ZemAgent. Gli agenti lavorano come la persona che l'ha installato.",
+      "desc": "Dove è installato AgentesZem.",
+      "descUsers": "Dove è installato AgentesZem, un utente per agente.",
+      "descShared": "Il computer su cui è installato AgentesZem. Gli agenti lavorano come la persona che l'ha installato.",
       "stop": "Smetti di usarlo in questo spazio di lavoro",
       "stopTitle": "Smettere di usare il computer di questo server?",
       "stopText": "Gli agenti di questo spazio di lavoro smettono subito di usare questo computer. Puoi riusarlo quando vuoi.",
@@ -17053,7 +17053,7 @@
     },
     "download": {
       "title": "Collega un altro computer",
-      "text": "Installa l'app ZemAgent sul computer.",
+      "text": "Installa l'app AgentesZem sul computer.",
       "mac": "Scarica l'app per {{system}}",
       "version": "Versione {{version}}",
       "versionSize": "Versione {{version}} · {{size}}",
@@ -17064,7 +17064,7 @@
       "unavailable": "L'app non è ancora disponibile.",
       "unavailableCommand": "L'app non è ancora disponibile. Per ora usa il comando qui sotto.",
       "firstTime": "La prima volta",
-      "step1": "Apri il file scaricato e trascina ZemAgent in Applicazioni.",
+      "step1": "Apri il file scaricato e trascina AgentesZem in Applicazioni.",
       "step1Install": "Apri il file scaricato per installarlo.",
       "otherText": "Esegui questo nel terminale del computer, poi conferma il codice che mostra.",
       "waiting": "In attesa che il computer si colleghi…"
@@ -17095,7 +17095,7 @@
       "ownFolder": "La cartella di ogni agente",
       "ownFolderText": "Sempre. Un agente non vede quella di un altro.",
       "noFolders": "Nessuna cartella in più. Ogni agente usa solo la propria cartella.",
-      "noReport": "Questo computer non ha ancora detto cosa consente. Aggiorna ZemAgent su quel computer.",
+      "noReport": "Questo computer non ha ancora detto cosa consente. Aggiorna AgentesZem su quel computer.",
       "hidden": "Solo gli admin e chi l'ha collegato vedono le cartelle e gli strumenti di questo computer.",
       "nobody": "Nessun agente lo usa ancora",
       "usedBy": "Chi usa {{folder}}",
@@ -17140,7 +17140,7 @@
       "disableText": "Gli agenti smettono di usare {{tool}} su questo computer. Per riattivarlo: sul computer stesso, o qui da chi lo ha collegato.",
       "disabled": "{{tool}} disattivato.",
       "grantTitle": "Per consentire di più",
-      "grantText": "Si consente sul computer stesso: apri lì l'app ZemAgent (Preferenze → Cartelle).",
+      "grantText": "Si consente sul computer stesso: apri lì l'app AgentesZem (Preferenze → Cartelle).",
       "grantTextTerminal": "Si consente sul computer stesso, nel suo Terminale:",
       "grantTextAdmin": "Si consente sul computer stesso, nel suo Terminale, come amministratore:",
       "grantTerminal": "Niente app? Nel terminale del computer:",
@@ -17249,7 +17249,7 @@
       "forbidden": "Non puoi vedere questo schermo",
       "forbiddenText": "Il proprietario sceglie chi può usare {{name}}.",
       "outdated": "L'app su {{host}} è troppo vecchia per questo",
-      "outdatedText": "Aggiorna ZemAgent su {{host}}, poi riprova.",
+      "outdatedText": "Aggiorna AgentesZem su {{host}}, poi riprova.",
       "unavailable": "Questo schermo non si può mostrare",
       "unavailableText": "Controlla che su {{host}} sia installato adb o Xcode, poi riprova.",
       "needsHelper": "Completa la configurazione dell'iPhone sul Mac per aggiungere l'app di test che gli serve.",
@@ -17417,7 +17417,7 @@
       "thisMac": "Questo Mac",
       "thisPc": "Questo PC",
       "thisComputer": "Questo computer",
-      "thisLine": "Con l'app ZemAgent",
+      "thisLine": "Con l'app AgentesZem",
       "openApp": "Apri l'app",
       "server": "Un server o VPS",
       "serverLine": "Una riga da incollare nel suo terminale",
@@ -17432,7 +17432,7 @@
     },
     "computer": {
       "title": "Collega un altro computer",
-      "step1": "Installa lì l'app ZemAgent:",
+      "step1": "Installa lì l'app AgentesZem:",
       "step2": "Aprila e accedi con il tuo account.",
       "step3": "Fai clic su Consenti quando chiede di far usare il computer agli agenti di {{org}}.",
       "shows": "Compare qui da solo, solo per te finché non lo condividi.",
@@ -17442,11 +17442,11 @@
       "noApp": "Non puoi installare l'app lì? Usa una riga nel terminale"
     },
     "thisApp": {
-      "text": "L'app ZemAgent lo collega con un clic, e prima te lo chiede.",
-      "open": "Apri l'app ZemAgent",
+      "text": "L'app AgentesZem lo collega con un clic, e prima te lo chiede.",
+      "open": "Apri l'app AgentesZem",
       "browserAsks": "Il browser chiede se può aprirla: scegli Apri, e Consenti sempre se lo propone.",
       "noApp": "Non hai l'app?",
-      "afterInstall": "Dopo l'installazione, premi di nuovo Apri l'app ZemAgent. Il link funziona una volta, per 10 minuti.",
+      "afterInstall": "Dopo l'installazione, premi di nuovo Apri l'app AgentesZem. Il link funziona una volta, per 10 minuti.",
       "waiting": "In attesa dell'app su questo computer…",
       "expired": "Questo link è scaduto.",
       "again": "Crea un nuovo link",
@@ -17523,7 +17523,7 @@
       },
       "qrLabel": "Codice QR che apre questi passaggi sul telefono",
       "qrLine": "Fallo dal telefono",
-      "qrCaption": "Scansionalo per aprire questi passaggi nell'app ZemAgent, con un pulsante per ogni impostazione.",
+      "qrCaption": "Scansionalo per aprire questi passaggi nell'app AgentesZem, con un pulsante per ogni impostazione.",
       "buildNumber": "Numero build",
       "buildNumberSub": "BP2A.250605.031",
       "usbRow": "Debug USB",
@@ -17567,23 +17567,23 @@
       "qrCaption": "Propone una rete Wi-Fi chiamata agentes-…, che non esiste. Tieni il telefono sulla rete Wi-Fi del computer.",
       "fail": {
         "mdns_off": "{{computer}} non riesce a cercare telefoni sul Wi-Fi. Aggiorna lì gli Android platform-tools, o usa un cavo.",
-        "mdns_offMac": "{{computer}} non riesce a cercare telefoni sul Wi-Fi. Su quel Mac, attiva ZemAgent in Impostazioni di Sistema › Privacy e sicurezza › Rete locale e riprova.",
+        "mdns_offMac": "{{computer}} non riesce a cercare telefoni sul Wi-Fi. Su quel Mac, attiva AgentesZem in Impostazioni di Sistema › Privacy e sicurezza › Rete locale e riprova.",
         "same_wifi": "Il telefono non è raggiungibile. Non è sulla stessa rete di {{computer}}. Mettilo sulla stessa rete Wi-Fi e riprova.",
-        "same_wifiMac": "Il telefono non è raggiungibile. Mettilo sulla stessa rete Wi-Fi di {{computer}}. Su quel Mac, attiva anche ZemAgent in Impostazioni di Sistema › Privacy e sicurezza › Rete locale.",
+        "same_wifiMac": "Il telefono non è raggiungibile. Mettilo sulla stessa rete Wi-Fi di {{computer}}. Su quel Mac, attiva anche AgentesZem in Impostazioni di Sistema › Privacy e sicurezza › Rete locale.",
         "refused": "Il telefono ha interrotto l'accoppiamento. Lascia aperta la sua schermata di accoppiamento e riprova.",
         "refusedCode": "Il telefono non ha accettato quel codice. Controlla codice e indirizzo, poi accoppia di nuovo.",
         "timed_out": "Nessun telefono si è accoppiato in 2 minuti. Se la fotocamera ha scansionato il codice o il telefono ha lasciato la rete Wi-Fi, rimettilo sulla stessa rete Wi-Fi di {{computer}} e scansiona da Debug wireless.",
-        "timed_outMac": "Nessun telefono si è accoppiato in 2 minuti. Se la fotocamera ha scansionato il codice o il telefono ha lasciato la rete Wi-Fi, rimettilo sulla stessa rete Wi-Fi di {{computer}} e scansiona da Debug wireless. Su quel Mac, attiva anche ZemAgent in Impostazioni di Sistema › Privacy e sicurezza › Rete locale.",
+        "timed_outMac": "Nessun telefono si è accoppiato in 2 minuti. Se la fotocamera ha scansionato il codice o il telefono ha lasciato la rete Wi-Fi, rimettilo sulla stessa rete Wi-Fi di {{computer}} e scansiona da Debug wireless. Su quel Mac, attiva anche AgentesZem in Impostazioni di Sistema › Privacy e sicurezza › Rete locale.",
         "outdated": "L'accoppiamento via Wi-Fi richiede Android 14 o successivo con l'aggiornamento di sicurezza di maggio 2026. Aggiorna il telefono, o usa un cavo.",
         "adb_missing": "{{computer}} non ha gli Android platform-tools. Installa lì Android Studio, poi riprova.",
-        "update": "L'accoppiamento via Wi-Fi richiede un ZemAgent più recente su {{computer}}. Aggiornalo, poi riprova.",
+        "update": "L'accoppiamento via Wi-Fi richiede un AgentesZem più recente su {{computer}}. Aggiornalo, poi riprova.",
         "canceled": "L'accoppiamento si è fermato. Riprova.",
         "failed": "L'accoppiamento non è riuscito. Riprova, o usa un cavo."
       }
     },
     "iphone": {
       "title": "Collega un iPhone",
-      "lead": "Gli iPhone si collegano tramite un Mac, dove l'app ZemAgent si occupa della configurazione.",
+      "lead": "Gli iPhone si collegano tramite un Mac, dove l'app AgentesZem si occupa della configurazione.",
       "mac": "Mac",
       "noMac": "Gli agenti possono usare un iPhone solo tramite un Mac, e non ce n'è ancora nessuno collegato.",
       "noMacNote": "Niente Mac? Chiedi a qualcuno del team di collegare il suo.",
@@ -17622,9 +17622,9 @@
         "failedAny": "Impossibile correggere su {{mac}}.",
         "stillCommandLineTools": "La correzione è terminata, ma il Mac usa ancora i Command Line Tools. Riprova, oppure esegui questo nel Terminale, ti chiederà la password del Mac.",
         "stillLicense": "La correzione è terminata, ma Xcode su {{mac}} aspetta ancora che la sua licenza venga accettata. Riprova, oppure esegui questo nel Terminale, ti chiederà la password del Mac.",
-        "outdated": "Aggiorna l'app ZemAgent su {{mac}} per correggere con un clic. Oppure esegui questo nel suo Terminale, chiede la password del Mac.",
+        "outdated": "Aggiorna l'app AgentesZem su {{mac}} per correggere con un clic. Oppure esegui questo nel suo Terminale, chiede la password del Mac.",
         "follows": "Questa finestra prosegue da sola quando il Mac ha finito.",
-        "window": "ZemAgent vuole mettere in uso Xcode per collegare gli iPhone.",
+        "window": "AgentesZem vuole mettere in uso Xcode per collegare gli iPhone.",
         "ok": "OK"
       },
       "getXcode": "Scarica Xcode",
@@ -17650,7 +17650,7 @@
         "openXcode": "Apri Xcode",
         "opened": "Xcode si è aperto su {{mac}}. Guarda di nuovo nelle Impostazioni dell'iPhone, poi chiudi Xcode.",
         "unlock": "L'hai attivata e l'iPhone si è riavviato? Sbloccalo. L'avviso con Attiva compare solo dopo.",
-        "outdated": "L'app ZemAgent su {{mac}} non è aggiornata. Aggiorna l'app, oppure esegui questo nel Terminale se l'hai installata da lì."
+        "outdated": "L'app AgentesZem su {{mac}} non è aggiornata. Aggiorna l'app, oppure esegui questo nel Terminale se l'hai installata da lì."
       },
       "uiAutomationText": "In Impostazioni › Sviluppatore, dopo il riavvio.",
       "helperText": "Creata e rinnovata dal Mac ogni 7 giorni. Basta un Apple Account gratuito in Xcode.",
@@ -17994,7 +17994,7 @@
       "claude": {
         "lead": "claude.ai, Claude Desktop e telefono: un solo connettore funziona ovunque.",
         "step1": "Apri Personalizza › Connettori su claude.ai o Claude Desktop.",
-        "step2": "Fai clic su + Aggiungi, poi Aggiungi connettore personalizzato, chiamalo ZemAgent, incolla l'indirizzo e fai clic su Continua.",
+        "step2": "Fai clic su + Aggiungi, poi Aggiungi connettore personalizzato, chiamalo AgentesZem, incolla l'indirizzo e fai clic su Continua.",
         "step3": "Scegli Accedi ora, fai clic su Aggiungi e autorizza nella pagina che si apre.",
         "phone": "Compare sul telefono una volta aggiunto sul computer.",
         "team": "Nei piani Team ed Enterprise, il Proprietario dell'organizzazione Claude aggiunge il connettore in Impostazioni dell'organizzazione › Connettori. Poi ogni persona fa clic su Collega in Personalizza › Connettori.",
@@ -18029,9 +18029,9 @@
         "open": "Apri {{place}}.",
         "click": "Fai clic su {{button}}.",
         "clickThen": "Fai clic su {{button}} e poi su {{next}}.",
-        "name": "Chiamalo ZemAgent e incolla l'indirizzo.",
-        "nameDescribe": "Chiamalo ZemAgent e aggiungi una descrizione.",
-        "nameConnect": "Chiamalo ZemAgent e fai clic su {{button}}.",
+        "name": "Chiamalo AgentesZem e incolla l'indirizzo.",
+        "nameDescribe": "Chiamalo AgentesZem e aggiungi una descrizione.",
+        "nameConnect": "Chiamalo AgentesZem e fai clic su {{button}}.",
         "paste": "Incolla l'indirizzo.",
         "pasteIn": "Incolla l'indirizzo in {{field}}.",
         "choosePaste": "Scegli {{option}} e incolla l'indirizzo.",
@@ -18052,8 +18052,8 @@
         "reload": "Poi scrivi <code>{{command}}</code> nella chat.",
         "loginRun": "Per accedere, esegui <code>{{command}}</code>.",
         "loginType": "Per accedere, digita <code>{{command}}</code> nell'app.",
-        "signIn": "Accedi con il tuo account ZemAgent nella pagina che si apre.",
-        "signInManage": "Accedi con il tuo account ZemAgent nella pagina che si apre e scegli {{access}}.",
+        "signIn": "Accedi con il tuo account AgentesZem nella pagina che si apre.",
+        "signInManage": "Accedi con il tuo account AgentesZem nella pagina che si apre e scegli {{access}}.",
         "mention": "Nella chat, scrivi <code>@</code> e scegli <code>{{name}}</code>.",
         "signInFirst": "L'app ti chiede di accedere la prima volta che la usi.",
         "token": "Crea un token personale e mettilo al posto di {{placeholder}}.",
@@ -18106,7 +18106,7 @@
       "canRead": "Leggere le risposte e cosa stanno facendo gli agenti.",
       "canManage": "Creare e modificare agenti, routine e skill a tuo nome, con un avviso di ciò che crea. Scrivere pagine della wiki e spostarle nel cestino a tuo nome.",
       "never": "Mai",
-      "neverApprove": "Approvare le azioni degli agenti. Le approvazioni restano alle persone in ZemAgent.",
+      "neverApprove": "Approvare le azioni degli agenti. Le approvazioni restano alle persone in AgentesZem.",
       "neverSettings": "Cambiare impostazioni, membri o permessi.",
       "neverHidden": "Vedere ciò che non puoi vedere tu.",
       "loopbackWarning": "Qualsiasi programma su questo computer può ricevere questo accesso. Continua solo se l'hai appena avviato in Claude Code o in un'altra app su questo computer.",
@@ -18120,7 +18120,7 @@
       "done": "Puoi tornare a {{app}}.",
       "cancelledTitle": "Collegamento annullato",
       "cancelled": "Non è stato condiviso nulla.",
-      "goHome": "Vai su ZemAgent",
+      "goHome": "Vai su AgentesZem",
       "language": "Lingua",
       "error": {
         "app_desconhecido": "Non riconosciamo questa app",
@@ -18195,7 +18195,7 @@
       "sentence": "{{who}} ha letto {{what}}",
       "who": {
         "server": "Chi gestisce questo server",
-        "cloud": "Il supporto di ZemAgent"
+        "cloud": "Il supporto di AgentesZem"
       },
       "what": {
         "message": "un messaggio",
@@ -18396,7 +18396,7 @@
     "section": {
       "account": "Il tuo account",
       "notifications": "Notifiche",
-      "download": "App di ZemAgent",
+      "download": "App di AgentesZem",
       "general": "Generali",
       "right_hand": "Braccio destro",
       "members": "Membri",
@@ -18418,7 +18418,7 @@
       "voice": "Voce",
       "apps": "App IA",
       "approvals": "Approvazioni",
-      "about": "Informazioni su ZemAgent",
+      "about": "Informazioni su AgentesZem",
       "generalPersonal": "Su di te",
       "keysPersonal": "IA e app",
       "membersPersonal": "Persone"
@@ -18611,11 +18611,11 @@
     },
     "telemetry": {
       "title": "Statistiche di utilizzo",
-      "label": "Invia statistiche di utilizzo anonime ad ZemAgent",
+      "label": "Invia statistiche di utilizzo anonime ad AgentesZem",
       "help": "Conteggi come persone, agenti, dimensioni delle macchine, token IA usati e quanti dati inviano e ricevono i browser degli agenti. Mai messaggi, file, nomi o siti.",
       "envOff": "Disattivate nelle impostazioni di questo server (TELEMETRY=off).",
-      "envOffDesktop": "Disattivate nell'app ZemAgent sul computer di questo server (Preferenze › Server).",
-      "envOffHere": "Disattivate nell'app ZemAgent di questo computer.",
+      "envOffDesktop": "Disattivate nell'app AgentesZem sul computer di questo server (Preferenze › Server).",
+      "envOffHere": "Disattivate nell'app AgentesZem di questo computer.",
       "see": "Vedi cosa viene inviato",
       "dialogTitle": "Cosa viene inviato",
       "dialogText": "Inviato una volta al giorno. Questo è esattamente il prossimo report."
@@ -19310,7 +19310,7 @@
         "comment": "{{who}} ha commentato la PR #{{number}} ({{repo}}) su GitHub",
         "commentIssue": "{{who}} ha commentato la issue #{{number}} ({{repo}}) su GitHub",
         "commentDiscussion": "{{who}} ha commentato la discussione #{{number}} ({{repo}}) su GitHub",
-        "opened": "{{who}} ha chiamato l'app ZemAgent in #{{number}} ({{repo}}) su GitHub",
+        "opened": "{{who}} ha chiamato l'app AgentesZem in #{{number}} ({{repo}}) su GitHub",
         "reviewed": "{{who}} ha revisionato la PR #{{number}} ({{repo}}) su GitHub",
         "approved": "{{who}} ha approvato la PR #{{number}} ({{repo}}) su GitHub",
         "changes": "{{who}} ha chiesto modifiche alla PR #{{number}} ({{repo}}) su GitHub",
@@ -19753,14 +19753,14 @@
       "no_ai_plans_not_yours": "Il {{plan}} qui è solo di {{owner}}. Collega il tuo e rispondo.",
       "no_ai_plan_unattended": "Non ho risposto: la richiesta non veniva da una persona, e il piano del workspace risponde solo al suo proprietario.",
       "no_ai_runner_outdated": "Ora non posso rispondere: il programma sul computer del mio piano va aggiornato.",
-      "no_ai_plan_tools": "Mi sono fermato prima di rispondere: l'IA del mio piano su quel computer non è rimasta negli strumenti di ZemAgent.",
+      "no_ai_plan_tools": "Mi sono fermato prima di rispondere: l'IA del mio piano su quel computer non è rimasta negli strumenti di AgentesZem.",
       "no_ai_model_limit": "Ora non posso rispondere: {{model}} ha raggiunto il proprio limite nel mio piano.",
       "no_ai_model_region": "Non posso rispondere: {{model}} ha bisogno della regione Global attivata in OpenCode (Settings › Privacy).",
       "no_ai_model_off": "Non posso rispondere: OpenCode ha rifiutato {{model}} con la mia chiave. Attiva il modello o l'account in OpenCode, oppure cambia il mio modello.",
       "no_ai_plan_inactive": "Non posso rispondere: OpenCode Go non è attivo sull'account OpenCode della mia chiave. Controlla l'abbonamento Go in OpenCode, oppure collega una chiave dell'account che ha Go.",
       "no_ai_commands_off": "Ora non posso rispondere: i comandi sono disattivati sul computer del mio piano.",
       "no_ai_cli_missing": "Non posso ancora rispondere: il programma della mia IA non è installato sul mio computer.",
-      "no_ai_plan_hold": "Ho conservato il tuo messaggio. Risponderò qui quando il workspace avrà un piano ZemAgent e un'IA collegata.",
+      "no_ai_plan_hold": "Ho conservato il tuo messaggio. Risponderò qui quando il workspace avrà un piano AgentesZem e un'IA collegata.",
       "no_ai_no_computer": "Non posso ancora rispondere: la mia IA ha bisogno di un computer e non ne ho nessuno.",
       "redacted": "[rimosso: sembrava un accesso o una chiave]",
       "action_connect_ai": "Collega un'IA",
@@ -20318,7 +20318,7 @@
     "machine": {
       "ready": "Pronto",
       "off": "Disattivato",
-      "offHelp": "Chi ha collegato il computer lo attiva qui o nell'app ZemAgent su quel computer: Preferenze → Strumenti.",
+      "offHelp": "Chi ha collegato il computer lo attiva qui o nell'app AgentesZem su quel computer: Preferenze → Strumenti.",
       "needsCommand": "Serve un comando",
       "notReady": "Non ancora pronto",
       "turnOff": "Disattiva",
@@ -20600,7 +20600,7 @@
     "paused": "Gli agenti di questo spazio di lavoro sono in pausa per una verifica.",
     "suspended": "Questo spazio di lavoro per ora non è disponibile.",
     "createRefused": "Al momento non puoi creare uno spazio di lavoro.",
-    "createUnpaid": "Hai già uno spazio di lavoro in attesa di un piano ZemAgent. Scegli il suo piano prima di crearne un altro.",
+    "createUnpaid": "Hai già uno spazio di lavoro in attesa di un piano AgentesZem. Scegli il suo piano prima di crearne un altro.",
     "createUnpaidOpen": "Apri {{name}}",
     "createInactive": "Hai già uno spazio di lavoro non ancora attivo, quindi per ora non puoi crearne un altro.",
     "agentPaused": "Questo agente per ora è in pausa.",
@@ -20621,25 +20621,25 @@
       "active": "Lo spazio di lavoro funziona di nuovo",
       "agentHold": "{{name}} è in pausa",
       "billing": {
-        "payment": "Lo spazio di lavoro ha bisogno di un piano ZemAgent",
-        "unpaid": "Il pagamento del piano ZemAgent non è andato a buon fine",
-        "ended": "Il piano ZemAgent dello spazio di lavoro è terminato"
+        "payment": "Lo spazio di lavoro ha bisogno di un piano AgentesZem",
+        "unpaid": "Il pagamento del piano AgentesZem non è andato a buon fine",
+        "ended": "Il piano AgentesZem dello spazio di lavoro è terminato"
       }
     },
     "billing": {
-      "payment": "Questo spazio di lavoro non ha ancora un piano ZemAgent. I suoi agenti inizieranno a lavorare quando lo avrà.",
-      "unpaid": "Il pagamento del piano ZemAgent di questo spazio di lavoro non è andato a buon fine e i suoi agenti si sono fermati.",
-      "ended": "Il piano ZemAgent di questo spazio di lavoro è terminato e i suoi agenti si sono fermati. Le conversazioni e i file sono ancora qui da leggere e scaricare.",
-      "sub": "Puoi comunque leggere e scrivere qui. Gli agenti tornano appena il piano ZemAgent è in regola.",
+      "payment": "Questo spazio di lavoro non ha ancora un piano AgentesZem. I suoi agenti inizieranno a lavorare quando lo avrà.",
+      "unpaid": "Il pagamento del piano AgentesZem di questo spazio di lavoro non è andato a buon fine e i suoi agenti si sono fermati.",
+      "ended": "Il piano AgentesZem di questo spazio di lavoro è terminato e i suoi agenti si sono fermati. Le conversazioni e i file sono ancora qui da leggere e scaricare.",
+      "sub": "Puoi comunque leggere e scrivere qui. Gli agenti tornano appena il piano AgentesZem è in regola.",
       "cta": {
-        "payment": "Vedi i piani ZemAgent",
+        "payment": "Vedi i piani AgentesZem",
         "unpaid": "Aggiorna il pagamento",
         "ended": "Abbonati di nuovo"
       },
       "askAdmin": "Chi gestisce questo spazio di lavoro può sistemare la cosa.",
-      "paid": "Pagamento ricevuto. Il piano ZemAgent parte tra un attimo.",
-      "teamReady": "Il tuo team è pronto. Manca un piano ZemAgent per iniziare.",
-      "invites": "Gli inviti si aprono con il piano ZemAgent."
+      "paid": "Pagamento ricevuto. Il piano AgentesZem parte tra un attimo.",
+      "teamReady": "Il tuo team è pronto. Manca un piano AgentesZem per iniziare.",
+      "invites": "Gli inviti si aprono con il piano AgentesZem."
     },
     "cloud": {
       "review": "In pausa per una verifica di sicurezza, finché il nostro team non la esamina. I nostri controlli automatici hanno segnalato attività che potrebbero violare i nostri Termini (sezione 5). Per contestare, scrivi a {{email}}.",
@@ -20797,7 +20797,7 @@
     "open": "Apri piano e fatturazione",
     "opening": "Apertura…",
     "failed": "Impossibile aprirlo ora. Riprova tra un attimo.",
-    "adminsOnly": "Solo i proprietari e gli admin dello spazio di lavoro gestiscono il suo piano ZemAgent.",
+    "adminsOnly": "Solo i proprietari e gli admin dello spazio di lavoro gestiscono il suo piano AgentesZem.",
     "seeOptions": "Vedi le opzioni",
     "people": "Persone",
     "files": "File",
@@ -20817,8 +20817,8 @@
   "limits": {
     "members": {
       "full": "Questo spazio di lavoro ha {{members}} persone su {{limit}}.",
-      "fullOne": "Il piano ZemAgent di questo spazio di lavoro prevede 1 persona.",
-      "fullAdmin": "Per far entrare altre persone, guarda le opzioni del piano ZemAgent.",
+      "fullOne": "Il piano AgentesZem di questo spazio di lavoro prevede 1 persona.",
+      "fullAdmin": "Per far entrare altre persone, guarda le opzioni del piano AgentesZem.",
       "fullMember": "Chiedi a chi gestisce lo spazio di lavoro di fare spazio.",
       "fullAddSeat": "Tutti i posti pagati sono occupati. Aggiungi un posto in Piano e fatturazione.",
       "fullTop": "Questo piano non accoglie altre persone. Cambia piano in Piano e fatturazione.",
@@ -20834,7 +20834,7 @@
       "meter": "Hai usato {{used}} su {{limit}}.",
       "near": "Hai usato {{used}} su {{limit}}. I caricamenti si fermano al limite e niente viene eliminato.",
       "full": "Caricamenti in pausa a {{limit}}. Non è stato eliminato niente.",
-      "fullAdmin": "Cambia il piano ZemAgent, elimina i file che non usi più o collega il tuo bucket.",
+      "fullAdmin": "Cambia il piano AgentesZem, elimina i file che non usi più o collega il tuo bucket.",
       "dailyFull": "I caricamenti di oggi hanno raggiunto {{limit}}. Potrai caricare di nuovo tra qualche ora.",
       "connectBucket": "Collega un bucket"
     }
@@ -22206,7 +22206,7 @@
     },
     "action": {
       "signIn": "Accedi",
-      "open": "Apri ZemAgent",
+      "open": "Apri AgentesZem",
       "latest": "Apri la versione più recente",
       "file": "Apri il file",
       "retry": "Riprova"
@@ -22443,7 +22443,7 @@
     "beta": {
       "word": "BETA",
       "title": "Sei arrivato presto. Che bello.",
-      "text": "ZemAgent è in beta: puoi già lavorarci davvero, e lo stiamo ancora rifinendo.",
+      "text": "AgentesZem è in beta: puoi già lavorarci davvero, e lo stiamo ancora rifinendo.",
       "weekly": {
         "title": "Migliora ogni settimana",
         "text": "Novità e correzioni escono di continuo."
@@ -22479,7 +22479,7 @@
     "mark": "Beta",
     "open": "Invia feedback",
     "ask": "Cosa è mancato, si è rotto o ha dato fastidio?",
-    "goesCloud": "Quello che scrivi arriva via email al team di ZemAgent, che può usare un assistente IA per esaminarlo.",
+    "goesCloud": "Quello che scrivi arriva via email al team di AgentesZem, che può usare un assistente IA per esaminarlo.",
     "goesServer": "Quello che scrivi arriva via email a chi gestisce questo server.",
     "placeholder": "Scrivilo a modo tuo",
     "report": "Segnala un problema qui",
@@ -22505,14 +22505,14 @@
     "offer": {
       "group": "Segnalazione sull'app",
       "ready": "<b>Segnalazione pronta</b>: {{summary}}",
-      "goesCloud": "Parte a tuo nome per il team di ZemAgent",
+      "goesCloud": "Parte a tuo nome per il team di AgentesZem",
       "goesServer": "Parte a tuo nome per chi gestisce questo server",
       "see": "Vedi la segnalazione",
       "hide": "Chiudi la segnalazione",
       "send": "Invia",
       "notNow": "Non ora",
       "answer": "La risposta arriva alla tua email.",
-      "sentCloud": "<b>Segnalazione inviata</b> al team di ZemAgent",
+      "sentCloud": "<b>Segnalazione inviata</b> al team di AgentesZem",
       "sentServer": "<b>Segnalazione inviata</b> a chi gestisce questo server",
       "sentAuto": "<b>Segnalazione inviata senza chiedere</b>: {{summary}}",
       "view": "Vedi",
@@ -22523,8 +22523,8 @@
   },
   "problemReport": {
     "button": "Invia una segnalazione",
-    "title": "Invia una segnalazione ad ZemAgent",
-    "lead": "Il team di ZemAgent riceve: versioni, quali impostazioni sono definite (mai i loro valori), cosa non ha funzionato e le ultime righe dei log. Niente messaggi, pagine, nomi o chiavi.",
+    "title": "Invia una segnalazione ad AgentesZem",
+    "lead": "Il team di AgentesZem riceve: versioni, quali impostazioni sono definite (mai i loro valori), cosa non ha funzionato e le ultime righe dei log. Niente messaggi, pagine, nomi o chiavi.",
     "noteLabel": "Cos'è successo? (facoltativo)",
     "notePlaceholder": "Cosa stavi facendo quando si è fermato",
     "emailLabel": "Email per la risposta (facoltativa)",
@@ -22542,16 +22542,16 @@
     "copyCode": "Copia codice",
     "done": "Fatto",
     "noLogComputer": "{{computer}} non ha risposto, quindi il suo log non è incluso.",
-    "oldRunner": "L'app ZemAgent su {{computer}} è troppo vecchia per includere il suo log. Aggiornala lì per includerlo.",
+    "oldRunner": "L'app AgentesZem su {{computer}} è troppo vecchia per includere il suo log. Aggiornala lì per includerlo.",
     "noServerLines": "Le righe del log del server sono incluse solo quando è il proprietario dell'installazione a inviare la segnalazione.",
     "off": "L'invio è disattivato su questo server (`PROBLEM_REPORT_URL=off`). Copia la segnalazione per condividerla.",
     "errorRate": "Troppe segnalazioni in poco tempo. Riprova tra {{minutes}} min o copia la segnalazione.",
-    "errorUnreachable": "ZemAgent non ha risposto. Riprova o copia la segnalazione.",
-    "errorRefused": "ZemAgent non ha accettato questa segnalazione (potrebbe venire da una versione precedente). Copia invece la segnalazione.",
+    "errorUnreachable": "AgentesZem non ha risposto. Riprova o copia la segnalazione.",
+    "errorRefused": "AgentesZem non ha accettato questa segnalazione (potrebbe venire da una versione precedente). Copia invece la segnalazione.",
     "errorPreview": "Impossibile raccogliere i dettagli: {{reason}}",
     "emailInvalid": "Questa email non sembra corretta. Correggila o lasciala vuota.",
     "settingsTitle": "Qualcosa non funziona?",
-    "settingsText": "Invia i dettagli tecnici al team di ZemAgent."
+    "settingsText": "Invia i dettagli tecnici al team di AgentesZem."
   },
   "live": {
     "slides": {

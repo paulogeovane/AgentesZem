@@ -356,9 +356,9 @@ function eventLine(e: GitHubItemEvent, who: string) {
           ? `${who} asked for changes on ${item} on GitHub`
           : `${who} reviewed ${item} on GitHub`;
     case "review_requested":
-      return `${who} asked the ZemAgent app to review ${item} on GitHub`;
+      return `${who} asked the AgentesZem app to review ${item} on GitHub`;
     case "opened":
-      return `${who} opened ${item} on GitHub, naming the ZemAgent app`;
+      return `${who} opened ${item} on GitHub, naming the AgentesZem app`;
     case "pr_opened":
       return `${who} opened ${item} on GitHub`;
     case "merged":

@@ -1113,7 +1113,7 @@ test("the record first: an event with the reason, an audit entry with what was r
   expect(written).not.toContain("approval requests");
   expect(written).not.toContain(messages.dm);
 
-  // On ZemAgent's own servers the entry says so, for the apps to name who read it.
+  // On AgentesZem's own servers the entry says so, for the apps to name who read it.
   await forget();
   setRestrictionNotices("https://app.zemagent.invalid");
   try {
@@ -1543,7 +1543,7 @@ test("the disclosure writes one entry with the period and the count, and nothing
   expect((await everyAuditLine()).length).toBe(before + 1);
   expect(await db.select().from(schema.operatorEvents)).toEqual([]);
 
-  // On ZemAgent's own servers the entry says so, for the apps to name who read.
+  // On AgentesZem's own servers the entry says so, for the apps to name who read.
   await undisclose();
   setRestrictionNotices("https://app.zemagent.invalid");
   try {

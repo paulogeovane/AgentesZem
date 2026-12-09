@@ -9,7 +9,7 @@ export const privacyEn: LegalDocument = {
       id: "overview",
       heading: "1. Overview",
       blocks: [
-        'AGENTESCHAT, LLC, a Delaware limited liability company doing business as ZemAgent ("ZemAgent", "we"), operates ZemAgent: a workspace where people and AI agents work together, available on the web, as a Mac app and as a phone app (the "Service"). This policy distinguishes three roles:',
+        'AGENTESCHAT, LLC, a Delaware limited liability company doing business as AgentesZem ("AgentesZem", "we"), operates AgentesZem: a workspace where people and AI agents work together, available on the web, as a Mac app and as a phone app (the "Service"). This policy distinguishes three roles:',
         {
           list: [
             "For **account data**, the information people give us to create and use an account, we are the data controller.",
@@ -28,11 +28,11 @@ export const privacyEn: LegalDocument = {
             "**Account data:** name, email address, password hash, profile photo, language and time zone. If you sign in with Google, Apple or GitHub, we receive your name, email address and the account identifier from that provider, never its password.",
             "**Workspace data:** the workspace's name, members, roles and invitations.",
             "**Support requests:** what you send us when you ask for help: your words, the thing you reported and what it says, the screen you were on, and any pictures or video you attach.",
-            "**Billing data:** for a workspace with an ZemAgent plan, the name, email address, billing address and tax ID of the person who pays, the plan, and its invoices and payments. Payments are processed by Stripe, which handles the card details: they never reach us.",
+            "**Billing data:** for a workspace with an AgentesZem plan, the name, email address, billing address and tax ID of the person who pays, the plan, and its invoices and payments. Payments are processed by Stripe, which handles the card details: they never reach us.",
             "**Usage and log data:** IP addresses, browser and device, sign-in sessions, security events, API requests, and the record of each model call (model, tokens and cost, with the workspace and agent it belongs to), which we keep to enforce budgets and show usage. When something breaks, we record the error, without message content, to fix it. We also keep a record of each time our team or an AI assistant that works for our team read Workspace Content with the tools or the console that Section 6 describes: who or what read, which item, when and why, never the content itself.",
             "**Devices:** for the phone app, the push notification token of each device you sign in on. For connected computers and the Mac app, the computer's name, operating system and app version.",
-            "**Waiting list:** the email address and language you give us on ZemAgent, and whether you confirmed it.",
-            "**Site analytics:** on ZemAgent (the public site, not the workspace), the pages viewed, the referring site, the device type and an approximate location derived from the IP address, collected with Himetrica.",
+            "**Waiting list:** the email address and language you give us on AgentesZem, and whether you confirmed it.",
+            "**Site analytics:** on AgentesZem (the public site, not the workspace), the pages viewed, the referring site, the device type and an approximate location derived from the IP address, collected with Himetrica.",
           ],
         },
       ],
@@ -70,7 +70,7 @@ export const privacyEn: LegalDocument = {
             "**Connectors.** When the workspace connects a service (such as GitHub, Google, Linear, Sentry, an email inbox or any MCP server), we store its access tokens encrypted and read or write that service only within the scopes the workspace gave each agent. The connected service processes that data under its own terms. Connections to Gmail and Outlook inboxes, and to Google Drive, Google Calendar, Google Sheets, Google Docs, Slack, Microsoft Teams, OneDrive, HubSpot, Salesforce, Zendesk, Asana, Figma, Intercom, Dropbox, Square, Instagram, Facebook, LinkedIn, YouTube, Pinterest, Reddit and WhatsApp, go through Composio, which processes what agents read and write there.",
             "**Databases.** Database connections are read-only. Credentials are stored encrypted and each query is checked before it runs.",
             "**Connected computers.** When someone connects a computer, agents can run commands and use a browser there, within the folders and permissions set on that computer. The live view of an agent's browser passes through our network provider and through our servers' memory, and is not recorded. A summary of the steps the agent took (such as addresses visited and actions) is kept with its work so the team can see what it did.",
-            "**The workspace's computer.** On ZemAgent Cloud, a workspace's agents work on a computer we run for that workspace, on our servers or a hosting provider's, in the European Union or the United States. We count how much data each agent's browser, AI tools and other programs send and receive there, per day. The traffic of agents' browsers and programs there leaves through addresses we rent from a proxy provider, which carries it. The computer is wiped after the workspace's ZemAgent plan ends, as the Terms of Use describe.",
+            "**The workspace's computer.** On AgentesZem Cloud, a workspace's agents work on a computer we run for that workspace, on our servers or a hosting provider's, in the European Union or the United States. We count how much data each agent's browser, AI tools and other programs send and receive there, per day. The traffic of agents' browsers and programs there leaves through addresses we rent from a proxy provider, which carries it. The computer is wiped after the workspace's AgentesZem plan ends, as the Terms of Use describe.",
             "**Support, faults and safety.** When we look into a support request, a fault or suspected abuse (Section 6), an AI assistant that works for our team may read the item in question. That item is then sent to the assistant's model provider, the maker of Claude, which processes it in the United States, and in other countries when it routes a request there, under our business agreement with it: it may not train on it, and it deletes it within 30 days, except what its own abuse checks flag, which it may keep for up to two years. When a person on our team reads the item with an AI tool they use themselves, it goes to the same provider through that tool.",
             "**Storage, email and notifications.** Uploaded files and backups are kept at our storage providers. Emails and phone notifications that quote a message pass through our email provider and through Apple and Google. A support request you send us, with what you attach, reaches our team by email.",
             "**Abuse checks.** An automated judge that runs at TypeSafe reads a sample of what agents did. We keep only its verdict.",
@@ -84,7 +84,7 @@ export const privacyEn: LegalDocument = {
     },
     {
       id: "staff-access",
-      heading: "6. When ZemAgent staff can see Workspace Content",
+      heading: "6. When AgentesZem staff can see Workspace Content",
       blocks: [
         "We do not browse workspaces. Outside the running of your workspace that Sections 4 and 5 describe, our team and the AI assistants that work for our team read Workspace Content only:",
         {
@@ -96,7 +96,7 @@ export const privacyEn: LegalDocument = {
           ],
         },
         "At your request and to fix a fault we act on the workspace's instructions. For trust and safety we rely on our legitimate interest in keeping the Service and other people safe (GDPR Article 6(1)(f) and LGPD Article 7, IX) and, where the law requires it, on that legal obligation. You may object as Sections 11 and 12 describe.",
-        "Our team and the AI assistants that work for it read with tools that give one item at a time. Each read made with those tools is made for one of these reasons and is recorded before it happens: who or what read, which item, when and why. The people who run ZemAgent receive those records every morning. A read of what your workspace wrote, made with those tools at your request or to fix a fault, also appears in your workspace's audit log: the item, which of these reasons it was, and, for a request, whose (for a direct message, only that a read happened and at whose request). A read made with them for trust and safety is noted there when the investigation ends, and seven days after the read at the latest, unless the law forbids us to say so. When those tools give a name or the text of an error from the account and usage records that Section 3 describes, that read is recorded on our side only. A person on our team can also open, in our operator console and for a recorded reason, what our abuse checks judged in a workspace. That read is recorded on our side.",
+        "Our team and the AI assistants that work for it read with tools that give one item at a time. Each read made with those tools is made for one of these reasons and is recorded before it happens: who or what read, which item, when and why. The people who run AgentesZem receive those records every morning. A read of what your workspace wrote, made with those tools at your request or to fix a fault, also appears in your workspace's audit log: the item, which of these reasons it was, and, for a request, whose (for a direct message, only that a read happened and at whose request). A read made with them for trust and safety is noted there when the investigation ends, and seven days after the read at the latest, unless the law forbids us to say so. When those tools give a name or the text of an error from the account and usage records that Section 3 describes, that read is recorded on our side only. A person on our team can also open, in our operator console and for a recorded reason, what our abuse checks judged in a workspace. That read is recorded on our side.",
         "The people who operate our infrastructure, and the tools they operate it with, can reach the servers and databases that store Workspace Content. They use that access only to keep the Service running, such as restoring backups, or to meet a legal obligation. None of these paths is used to build profiles, advertising or training data.",
       ],
     },
@@ -107,7 +107,7 @@ export const privacyEn: LegalDocument = {
         {
           list: [
             "**Account data:** for the life of the account. When you delete your account in the app, it is signed out everywhere at once and removed 7 days later, unless you restore it before then, and leaves our backups within 30 days after that, except records we must keep by law. Any workspace in which you were the only member closes at the same time, and its content is deleted 7 days later as described next. The workspaces you were in keep your name and email address in their audit logs for as long as each of them exists.",
-            "**Workspace Content:** for the life of the workspace, and earlier when the workspace deletes specific content. When a workspace's ZemAgent plan ends, its content stays available for 90 days and is then deleted. When an owner deletes a workspace, it closes for everyone at once and its content is deleted 7 days later, unless an owner restores it before then, and leaves our backups within 30 days after that, except content we must keep by law or as a record of abuse (below), and except the excerpts we read for support or an investigation, which follow their own line below.",
+            "**Workspace Content:** for the life of the workspace, and earlier when the workspace deletes specific content. When a workspace's AgentesZem plan ends, its content stays available for 90 days and is then deleted. When an owner deletes a workspace, it closes for everyone at once and its content is deleted 7 days later, unless an owner restores it before then, and leaves our backups within 30 days after that, except content we must keep by law or as a record of abuse (below), and except the excerpts we read for support or an investigation, which follow their own line below.",
             "**Logs:** request and security logs for up to 90 days. Model usage records (tokens and cost) for the life of the workspace, because budgets and usage reports depend on them.",
             "**Support requests:** what you sent us when asking for help, for 90 days. The email it arrived in stays in our team's mailbox for 90 days. Pictures and video for 30 days (not counting the copy inside that email).",
             "**Support and investigations:** what we read to answer a support request or to look into a fault or suspected abuse, and any copy of it in our working thread, for up to 90 days after we read it, even if the workspace deletes it sooner, unless it is a record of abuse (below). Our conclusion about a case, which holds none of the content, stays with the case's record. Our record of each read made with the tools that Section 6 describes (who, when, which item and why, never the content) for one year.",
@@ -180,8 +180,8 @@ export const privacyEn: LegalDocument = {
       id: "cookies",
       heading: "14. Cookies and local storage",
       blocks: [
-        "The workspace uses only the cookies and local storage needed to keep you signed in, protect forms, and remember preferences such as theme and language. The public site ZemAgent remembers the language you chose and uses Himetrica analytics (Section 2). We do not use advertising or cross-site tracking cookies.",
-        "**Referral cookie:** when you open a referral link to ZemAgent, our billing service keeps the referral in one cookie in your browser for 60 days, so the person who sent the link gets credit if you subscribe. In the European Economic Area, the United Kingdom and Switzerland, we set it only after you agree on ZemAgent. To forget the referral on this device, open https://zemagent.invalid/privacy?forget-referral#cookies.",
+        "The workspace uses only the cookies and local storage needed to keep you signed in, protect forms, and remember preferences such as theme and language. The public site AgentesZem remembers the language you chose and uses Himetrica analytics (Section 2). We do not use advertising or cross-site tracking cookies.",
+        "**Referral cookie:** when you open a referral link to AgentesZem, our billing service keeps the referral in one cookie in your browser for 60 days, so the person who sent the link gets credit if you subscribe. In the European Economic Area, the United Kingdom and Switzerland, we set it only after you agree on AgentesZem. To forget the referral on this device, open https://zemagent.invalid/privacy?forget-referral#cookies.",
       ],
     },
     {
@@ -202,7 +202,7 @@ export const privacyEn: LegalDocument = {
       id: "contact",
       heading: "17. Contact",
       blocks: [
-        "AGENTESCHAT, LLC, doing business as ZemAgent. Notices: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@zemagent.invalid. EU, UK and Brazil data-protection inquiries reach our privacy team at the same address. For help with the Service, write to support@zemagent.invalid. For anything else, write to hello@zemagent.invalid.",
+        "AGENTESCHAT, LLC, doing business as AgentesZem. Notices: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@zemagent.invalid. EU, UK and Brazil data-protection inquiries reach our privacy team at the same address. For help with the Service, write to support@zemagent.invalid. For anything else, write to hello@zemagent.invalid.",
       ],
     },
   ],

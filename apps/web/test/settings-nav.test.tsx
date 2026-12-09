@@ -59,7 +59,7 @@ describe("finding the settings", () => {
     expect(document.documentElement.hasAttribute("data-menu-overlay")).toBe(false);
   });
 
-  test("New workspace only for whoever can make one (on ZemAgent Cloud, by invitation for now)", async () => {
+  test("New workspace only for whoever can make one (on AgentesZem Cloud, by invitation for now)", async () => {
     for (const [can, offered] of [
       [undefined, true],
       [false, false],
@@ -132,12 +132,12 @@ describe("finding the settings", () => {
     expect(org.textContent).toBe(name);
   });
 
-  test("Sobre o ZemAgent: for a member too, with the license's attribution, the version and the source", async () => {
+  test("Sobre o AgentesZem: for a member too, with the license's attribution, the version and the source", async () => {
     const state = seedState();
     if (state.me?.organizations[0]) state.me.organizations[0].role = "member";
     state.instance = { version: "2026.11.06.1", sourceUrl: "https://git.example.com/fork" };
     await go("settings/about", state);
-    expect(screen().getAllByRole("heading", { level: 2, name: "Sobre o ZemAgent" }).length).toBeGreaterThan(0);
+    expect(screen().getAllByRole("heading", { level: 2, name: "Sobre o AgentesZem" }).length).toBeGreaterThan(0);
     // The AGPL 7(b) attribution to the work it is based on stays as the license asks: a link, never a connection.
     const site = screen().getByRole("link", { name: "agentes.chat" });
     expect(site.closest("h2")?.textContent).toBe("Baseado no agentes.chat da AGENTESCHAT, LLC");
@@ -154,22 +154,22 @@ describe("finding the settings", () => {
     expect(screen().getByText("Copyright © 2026 AGENTESCHAT, LLC e colaboradores")).toBeTruthy();
   });
 
-  test("Sobre o ZemAgent only on a self-hosted server: ZemAgent Cloud lists it nowhere, its link opens Sua conta", async () => {
+  test("Sobre o AgentesZem only on a self-hosted server: AgentesZem Cloud lists it nowhere, its link opens Sua conta", async () => {
     const nav = () => within(screen().getByRole("navigation", { name: "Seções das configurações" }));
     const license = () => screen().queryByRole("link", { name: "GNU Affero General Public License v3" });
     const inPalette = async () => {
       await act(async () => fireEvent.keyDown(window, { key: "k", metaKey: true }));
       await type(screen().getByRole("combobox", { name: "Ir para, ou pedir a um agente" }), "sobre");
-      return screen().queryByRole("option", { name: /Sobre o ZemAgent/ }) !== null;
+      return screen().queryByRole("option", { name: /Sobre o AgentesZem/ }) !== null;
     };
     await go("settings/about", seedState({ authConfig: { cloud: false } }));
-    expect(nav().getByRole("link", { name: "Sobre o ZemAgent" }).getAttribute("aria-current")).toBe("page");
+    expect(nav().getByRole("link", { name: "Sobre o AgentesZem" }).getAttribute("aria-current")).toBe("page");
     expect(license()).not.toBeNull();
     expect(await inPalette()).toBe(true);
     cleanup();
 
     await go("settings/about", seedState({ authConfig: { cloud: true } }));
-    expect(nav().queryByRole("link", { name: "Sobre o ZemAgent" })).toBeNull();
+    expect(nav().queryByRole("link", { name: "Sobre o AgentesZem" })).toBeNull();
     expect(screen().getByRole("heading", { level: 2, name: "Sua conta" })).toBeTruthy();
     // The Cloud has no Sobre for anyone: nothing to say about the person's role.
     expect(screen().queryByText(/não abre com o seu cargo/)).toBeNull();

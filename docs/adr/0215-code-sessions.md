@@ -22,7 +22,7 @@
 ## Context
 
 People who program with agents work today in a tool of their own beside the chat: one terminal or window per task,
-each in its own git worktree, the diff and the running app beside the conversation with the coding CLI. ZemAgent
+each in its own git worktree, the diff and the running app beside the conversation with the coding CLI. AgentesZem
 already has every hard part of that: computers connected to the workspace with an OS user per agent (0025, 0057), the
 agents thinking there with a coding CLI (0032) or with the workspace's models and their code tools (0021, 0077), a
 mission's own worktree and branch (0044), the agent's

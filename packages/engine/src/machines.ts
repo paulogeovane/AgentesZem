@@ -1012,7 +1012,7 @@ export async function computerTarget(db: Database, orgId: string, agentId: strin
 let workspaceComputers = false;
 
 /**
- * With external provisioning (ZemAgent Cloud) the workspace's computer is every agent's home: a computer someone
+ * With external provisioning (AgentesZem Cloud) the workspace's computer is every agent's home: a computer someone
  * brought is a target an agent names for a call or a task, never where it lives.
  */
 export function setWorkspaceComputers(on: boolean) {

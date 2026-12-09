@@ -74,7 +74,7 @@ describe("loadConfig", () => {
     );
   });
 
-  test("ZemAgent's own servers have their legal links without extra settings", () => {
+  test("AgentesZem's own servers have their legal links without extra settings", () => {
     const app = loadConfig({ ...valid, PUBLIC_URL: "https://app.zemagent.invalid" });
     expect(app.TERMS_URL).toBe("https://app.zemagent.invalid/terms");
     expect(app.PRIVACY_URL).toBe("https://app.zemagent.invalid/privacy");
@@ -85,9 +85,9 @@ describe("loadConfig", () => {
     expect([selfHosted.TERMS_URL, selfHosted.PRIVACY_URL]).toEqual([undefined, undefined]);
   });
 
-  test("ZemAgent's own servers send from ping@zemagent.invalid, whichever of its addresses they are at", () => {
+  test("AgentesZem's own servers send from ping@zemagent.invalid, whichever of its addresses they are at", () => {
     for (const site of ["https://app.zemagent.invalid", "https://zemagent.invalid"]) {
-      expect(loadConfig({ ...valid, PUBLIC_URL: site }).EMAIL_FROM).toBe("ZemAgent <ping@zemagent.invalid>");
+      expect(loadConfig({ ...valid, PUBLIC_URL: site }).EMAIL_FROM).toBe("AgentesZem <ping@zemagent.invalid>");
     }
     const set = loadConfig({
       ...valid,
@@ -468,7 +468,7 @@ describe("GITHUB_APP_PRIVATE_KEY", () => {
 });
 
 describe("phone push settings", () => {
-  test("auto by default, through ZemAgent's relay unless told otherwise; the relay only over https", () => {
+  test("auto by default, through AgentesZem's relay unless told otherwise; the relay only over https", () => {
     const config = loadConfig(valid);
     expect(config.PUSH_SENDER).toBe("auto");
     expect(config.PUSH_RELAY_URL).toBe("https://app.zemagent.invalid/api/push-relay/v1");

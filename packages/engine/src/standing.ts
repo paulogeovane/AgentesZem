@@ -30,7 +30,7 @@ const {
 let cloudNotices = false;
 
 /**
- * From the server's own address at boot: on ZemAgent Cloud a restriction says `cloud: true` beside its code, with
+ * From the server's own address at boot: on AgentesZem Cloud a restriction says `cloud: true` beside its code, with
  * a held agent's or a blocked account's kind, and an agent hold tells its people, so the apps add the Terms section
  * and how to contest it (ADR 0056 §9). Elsewhere its people read what they always read.
  */
@@ -38,11 +38,11 @@ export function setRestrictionNotices(publicUrl: string) {
   cloudNotices = isAgentesCloud(publicUrl);
 }
 
-/** `{ cloud: true }` on ZemAgent Cloud, nothing elsewhere: spread beside a restriction the apps put in words. */
+/** `{ cloud: true }` on AgentesZem Cloud, nothing elsewhere: spread beside a restriction the apps put in words. */
 export const cloudNotice = () => (cloudNotices ? { cloud: true as const } : undefined);
 
 /**
- * What the people a restriction meets read of its stored reason, on ZemAgent Cloud only: an agent hold is
+ * What the people a restriction meets read of its stored reason, on AgentesZem Cloud only: an agent hold is
  * `network` (a network rule's, `network.…`) or `operator`, an account block `abuse` (a sign-up linked to an account
  * closed for abuse), `legal` (a legal hold) or `other`. Never the reason itself.
  */
@@ -122,12 +122,12 @@ const ON_HOLD = "This workspace is on hold: ";
 const SUSPENDED = "This workspace is suspended: ";
 const DELETING = "This workspace is being deleted.";
 const AGENT_PAUSED = "This agent is paused for now.";
-/** On ZemAgent Cloud, followed by the hold's kind: a run keeps it in its error, so its line names the kind. */
+/** On AgentesZem Cloud, followed by the hold's kind: a run keeps it in its error, so its line names the kind. */
 const AGENT_HELD = "This agent is paused: ";
 
 const FLAGGED = "automated checks flagged activity that seems to involve ";
 /**
- * On ZemAgent Cloud, what its automatic hold flagged (`review.<category>`) in the apps' English words
+ * On AgentesZem Cloud, what its automatic hold flagged (`review.<category>`) in the apps' English words
  * (`standing.cloud.reviewWhat`), in the standing's text, which people read in an error's message and in a computer's
  * refused call. A run keeps the words in its error, and `standingErrorDetail` reads the reason back from them.
  */
@@ -147,7 +147,7 @@ export function standingText(s: Pick<OrgStanding, "state" | "reason" | "notice">
 }
 
 /**
- * The app's code of a run refused by its standing, with the reason told or the hold's kind, and on ZemAgent Cloud
+ * The app's code of a run refused by its standing, with the reason told or the hold's kind, and on AgentesZem Cloud
  * `cloud` ("true": a run's values are text); null for any other error.
  */
 export function standingErrorDetail(error: string): { errorCode: string; errorParams?: Record<string, string> } | null {
@@ -185,7 +185,7 @@ export class OrgPausedError extends ForbiddenError {
 }
 
 /**
- * Work refused because this agent is held (`agent.paused`, 403). The workspace never reads why: on ZemAgent Cloud
+ * Work refused because this agent is held (`agent.paused`, 403). The workspace never reads why: on AgentesZem Cloud
  * only the hold's kind (`agentHoldKind`).
  */
 export class AgentHeldError extends ForbiddenError {
@@ -477,7 +477,7 @@ async function standingWritten(
  * Holds an agent, or lets it go (the operator API): held, it starts nothing (no run, model call, computer
  * work, routine slot or bridge call) and the router never picks it, while the rest of the workspace works.
  * What it is doing now stops at its next model, computer or bridge call. At once in this process, within
- * 5 s in the others. On ZemAgent Cloud its responsible person and the workspace's admins are told, with the
+ * 5 s in the others. On AgentesZem Cloud its responsible person and the workspace's admins are told, with the
  * hold's kind, and told again when it is held again for another kind. Letting it go closes that notice. Null when the
  * workspace has no such agent.
  */
@@ -517,7 +517,7 @@ export async function setAgentHold(
 }
 
 /**
- * Whether this account is blocked (null: it isn't), and what its sign-in may say of why: on ZemAgent Cloud the
+ * Whether this account is blocked (null: it isn't), and what its sign-in may say of why: on AgentesZem Cloud the
  * block's kind (`accountBlockKind`) with `cloud: true`, never the reason.
  */
 export async function accountBlock(db: Executor, userId: string) {

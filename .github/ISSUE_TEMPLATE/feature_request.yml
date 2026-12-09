@@ -1,5 +1,5 @@
 name: Feature request
-description: Something ZemAgent should do
+description: Something AgentesZem should do
 labels: ["enhancement"]
 body:
   - type: textarea

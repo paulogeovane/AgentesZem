@@ -1,4 +1,4 @@
-# Contributing to ZemAgent
+# Contributing to AgentesZem
 
 Thanks for your interest. This document covers running the code, the checks a pull request must
 pass, the conventions that matter, and how contributions are licensed.
@@ -89,7 +89,7 @@ app, a package or the Docker files also boots the image with `docker-compose.yml
 
 ## Licensing of your contribution
 
-- ZemAgent is AGPL-3.0-only ([LICENSE](LICENSE)). A package published under MIT says so in
+- AgentesZem is AGPL-3.0-only ([LICENSE](LICENSE)). A package published under MIT says so in
   its own LICENSE, and contributions to it are MIT: today that is the setup CLI, `packages/setup`
   (`@zemagent/setup`).
 - Contributions require accepting our [Contributor License Agreement](CLA.md) (CLA). The CLA bot
@@ -101,7 +101,7 @@ app, a package or the Docker files also boots the image with `docker-compose.yml
   code it goes into: here AGPL-3.0-only together with the additional permission under section 7
   for app stores (at the top of [NOTICE](NOTICE)), so your code ships in the phone and desktop
   apps like the rest. Through the CLA you also grant AGENTESCHAT, LLC, which maintains
-  ZemAgent, the right to license it on other terms, commercial ones included
+  AgentesZem, the right to license it on other terms, commercial ones included
   ([COMMERCIAL.md](COMMERCIAL.md), [ADR 0180](docs/adr/0180-dual-licensing-and-cla.md)).
 - Contributing for your employer: make sure it allows you to. If you accept the CLA on behalf of a
   company, you need to be able to bind it, and it then covers the company's contributions.

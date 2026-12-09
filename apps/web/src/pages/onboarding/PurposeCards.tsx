@@ -8,7 +8,7 @@ import { type PurposeLife, usePurposeLife } from "@/components/purpose-life";
 const PURPOSES = ["personal", "team"] as const satisfies readonly WorkspaceMode[];
 
 /**
- * "What will you use ZemAgent for?" (ADR 0159, 0162): two choices one over the other with no card around them, a
+ * "What will you use AgentesZem for?" (ADR 0159, 0162): two choices one over the other with no card around them, a
  * hairline between them and a round choice at each one's end. On the left the drawing, on the right the title and one
  * line saying what each view is (the simpler one keeps every feature). At rest the agents doze; pointing at one wakes
  * it and it says what it does; choosing a row wakes its agents in a wave, then one at a time says what it does.

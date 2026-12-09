@@ -335,7 +335,7 @@ export async function fetchPublicDocument(
         path: `${url.pathname}${url.search}`,
         method: "GET",
         servername: host,
-        headers: { accept: "application/json", "user-agent": "ZemAgent" },
+        headers: { accept: "application/json", "user-agent": "AgentesZem" },
         lookup: pinnedLookup(pinned.address, pinned.family) as never,
       },
       (res) => {

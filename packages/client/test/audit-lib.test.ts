@@ -189,7 +189,7 @@ describe("Auditoria in words (web and phone)", () => {
       null,
     ]);
 
-    // What was read, by the entry's target. On ZemAgent's own servers, its support.
+    // What was read, by the entry's target. On AgentesZem's own servers, its support.
     const what = (type: string, details: Record<string, unknown> = {}) =>
       auditSentence(t, read({ purpose: "fault", ...details }, { target: { type, id: null } }), "en").text;
     for (const kind of ["run_step", "agent", "routine", "task", "channel", "connection", "support_request"]) {
@@ -242,7 +242,7 @@ describe("Auditoria in words (web and phone)", () => {
     // The panel's title is the sentence: the entry holds nothing a hint could be.
     expect(auditHint(t, own)).toBeNull();
 
-    // One of the server's own sentences, sent with an AI assistant. On ZemAgent's own servers, its support.
+    // One of the server's own sentences, sent with an AI assistant. On AgentesZem's own servers, its support.
     const assisted = replied({ template: "received", chars: 0, assistedByAi: true, cloud: true });
     expect(auditSentence(t, assisted, "en").text).toBe("audit.operatorReply.sentence(audit.operatorRead.who.cloud)");
     const withAi = `${whose} · audit.operatorRead.ai`;
@@ -287,7 +287,7 @@ describe("Auditoria in words (web and phone)", () => {
     expect(under({ ...week, count: 10000 })).toBe(
       "audit.operatorReview.items(10000,10,000) · audit.operatorReview.period(Mar 3,Mar 9)",
     );
-    // A review that began and ended on one day names that day once. On ZemAgent's own servers, its support.
+    // A review that began and ended on one day names that day once. On AgentesZem's own servers, its support.
     const day = disclosed({
       from: `${year}-03-09T10:00:00.000Z`,
       to: `${year}-03-09T13:00:00.000Z`,

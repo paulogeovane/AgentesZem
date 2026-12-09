@@ -6,7 +6,7 @@ import { SELF_HOSTED_SERVER } from "@zemagent/client/lib/server";
  * updater, `update_install`); the download link and the manual steps are the fallback.
  */
 
-/** Where the app's own updates come from, whichever server it opens: this installation's server, not ZemAgent. */
+/** Where the app's own updates come from, whichever server it opens: this installation's server, not AgentesZem. */
 export const SITE_URL = SELF_HOSTED_SERVER;
 export const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
 

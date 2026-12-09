@@ -4,32 +4,32 @@
       {
         "rule": "overused-font",
         "value": "source sans 3",
-        "reason": "ZemAgent product font, never replace it"
+        "reason": "AgentesZem product font, never replace it"
       },
       {
         "rule": "overused-font",
         "value": "jetbrains mono",
-        "reason": "ZemAgent product font, never replace it"
+        "reason": "AgentesZem product font, never replace it"
       },
       {
         "rule": "overused-font",
         "value": "onest",
-        "reason": "ZemAgent product font, never replace it"
+        "reason": "AgentesZem product font, never replace it"
       },
       {
         "rule": "overused-font",
         "value": "martian mono",
-        "reason": "ZemAgent product font, never replace it"
+        "reason": "AgentesZem product font, never replace it"
       },
       {
         "rule": "overused-font",
         "value": "funnel display",
-        "reason": "ZemAgent product font, never replace it"
+        "reason": "AgentesZem product font, never replace it"
       },
       {
         "rule": "overused-font",
         "value": "doto",
-        "reason": "ZemAgent product font, never replace it"
+        "reason": "AgentesZem product font, never replace it"
       }
     ]
   }

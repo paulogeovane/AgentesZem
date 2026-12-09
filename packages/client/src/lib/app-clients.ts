@@ -116,13 +116,13 @@ export const clineCommand = (url: string) => `cline mcp add ${MCP_SERVER_NAME} $
 export const warpConfig = (url: string) => json({ [MCP_SERVER_NAME]: { url, headers: { Authorization: BEARER } } });
 
 export const gooseInstallLink = (url: string) =>
-  `goose://extension?url=${encodeURIComponent(url)}&type=streamable_http&id=${MCP_SERVER_NAME}&name=ZemAgent`;
+  `goose://extension?url=${encodeURIComponent(url)}&type=streamable_http&id=${MCP_SERVER_NAME}&name=AgentesZem`;
 
 export const gooseConfig = (url: string) =>
   [
     "extensions:",
     `  ${MCP_SERVER_NAME}:`,
-    "    name: ZemAgent",
+    "    name: AgentesZem",
     "    type: streamable_http",
     `    uri: "${url}"`,
     "    enabled: true",

@@ -110,7 +110,7 @@ const ROLLBACK = Symbol("rollback");
 const ONE_STATEMENT: postgres.UnsafeQueryOptions & { simple: boolean } = { simple: false };
 
 /**
- * postgres.js: a small pool per connection (2 sockets, closed after 5 minutes idle), `application_name = ZemAgent`.
+ * postgres.js: a small pool per connection (2 sockets, closed after 5 minutes idle), `application_name = AgentesZem`.
  * `connect` stands in for postgres.js in tests.
  */
 export function createPostgresDatabaseDriver(
@@ -135,7 +135,7 @@ export function createPostgresDatabaseDriver(
         prepare: false,
         fetch_types: false,
         onnotice: () => {},
-        connection: { application_name: "ZemAgent" },
+        connection: { application_name: "AgentesZem" },
       });
       return {
         async readOnly(limits, fn) {

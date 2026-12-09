@@ -1,7 +1,7 @@
-//! ZemAgent for macOS, Windows and Linux: the main window on the server open now (ZemAgent or a
+//! AgentesZem for macOS, Windows and Linux: the main window on the server open now (AgentesZem or a
 //! server of the person's own, `servers`), the welcome window that finds one, and, only while agents work on
 //! this computer for a server of the person's own, the runners it spawns (one per organization), the menu bar
-//! popover and Preferences' tabs for this computer. On every system it can also run ZemAgent itself, as
+//! popover and Preferences' tabs for this computer. On every system it can also run AgentesZem itself, as
 //! its child (`local_server`, with this computer as its agents' computer, `host_sync`). Rust stays thin:
 //! windows, the tray, the server list, links, the children, single instance, start at login, notifications,
 //! native dialogs and self-update. Everything else lives in the runner and the server (TypeScript) and in the
@@ -129,7 +129,7 @@ fn make_window(app: &AppHandle, name: &str) -> Result<tauri::WebviewWindow, Stri
         .map_err(|e| e.to_string())?;
     // On Windows and Linux a new window starts with the bundle's icon: the person's pick (ADR 0179).
     app_icon::show(app);
-    // Named in the app's language (the Dock's list, the Window menu): never a second "ZemAgent".
+    // Named in the app's language (the Dock's list, the Window menu): never a second "AgentesZem".
     let key = match name {
         "welcome" => Some("windowWelcome"),
         "prefs" => Some("windowPrefs"),
@@ -597,17 +597,28 @@ async fn notch_place(app: AppHandle, width: f64, height: f64) -> Result<Option<n
     notch::place(&app, width, height)
 }
 
-/// The app was "agentes" before it became "ZemAgent", and the login item is named after the app: the old
-/// one goes and, if it was on, the new one takes its place.
+/// The app was "agentes", then "ZemAgent", before it became "AgentesZem", and the login item is named after the
+/// app: an old one goes and, if one was on, the new one takes its place (ADR 0036, addendum 2026-12-09). On
+/// Windows the installer moves it (`installer.nsi`), as it removes the old install.
 fn migrate_login_item(app: &AppHandle) {
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
     if let Ok(home) = app.path().home_dir() {
-        let old = home.join("Library/LaunchAgents/agentes.plist");
-        if old.exists() && std::fs::remove_file(&old).is_ok() {
+        #[cfg(target_os = "macos")]
+        let old = [
+            home.join("Library/LaunchAgents/agentes.plist"),
+            home.join("Library/LaunchAgents/ZemAgent.plist"),
+        ];
+        #[cfg(target_os = "linux")]
+        let old = [home.join(".config/autostart/ZemAgent.desktop")];
+        let mut was_on = false;
+        for file in old.iter().filter(|f| f.exists()) {
+            was_on |= std::fs::remove_file(file).is_ok();
+        }
+        if was_on {
             let _ = app.autolaunch().enable();
         }
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(not(any(target_os = "macos", target_os = "linux")))]
     let _ = app;
 }
 
@@ -806,7 +817,7 @@ pub fn run() {
     });
     let app = builder
         .build(tauri::generate_context!())
-        .expect("error while building ZemAgent");
+        .expect("error while building AgentesZem");
 
     app.run(|app, event| match event {
         RunEvent::ExitRequested { api, .. } => {
@@ -857,7 +868,7 @@ fn on_window_event(window: &tauri::Window, event: &WindowEvent) {
         WindowEvent::Focused(false) if window.label() == main_window::LABEL => {
             main_window::keep_lights(window.app_handle());
         }
-        // Closing it while ZemAgent is being set up only hides it: the setup goes on (Cancel stops it).
+        // Closing it while AgentesZem is being set up only hides it: the setup goes on (Cancel stops it).
         WindowEvent::CloseRequested { api, .. }
             if window.label() == "welcome" && local_server::setting_up(window.app_handle()) =>
         {

@@ -5,7 +5,7 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
   terms: {
     title: "Warunki korzystania",
     summary:
-      "Umowa dotycząca korzystania z ZemAgent: Twój obszar roboczy, Twoi agenci oraz zakres odpowiedzialności każdej ze stron.",
+      "Umowa dotycząca korzystania z AgentesZem: Twój obszar roboczy, Twoi agenci oraz zakres odpowiedzialności każdej ze stron.",
     courtesy:
       "Niniejszy dokument jest tłumaczeniem grzecznościowym. W przypadku rozbieżności z wersją angielską pierwszeństwo ma wersja angielska.",
     updated: "2026-11-20",
@@ -14,7 +14,7 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "agreement",
         heading: "1. Umowa",
         blocks: [
-          "Niniejsze Warunki korzystania („Warunki”) stanowią wiążącą umowę między AGENTESCHAT, LLC, spółką z ograniczoną odpowiedzialnością (limited liability company) z siedzibą w stanie Delaware, prowadzącą działalność pod nazwą ZemAgent („ZemAgent”, „my”, „nas”), a osobą lub podmiotem, który zakłada konto lub obszar roboczy („Ty”). Zakładając konto, dołączając do obszaru roboczego lub w inny sposób korzystając z ZemAgent w przeglądarce, w aplikacji na komputery Mac lub w aplikacji na telefon („Usługa”), akceptujesz niniejsze Warunki oraz naszą Politykę prywatności. Jeżeli korzystasz z Usługi w imieniu spółki lub innego podmiotu, oświadczasz, że jesteś umocowany do zaciągania w jego imieniu zobowiązań.",
+          "Niniejsze Warunki korzystania („Warunki”) stanowią wiążącą umowę między AGENTESCHAT, LLC, spółką z ograniczoną odpowiedzialnością (limited liability company) z siedzibą w stanie Delaware, prowadzącą działalność pod nazwą AgentesZem („AgentesZem”, „my”, „nas”), a osobą lub podmiotem, który zakłada konto lub obszar roboczy („Ty”). Zakładając konto, dołączając do obszaru roboczego lub w inny sposób korzystając z AgentesZem w przeglądarce, w aplikacji na komputery Mac lub w aplikacji na telefon („Usługa”), akceptujesz niniejsze Warunki oraz naszą Politykę prywatności. Jeżeli korzystasz z Usługi w imieniu spółki lub innego podmiotu, oświadczasz, że jesteś umocowany do zaciągania w jego imieniu zobowiązań.",
           "Aby korzystać z Usługi, musisz mieć ukończone co najmniej 18 lat i posiadać zdolność do zawarcia umowy.",
         ],
       },
@@ -96,7 +96,7 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "fees",
         heading: "10. Plany, płatności i uczciwe korzystanie",
         blocks: [
-          "Każdy obszar roboczy płaci za własny plan ZemAgent. Poniższe zasady dotyczą każdego planu:",
+          "Każdy obszar roboczy płaci za własny plan AgentesZem. Poniższe zasady dotyczą każdego planu:",
           {
             list: [
               "**Sprzedawca.** Każdy zakup jest dokonywany od AGENTESCHAT, LLC, spółki ze Stanów Zjednoczonych zarejestrowanej w stanie Delaware, i przez nią rozliczany.",
@@ -116,7 +116,7 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "ip",
         heading: "11. Własność intelektualna i opinie",
         blocks: [
-          "Z wyjątkiem Twoich Treści Obszaru Roboczego wszelkie prawa, tytuły i udziały w Usłudze, w tym w jej oprogramowaniu, projekcie oraz nazwie i oznaczeniach ZemAgent, przysługują nam i naszym licencjodawcom. Opinie, które zdecydujesz się nam przesłać, mogą być wykorzystywane bez jakichkolwiek zobowiązań wobec Ciebie.",
+          "Z wyjątkiem Twoich Treści Obszaru Roboczego wszelkie prawa, tytuły i udziały w Usłudze, w tym w jej oprogramowaniu, projekcie oraz nazwie i oznaczeniach AgentesZem, przysługują nam i naszym licencjodawcom. Opinie, które zdecydujesz się nam przesłać, mogą być wykorzystywane bez jakichkolwiek zobowiązań wobec Ciebie.",
         ],
       },
       {
@@ -165,7 +165,7 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "contact",
         heading: "18. Kontakt",
         blocks: [
-          "AGENTESCHAT, LLC, prowadząca działalność pod nazwą ZemAgent. Zawiadomienia: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · legal@zemagent.invalid · Pomoc dotycząca Usługi: support@zemagent.invalid · Wszystkie pozostałe sprawy: hello@zemagent.invalid",
+          "AGENTESCHAT, LLC, prowadząca działalność pod nazwą AgentesZem. Zawiadomienia: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · legal@zemagent.invalid · Pomoc dotycząca Usługi: support@zemagent.invalid · Wszystkie pozostałe sprawy: hello@zemagent.invalid",
         ],
       },
     ],
@@ -182,7 +182,7 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "overview",
         heading: "1. Informacje ogólne",
         blocks: [
-          "AGENTESCHAT, LLC, spółka z ograniczoną odpowiedzialnością (limited liability company) z siedzibą w stanie Delaware, prowadząca działalność pod nazwą ZemAgent („ZemAgent”, „my”), prowadzi ZemAgent: obszar roboczy, w którym ludzie i agenci AI pracują wspólnie, dostępny w przeglądarce, jako aplikacja na komputery Mac oraz jako aplikacja na telefon („Usługa”). Niniejsza polityka rozróżnia trzy role:",
+          "AGENTESCHAT, LLC, spółka z ograniczoną odpowiedzialnością (limited liability company) z siedzibą w stanie Delaware, prowadząca działalność pod nazwą AgentesZem („AgentesZem”, „my”), prowadzi AgentesZem: obszar roboczy, w którym ludzie i agenci AI pracują wspólnie, dostępny w przeglądarce, jako aplikacja na komputery Mac oraz jako aplikacja na telefon („Usługa”). Niniejsza polityka rozróżnia trzy role:",
           {
             list: [
               "W odniesieniu do **danych konta**, czyli informacji, które ludzie nam przekazują, aby założyć konto i z niego korzystać, jesteśmy administratorem danych.",
@@ -201,11 +201,11 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
               "**Dane konta:** imię i nazwisko, adres e-mail, skrót (hash) hasła, zdjęcie profilowe, język i strefa czasowa. Jeżeli logujesz się przez Google, Apple lub GitHub, otrzymujemy od tego dostawcy Twoje imię i nazwisko, adres e-mail i identyfikator konta, nigdy hasło.",
               "**Dane obszaru roboczego:** nazwa obszaru roboczego, jego członkowie, role i zaproszenia.",
               "**Zgłoszenia do wsparcia:** to, co nam wysyłasz, gdy prosisz o pomoc: Twoje słowa, rzecz, którą zgłosiłeś, i jej treść, ekran, na którym się znajdowałeś, oraz wszelkie obrazy lub wideo, które dołączasz.",
-              "**Dane rozliczeniowe:** w przypadku obszaru roboczego z planem ZemAgent imię i nazwisko, adres e-mail, adres rozliczeniowy i numer identyfikacji podatkowej osoby płacącej, plan oraz związane z nim faktury i płatności. Płatności są przetwarzane przez Stripe, który obsługuje dane karty: nigdy do nas nie trafiają.",
+              "**Dane rozliczeniowe:** w przypadku obszaru roboczego z planem AgentesZem imię i nazwisko, adres e-mail, adres rozliczeniowy i numer identyfikacji podatkowej osoby płacącej, plan oraz związane z nim faktury i płatności. Płatności są przetwarzane przez Stripe, który obsługuje dane karty: nigdy do nas nie trafiają.",
               "**Dane o korzystaniu i dzienniki:** adresy IP, przeglądarka i urządzenie, sesje logowania, zdarzenia związane z bezpieczeństwem, żądania API oraz zapis każdego wywołania modelu (model, tokeny i koszt, wraz z obszarem roboczym i agentem, do których się odnosi), który przechowujemy w celu egzekwowania budżetów i prezentowania wykorzystania. Gdy coś przestaje działać, rejestrujemy błąd, bez treści wiadomości, aby go naprawić. Przechowujemy również zapis każdego przypadku, w którym nasz zespół lub asystent AI pracujący dla naszego zespołu odczytał Treści Obszaru Roboczego za pomocą narzędzi lub konsoli opisanych w sekcji 6: kto lub co dokonało odczytu, który element, kiedy i dlaczego, nigdy samą treść.",
               "**Urządzenia:** w przypadku aplikacji na telefon token powiadomień push każdego urządzenia, na którym się logujesz. W przypadku podłączonych komputerów i aplikacji na komputery Mac nazwa komputera, system operacyjny i wersja aplikacji.",
-              "**Lista oczekujących:** adres e-mail i język podane przez Ciebie na ZemAgent oraz informacja, czy adres został potwierdzony.",
-              "**Analityka witryny:** na ZemAgent (witrynie publicznej, nie w obszarze roboczym) wyświetlone strony, witryna odsyłająca, typ urządzenia oraz przybliżona lokalizacja ustalona na podstawie adresu IP, zbierane za pomocą Himetrica.",
+              "**Lista oczekujących:** adres e-mail i język podane przez Ciebie na AgentesZem oraz informacja, czy adres został potwierdzony.",
+              "**Analityka witryny:** na AgentesZem (witrynie publicznej, nie w obszarze roboczym) wyświetlone strony, witryna odsyłająca, typ urządzenia oraz przybliżona lokalizacja ustalona na podstawie adresu IP, zbierane za pomocą Himetrica.",
             ],
           },
         ],
@@ -243,7 +243,7 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
               "**Konektory.** Gdy obszar roboczy podłącza usługę (taką jak GitHub, Google, Linear, Sentry, skrzynka e-mail lub dowolny serwer MCP), przechowujemy jej tokeny dostępu w postaci zaszyfrowanej i odczytujemy lub zapisujemy dane w tej usłudze wyłącznie w zakresie uprawnień, które obszar roboczy nadał każdemu agentowi. Podłączona usługa przetwarza te dane na własnych warunkach. Połączenia ze skrzynkami Gmail i Outlook oraz z Google Drive, Google Calendar, Google Sheets, Google Docs, Slack, Microsoft Teams, OneDrive, HubSpot, Salesforce, Zendesk, Asana, Figma, Intercom, Dropbox, Square, Instagram, Facebook, LinkedIn, YouTube, Pinterest, Reddit i WhatsApp odbywają się za pośrednictwem Composio, który przetwarza to, co agenci tam odczytują i zapisują.",
               "**Bazy danych.** Połączenia z bazami danych służą wyłącznie do odczytu. Dane uwierzytelniające są przechowywane w postaci zaszyfrowanej, a każde zapytanie jest sprawdzane przed wykonaniem.",
               "**Podłączone komputery.** Gdy ktoś podłącza komputer, agenci mogą uruchamiać na nim polecenia i korzystać z przeglądarki, w granicach folderów i uprawnień ustawionych na tym komputerze. Podgląd na żywo przeglądarki agenta przechodzi przez naszego dostawcę usług sieciowych i przez pamięć operacyjną naszych serwerów i nie jest nagrywany. Podsumowanie kroków wykonanych przez agenta (takich jak odwiedzone adresy i działania) jest przechowywane wraz z jego pracą, aby zespół mógł zobaczyć, co zrobił.",
-              "**Komputer obszaru roboczego.** W ZemAgent Cloud agenci obszaru roboczego pracują na komputerze, który utrzymujemy dla tego obszaru roboczego na naszych serwerach lub na serwerach dostawcy usług hostingowych, w Unii Europejskiej lub w Stanach Zjednoczonych. Zliczamy, ile danych przeglądarka, narzędzia AI i inne programy każdego agenta wysyłają i odbierają na nim, w ujęciu dziennym. Ruch działających tam przeglądarek i programów agentów wychodzi przez adresy, które wynajmujemy od dostawcy proxy, który ten ruch przenosi. Komputer jest czyszczony po zakończeniu planu ZemAgent obszaru roboczego, zgodnie z opisem w Warunkach korzystania.",
+              "**Komputer obszaru roboczego.** W AgentesZem Cloud agenci obszaru roboczego pracują na komputerze, który utrzymujemy dla tego obszaru roboczego na naszych serwerach lub na serwerach dostawcy usług hostingowych, w Unii Europejskiej lub w Stanach Zjednoczonych. Zliczamy, ile danych przeglądarka, narzędzia AI i inne programy każdego agenta wysyłają i odbierają na nim, w ujęciu dziennym. Ruch działających tam przeglądarek i programów agentów wychodzi przez adresy, które wynajmujemy od dostawcy proxy, który ten ruch przenosi. Komputer jest czyszczony po zakończeniu planu AgentesZem obszaru roboczego, zgodnie z opisem w Warunkach korzystania.",
               "**Wsparcie, awarie i bezpieczeństwo.** Gdy badamy zgłoszenie do wsparcia, awarię lub podejrzenie nadużycia (sekcja 6), asystent AI pracujący dla naszego zespołu może odczytać dany element. Element ten jest wówczas wysyłany do dostawcy modelu asystenta, twórcy Claude, który przetwarza go w Stanach Zjednoczonych, a w innych krajach, gdy kieruje tam żądanie, na podstawie naszej umowy biznesowej z nim: dostawca ten nie może na nim trenować i usuwa go w ciągu 30 dni, z wyjątkiem tego, co oznaczą jego własne kontrole pod kątem nadużyć, a co może przechowywać do dwóch lat. Gdy osoba z naszego zespołu odczytuje ten element za pomocą narzędzia AI, z którego sama korzysta, trafia on do tego samego dostawcy za pośrednictwem tego narzędzia.",
               "**Przechowywanie, e-mail i powiadomienia.** Przesłane pliki i kopie zapasowe są przechowywane u naszych dostawców usług przechowywania danych. E-maile i powiadomienia na telefon, które cytują wiadomość, przechodzą przez naszego dostawcę poczty e-mail oraz przez Apple i Google. Zgłoszenie do wsparcia, które nam wysyłasz, wraz z tym, co dołączasz, dociera do naszego zespołu e-mailem.",
               "**Kontrole pod kątem nadużyć.** Zautomatyzowany sędzia działający w TypeSafe odczytuje próbkę tego, co zrobili agenci. Zachowujemy wyłącznie jego werdykt.",
@@ -257,7 +257,7 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
       },
       {
         id: "staff-access",
-        heading: "6. Kiedy pracownicy ZemAgent mogą widzieć Treści Obszaru Roboczego",
+        heading: "6. Kiedy pracownicy AgentesZem mogą widzieć Treści Obszaru Roboczego",
         blocks: [
           "Nie przeglądamy obszarów roboczych. Poza obsługą Twojego obszaru roboczego opisaną w sekcjach 4 i 5 nasz zespół i asystenci AI, którzy pracują dla naszego zespołu, odczytują Treści Obszaru Roboczego wyłącznie:",
           {
@@ -269,7 +269,7 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
             ],
           },
           "Na Twoją prośbę i w celu naprawienia awarii działamy na polecenie obszaru roboczego. W celu zapewnienia zaufania i bezpieczeństwa opieramy się na naszym prawnie uzasadnionym interesie polegającym na dbaniu o bezpieczeństwo Usługi i innych osób (art. 6 ust. 1 lit. f) RODO oraz art. 7 pkt IX LGPD), a tam, gdzie wymaga tego prawo, na tym obowiązku prawnym. Możesz wnieść sprzeciw zgodnie z opisem w sekcjach 11 i 12.",
-          "Nasz zespół i asystenci AI, którzy dla niego pracują, czytają za pomocą narzędzi, które podają po jednym elemencie na raz. Każdy odczyt dokonany za pomocą tych narzędzi jest dokonywany z jednego z tych powodów i jest rejestrowany, zanim nastąpi: kto lub co dokonało odczytu, który element, kiedy i dlaczego. Osoby kierujące ZemAgent otrzymują te zapisy każdego ranka. Odczyt tego, co napisał Twój obszar roboczy, dokonany za pomocą tych narzędzi na Twoją prośbę lub w celu naprawienia awarii, pojawia się również w dzienniku audytu Twojego obszaru roboczego: element, to, który z tych powodów miał zastosowanie, oraz, w przypadku prośby, czyja to była prośba (w przypadku wiadomości bezpośredniej tylko to, że odczyt nastąpił i na czyją prośbę). Odczyt dokonany za ich pomocą w celu zapewnienia zaufania i bezpieczeństwa jest tam odnotowywany, gdy postępowanie wyjaśniające się kończy, i najpóźniej siedem dni po odczycie, chyba że prawo zabrania nam o tym mówić. Gdy narzędzia te podają imię i nazwisko lub nazwę albo tekst błędu z zapisów dotyczących konta i korzystania opisanych w sekcji 3, odczyt ten jest rejestrowany wyłącznie po naszej stronie. Osoba z naszego zespołu może również otworzyć, w naszej konsoli operatora i z zarejestrowanego powodu, to, co nasze kontrole pod kątem nadużyć oceniły w obszarze roboczym. Odczyt ten jest rejestrowany po naszej stronie.",
+          "Nasz zespół i asystenci AI, którzy dla niego pracują, czytają za pomocą narzędzi, które podają po jednym elemencie na raz. Każdy odczyt dokonany za pomocą tych narzędzi jest dokonywany z jednego z tych powodów i jest rejestrowany, zanim nastąpi: kto lub co dokonało odczytu, który element, kiedy i dlaczego. Osoby kierujące AgentesZem otrzymują te zapisy każdego ranka. Odczyt tego, co napisał Twój obszar roboczy, dokonany za pomocą tych narzędzi na Twoją prośbę lub w celu naprawienia awarii, pojawia się również w dzienniku audytu Twojego obszaru roboczego: element, to, który z tych powodów miał zastosowanie, oraz, w przypadku prośby, czyja to była prośba (w przypadku wiadomości bezpośredniej tylko to, że odczyt nastąpił i na czyją prośbę). Odczyt dokonany za ich pomocą w celu zapewnienia zaufania i bezpieczeństwa jest tam odnotowywany, gdy postępowanie wyjaśniające się kończy, i najpóźniej siedem dni po odczycie, chyba że prawo zabrania nam o tym mówić. Gdy narzędzia te podają imię i nazwisko lub nazwę albo tekst błędu z zapisów dotyczących konta i korzystania opisanych w sekcji 3, odczyt ten jest rejestrowany wyłącznie po naszej stronie. Osoba z naszego zespołu może również otworzyć, w naszej konsoli operatora i z zarejestrowanego powodu, to, co nasze kontrole pod kątem nadużyć oceniły w obszarze roboczym. Odczyt ten jest rejestrowany po naszej stronie.",
           "Osoby obsługujące naszą infrastrukturę oraz narzędzia, za pomocą których ją obsługują, mają dostęp do serwerów i baz danych przechowujących Treści Obszaru Roboczego. Korzystają z tego dostępu wyłącznie w celu utrzymania działania Usługi, na przykład przywracania kopii zapasowych, lub w celu wypełnienia obowiązku prawnego. Żadna z tych ścieżek nie jest wykorzystywana do tworzenia profili, reklam ani danych treningowych.",
         ],
       },
@@ -280,7 +280,7 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
           {
             list: [
               "**Dane konta:** przez cały okres istnienia konta. Gdy usuniesz konto w aplikacji, zostaje ono natychmiast wylogowane wszędzie i usunięte 7 dni później, chyba że wcześniej je przywrócisz, a następnie znika z naszych kopii zapasowych w ciągu 30 dni, z wyjątkiem zapisów, które musimy przechowywać na podstawie przepisów prawa. Każdy obszar roboczy, którego byłeś jedynym członkiem, zostaje jednocześnie zamknięty, a jego treści są usuwane 7 dni później, zgodnie z opisem poniżej. Obszary robocze, do których należałeś, zachowują Twoje imię i nazwisko oraz adres e-mail w swoich dziennikach audytu przez cały okres istnienia każdego z nich.",
-              "**Treści Obszaru Roboczego:** przez cały okres istnienia obszaru roboczego, a wcześniej, gdy obszar roboczy usuwa określone treści. Gdy plan ZemAgent obszaru roboczego się kończy, jego treści pozostają dostępne przez 90 dni, a następnie są usuwane. Gdy właściciel usuwa obszar roboczy, zostaje on natychmiast zamknięty dla wszystkich, a jego treści są usuwane 7 dni później, chyba że właściciel przywróci go wcześniej, i znikają z naszych kopii zapasowych w ciągu kolejnych 30 dni, z wyjątkiem treści, które musimy przechowywać na podstawie przepisów prawa lub jako zapis nadużycia (poniżej), oraz z wyjątkiem fragmentów, które odczytujemy na potrzeby wsparcia lub postępowania wyjaśniającego, a które podlegają własnemu punktowi poniżej.",
+              "**Treści Obszaru Roboczego:** przez cały okres istnienia obszaru roboczego, a wcześniej, gdy obszar roboczy usuwa określone treści. Gdy plan AgentesZem obszaru roboczego się kończy, jego treści pozostają dostępne przez 90 dni, a następnie są usuwane. Gdy właściciel usuwa obszar roboczy, zostaje on natychmiast zamknięty dla wszystkich, a jego treści są usuwane 7 dni później, chyba że właściciel przywróci go wcześniej, i znikają z naszych kopii zapasowych w ciągu kolejnych 30 dni, z wyjątkiem treści, które musimy przechowywać na podstawie przepisów prawa lub jako zapis nadużycia (poniżej), oraz z wyjątkiem fragmentów, które odczytujemy na potrzeby wsparcia lub postępowania wyjaśniającego, a które podlegają własnemu punktowi poniżej.",
               "**Dzienniki:** dzienniki żądań i bezpieczeństwa do 90 dni. Zapisy dotyczące wykorzystania modeli (tokeny i koszt) przez cały okres istnienia obszaru roboczego, ponieważ zależą od nich budżety i raporty wykorzystania.",
               "**Zgłoszenia do wsparcia:** to, co nam wysłałeś, prosząc o pomoc, przez 90 dni. E-mail, w którym to dotarło, pozostaje w skrzynce pocztowej naszego zespołu przez 90 dni. Obrazy i wideo przez 30 dni (nie licząc kopii zawartej w tym e-mailu).",
               "**Wsparcie i postępowania wyjaśniające:** to, co odczytujemy, aby odpowiedzieć na zgłoszenie do wsparcia lub zbadać awarię albo podejrzenie nadużycia, oraz każda kopia tego w naszym wątku roboczym, przez okres do 90 dni od odczytania, nawet jeśli obszar roboczy usunie to wcześniej, chyba że jest to zapis nadużycia (poniżej). Nasza konkluzja dotycząca sprawy, która nie zawiera nic z tej treści, pozostaje przy zapisie sprawy. Nasz zapis każdego odczytu dokonanego za pomocą narzędzi opisanych w sekcji 6 (kto, kiedy, który element i dlaczego, nigdy treść) przez jeden rok.",
@@ -353,8 +353,8 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "cookies",
         heading: "14. Pliki cookie i pamięć lokalna",
         blocks: [
-          "Obszar roboczy korzysta wyłącznie z plików cookie i pamięci lokalnej niezbędnych do utrzymania Twojego zalogowania, ochrony formularzy oraz zapamiętania preferencji, takich jak motyw i język. Publiczna witryna ZemAgent zapamiętuje wybrany przez Ciebie język i korzysta z analityki Himetrica (sekcja 2). Nie używamy reklamowych plików cookie ani plików cookie służących do śledzenia między witrynami.",
-          "**Plik cookie polecenia:** gdy otworzysz link polecający do ZemAgent, nasz serwis rozliczeń zapisuje polecenie w jednym pliku cookie w Twojej przeglądarce na 60 dni, aby osoba, która wysłała link, otrzymała polecenie, jeśli wykupisz subskrypcję. W Europejskim Obszarze Gospodarczym, Wielkiej Brytanii i Szwajcarii ustawiamy go dopiero po wyrażeniu przez Ciebie zgody w ZemAgent. Aby zapomnieć polecenie na tym urządzeniu, otwórz https://zemagent.invalid/pl/privacy?forget-referral#cookies.",
+          "Obszar roboczy korzysta wyłącznie z plików cookie i pamięci lokalnej niezbędnych do utrzymania Twojego zalogowania, ochrony formularzy oraz zapamiętania preferencji, takich jak motyw i język. Publiczna witryna AgentesZem zapamiętuje wybrany przez Ciebie język i korzysta z analityki Himetrica (sekcja 2). Nie używamy reklamowych plików cookie ani plików cookie służących do śledzenia między witrynami.",
+          "**Plik cookie polecenia:** gdy otworzysz link polecający do AgentesZem, nasz serwis rozliczeń zapisuje polecenie w jednym pliku cookie w Twojej przeglądarce na 60 dni, aby osoba, która wysłała link, otrzymała polecenie, jeśli wykupisz subskrypcję. W Europejskim Obszarze Gospodarczym, Wielkiej Brytanii i Szwajcarii ustawiamy go dopiero po wyrażeniu przez Ciebie zgody w AgentesZem. Aby zapomnieć polecenie na tym urządzeniu, otwórz https://zemagent.invalid/pl/privacy?forget-referral#cookies.",
         ],
       },
       {
@@ -375,7 +375,7 @@ export const legalPl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "contact",
         heading: "17. Kontakt",
         blocks: [
-          "AGENTESCHAT, LLC, prowadząca działalność pod nazwą ZemAgent. Zawiadomienia: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@zemagent.invalid. Zapytania dotyczące ochrony danych z UE, Wielkiej Brytanii i Brazylii trafiają do naszego zespołu ds. prywatności pod tym samym adresem. Aby uzyskać pomoc dotyczącą Usługi, napisz na adres support@zemagent.invalid. We wszystkich innych sprawach napisz na adres hello@zemagent.invalid.",
+          "AGENTESCHAT, LLC, prowadząca działalność pod nazwą AgentesZem. Zawiadomienia: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@zemagent.invalid. Zapytania dotyczące ochrony danych z UE, Wielkiej Brytanii i Brazylii trafiają do naszego zespołu ds. prywatności pod tym samym adresem. Aby uzyskać pomoc dotyczącą Usługi, napisz na adres support@zemagent.invalid. We wszystkich innych sprawach napisz na adres hello@zemagent.invalid.",
         ],
       },
     ],

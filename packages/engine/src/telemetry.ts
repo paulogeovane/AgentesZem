@@ -7,7 +7,7 @@ import { WEB_USAGE_PROVIDER } from "./web-tools";
 const { instanceTelemetry } = schema;
 
 /**
- * The usage report (ADR 0060 §5): counts and sizes about this installation, sent once a day to ZemAgent.
+ * The usage report (ADR 0060 §5): counts and sizes about this installation, sent once a day to AgentesZem.
  * Never content: no messages, files, names, emails, hostnames, paths, prompts, IPs, or ids of
  * organizations, people or computers. The only id is the random `instance` made at first start.
  */
@@ -66,13 +66,13 @@ const PROVIDER_ID = /^[a-z0-9][a-z0-9._-]{0,39}$/;
 const MAX_MODELS = 50;
 const MAX_COMPUTERS = 50;
 
-/** ZemAgent's own servers: their report always goes out, and nobody there has the switch. */
+/** AgentesZem's own servers: their report always goes out, and nobody there has the switch. */
 export function isAgentesCloud(publicUrl: string) {
   const host = new URL(publicUrl).hostname;
   return host === "zemagent.invalid" || host.endsWith(".zemagent.invalid");
 }
 
-/** Whether the report goes out: always on ZemAgent's own servers; elsewhere unless `TELEMETRY=off` or the switch is off. */
+/** Whether the report goes out: always on AgentesZem's own servers; elsewhere unless `TELEMETRY=off` or the switch is off. */
 export function telemetrySends(config: { TELEMETRY: "on" | "off"; PUBLIC_URL: string }, enabled: boolean) {
   return isAgentesCloud(config.PUBLIC_URL) || (config.TELEMETRY === "on" && enabled);
 }

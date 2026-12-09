@@ -10,7 +10,7 @@ export const ptBR = {
   app: {
     name: "agentes",
     /** The browser tab's title on every screen that doesn't set its own. */
-    tabTitle: "ZemAgent · Seu time e seus agentes, na mesma conversa",
+    tabTitle: "AgentesZem · Seu time e seus agentes, na mesma conversa",
   },
   common: {
     close: "Fechar",
@@ -42,7 +42,7 @@ export const ptBR = {
     /** A server error (a 5xx of its own): nothing the person did, and nothing they can fix. */
     ourSide: "Algo deu errado do nosso lado. Tente de novo daqui a pouco.",
     signedOut: "Sua sessão terminou. Entre de novo para continuar.",
-    newVersion: "Tem uma versão nova do ZemAgent.",
+    newVersion: "Tem uma versão nova do AgentesZem.",
     reload: "Recarregar",
     copy: "Copiar",
     copied: "Copiado",
@@ -67,7 +67,7 @@ export const ptBR = {
     tooMany: "Muitas tentativas. Tente de novo mais tarde.",
     /** A request with no answer at all (`errorText`): the browser offline, or the server out of reach. */
     offline: "Você está sem internet. Confira a conexão e tente de novo.",
-    unreachable: "Sem conexão com o ZemAgent agora. Tente de novo em instantes.",
+    unreachable: "Sem conexão com o AgentesZem agora. Tente de novo em instantes.",
   },
   roles: {
     owner: "Dono",
@@ -559,7 +559,7 @@ export const ptBR = {
     recommended: "Recomendado",
     free: "Grátis · código aberto",
     cloud: {
-      name: "ZemAgent Cloud",
+      name: "AgentesZem Cloud",
       short: "Sempre ligado, sem nada para instalar.",
       on: "Computador dos agentes sempre ligado",
       care: "Atualizações e backups por nossa conta",
@@ -579,7 +579,7 @@ export const ptBR = {
       address: "Endereço do servidor",
       connect: "Conectar",
       invalid: "Isso não é um endereço. Escreva como no navegador, por exemplo agentes.example.com.",
-      unreachable: "Não achamos o ZemAgent em {{host}}. Confira o endereço e se o servidor está ligado.",
+      unreachable: "Não achamos o AgentesZem em {{host}}. Confira o endereço e se o servidor está ligado.",
       none: "Ainda não tem um?",
       noneLink: "Veja como ter o seu, grátis",
     },
@@ -652,7 +652,7 @@ export const ptBR = {
     termsMiddle: " e a ",
     privacy: "Política de privacidade",
     termsAfter: ".",
-    poweredBy: "Feito com ZemAgent",
+    poweredBy: "Feito com AgentesZem",
     signOut: "Sair",
     earlyAccess: {
       otherEmail: "Este convite é para outro endereço. Cadastre-se com o endereço que recebeu o convite.",
@@ -701,13 +701,13 @@ export const ptBR = {
       openMail: "Abrir o {{app}}",
       ownerWaits: "Este servidor espera o seu dono.",
       ownerWaitsLead: "Abra o link de dono deste servidor (termina em /owner#claim=…), neste computador ou no celular.",
-      noPassword: "Esta conta entra pelo app do ZemAgent.",
+      noPassword: "Esta conta entra pelo app do AgentesZem.",
       noPasswordLead:
         "No computador onde este servidor roda, abra o app e escolha Adicionar uma senha em Configurações\u00a0›\u00a0Sua conta.",
       backToSignIn: "Voltar para entrar",
       /** Under the sign-in opened by "Add account": back to the account still signed in. */
       backToAccount: "Voltar para {{name}}",
-      toAuthorizeApp: "Para conectar um app ao ZemAgent.",
+      toAuthorizeApp: "Para conectar um app ao AgentesZem.",
     },
     desktop: {
       browser: "Continue no navegador",
@@ -718,7 +718,7 @@ export const ptBR = {
       otherServer: "Usar outro servidor",
       opening: "Abrindo {{provider}}…",
       confirm: "É o seu app?",
-      confirmLead: "Este código tem que ser o mesmo que aparece no app ZemAgent no seu computador.",
+      confirmLead: "Este código tem que ser o mesmo que aparece no app AgentesZem no seu computador.",
       confirmYes: "Sim, entrar no app",
       confirmNo: "Não fui eu",
       done: "Tudo certo.",
@@ -744,22 +744,22 @@ export const ptBR = {
     },
     desktopOwner: {
       continue: "Continuar neste {{device}}",
-      text: "Você instalou o ZemAgent neste {{device}}: não precisa de senha.",
+      text: "Você instalou o AgentesZem neste {{device}}: não precisa de senha.",
       gone: "O dono deste servidor apagou a conta, então Continuar neste {{device}} não consegue entrar com ninguém. Entre com o seu próprio e-mail.",
-      none: "Não sobrou nenhuma conta no ZemAgent deste {{device}}. Crie o novo dono na janela que abriu.",
+      none: "Não sobrou nenhuma conta no AgentesZem deste {{device}}. Crie o novo dono na janela que abriu.",
     },
     /** The line over the sign-in in the desktop app: which server it signs in to (ADR 0158). */
     server: {
       into: "Entrando em <b>{{server}}</b>",
-      intoHere: "Entrando no ZemAgent <b>deste {{device}}</b>",
-      intoCloud: "Entrando no <b>ZemAgent Cloud</b>",
+      intoHere: "Entrando no AgentesZem <b>deste {{device}}</b>",
+      intoCloud: "Entrando no <b>AgentesZem Cloud</b>",
       /** Trocar's name for screen readers: the e-mail's Trocar sits on the same screen. */
       change: "Trocar de servidor",
     },
     /** "Forgot password" on a server that sends no email (ADR 0158). */
     forgotHere: {
       ownerTitle: "Aqui você não precisa de senha.",
-      ownerLead: "Você instalou o ZemAgent neste {{device}}. Entre por aqui e crie uma senha nova em seguida.",
+      ownerLead: "Você instalou o AgentesZem neste {{device}}. Entre por aqui e crie uma senha nova em seguida.",
       notOwner: "Não é a conta de quem instalou? Peça a um dono do seu workspace um link de senha nova.",
       title: "Este servidor não manda e-mail.",
       lead: "Peça a um dono do seu workspace um link de senha nova. Ele gera em Membros, e o link vale por 1 hora.",
@@ -1023,7 +1023,7 @@ export const ptBR = {
         edit: "Editar avatar",
         upload: "Enviar uma foto",
         area: "Você cuida de quê?",
-        areaHint: "Opcional. Só para a gente entender quem usa o ZemAgent.",
+        areaHint: "Opcional. Só para a gente entender quem usa o AgentesZem.",
       },
       area: {
         options: {
@@ -1102,7 +1102,7 @@ export const ptBR = {
         asleep: "Dormindo até o plano",
         price: "<b>Plano {{name}}</b> · {{price}} por mês",
         name: "<b>Plano {{name}}</b>",
-        generic: "Um plano do ZemAgent",
+        generic: "Um plano do AgentesZem",
         cancel: "Cancele quando quiser",
         cta: "Ligar o time",
         all: "Ver todos os planos",
@@ -1166,9 +1166,9 @@ export const ptBR = {
     },
     yourCompany: "sua empresa",
     purpose: {
-      title: "Para que você vai usar o ZemAgent?",
+      title: "Para que você vai usar o AgentesZem?",
       lead: "Você pode trocar o modo do workspace a qualquer hora nas Configurações, sem perder nada.",
-      pick: "Escolha como você quer ver o ZemAgent.",
+      pick: "Escolha como você quer ver o AgentesZem.",
       switchTitle: "Troque quando quiser.",
       switchText: "O modo do workspace muda nas Configurações, e nada se perde.",
       personal: "Para mim",
@@ -1246,7 +1246,7 @@ export const ptBR = {
         howTo: "Como conectar, app por app",
         paste: "Cole este pedido no app:",
         prompt:
-          "Use o servidor MCP do ZemAgent que você acabou de conectar ({{url}}) para trazer o que você tem para o ZemAgent. Primeiro chame import_summary para ver o que já existe lá e não duplicar nada. Depois, para cada agente, instrução, skill e rotina que você tem, crie o equivalente com create_agent, create_skill e create_routine, e guarde o que cada agente deve lembrar com add_memory.",
+          "Use o servidor MCP do AgentesZem que você acabou de conectar ({{url}}) para trazer o que você tem para o AgentesZem. Primeiro chame import_summary para ver o que já existe lá e não duplicar nada. Depois, para cada agente, instrução, skill e rotina que você tem, crie o equivalente com create_agent, create_skill e create_routine, e guarde o que cada agente deve lembrar com add_memory.",
         promptLabel: "Pedido para o seu app de IA",
         copy: "Copiar o pedido",
         copied: "Agora é só colar no seu app de IA.",
@@ -1371,7 +1371,7 @@ export const ptBR = {
         see: "Ver o que chegou",
       },
       otherName: "Outro app",
-      agenteschatName: "ZemAgent",
+      agenteschatName: "AgentesZem",
       where: {
         openbotrun:
           "Solte o openbot-import.json (do Migrator by OpenBot) ou o openbot-transfer.json (da transferência da instância), ou o .zip em que ele veio.",
@@ -1739,9 +1739,9 @@ export const ptBR = {
     keyStep: {
       title: "Qual IA eles vão usar?",
       lead: "Entre com o seu plano de IA: sem\u00a0chave\u00a0de\u00a0API.",
-      paid: "Seu plano do ZemAgent está ativo. O computador deles está a caminho.",
+      paid: "Seu plano do AgentesZem está ativo. O computador deles está a caminho.",
       /** Back from paying, for a minute at most, until the billing service lifts the workspace's hold (ADR 0079). */
-      confirming: "Confirmando o pagamento do plano do ZemAgent deste workspace.",
+      confirming: "Confirmando o pagamento do plano do AgentesZem deste workspace.",
       leadNoComputer:
         "Os agentes pensam com uma chave\u00a0de\u00a0API, ou com o seu plano de IA num computador que você conectar.",
     },
@@ -1754,7 +1754,7 @@ export const ptBR = {
       label: "Limite mensal por agente, em dólares",
       perMonth: "/mês",
       noteKey:
-        "Vale só para o uso da API, cobrado pelo provedor da chave, não pelo ZemAgent. Quando um agente chega no limite, ele para e te avisa. Planos não contam aqui.",
+        "Vale só para o uso da API, cobrado pelo provedor da chave, não pelo AgentesZem. Quando um agente chega no limite, ele para e te avisa. Planos não contam aqui.",
       notePlatform: "Vale só para o uso da API. Quando um agente chega no limite, ele para e te avisa.",
     },
     keySite: "Crie a chave em {{site}}.",
@@ -1813,7 +1813,7 @@ export const ptBR = {
     },
     team: {
       title: "Quem mais trabalha com você?",
-      payment: "Você convida a equipe depois de escolher o plano do ZemAgent.",
+      payment: "Você convida a equipe depois de escolher o plano do AgentesZem.",
       lead: "Convide por e-mail ou compartilhe o link.",
       leadLink: "Compartilhe o link de convite com eles.",
       emails: "E-mails",
@@ -1932,7 +1932,7 @@ export const ptBR = {
     reload: "Recarregar",
     search: "Buscar ou perguntar…",
     look: "Clique direito",
-    lookOurs: "ZemAgent",
+    lookOurs: "AgentesZem",
     lookSystem: "Do sistema",
     markRead: "Marcar como lida",
     muteChannel: "Silenciar canal",
@@ -1958,8 +1958,8 @@ export const ptBR = {
     copied: "Copiado. Cole no terminal.",
     mac: {
       why: "<b>O app está em beta.</b> Por isso, na primeira vez, o Mac pede uma confirmação:",
-      drag: "Arraste o ZemAgent para Aplicativos.",
-      dragLong: "Abra o arquivo baixado e arraste o ZemAgent para Aplicativos.",
+      drag: "Arraste o AgentesZem para Aplicativos.",
+      dragLong: "Abra o arquivo baixado e arraste o AgentesZem para Aplicativos.",
       blocked: "Abra o app e clique em Concluído.",
       blockedSub: "Não clique em Mover para o Lixo.",
       settings: "Em Ajustes\u00a0›\u00a0Privacidade e Segurança, clique em Abrir Mesmo Assim.",
@@ -1988,18 +1988,18 @@ export const ptBR = {
       why: "Para Ubuntu, Debian e derivados (x64). O Linux não pede confirmação extra:",
       apt: "Instale o .deb com dois cliques, ou pelo terminal.",
       aptLong: "Clique duas vezes no arquivo baixado e em Instalar, ou cole no terminal:",
-      open: "Abra o ZemAgent nos aplicativos.",
+      open: "Abra o AgentesZem nos aplicativos.",
       otherTitle: "Usa Arch, Fedora ou outro sistema que não aceita .deb?",
       otherText:
         "Baixe o AppImage: ele roda em qualquer distribuição e se atualiza sozinho. Depois cole isto no terminal, na pasta onde você salvou:",
       appImage: "Baixar o AppImage",
     },
     page: {
-      docTitle: "Baixar o app · ZemAgent",
-      title: "Baixe o app do ZemAgent",
+      docTitle: "Baixar o app · AgentesZem",
+      title: "Baixe o app do AgentesZem",
       beta: "Beta",
       text: "O seu workspace numa janela própria, com os avisos do sistema. Com um clique, os agentes trabalham neste computador, em pastas só deles.",
-      open: "Abrir o ZemAgent",
+      open: "Abrir o AgentesZem",
       version: "Versão {{version}}",
       versionSize: "Versão {{version}} · {{size}}",
       soon: "Ainda não há versão para {{system}}.",
@@ -2010,7 +2010,7 @@ export const ptBR = {
       system: "Sistema",
       whyTitle: "Por que o sistema pede uma confirmação?",
       whyText:
-        "O ZemAgent está em beta: a versão para Mac ainda não é notarizada pela Apple, e o instalador do Windows ainda não tem o certificado da Microsoft. Sem esses selos, o sistema pergunta uma vez antes de abrir um app baixado da internet. Depois disso, ele abre direto e se atualiza sozinho. Antes de sair do beta, esse passo deixa de existir.",
+        "O AgentesZem está em beta: a versão para Mac ainda não é notarizada pela Apple, e o instalador do Windows ainda não tem o certificado da Microsoft. Sem esses selos, o sistema pergunta uma vez antes de abrir um app baixado da internet. Depois disso, ele abre direto e se atualiza sozinho. Antes de sair do beta, esse passo deixa de existir.",
       openSource: "Código aberto",
       onlyHere: "Publicado só aqui e nas releases do projeto",
       signedUpdates: "Atualizações assinadas",
@@ -2312,7 +2312,7 @@ export const ptBR = {
     addAccountHint: "Entrar com outra conta sem sair desta",
     yourServer: "Seu servidor",
     /** A server's line in "Your workspaces" in the desktop app: the one on this computer, and its state (ADR 0158). */
-    serverHere: "O ZemAgent neste {{device}}",
+    serverHere: "O AgentesZem neste {{device}}",
     serverStopped: "parado",
     serverOffline: "fora do ar desde {{time}}",
     serverSignedOut: "sem login",
@@ -2460,7 +2460,7 @@ export const ptBR = {
       people: "Você já fixou 5 pessoas. Tire uma do topo para fixar esta.",
     },
   },
-  /** Configurações › Apps do ZemAgent (`AppsDownload.tsx`): the desktop app for this computer and the phone apps. */
+  /** Configurações › Apps do AgentesZem (`AppsDownload.tsx`): the desktop app for this computer and the phone apps. */
   appsDownload: {
     computer: "Computador",
     computerText: "O workspace numa janela própria, com os avisos do sistema.",
@@ -2468,7 +2468,7 @@ export const ptBR = {
     howTo: "Como instalar",
     phone: "Celular",
     phoneText: "Os avisos no bolso, para responder de qualquer lugar.",
-    /** The iPhone app's public beta, only on ZemAgent's own servers. */
+    /** The iPhone app's public beta, only on AgentesZem's own servers. */
     testFlight: "TestFlight",
     googlePlay: "Google Play",
   },
@@ -2485,14 +2485,14 @@ export const ptBR = {
     failed: "Não deu para gerar o código.",
     localOnly: "Este servidor só abre no computador onde ele roda, então o celular não chega a ele.",
     localOnlyHow:
-      "No app do ZemAgent desse computador, ligue Acessar pelo celular e pela equipe em Preferências › Servidores. Depois volte aqui.",
+      "No app do AgentesZem desse computador, ligue Acessar pelo celular e pela equipe em Preferências › Servidores. Depois volte aqui.",
     localOnlyHere: "Ligue Acessar pelo celular e pela equipe. Depois volte aqui.",
   },
   surface: {
     link: {
       /** A recorded consent: keep the meaning, and "parar" as the word the service recognises. */
       consent:
-        "{{assistant}} do ZemAgent pode mandar mensagens no {{surface}} sobre seus workspaces, e ligar só quando for urgente e você permitir. Escreva parar para desativar.",
+        "{{assistant}} do AgentesZem pode mandar mensagens no {{surface}} sobre seus workspaces, e ligar só quando for urgente e você permitir. Escreva parar para desativar.",
       title: "Fale com {{assistant}} no {{surface}}",
       qr: "QR code que abre o {{surface}} com o seu código digitado",
       making: "Gerando seu código",
@@ -3043,9 +3043,9 @@ export const ptBR = {
       lead: "Crio os agentes, conecto os apps e convido as pessoas. Nada muda sem você pedir, e eu faço só o que você pode fazer.",
       leadPersonal: "Crio os seus agentes e conecto os seus apps. Nada muda sem você pedir.",
       heldLead:
-        "Escolha o que a sua empresa faz e o time aparece aqui. Os agentes começam a trabalhar quando o workspace tiver um plano do ZemAgent.",
+        "Escolha o que a sua empresa faz e o time aparece aqui. Os agentes começam a trabalhar quando o workspace tiver um plano do AgentesZem.",
       heldLeadPersonal:
-        "Escolha com o que você quer ajuda e os seus agentes aparecem aqui. Eles começam a trabalhar quando você tiver um plano do ZemAgent.",
+        "Escolha com o que você quer ajuda e os seus agentes aparecem aqui. Eles começam a trabalhar quando você tiver um plano do AgentesZem.",
       connect: {
         title: "Conectar uma IA para o time",
         titlePersonal: "Conectar uma IA para os seus agentes",
@@ -3613,7 +3613,7 @@ export const ptBR = {
       runner_outdated:
         "{{name}} não consegue responder agora: o programa no computador do plano precisa ser atualizado.",
       plan_tools:
-        "{{name}} parou antes de responder: a IA do plano naquele computador não ficou só nas ferramentas do ZemAgent.",
+        "{{name}} parou antes de responder: a IA do plano naquele computador não ficou só nas ferramentas do AgentesZem.",
       /** `model`: the model whose own limit it is (not the plan's); the plan's other models still work. */
       model_limit:
         "{{name}} não consegue responder agora: o {{model}} chegou ao limite dele no plano. Os outros modelos do plano continuam funcionando.",
@@ -3633,16 +3633,16 @@ export const ptBR = {
     kept: {
       title: "Guardei a sua mensagem",
       wait: {
-        payment: "Respondo aqui quando o workspace tiver um plano do ZemAgent.",
-        unpaid: "Respondo aqui quando o pagamento do plano do ZemAgent passar.",
-        ended: "Respondo aqui quando o workspace assinar o ZemAgent de novo.",
+        payment: "Respondo aqui quando o workspace tiver um plano do AgentesZem.",
+        unpaid: "Respondo aqui quando o pagamento do plano do AgentesZem passar.",
+        ended: "Respondo aqui quando o workspace assinar o AgentesZem de novo.",
       },
-      askAdmin: "Respondo aqui quando um admin resolver o plano do ZemAgent.",
+      askAdmin: "Respondo aqui quando um admin resolver o plano do AgentesZem.",
       plan: "O plano traz o computador dos agentes. A IA é a que você já paga: Claude, ChatGPT e outras, ou uma chave de API.",
       activeTitle: "Plano ativo",
       activeLine: "Conecte uma IA e {{name}} responde aqui.",
       receipt: "Guardada",
-      channel: "Guardada. Os agentes respondem quando o workspace tiver um plano do ZemAgent.",
+      channel: "Guardada. Os agentes respondem quando o workspace tiver um plano do AgentesZem.",
     },
     receipt: "Ninguém vai responder: falta uma IA",
     /** Under a person's message when every plan here serves only someone else (`plans_not_yours`). */
@@ -3679,7 +3679,7 @@ export const ptBR = {
       getGit: "Baixar o Git for Windows",
       /** It is there and its own check of its version fails: `message` is its error. */
       cantStart: "O {{program}} está no {{computer}}, mas não abre: {{message}}",
-      outdated: "Atualize o app do ZemAgent no {{computer}} para instalar daqui.",
+      outdated: "Atualize o app do AgentesZem no {{computer}} para instalar daqui.",
       asked: "Pedido enviado. {{name}} recebe um botão para instalar.",
       /** A CLI the apps don't install: the line to run follows, after `missing`. */
       runThis: "Rode este comando lá para instalar.",
@@ -3790,8 +3790,8 @@ export const ptBR = {
         unshare: "Só para mim",
       },
     },
-    billing: "Um plano entra no computador do workspace, e o computador vem com um plano ativo do ZemAgent.",
-    billingWeb: "Escolha um na web, em ZemAgent.",
+    billing: "Um plano entra no computador do workspace, e o computador vem com um plano ativo do AgentesZem.",
+    billingWeb: "Escolha um na web, em AgentesZem.",
     orPayGo: "Ou pague pelo uso",
     /** The two ways to pay, on a control the width of a phone: keep them short. */
     pay: {
@@ -3842,7 +3842,7 @@ export const ptBR = {
       testModels: "Testar modelos",
       savedUnchecked:
         "Salva, mas {{provider}} não respondeu e não deu para testar a chave. Se ela falhar, a conversa diz o motivo.",
-      closed: "As chaves de API abrem com o plano do ZemAgent do workspace.",
+      closed: "As chaves de API abrem com o plano do AgentesZem do workspace.",
       notPlan: "A chave de um plano de código vai na opção dele, acima.",
       billing: "Ative o faturamento no projeto da chave. Sem faturamento, o Google pode usar o que os agentes enviam.",
       privacy:
@@ -4615,7 +4615,7 @@ export const ptBR = {
     clearsAt: "Some às {{time}}",
     clearsOn: "Some {{when}}",
     help: {
-      auto: "Online enquanto o ZemAgent estiver aberto.",
+      auto: "Online enquanto o AgentesZem estiver aberto.",
       away: "Fora por um tempo: as pessoas sabem que a resposta pode demorar.",
       busy: "Todo mundo vê que é melhor não interromper agora.",
       out: "Longe do trabalho (férias, folga): todo mundo vê até o seu status sumir.",
@@ -5177,7 +5177,7 @@ export const ptBR = {
       removeText_other: "Os {{count}} itens saem do Cofre e seus agentes param de usar. Nada muda no {{name}}.",
       removed: "{{name}} desconectado",
       listOf: "Conexões com {{name}}",
-      note: "Seus agentes leem o que está lá quando precisam. Nada é copiado para o ZemAgent além de nomes e endereços.",
+      note: "Seus agentes leem o que está lá quando precisam. Nada é copiado para o AgentesZem além de nomes e endereços.",
       error: {
         auth_failed: "Acesso recusado",
         locked: "Senha errada",
@@ -5991,7 +5991,7 @@ export const ptBR = {
       eyebrow: "Pedido de aprovação",
       close: "Fechar",
       exact: "A ação exata",
-      builtIn: "Ferramenta do ZemAgent",
+      builtIn: "Ferramenta do AgentesZem",
       orgConnector: "Conector do workspace",
       bound: "Só para estes valores: qualquer mudança precisa de nova aprovação.",
       why: "Por que",
@@ -6508,7 +6508,7 @@ export const ptBR = {
       steps: {
         title: "Falta 1 passo, no próprio {{computer}}",
         waiting: "Esperando",
-        one: "Clique no ícone do ZemAgent perto do relógio",
+        one: "Clique no ícone do AgentesZem perto do relógio",
         two: "Preferências",
         three: "Ligue o Navegador",
         done: "Pronto. Esta página percebe sozinha, não precisa recarregar.",
@@ -7272,10 +7272,10 @@ export const ptBR = {
       afterPlanNext: "É o passo seguinte ao plano.",
       plan: {
         todo: "Ligue o time.",
-        todoDesc: "Com um plano do ZemAgent, os agentes começam a trabalhar.",
+        todoDesc: "Com um plano do AgentesZem, os agentes começam a trabalhar.",
         action: "Ver planos",
         todoPersonal: "Ligue os seus agentes.",
-        todoDescPersonal: "Com um plano do ZemAgent, os seus agentes começam a trabalhar.",
+        todoDescPersonal: "Com um plano do AgentesZem, os seus agentes começam a trabalhar.",
       },
       about: {
         /** A personal workspace's row 1, its button (ADR 0159). */
@@ -8455,13 +8455,13 @@ export const ptBR = {
     crashText: "Recarregue a página para continuar.",
     crashCode: "Se pedir ajuda, informe o código {{id}}.",
     /** A request that got no answer, or only the proxy's: the page opens again by itself (ErrorScreen). */
-    unreachableTitle: "Sem conexão com o ZemAgent",
+    unreachableTitle: "Sem conexão com o AgentesZem",
     unreachableText: "Ele pode estar reiniciando. Esta página abre sozinha assim que ele voltar.",
     offlineTitle: "Você está sem internet",
     offlineText: "Esta página abre sozinha quando a internet voltar.",
     unknownHostTitle: "Este endereço ainda não está configurado",
     unknownHostText: "Se ele acabou de ser conectado, tente de novo em alguns minutos.",
-    unknownHostTab: "Endereço não configurado · ZemAgent",
+    unknownHostTab: "Endereço não configurado · AgentesZem",
   },
   scopes: {
     context_read: { label: "Ler o contexto", description: "Buscar mensagens, resumos e fatos nos canais do agente." },
@@ -10275,7 +10275,7 @@ export const ptBR = {
       title: "Arquivos da missão",
       folder: "pasta",
       tabs: "Arquivo",
-      missionSub: "Plano e regras · atualizado pelo ZemAgent",
+      missionSub: "Plano e regras · atualizado pelo AgentesZem",
       decisionsSub: "Decisões aprovadas",
       notesSub: "Anotações do {{executor}}",
       notesSub_female: "Anotações da {{executor}}",
@@ -10349,7 +10349,7 @@ export const ptBR = {
       title: "Nova missão",
       text: "Um projeto longo para um agente. Ele propõe um plano, trabalha no computador dele e pede decisões e revisões na thread.",
       goal: "Objetivo",
-      goalPlaceholder: "Ex.: construir o app mobile do ZemAgent em Expo, com base no web atual.",
+      goalPlaceholder: "Ex.: construir o app mobile do AgentesZem em Expo, com base no web atual.",
       agent: "Agente",
       computer: "Computador",
       noMachine: "Nenhum conectado",
@@ -11223,7 +11223,7 @@ export const ptBR = {
   jev: {
     title: "Jev",
     about:
-      "Um modelo rápido da TypeSafe, feito para decisões rápidas. O ZemAgent faz perguntas pequenas a ele, como quem deve responder. Você paga direto à TypeSafe ou pelo OpenRouter, pelo mesmo preço.",
+      "Um modelo rápido da TypeSafe, feito para decisões rápidas. O AgentesZem faz perguntas pequenas a ele, como quem deve responder. Você paga direto à TypeSafe ou pelo OpenRouter, pelo mesmo preço.",
     lead: "Ajuda os agentes a trabalhar em equipe.",
     how: "Como o Jev funciona",
     why: {
@@ -11474,7 +11474,7 @@ export const ptBR = {
         online: "O {{computer}} está reiniciando ou se reconectando. Isto muda sozinho quando ele voltar.",
         installing: "O {{program}} está sendo instalado no {{computer}}. Isto muda sozinho quando terminar.",
         runnerOld:
-          "O programa do ZemAgent no {{computer}} está desatualizado e a atualização já está a caminho. Isto muda sozinho quando ela terminar.",
+          "O programa do AgentesZem no {{computer}} está desatualizado e a atualização já está a caminho. Isto muda sozinho quando ela terminar.",
         execOff: "O {{computer}} ainda não consegue rodar o {{program}}. Já estamos cuidando, e isto muda sozinho.",
         toolOff:
           "O {{program}} ainda não está liberado no {{computer}}. Isso é do nosso lado: tente de novo mais tarde.",
@@ -11490,7 +11490,7 @@ export const ptBR = {
     },
     page: {
       title: "Seus planos",
-      hint: "Cada plano fica no computador onde foi conectado, e quem administra esse computador pode acessá-lo. O ZemAgent guarda só o nome, o email e o uso.",
+      hint: "Cada plano fica no computador onde foi conectado, e quem administra esse computador pode acessá-lo. O AgentesZem guarda só o nome, o email e o uso.",
       emptyTitle: "Use o plano de IA que você já paga",
       emptyViewer: "Quem cuida das IAs do workspace conecta um plano, e ele aparece aqui.",
       connect: "Conectar uma IA",
@@ -13069,7 +13069,7 @@ export const ptBR = {
     reasons: {
       no_computer: "Escolha um computador conectado em Computador para usar.",
       exec_off: "O computador foi conectado sem permissão para rodar programas.",
-      runner_old: "Atualize o programa do ZemAgent no computador para usar.",
+      runner_old: "Atualize o programa do AgentesZem no computador para usar.",
       /** The button that turns it on follows. */
       tool_offOne: "O {{program}} está desligado no {{computer}}.",
       not_installed: "O {{program}} não está instalado no {{computer}}.",
@@ -13116,7 +13116,7 @@ export const ptBR = {
     opencodeFreeHint: "Outros modelos grátis rodam pelo OpenCode no computador do agente.",
     /** Under the Gemini plan's models: why its newest model isn't there (`BrainOption.missing`). */
     missingModel: {
-      app_old: "Atualize o app do ZemAgent no computador do agente para usar o {{model}}.",
+      app_old: "Atualize o app do AgentesZem no computador do agente para usar o {{model}}.",
       cli_old:
         "O {{model}} precisa de uma versão mais nova do Antigravity CLI no computador do agente. Rode agy update nele.",
       plan: "O {{model}} vem com o Google AI Pro e o Ultra. Nenhuma conta do Gemini no computador do agente tem esse plano.",
@@ -13651,7 +13651,7 @@ export const ptBR = {
   storage: {
     title: "Armazenamento",
     options: "Onde guardar os arquivos",
-    agentes: "Armazenamento do ZemAgent",
+    agentes: "Armazenamento do AgentesZem",
     agentesText: "Seus arquivos ficam no nosso armazenamento, separados por workspace.",
     server: "Este servidor",
     serverText: {
@@ -13663,7 +13663,7 @@ export const ptBR = {
     showFolder: "Mostrar a pasta",
     // `{{place}}` in the lines below: each is built so no preposition has to merge with it ("neste", "no").
     place: {
-      agentes: "o armazenamento do ZemAgent",
+      agentes: "o armazenamento do AgentesZem",
       server: "este servidor",
     },
     s3: "Seu próprio armazenamento",
@@ -13778,7 +13778,7 @@ export const ptBR = {
       step: {
         bucketTitle: "Crie um bucket",
         keyTitle: "Crie a chave de acesso",
-        userTitle: "Crie um usuário só para o ZemAgent",
+        userTitle: "Crie um usuário só para o AgentesZem",
         r2Bucket: "No painel do Cloudflare, abra o <b>R2</b> e clique em <b>Create bucket</b>. Qualquer nome serve.",
         r2Key:
           "Na página do R2, em <b>API Tokens</b>, clique em <b>Manage</b> e depois em <b>Create API Token</b>. Escolha a permissão <b>Object Read & Write</b> e o seu bucket. No fim, o Cloudflare mostra os três valores abaixo uma única vez.",
@@ -13864,13 +13864,13 @@ export const ptBR = {
   },
   githubApp: {
     title: "Repositórios do GitHub",
-    text: "Onde o app ZemAgent está instalado, os agentes abrem pull requests, issues, comentários e commits como o app, com o nome do agente e de quem pediu.",
-    install: "Instalar o app ZemAgent",
+    text: "Onde o app AgentesZem está instalado, os agentes abrem pull requests, issues, comentários e commits como o app, com o nome do agente e de quem pediu.",
+    install: "Instalar o app AgentesZem",
     installMore: "Instalar em outra conta",
     none: "Nenhuma conta do GitHub ainda.",
     /** Nada instalado ainda, e os agentes usam a conta do GitHub do workspace: como eles aparecem hoje. */
     usingAccount:
-      "Hoje os agentes aparecem no GitHub como {{account}}. Instale o app para eles aparecerem como o app ZemAgent.",
+      "Hoje os agentes aparecem no GitHub como {{account}}. Instale o app para eles aparecerem como o app AgentesZem.",
     allRepos: "Todos os repositórios",
     someRepos: "Repositórios escolhidos",
     suspended: "Suspenso no GitHub",
@@ -13881,7 +13881,7 @@ export const ptBR = {
     removeName: "Remover {{account}}",
     removeTitle: "Remover o app de {{account}}?",
     removeText:
-      "O app ZemAgent é desinstalado de {{account}} no GitHub, e os agentes deixam de usar os repositórios dessa conta por ele.",
+      "O app AgentesZem é desinstalado de {{account}} no GitHub, e os agentes deixam de usar os repositórios dessa conta por ele.",
     /** Depois de removeText quando é a última conta do app e nenhuma conta do GitHub está conectada. */
     removeLast: "É a última, então os agentes ficam sem GitHub até alguém instalar o app ou conectar uma conta.",
     removed: "App removido de {{account}} e desinstalado no GitHub.",
@@ -13889,18 +13889,18 @@ export const ptBR = {
     notUninstalled: "App removido daqui, mas o GitHub não confirmou a desinstalação de {{account}}. Desinstale lá.",
     /** O botão desse aviso, curto para deixar espaço às palavras ao lado dele no celular. */
     openPage: "Abrir",
-    installed: "App ZemAgent instalado.",
+    installed: "App AgentesZem instalado.",
     /**
      * Someone without rights on that GitHub account asked its owner to install (`github_app_error=requested`).
-     * Approving it on GitHub never links it here: the owner installs it from ZemAgent.
+     * Approving it on GitHub never links it here: the owner installs it from AgentesZem.
      */
     requested:
       "Só o dono da conta do GitHub pode instalar o app. Peça para essa pessoa instalar em Conectores › GitHub neste workspace.",
     notVisible: "Sua conta do GitHub não vê essa instalação. Instale com uma conta que tenha acesso a ela.",
     otherWorkspace: "Essa conta do GitHub já está ligada a outro workspace. Remova o app de lá antes de instalar aqui.",
-    /** O app foi instalado no próprio GitHub, não pelo ZemAgent (`github_app_error=installed_outside`). */
+    /** O app foi instalado no próprio GitHub, não pelo AgentesZem (`github_app_error=installed_outside`). */
     installedOutside:
-      "O app foi instalado nessa conta do GitHub fora do ZemAgent. Remova o app no GitHub e instale de novo em Conectores › GitHub.",
+      "O app foi instalado nessa conta do GitHub fora do AgentesZem. Remova o app no GitHub e instale de novo em Conectores › GitHub.",
     /**
      * O GitHub se recusou a dizer se a pessoa é dona da organização (`github_app_error=owner_unknown`, um 403): o mais
      * provável é que o app do GitHub deste servidor tenha sido criado sem a permissão de organização Members, que só
@@ -13916,24 +13916,24 @@ export const ptBR = {
       "O app do GitHub está com a chave secreta errada no servidor, então a instalação não conclui. Quem cuida do servidor precisa trocar a chave nas configurações do app.",
     /** O GitHub é só o app: conectar uma conta também (os agentes usam onde o app não está e no GitHub Projects). */
     connectAccount: "Conectar uma conta do GitHub",
-    /** Para os admins que não são o dono do servidor, num servidor sem o app (nunca no ZemAgent). */
+    /** Para os admins que não são o dono do servidor, num servidor sem o app (nunca no AgentesZem). */
     ownerHint: "O dono deste servidor pode criar o app do GitHub aqui em Conectores.",
     /** A linha de um GitHub conectado só pelo app: as contas onde ele está instalado. */
-    viaApp: "Pelo app ZemAgent em {{accounts}}",
-    disconnectApp: "O app ZemAgent também é desinstalado de {{accounts}} no GitHub.",
-    disconnectKeepsApp: "Os agentes continuam no GitHub pelo app ZemAgent em {{accounts}}.",
-    keptApp: "Conta do GitHub desconectada. Os agentes continuam no GitHub pelo app ZemAgent.",
+    viaApp: "Pelo app AgentesZem em {{accounts}}",
+    disconnectApp: "O app AgentesZem também é desinstalado de {{accounts}} no GitHub.",
+    disconnectKeepsApp: "Os agentes continuam no GitHub pelo app AgentesZem em {{accounts}}.",
+    keptApp: "Conta do GitHub desconectada. Os agentes continuam no GitHub pelo app AgentesZem.",
     /** A linha no fim do que um agente escreve no GitHub (pull requests, issues, comentários). */
     signature: {
-      forPerson: "{{agent}}, agente de {{person}} no ZemAgent",
-      alone: "{{agent}}, agente no ZemAgent",
+      forPerson: "{{agent}}, agente de {{person}} no AgentesZem",
+      alone: "{{agent}}, agente no AgentesZem",
     },
     /** A página do servidor que leva o dono ao GitHub para criar o app (ela segue sozinha). */
     manifestPage: {
       title: "Criando o app do GitHub",
       continue: "Continuar no GitHub",
     },
-    /** Configurações › Conectores para o dono do servidor (nunca no ZemAgent): o app que os workspaces daqui instalam. */
+    /** Configurações › Conectores para o dono do servidor (nunca no AgentesZem): o app que os workspaces daqui instalam. */
     server: {
       title: "App do GitHub deste servidor",
       lead: "Com ele, os agentes aparecem no GitHub como o app, não como a conta de alguém.",
@@ -15476,10 +15476,10 @@ export const ptBR = {
     namePlaceholder: "Ex.: Suporte",
     continueIn: "Continuar no {{name}}",
     continueInComposio: "Continuar na Composio",
-    /** Conectar o GitHub onde o servidor tem o app ZemAgent: o app primeiro, uma conta depois. */
+    /** Conectar o GitHub onde o servidor tem o app AgentesZem: o app primeiro, uma conta depois. */
     github: {
       how: "Como os agentes entram no GitHub",
-      app: "O app ZemAgent",
+      app: "O app AgentesZem",
       recommended: "Recomendado",
       appText: "Os agentes aparecem como o app, e você escolhe os repositórios no GitHub.",
       account: "Uma conta do GitHub",
@@ -15505,12 +15505,12 @@ export const ptBR = {
     withKey: "Conectar com uma chave de API",
     needsKey: "Este servidor não aceita OAuth. Conecte com uma chave de API.",
     notApproved:
-      "{{name}} só deixa entrar apps que aprovou, e o ZemAgent ainda não foi aprovado. Se ele te der uma chave de API, dá para conectar com ela.",
+      "{{name}} só deixa entrar apps que aprovou, e o AgentesZem ainda não foi aprovado. Se ele te der uma chave de API, dá para conectar com ela.",
     serverSaid: "O servidor respondeu: {{detail}}",
     ownClient: {
       title: "Usar seu próprio app OAuth",
       notApproved:
-        "{{name}} só deixa entrar apps que aprovou, e o ZemAgent ainda não foi aprovado. Dá para conectar com um app seu lá.",
+        "{{name}} só deixa entrar apps que aprovou, e o AgentesZem ainda não foi aprovado. Dá para conectar com um app seu lá.",
       askAdmin: "Um admin pode conectar com um app próprio do workspace.",
       help: "Crie um app no provedor, cadastre nele esta URI de redirecionamento e cole o ID do cliente. Toda entrada lá pelo workspace passa a usar o seu app.",
       guide: {
@@ -16164,7 +16164,7 @@ export const ptBR = {
       noWorkspace: "Você não está mais neste workspace. Escolha outro workspace para vincular.",
       linkGone:
         "Este vínculo não está mais esperando: expirou depois de 10 minutos ou foi cancelado. Gere um novo código para começar de novo.",
-      taken: "Esse remetente está vinculado a outra conta do ZemAgent. Desvincule lá e depois envie um novo código.",
+      taken: "Esse remetente está vinculado a outra conta do AgentesZem. Desvincule lá e depois envie um novo código.",
       undoGone: "Este link de desfazer já foi usado ou expirou. Desvincule nas suas configurações de notificações.",
       codeGone:
         "Este código está errado, já foi usado ou expirou depois de 10 minutos. Gere um novo código e envie de novo.",
@@ -16223,7 +16223,7 @@ export const ptBR = {
       generalKept: "O #general não pode ser apagado.",
       generalStays: "Todo mundo fica no #general.",
       mcpUnreachable: "Não foi possível conectar ao servidor MCP. Confira o endereço e tente de novo.",
-      notApproved: "Este serviço ainda não aprovou o ZemAgent.",
+      notApproved: "Este serviço ainda não aprovou o AgentesZem.",
       alreadyInvited: "Essa pessoa já tem um convite.",
       alreadyAsked: "Alguém já pediu por essa pessoa.",
       mailboxConnected: "Esta caixa de e-mail já está conectada.",
@@ -16429,7 +16429,7 @@ export const ptBR = {
       computerOffline: "O computador do agente está offline.",
       execDisabled: "Os comandos estão desligados nesse computador.",
       runnerOutdated:
-        "O programa no computador é antigo demais para missões: atualize o app do ZemAgent nele, ou rode de novo o comando de instalação.",
+        "O programa no computador é antigo demais para missões: atualize o app do AgentesZem nele, ou rode de novo o comando de instalação.",
       exists: "Esta thread já tem uma missão.",
       closed: "Esta missão está fechada.",
       wrongStatus: "A missão não está num estado que permita isso.",
@@ -16572,7 +16572,7 @@ export const ptBR = {
       /** "Pedir a um admin" from someone who may do it themselves. */
       adminAskSelf: "Você mesmo pode fazer isso aqui.",
       accountMethodUnsupported:
-        "Este computador ainda não conecta o Claude desse jeito. Atualize o programa do ZemAgent nele, ou use uma chave de API.",
+        "Este computador ainda não conecta o Claude desse jeito. Atualize o programa do AgentesZem nele, ou use uma chave de API.",
       brainUnavailable: "Essa IA ainda não está configurada em {{computer}}. Configure lá, ou escolha outra.",
       offline: "{{name}} está fora do ar agora. Tente de novo quando ele voltar.",
       paused: "{{name}} está pausado: nada novo começa nele até ele ser retomado.",
@@ -16744,7 +16744,7 @@ export const ptBR = {
       ask: "Pedir a {{name}}",
       asked: "Pedido enviado. {{name}} recebe um botão para ligar.",
       done: "Ligado no {{machine}}.",
-      outdated: "Atualize o app do ZemAgent no {{machine}} para ligar daqui.",
+      outdated: "Atualize o app do AgentesZem no {{machine}} para ligar daqui.",
       /** Its computer is offline: the button turns it on once the computer is back, and waits until then. */
       offline: "O {{machine}} está offline. Assim que ele voltar, o botão liga {{tool}}.",
     },
@@ -16759,7 +16759,7 @@ export const ptBR = {
       byYouUntil: "Pausado por você até {{time}}.",
       byName: "Pausado por {{name}}.",
       byNameUntil: "Pausado por {{name}} até {{time}}.",
-      outdated: "Atualize o app ZemAgent neste computador para pausá-lo daqui.",
+      outdated: "Atualize o app AgentesZem neste computador para pausá-lo daqui.",
       paused: "{{name}} está pausado",
       resumed: "{{name}} voltou a trabalhar",
     },
@@ -16809,12 +16809,12 @@ export const ptBR = {
       noReport: "Este {{device}} ainda não informou o que libera. Atualize o app.",
       update: "Atualizar o app",
     },
-    // The server's own computer (`HOST_COMPUTER_TOKEN`): the machine ZemAgent is installed on.
+    // The server's own computer (`HOST_COMPUTER_TOKEN`): the machine AgentesZem is installed on.
     host: {
       label: "Computador deste servidor",
-      desc: "Onde o ZemAgent está instalado.",
-      descUsers: "Onde o ZemAgent está instalado, um usuário por agente.",
-      descShared: "O computador onde o ZemAgent está instalado. Os agentes trabalham como a pessoa que o instalou.",
+      desc: "Onde o AgentesZem está instalado.",
+      descUsers: "Onde o AgentesZem está instalado, um usuário por agente.",
+      descShared: "O computador onde o AgentesZem está instalado. Os agentes trabalham como a pessoa que o instalou.",
       stop: "Parar de usar neste workspace",
       stopTitle: "Parar de usar o computador deste servidor?",
       stopText: "Os agentes deste workspace deixam de usar este computador agora. Dá para voltar a usar quando quiser.",
@@ -16825,7 +16825,7 @@ export const ptBR = {
     },
     download: {
       title: "Conectar outro computador",
-      text: "Instale o app do ZemAgent no computador.",
+      text: "Instale o app do AgentesZem no computador.",
       mac: "Baixar o app para {{system}}",
       version: "Versão {{version}}",
       versionSize: "Versão {{version}} · {{size}}",
@@ -16836,7 +16836,7 @@ export const ptBR = {
       unavailable: "O app ainda não está disponível.",
       unavailableCommand: "O app ainda não está disponível. Por enquanto, use o comando abaixo.",
       firstTime: "Na primeira vez",
-      step1: "Abra o arquivo baixado e arraste o ZemAgent para Aplicativos.",
+      step1: "Abra o arquivo baixado e arraste o AgentesZem para Aplicativos.",
       step1Install: "Abra o arquivo baixado para instalar.",
       otherText: "Rode no terminal do computador e confirme o código que ele mostrar.",
       waiting: "Esperando o computador conectar…",
@@ -16865,7 +16865,7 @@ export const ptBR = {
       ownFolder: "Pasta de cada agente",
       ownFolderText: "Sempre. Um agente não vê a do outro.",
       noFolders: "Nenhuma pasta a mais. Cada agente usa só a própria pasta.",
-      noReport: "Este computador ainda não informou o que libera. Atualize o ZemAgent nele.",
+      noReport: "Este computador ainda não informou o que libera. Atualize o AgentesZem nele.",
       hidden: "Só admins e quem conectou veem as pastas e as ferramentas deste computador.",
       nobody: "Nenhum agente usa ainda",
       usedBy: "Quem usa {{folder}}",
@@ -16912,7 +16912,7 @@ export const ptBR = {
         "Os agentes deixam de usar {{tool}} neste computador. Para ligar de novo: no próprio computador, ou aqui por quem o conectou.",
       disabled: "{{tool}} desligado.",
       grantTitle: "Para liberar mais",
-      grantText: "Liberar é no próprio computador: abra o app do ZemAgent nele (Preferências → Pastas).",
+      grantText: "Liberar é no próprio computador: abra o app do AgentesZem nele (Preferências → Pastas).",
       grantTextTerminal: "Liberar é no próprio computador, no Terminal dele:",
       grantTextAdmin: "Liberar é no próprio computador, no Terminal dele, como administrador:",
       grantTerminal: "Sem o app? No terminal do computador:",
@@ -17010,7 +17010,7 @@ export const ptBR = {
       forbidden: "Você não pode ver esta tela",
       forbiddenText: "O dono escolhe quem pode usar {{name}}.",
       outdated: "O app em {{host}} é antigo demais para isso",
-      outdatedText: "Atualize o ZemAgent em {{host}} e tente de novo.",
+      outdatedText: "Atualize o AgentesZem em {{host}} e tente de novo.",
       unavailable: "Esta tela não pode ser mostrada",
       unavailableText: "Confira se {{host}} tem o adb ou o Xcode instalado e tente de novo.",
       needsHelper: "Termine a configuração do iPhone no Mac para ter o assistente de testes que ele precisa.",
@@ -17177,7 +17177,7 @@ export const ptBR = {
       thisMac: "Este Mac",
       thisPc: "Este PC",
       thisComputer: "Este computador",
-      thisLine: "Pelo app ZemAgent",
+      thisLine: "Pelo app AgentesZem",
       openApp: "Abrir o app",
       server: "Um servidor ou VPS",
       serverLine: "Uma linha para colar no terminal dele",
@@ -17192,7 +17192,7 @@ export const ptBR = {
     },
     computer: {
       title: "Conectar outro computador",
-      step1: "Instale o app do ZemAgent nele:",
+      step1: "Instale o app do AgentesZem nele:",
       step2: "Abra e entre com a sua conta.",
       step3: "Clique em Permitir quando ele perguntar se os agentes de {{org}} podem usá-lo.",
       shows: "Ele aparece aqui sozinho, só para você até você compartilhar.",
@@ -17202,12 +17202,12 @@ export const ptBR = {
       noApp: "Não dá para instalar o app nele? Use uma linha no terminal",
     },
     thisApp: {
-      text: "O app do ZemAgent conecta com um clique, e pergunta a você antes.",
-      open: "Abrir o app do ZemAgent",
+      text: "O app do AgentesZem conecta com um clique, e pergunta a você antes.",
+      open: "Abrir o app do AgentesZem",
       browserAsks: "O navegador pergunta se pode abrir: escolha Abrir, e Sempre permitir se ele oferecer.",
       noApp: "Não tem o app?",
       afterInstall:
-        "Depois de instalar, clique de novo em Abrir o app do ZemAgent. O link funciona uma vez, por 10 minutos.",
+        "Depois de instalar, clique de novo em Abrir o app do AgentesZem. O link funciona uma vez, por 10 minutos.",
       waiting: "Esperando o app neste computador…",
       expired: "Este link expirou.",
       again: "Criar um novo link",
@@ -17286,7 +17286,7 @@ export const ptBR = {
       },
       qrLabel: "QR code que abre estes passos no celular",
       qrLine: "Faça pelo celular",
-      qrCaption: "Escaneie para abrir estes passos no app ZemAgent, com botões para cada configuração.",
+      qrCaption: "Escaneie para abrir estes passos no app AgentesZem, com botões para cada configuração.",
       buildNumber: "Número da versão",
       buildNumberSub: "BP2A.250605.031",
       usbRow: "Depuração USB",
@@ -17334,28 +17334,28 @@ export const ptBR = {
         mdns_off:
           "{{computer}} não consegue procurar celulares no Wi-Fi. Atualize o Android platform-tools nele, ou use um cabo.",
         mdns_offMac:
-          "{{computer}} não consegue procurar celulares no Wi-Fi. Nesse Mac, ligue o ZemAgent em Ajustes do Sistema\u00a0›\u00a0Privacidade e Segurança\u00a0›\u00a0Rede Local e tente de novo.",
+          "{{computer}} não consegue procurar celulares no Wi-Fi. Nesse Mac, ligue o AgentesZem em Ajustes do Sistema\u00a0›\u00a0Privacidade e Segurança\u00a0›\u00a0Rede Local e tente de novo.",
         same_wifi:
           "Não deu para alcançar o celular. Ele não está na mesma rede que {{computer}}. Coloque-o no mesmo Wi-Fi e tente de novo.",
         same_wifiMac:
-          "Não deu para alcançar o celular. Coloque-o no mesmo Wi-Fi que {{computer}}. Nesse Mac, ligue também o ZemAgent em Ajustes do Sistema\u00a0›\u00a0Privacidade e Segurança\u00a0›\u00a0Rede Local.",
+          "Não deu para alcançar o celular. Coloque-o no mesmo Wi-Fi que {{computer}}. Nesse Mac, ligue também o AgentesZem em Ajustes do Sistema\u00a0›\u00a0Privacidade e Segurança\u00a0›\u00a0Rede Local.",
         refused: "O celular parou o pareamento. Deixe a tela de pareamento aberta e tente de novo.",
         refusedCode: "O celular não aceitou esse código. Confira o código e o endereço, e pareie de novo.",
         timed_out:
           "Nenhum celular pareou em 2 minutos. Se a câmera escaneou o código ou o celular saiu do Wi-Fi, coloque-o no mesmo Wi-Fi que {{computer}} e escaneie pela Depuração por Wi-Fi.",
         timed_outMac:
-          "Nenhum celular pareou em 2 minutos. Se a câmera escaneou o código ou o celular saiu do Wi-Fi, coloque-o no mesmo Wi-Fi que {{computer}} e escaneie pela Depuração por Wi-Fi. Nesse Mac, ligue também o ZemAgent em Ajustes do Sistema\u00a0›\u00a0Privacidade e Segurança\u00a0›\u00a0Rede Local.",
+          "Nenhum celular pareou em 2 minutos. Se a câmera escaneou o código ou o celular saiu do Wi-Fi, coloque-o no mesmo Wi-Fi que {{computer}} e escaneie pela Depuração por Wi-Fi. Nesse Mac, ligue também o AgentesZem em Ajustes do Sistema\u00a0›\u00a0Privacidade e Segurança\u00a0›\u00a0Rede Local.",
         outdated:
           "O pareamento por Wi-Fi precisa do Android 14 ou mais novo com a atualização de segurança de maio de 2026. Atualize o celular, ou use um cabo.",
         adb_missing: "{{computer}} não tem o Android platform-tools. Instale o Android Studio nele e tente de novo.",
-        update: "O pareamento por Wi-Fi precisa de um ZemAgent mais novo em {{computer}}. Atualize e tente de novo.",
+        update: "O pareamento por Wi-Fi precisa de um AgentesZem mais novo em {{computer}}. Atualize e tente de novo.",
         canceled: "O pareamento parou. Tente de novo.",
         failed: "O pareamento não deu certo. Tente de novo, ou use um cabo.",
       },
     },
     iphone: {
       title: "Conectar um iPhone",
-      lead: "iPhones se conectam por um Mac, onde o app ZemAgent faz a configuração.",
+      lead: "iPhones se conectam por um Mac, onde o app AgentesZem faz a configuração.",
       mac: "Mac",
       noMac: "Os agentes só usam um iPhone por um Mac, e nenhum está conectado ainda.",
       noMacNote: "Sem Mac? Peça a alguém do time para conectar o seu.",
@@ -17399,9 +17399,9 @@ export const ptBR = {
         stillLicense:
           "A correção terminou, mas o Xcode em {{mac}} ainda espera você aceitar a licença. Tente de novo ou rode isto no Terminal, ele pede a senha do Mac.",
         outdated:
-          "Atualize o app ZemAgent em {{mac}} para corrigir com um clique. Ou rode isto no Terminal dele, ele pede a senha do Mac.",
+          "Atualize o app AgentesZem em {{mac}} para corrigir com um clique. Ou rode isto no Terminal dele, ele pede a senha do Mac.",
         follows: "Esta janela segue sozinha quando o Mac terminar.",
-        window: "O ZemAgent quer colocar o Xcode em uso para conectar iPhones.",
+        window: "O AgentesZem quer colocar o Xcode em uso para conectar iPhones.",
         ok: "OK",
       },
       getXcode: "Baixar o Xcode",
@@ -17430,7 +17430,7 @@ export const ptBR = {
         opened: "O Xcode abriu em {{mac}}. Veja de novo nos Ajustes do iPhone e feche o Xcode depois.",
         unlock: "Já ativou e o iPhone reiniciou? Desbloqueie. O aviso com Ativar só aparece depois disso.",
         outdated:
-          "O app ZemAgent em {{mac}} está desatualizado. Atualize o app, ou rode isto no Terminal se instalou por lá.",
+          "O app AgentesZem em {{mac}} está desatualizado. Atualize o app, ou rode isto no Terminal se instalou por lá.",
       },
       uiAutomationText: "Em Ajustes\u00a0›\u00a0Desenvolvedor, depois de reiniciar.",
       helperText: "Criado e renovado pelo Mac a cada 7 dias. Uma Conta Apple gratuita no Xcode basta.",
@@ -17775,7 +17775,7 @@ export const ptBR = {
         step1:
           "Abra Personalizar\u00a0›\u00a0Conectores (Customize\u00a0›\u00a0Connectors) no claude.ai ou no Claude Desktop.",
         step2:
-          "Clique em + Adicionar e em Adicionar conector personalizado (Add custom connector), dê o nome ZemAgent, cole o endereço e clique em Continuar.",
+          "Clique em + Adicionar e em Adicionar conector personalizado (Add custom connector), dê o nome AgentesZem, cole o endereço e clique em Continuar.",
         step3: "Escolha Entrar agora (Sign in now), clique em Adicionar e autorize na página que abrir.",
         phone: "Ele aparece no celular depois de adicionado no computador.",
         team: "Em planos Team e Enterprise, o dono da organização no Claude adiciona o conector em Configurações da organização\u00a0›\u00a0Conectores. Depois cada pessoa clica em Conectar em Personalizar\u00a0›\u00a0Conectores.",
@@ -17810,9 +17810,9 @@ export const ptBR = {
         open: "Abra {{place}}.",
         click: "Clique em {{button}}.",
         clickThen: "Clique em {{button}} e depois em {{next}}.",
-        name: "Dê o nome ZemAgent e cole o endereço.",
-        nameDescribe: "Dê o nome ZemAgent e escreva uma descrição.",
-        nameConnect: "Dê o nome ZemAgent e clique em {{button}}.",
+        name: "Dê o nome AgentesZem e cole o endereço.",
+        nameDescribe: "Dê o nome AgentesZem e escreva uma descrição.",
+        nameConnect: "Dê o nome AgentesZem e clique em {{button}}.",
         paste: "Cole o endereço.",
         pasteIn: "Cole o endereço em {{field}}.",
         choosePaste: "Escolha {{option}} e cole o endereço.",
@@ -17833,8 +17833,8 @@ export const ptBR = {
         reload: "Depois digite <code>{{command}}</code> na conversa.",
         loginRun: "Para entrar, rode <code>{{command}}</code>.",
         loginType: "Para entrar, digite <code>{{command}}</code> no app.",
-        signIn: "Entre com sua conta do ZemAgent na página que abrir.",
-        signInManage: "Entre com sua conta do ZemAgent na página que abrir e escolha {{access}}.",
+        signIn: "Entre com sua conta do AgentesZem na página que abrir.",
+        signInManage: "Entre com sua conta do AgentesZem na página que abrir e escolha {{access}}.",
         mention: "Na conversa, digite <code>@</code> e escolha <code>{{name}}</code>.",
         signInFirst: "O app pede para você entrar na primeira vez que usar.",
         token: "Crie um token pessoal e coloque no lugar de {{placeholder}}.",
@@ -17892,7 +17892,7 @@ export const ptBR = {
       canManage:
         "Criar e editar agentes, rotinas e skills como você, com um aviso do que ele criar. Escrever páginas da wiki e mandá-las para a lixeira como você.",
       never: "Nunca",
-      neverApprove: "Aprovar ações dos agentes. Aprovações ficam com pessoas no ZemAgent.",
+      neverApprove: "Aprovar ações dos agentes. Aprovações ficam com pessoas no AgentesZem.",
       neverSettings: "Mudar configurações, membros ou permissões.",
       neverHidden: "Ver o que você não vê.",
       loopbackWarning:
@@ -17907,7 +17907,7 @@ export const ptBR = {
       done: "Pode voltar ao {{app}}.",
       cancelledTitle: "Conexão cancelada",
       cancelled: "Nada foi compartilhado.",
-      goHome: "Ir para o ZemAgent",
+      goHome: "Ir para o AgentesZem",
       language: "Idioma",
       error: {
         app_desconhecido: "Não reconhecemos este app",
@@ -17985,7 +17985,7 @@ export const ptBR = {
       sentence: "{{who}} leu {{what}}",
       who: {
         server: "Quem cuida deste servidor",
-        cloud: "O suporte do ZemAgent",
+        cloud: "O suporte do AgentesZem",
       },
       what: {
         message: "uma mensagem",
@@ -18187,7 +18187,7 @@ export const ptBR = {
     section: {
       account: "Sua conta",
       notifications: "Notificações",
-      download: "Apps do ZemAgent",
+      download: "Apps do AgentesZem",
       general: "Geral",
       right_hand: "Braço direito",
       members: "Membros",
@@ -18209,7 +18209,7 @@ export const ptBR = {
       voice: "Voz",
       apps: "Apps de IA",
       approvals: "Aprovações",
-      about: "Sobre o ZemAgent",
+      about: "Sobre o AgentesZem",
       generalPersonal: "Sobre você",
       keysPersonal: "IA e apps",
       membersPersonal: "Pessoas",
@@ -18403,11 +18403,12 @@ export const ptBR = {
     },
     telemetry: {
       title: "Estatísticas de uso",
-      label: "Enviar estatísticas de uso anônimas ao ZemAgent",
+      label: "Enviar estatísticas de uso anônimas ao AgentesZem",
       help: "Contagens como pessoas, agentes, tamanho das máquinas, tokens de IA usados e o volume de dados que os navegadores dos agentes enviam e recebem. Nunca mensagens, arquivos, nomes ou sites.",
       envOff: "Desligado nas configurações deste servidor (TELEMETRY=off).",
-      envOffDesktop: "Desligado no app do ZemAgent no computador deste servidor (Preferências\u00a0›\u00a0Servidores).",
-      envOffHere: "Desligado no app do ZemAgent deste computador.",
+      envOffDesktop:
+        "Desligado no app do AgentesZem no computador deste servidor (Preferências\u00a0›\u00a0Servidores).",
+      envOffHere: "Desligado no app do AgentesZem deste computador.",
       see: "Ver o que é enviado",
       dialogTitle: "O que é enviado",
       dialogText: "Enviado uma vez por dia. Este é exatamente o próximo envio.",
@@ -18525,7 +18526,7 @@ export const ptBR = {
       agentOn: "{{name}} manda GIFs e figurinhas",
       agentsNever: "Com Nunca, nenhum agente manda por conta própria. Quando alguém pede, os ligados aqui mandam.",
       noAgents: "Nenhum agente no workspace ainda.",
-      /** The installation's GIPHY key, for its owner on a server that isn't ZemAgent's own (ADR 0091). */
+      /** The installation's GIPHY key, for its owner on a server that isn't AgentesZem's own (ADR 0091). */
       giphy: {
         title: "Chave do GIPHY",
         lead: "Com ela, as pessoas mandam GIFs em todos os workspaces deste servidor.",
@@ -19124,7 +19125,7 @@ export const ptBR = {
         commentIssue: "{{who}} comentou na issue #{{number}} ({{repo}}) no GitHub",
         commentDiscussion: "{{who}} comentou na discussão #{{number}} ({{repo}}) no GitHub",
         /** Um PR, issue ou discussão novo que menciona o app. */
-        opened: "{{who}} chamou o app ZemAgent em #{{number}} ({{repo}}) no GitHub",
+        opened: "{{who}} chamou o app AgentesZem em #{{number}} ({{repo}}) no GitHub",
         reviewed: "{{who}} revisou o PR #{{number}} ({{repo}}) no GitHub",
         approved: "{{who}} aprovou o PR #{{number}} ({{repo}}) no GitHub",
         changes: "{{who}} pediu mudanças no PR #{{number}} ({{repo}}) no GitHub",
@@ -19607,7 +19608,7 @@ export const ptBR = {
       no_ai_runner_outdated:
         "Agora não consigo responder: o programa no computador do meu plano precisa ser atualizado.",
       no_ai_plan_tools:
-        "Parei antes de responder: a IA do meu plano naquele computador não ficou só nas ferramentas do ZemAgent.",
+        "Parei antes de responder: a IA do meu plano naquele computador não ficou só nas ferramentas do AgentesZem.",
       no_ai_model_limit: "Agora não consigo responder: o {{model}} chegou ao limite dele no meu plano.",
       no_ai_model_region:
         "Não consigo responder: o {{model}} precisa da região Global ligada no OpenCode (Settings\u00a0›\u00a0Privacy).",
@@ -19618,7 +19619,7 @@ export const ptBR = {
       no_ai_commands_off: "Agora não consigo responder: os comandos estão desligados no computador do meu plano.",
       no_ai_cli_missing: "Ainda não consigo responder: o programa da minha IA não está instalado no meu computador.",
       no_ai_plan_hold:
-        "Guardei a sua mensagem. Eu respondo aqui quando o workspace tiver um plano do ZemAgent e uma IA conectada.",
+        "Guardei a sua mensagem. Eu respondo aqui quando o workspace tiver um plano do AgentesZem e uma IA conectada.",
       no_ai_no_computer: "Ainda não consigo responder: minha IA precisa de um computador e não tenho nenhum.",
       redacted: "[removido: parecia um login ou uma chave]",
       action_connect_ai: "Conectar uma IA",
@@ -20190,7 +20191,7 @@ export const ptBR = {
     machine: {
       ready: "Pronto",
       off: "Desligado",
-      offHelp: "Quem conectou o computador liga aqui ou no app do ZemAgent nele: Preferências → Ferramentas.",
+      offHelp: "Quem conectou o computador liga aqui ou no app do AgentesZem nele: Preferências → Ferramentas.",
       needsCommand: "Precisa de um comando",
       notReady: "Ainda não pronto",
       turnOff: "Desligar",
@@ -20468,7 +20469,8 @@ export const ptBR = {
     paused: "Os agentes deste workspace estão pausados para uma revisão.",
     suspended: "Este workspace está indisponível por enquanto.",
     createRefused: "Você não pode criar um workspace agora.",
-    createUnpaid: "Você já tem um workspace esperando um plano do ZemAgent. Escolha o plano dele antes de criar outro.",
+    createUnpaid:
+      "Você já tem um workspace esperando um plano do AgentesZem. Escolha o plano dele antes de criar outro.",
     /** The button under it: into the workspace they already have. */
     createUnpaidOpen: "Abrir {{name}}",
     /** The same refusal with no call to pay, for the phone app: the stores allow paying only in their own flow. */
@@ -20494,30 +20496,30 @@ export const ptBR = {
       agentHold: "{{name}} está em pausa",
       /** A hold the billing service set (ADR 0079): its code, never shown as it comes. */
       billing: {
-        payment: "O workspace precisa de um plano do ZemAgent",
-        unpaid: "O pagamento do plano do ZemAgent não passou",
-        ended: "O plano do ZemAgent do workspace terminou",
+        payment: "O workspace precisa de um plano do AgentesZem",
+        unpaid: "O pagamento do plano do AgentesZem não passou",
+        ended: "O plano do AgentesZem do workspace terminou",
       },
     },
     /** A hold the billing service set (ADR 0079), said in place of its code. */
     billing: {
-      payment: "Este workspace ainda não tem um plano do ZemAgent. Os agentes começam a trabalhar quando ele tiver.",
-      unpaid: "O pagamento do plano do ZemAgent deste workspace não passou, e os agentes pararam.",
+      payment: "Este workspace ainda não tem um plano do AgentesZem. Os agentes começam a trabalhar quando ele tiver.",
+      unpaid: "O pagamento do plano do AgentesZem deste workspace não passou, e os agentes pararam.",
       ended:
-        "O plano do ZemAgent deste workspace terminou, e os agentes pararam. As conversas e os arquivos continuam aqui para ler e baixar.",
-      sub: "Dá para ler e escrever aqui. Os agentes voltam quando o plano do ZemAgent estiver em dia.",
+        "O plano do AgentesZem deste workspace terminou, e os agentes pararam. As conversas e os arquivos continuam aqui para ler e baixar.",
+      sub: "Dá para ler e escrever aqui. Os agentes voltam quando o plano do AgentesZem estiver em dia.",
       cta: {
-        payment: "Ver planos do ZemAgent",
+        payment: "Ver planos do AgentesZem",
         unpaid: "Atualizar o pagamento",
         ended: "Assinar de novo",
       },
       askAdmin: "Quem administra o workspace pode resolver isso.",
       /** In place of the hold's words, back from paying until the billing service lifts it. */
-      paid: "Pagamento recebido. O plano do ZemAgent começa em instantes.",
-      teamReady: "Seu time está pronto. Falta um plano do ZemAgent para ele começar.",
-      invites: "Os convites abrem com o plano do ZemAgent.",
+      paid: "Pagamento recebido. O plano do AgentesZem começa em instantes.",
+      teamReady: "Seu time está pronto. Falta um plano do AgentesZem para ele começar.",
+      invites: "Os convites abrem com o plano do AgentesZem.",
     },
-    /** ZemAgent Cloud only: what the restriction is, the Terms section and how to contest it (`restrictionLine`). */
+    /** AgentesZem Cloud only: what the restriction is, the Terms section and how to contest it (`restrictionLine`). */
     cloud: {
       review:
         "Pausado para uma análise de segurança, até a nossa equipe olhar o caso. As nossas verificações automáticas detectaram uma atividade que pode violar os nossos Termos (seção 5). Para contestar, escreva para {{email}}.",
@@ -20718,7 +20720,7 @@ export const ptBR = {
     open: "Abrir plano e cobrança",
     opening: "Abrindo…",
     failed: "Não deu para abrir agora. Tente de novo em instantes.",
-    adminsOnly: "Só quem é dono ou admin do workspace cuida do plano do ZemAgent.",
+    adminsOnly: "Só quem é dono ou admin do workspace cuida do plano do AgentesZem.",
     seeOptions: "Ver opções",
     people: "Pessoas",
     files: "Arquivos",
@@ -20741,8 +20743,8 @@ export const ptBR = {
   limits: {
     members: {
       full: "Este workspace está com {{members}} de {{limit}} pessoas.",
-      fullOne: "No plano do ZemAgent deste workspace cabe 1 pessoa.",
-      fullAdmin: "Para chamar mais gente, veja as opções do plano do ZemAgent.",
+      fullOne: "No plano do AgentesZem deste workspace cabe 1 pessoa.",
+      fullAdmin: "Para chamar mais gente, veja as opções do plano do AgentesZem.",
       fullMember: "Peça a quem administra o workspace para abrir espaço.",
       /** To whoever manages billing, below the plan's top. "Plano e cobrança" is the section in Settings. */
       fullAddSeat: "Todas as vagas pagas estão ocupadas. Adicione uma vaga em Plano e cobrança.",
@@ -20765,7 +20767,7 @@ export const ptBR = {
       meter: "Vocês usaram {{used}} de {{limit}}.",
       near: "Vocês usaram {{used}} de {{limit}}. Os envios pausam no limite, e nada é apagado.",
       full: "Os envios pausaram em {{limit}}. Nada foi apagado.",
-      fullAdmin: "Mude o plano do ZemAgent, apague arquivos que não usam mais ou conecte o seu próprio bucket.",
+      fullAdmin: "Mude o plano do AgentesZem, apague arquivos que não usam mais ou conecte o seu próprio bucket.",
       dailyFull: "Os envios de hoje chegaram a {{limit}}. Dá para enviar de novo em algumas horas.",
       connectBucket: "Conectar um bucket",
     },
@@ -20993,7 +20995,7 @@ export const ptBR = {
       notice: "Os programas do computador do {{name}} veem a tela e o que você digita ou cola.",
       notice_female: "Os programas do computador da {{name}} veem a tela e o que você digita ou cola.",
     },
-    /** The ⓘ beside the control line, on ZemAgent Cloud only (ADR 0076). */
+    /** The ⓘ beside the control line, on AgentesZem Cloud only (ADR 0076). */
     session: {
       check: "Verificações de segurança",
       screening:
@@ -22136,7 +22138,7 @@ export const ptBR = {
     },
     action: {
       signIn: "Entrar",
-      open: "Abrir o ZemAgent",
+      open: "Abrir o AgentesZem",
       latest: "Abrir a versão mais recente",
       file: "Abrir o arquivo",
       retry: "Tentar de novo",
@@ -22377,7 +22379,7 @@ export const ptBR = {
     beta: {
       word: "BETA",
       title: "Você chegou cedo. Que bom.",
-      text: "O ZemAgent está em beta: já dá para trabalhar de verdade com ele, e ainda estamos lapidando.",
+      text: "O AgentesZem está em beta: já dá para trabalhar de verdade com ele, e ainda estamos lapidando.",
       weekly: {
         title: "Melhora toda semana",
         text: "Novidades e correções saem o tempo todo.",
@@ -22415,7 +22417,7 @@ export const ptBR = {
     open: "Enviar feedback",
     ask: "O que faltou, quebrou ou incomodou?",
     goesCloud:
-      "O que você escrever vai por e-mail para o time do ZemAgent, que pode usar um assistente de IA para analisar.",
+      "O que você escrever vai por e-mail para o time do AgentesZem, que pode usar um assistente de IA para analisar.",
     goesServer: "O que você escrever vai por e-mail para quem administra este servidor.",
     placeholder: "Escreva do seu jeito",
     report: "Reportar um problema aqui",
@@ -22441,14 +22443,14 @@ export const ptBR = {
     offer: {
       group: "Relato sobre o app",
       ready: "<b>Relato pronto</b>: {{summary}}",
-      goesCloud: "Vai no seu nome para o time do ZemAgent",
+      goesCloud: "Vai no seu nome para o time do AgentesZem",
       goesServer: "Vai no seu nome para quem administra este servidor",
       see: "Ver o relato",
       hide: "Fechar o relato",
       send: "Enviar",
       notNow: "Agora não",
       answer: "A resposta chega no seu e-mail.",
-      sentCloud: "<b>Relato enviado</b> para o time do ZemAgent",
+      sentCloud: "<b>Relato enviado</b> para o time do AgentesZem",
       sentServer: "<b>Relato enviado</b> para quem administra este servidor",
       sentAuto: "<b>Relato enviado sem perguntar</b>: {{summary}}",
       view: "Ver",
@@ -22457,11 +22459,11 @@ export const ptBR = {
       askFirst: "Perguntar antes de enviar",
     },
   },
-  /** "Send a report" on a self-hosted server: what the ZemAgent team gets, shown in full before it goes. */
+  /** "Send a report" on a self-hosted server: what the AgentesZem team gets, shown in full before it goes. */
   problemReport: {
     button: "Enviar um relatório",
-    title: "Enviar um relatório para o ZemAgent",
-    lead: "A equipe do ZemAgent recebe: versões, quais configurações estão definidas (nunca os valores), o que falhou e as últimas linhas dos logs. Sem mensagens, páginas, nomes ou chaves.",
+    title: "Enviar um relatório para o AgentesZem",
+    lead: "A equipe do AgentesZem recebe: versões, quais configurações estão definidas (nunca os valores), o que falhou e as últimas linhas dos logs. Sem mensagens, páginas, nomes ou chaves.",
     noteLabel: "O que aconteceu? (opcional)",
     notePlaceholder: "O que você estava fazendo quando parou",
     emailLabel: "E-mail para resposta (opcional)",
@@ -22479,16 +22481,16 @@ export const ptBR = {
     copyCode: "Copiar código",
     done: "Pronto",
     noLogComputer: "O {{computer}} não respondeu, então o log dele não vai junto.",
-    oldRunner: "O app ZemAgent no {{computer}} é antigo demais para incluir o log. Atualize-o lá para incluir.",
+    oldRunner: "O app AgentesZem no {{computer}} é antigo demais para incluir o log. Atualize-o lá para incluir.",
     noServerLines: "As linhas do log do servidor só vão junto quando o dono da instalação envia o relatório.",
     off: "O envio está desligado neste servidor (`PROBLEM_REPORT_URL=off`). Copie o relatório para compartilhar.",
     errorRate: "Relatórios demais em pouco tempo. Tente de novo em {{minutes}} min ou copie o relatório.",
-    errorUnreachable: "O ZemAgent não respondeu. Tente de novo ou copie o relatório.",
-    errorRefused: "O ZemAgent não aceitou este relatório (pode ser de uma versão antiga). Copie o relatório.",
+    errorUnreachable: "O AgentesZem não respondeu. Tente de novo ou copie o relatório.",
+    errorRefused: "O AgentesZem não aceitou este relatório (pode ser de uma versão antiga). Copie o relatório.",
     errorPreview: "Não deu para reunir os detalhes: {{reason}}",
     emailInvalid: "Esse e-mail não parece certo. Corrija ou deixe vazio.",
     settingsTitle: "Algo não está funcionando?",
-    settingsText: "Envie os detalhes técnicos para a equipe do ZemAgent.",
+    settingsText: "Envie os detalhes técnicos para a equipe do AgentesZem.",
   },
   live: {
     /** The presentation editor (ADR 0196 §2): its rail, stage, toolbar, notes and presenting. */

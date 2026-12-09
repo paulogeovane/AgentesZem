@@ -5,7 +5,7 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
   terms: {
     title: "Gebruiksvoorwaarden",
     summary:
-      "De overeenkomst voor het gebruik van ZemAgent: uw werkruimte, uw agents en waarvoor elke partij verantwoordelijk is.",
+      "De overeenkomst voor het gebruik van AgentesZem: uw werkruimte, uw agents en waarvoor elke partij verantwoordelijk is.",
     courtesy:
       "Dit is een vertaling die uitsluitend ter informatie wordt verstrekt. Indien deze afwijkt van de Engelse versie, prevaleert de Engelse versie.",
     updated: "2026-11-20",
@@ -14,7 +14,7 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "agreement",
         heading: "1. Overeenkomst",
         blocks: [
-          'Deze Gebruiksvoorwaarden (de "Voorwaarden") vormen een bindende overeenkomst tussen AGENTESCHAT, LLC, een limited liability company naar het recht van Delaware die handelt onder de naam ZemAgent ("ZemAgent", "wij", "ons"), en de persoon of entiteit die een account of een werkruimte aanmaakt ("u"). Door een account aan te maken, lid te worden van een werkruimte of ZemAgent anderszins te gebruiken via het web, de Mac-app of de telefoonapp (de "Dienst"), aanvaardt u deze Voorwaarden en ons Privacybeleid. Indien u de Dienst gebruikt namens een bedrijf of andere entiteit, verklaart u bevoegd te zijn deze te binden.',
+          'Deze Gebruiksvoorwaarden (de "Voorwaarden") vormen een bindende overeenkomst tussen AGENTESCHAT, LLC, een limited liability company naar het recht van Delaware die handelt onder de naam AgentesZem ("AgentesZem", "wij", "ons"), en de persoon of entiteit die een account of een werkruimte aanmaakt ("u"). Door een account aan te maken, lid te worden van een werkruimte of AgentesZem anderszins te gebruiken via het web, de Mac-app of de telefoonapp (de "Dienst"), aanvaardt u deze Voorwaarden en ons Privacybeleid. Indien u de Dienst gebruikt namens een bedrijf of andere entiteit, verklaart u bevoegd te zijn deze te binden.',
           "Om de Dienst te gebruiken, moet u ten minste 18 jaar oud zijn en bevoegd zijn een overeenkomst aan te gaan.",
         ],
       },
@@ -96,7 +96,7 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "fees",
         heading: "10. Abonnementen, betalingen en redelijk gebruik",
         blocks: [
-          "Elke werkruimte betaalt voor haar eigen ZemAgent-abonnement. De volgende regels gelden voor elk abonnement:",
+          "Elke werkruimte betaalt voor haar eigen AgentesZem-abonnement. De volgende regels gelden voor elk abonnement:",
           {
             list: [
               "**Verkoper.** Elke aankoop wordt gedaan bij, en gefactureerd door, AGENTESCHAT, LLC, een Amerikaans bedrijf opgericht in Delaware.",
@@ -116,7 +116,7 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "ip",
         heading: "11. Intellectuele eigendom en feedback",
         blocks: [
-          "Met uitzondering van uw Werkruimte-inhoud behouden wij en onze licentiegevers alle rechten, aanspraken en belangen in de Dienst, met inbegrip van de software, het ontwerp en de naam en merken ZemAgent. Feedback die u ons vrijwillig toestuurt, mag worden gebruikt zonder enige verplichting jegens u.",
+          "Met uitzondering van uw Werkruimte-inhoud behouden wij en onze licentiegevers alle rechten, aanspraken en belangen in de Dienst, met inbegrip van de software, het ontwerp en de naam en merken AgentesZem. Feedback die u ons vrijwillig toestuurt, mag worden gebruikt zonder enige verplichting jegens u.",
         ],
       },
       {
@@ -165,7 +165,7 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "contact",
         heading: "18. Contact",
         blocks: [
-          "AGENTESCHAT, LLC, handelend onder de naam ZemAgent. Kennisgevingen: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · legal@zemagent.invalid · Hulp bij de Dienst: support@zemagent.invalid · Al het overige: hello@zemagent.invalid",
+          "AGENTESCHAT, LLC, handelend onder de naam AgentesZem. Kennisgevingen: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · legal@zemagent.invalid · Hulp bij de Dienst: support@zemagent.invalid · Al het overige: hello@zemagent.invalid",
         ],
       },
     ],
@@ -181,7 +181,7 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "overview",
         heading: "1. Overzicht",
         blocks: [
-          'AGENTESCHAT, LLC, een limited liability company naar het recht van Delaware die handelt onder de naam ZemAgent ("ZemAgent", "wij"), exploiteert ZemAgent: een werkruimte waarin mensen en AI-agents samenwerken, beschikbaar via het web, als Mac-app en als telefoonapp (de "Dienst"). Dit beleid onderscheidt drie rollen:',
+          'AGENTESCHAT, LLC, een limited liability company naar het recht van Delaware die handelt onder de naam AgentesZem ("AgentesZem", "wij"), exploiteert AgentesZem: een werkruimte waarin mensen en AI-agents samenwerken, beschikbaar via het web, als Mac-app en als telefoonapp (de "Dienst"). Dit beleid onderscheidt drie rollen:',
           {
             list: [
               "Voor **accountgegevens**, de informatie die personen ons verstrekken om een account aan te maken en te gebruiken, zijn wij de verwerkingsverantwoordelijke.",
@@ -200,11 +200,11 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
               "**Accountgegevens:** naam, e-mailadres, wachtwoordhash, profielfoto, taal en tijdzone. Indien u zich aanmeldt met Google, Apple of GitHub, ontvangen wij van die aanbieder uw naam, e-mailadres en de accountidentificatie, nooit het wachtwoord.",
               "**Werkruimtegegevens:** de naam, leden, rollen en uitnodigingen van de werkruimte.",
               "**Ondersteuningsverzoeken:** wat u ons stuurt wanneer u om hulp vraagt: uw woorden, datgene wat u hebt gemeld en wat daarin staat, het scherm waarop u zich bevond, en eventuele afbeeldingen of video die u bijvoegt.",
-              "**Factuurgegevens:** voor een werkruimte met een ZemAgent-abonnement de naam, het e-mailadres, het factuuradres en het fiscaal identificatienummer van de persoon die betaalt, het abonnement en de bijbehorende facturen en betalingen. Betalingen worden verwerkt door Stripe, dat de kaartgegevens verwerkt: deze bereiken ons nooit.",
+              "**Factuurgegevens:** voor een werkruimte met een AgentesZem-abonnement de naam, het e-mailadres, het factuuradres en het fiscaal identificatienummer van de persoon die betaalt, het abonnement en de bijbehorende facturen en betalingen. Betalingen worden verwerkt door Stripe, dat de kaartgegevens verwerkt: deze bereiken ons nooit.",
               "**Gebruiks- en loggegevens:** IP-adressen, browser en apparaat, aanmeldsessies, beveiligingsgebeurtenissen, API-verzoeken en de registratie van elke modelaanroep (model, tokens en kosten, met de werkruimte en de agent waartoe deze behoort), die wij bewaren om budgetten te handhaven en het gebruik te tonen. Wanneer er iets misgaat, registreren wij de fout, zonder berichtinhoud, om deze te verhelpen. Wij bewaren ook een registratie van elke keer dat ons team of een AI-assistent die voor ons team werkt Werkruimte-inhoud heeft gelezen met de tools of de console die artikel 6 beschrijft: wie of wat heeft gelezen, welk item, wanneer en waarom, nooit de inhoud zelf.",
               "**Apparaten:** voor de telefoonapp het pushmeldingstoken van elk apparaat waarop u zich aanmeldt. Voor gekoppelde computers en de Mac-app de naam, het besturingssysteem en de appversie van de computer.",
-              "**Wachtlijst:** het e-mailadres en de taal die u ons op ZemAgent opgeeft, en of u het adres hebt bevestigd.",
-              "**Websiteanalyse:** op ZemAgent (de openbare website, niet de werkruimte) de bekeken pagina's, de verwijzende website, het type apparaat en een bij benadering bepaalde locatie afgeleid van het IP-adres, verzameld met Himetrica.",
+              "**Wachtlijst:** het e-mailadres en de taal die u ons op AgentesZem opgeeft, en of u het adres hebt bevestigd.",
+              "**Websiteanalyse:** op AgentesZem (de openbare website, niet de werkruimte) de bekeken pagina's, de verwijzende website, het type apparaat en een bij benadering bepaalde locatie afgeleid van het IP-adres, verzameld met Himetrica.",
             ],
           },
         ],
@@ -242,7 +242,7 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
               "**Connectoren.** Wanneer de werkruimte een dienst koppelt (zoals GitHub, Google, Linear, Sentry, een e-mailinbox of een MCP-server), slaan wij de toegangstokens daarvan versleuteld op en lezen of schrijven wij in die dienst uitsluitend binnen de bereiken (scopes) die de werkruimte aan elke agent heeft gegeven. De gekoppelde dienst verwerkt die gegevens onder zijn eigen voorwaarden. Koppelingen met Gmail- en Outlook-inboxen, en met Google Drive, Google Calendar, Google Sheets, Google Docs, Slack, Microsoft Teams, OneDrive, HubSpot, Salesforce, Zendesk, Asana, Figma, Intercom, Dropbox, Square, Instagram, Facebook, LinkedIn, YouTube, Pinterest, Reddit en WhatsApp, lopen via Composio, dat verwerkt wat agents daar lezen en schrijven.",
               "**Databases.** Databaseverbindingen zijn alleen-lezen. Inloggegevens worden versleuteld opgeslagen en elke query wordt gecontroleerd voordat deze wordt uitgevoerd.",
               "**Gekoppelde computers.** Wanneer iemand een computer koppelt, kunnen agents daar opdrachten uitvoeren en een browser gebruiken, binnen de mappen en machtigingen die op die computer zijn ingesteld. De live weergave van de browser van een agent gaat via onze netwerkaanbieder en via het geheugen van onze servers, en wordt niet opgenomen. Een samenvatting van de stappen die de agent heeft gezet (zoals bezochte adressen en handelingen) wordt bij zijn werk bewaard, zodat het team kan zien wat hij heeft gedaan.",
-              "**De computer van de werkruimte.** Op ZemAgent Cloud werken de agents van een werkruimte op een computer die wij voor die werkruimte beheren, op onze servers of die van een hostingaanbieder, in de Europese Unie of de Verenigde Staten. Wij meten per dag hoeveel gegevens de browser, de AI-tools en andere programma's van elke agent daar verzenden en ontvangen. Het verkeer van de browsers en programma's van agents daar gaat naar buiten via adressen die wij huren van een proxyaanbieder, die het transporteert. De computer wordt gewist nadat het ZemAgent-abonnement van de werkruimte is beëindigd, zoals beschreven in de Gebruiksvoorwaarden.",
+              "**De computer van de werkruimte.** Op AgentesZem Cloud werken de agents van een werkruimte op een computer die wij voor die werkruimte beheren, op onze servers of die van een hostingaanbieder, in de Europese Unie of de Verenigde Staten. Wij meten per dag hoeveel gegevens de browser, de AI-tools en andere programma's van elke agent daar verzenden en ontvangen. Het verkeer van de browsers en programma's van agents daar gaat naar buiten via adressen die wij huren van een proxyaanbieder, die het transporteert. De computer wordt gewist nadat het AgentesZem-abonnement van de werkruimte is beëindigd, zoals beschreven in de Gebruiksvoorwaarden.",
               "**Ondersteuning, storingen en veiligheid.** Wanneer wij een ondersteuningsverzoek, een storing of vermoedelijk misbruik onderzoeken (artikel 6), kan een AI-assistent die voor ons team werkt het betreffende item lezen. Dat item wordt dan verzonden naar de modelaanbieder van de assistent, de maker van Claude, die het verwerkt in de Verenigde Staten, en in andere landen wanneer hij een verzoek daarheen routeert, op grond van onze zakelijke overeenkomst met hem: hij mag er niet op trainen en verwijdert het binnen 30 dagen, met uitzondering van wat zijn eigen misbruikcontroles markeren, wat hij maximaal twee jaar mag bewaren. Wanneer een persoon in ons team het item leest met een AI-tool die deze persoon zelf gebruikt, gaat het via die tool naar dezelfde aanbieder.",
               "**Opslag, e-mail en meldingen.** Geüploade bestanden en back-ups worden bewaard bij onze opslagaanbieders. E-mails en telefoonmeldingen die een bericht citeren, gaan via onze e-mailaanbieder en via Apple en Google. Een ondersteuningsverzoek dat u ons stuurt, met wat u bijvoegt, bereikt ons team per e-mail.",
               "**Misbruikcontroles.** Een geautomatiseerde beoordelaar die bij TypeSafe draait, leest een steekproef van wat agents hebben gedaan. Wij bewaren alleen het oordeel ervan.",
@@ -256,7 +256,7 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
       },
       {
         id: "staff-access",
-        heading: "6. Wanneer medewerkers van ZemAgent Werkruimte-inhoud kunnen zien",
+        heading: "6. Wanneer medewerkers van AgentesZem Werkruimte-inhoud kunnen zien",
         blocks: [
           "Wij kijken niet zomaar rond in werkruimten. Buiten het laten functioneren van uw werkruimte dat de artikelen 4 en 5 beschrijven, lezen ons team en de AI-assistenten die voor ons team werken Werkruimte-inhoud uitsluitend:",
           {
@@ -268,7 +268,7 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
             ],
           },
           "Op uw verzoek en om een storing te verhelpen handelen wij volgens de instructies van de werkruimte. Ten behoeve van vertrouwen en veiligheid baseren wij ons op ons gerechtvaardigd belang bij het veilig houden van de Dienst en van andere personen (artikel 6, lid 1, onder f), van de AVG en artikel 7(IX) van de LGPD) en, waar de wet dit vereist, op die wettelijke verplichting. U kunt bezwaar maken zoals de artikelen 11 en 12 beschrijven.",
-          "Ons team en de AI-assistenten die voor het team werken, lezen met tools die één item per keer geven. Elke leesactie met die tools vindt plaats om een van deze redenen en wordt geregistreerd voordat zij plaatsvindt: wie of wat heeft gelezen, welk item, wanneer en waarom. De mensen die ZemAgent leiden, ontvangen die registraties elke ochtend. Een leesactie van wat uw werkruimte heeft geschreven, uitgevoerd met die tools op uw verzoek of om een storing te verhelpen, verschijnt ook in het auditlog van uw werkruimte: het item, welke van deze redenen het was, en, bij een verzoek, wiens verzoek (bij een direct bericht alleen dat er een leesactie heeft plaatsgevonden en op wiens verzoek). Een leesactie die daarmee ten behoeve van vertrouwen en veiligheid is uitgevoerd, wordt daar vermeld wanneer het onderzoek eindigt, en uiterlijk zeven dagen na de leesactie, tenzij de wet ons verbiedt dat te zeggen. Wanneer die tools een naam geven of de tekst van een fout uit de account- en gebruiksregistraties die artikel 3 beschrijft, wordt die leesactie uitsluitend aan onze kant geregistreerd. Een persoon in ons team kan ook, in onze operatorconsole en om een geregistreerde reden, openen wat onze misbruikcontroles in een werkruimte hebben beoordeeld. Die leesactie wordt aan onze kant geregistreerd.",
+          "Ons team en de AI-assistenten die voor het team werken, lezen met tools die één item per keer geven. Elke leesactie met die tools vindt plaats om een van deze redenen en wordt geregistreerd voordat zij plaatsvindt: wie of wat heeft gelezen, welk item, wanneer en waarom. De mensen die AgentesZem leiden, ontvangen die registraties elke ochtend. Een leesactie van wat uw werkruimte heeft geschreven, uitgevoerd met die tools op uw verzoek of om een storing te verhelpen, verschijnt ook in het auditlog van uw werkruimte: het item, welke van deze redenen het was, en, bij een verzoek, wiens verzoek (bij een direct bericht alleen dat er een leesactie heeft plaatsgevonden en op wiens verzoek). Een leesactie die daarmee ten behoeve van vertrouwen en veiligheid is uitgevoerd, wordt daar vermeld wanneer het onderzoek eindigt, en uiterlijk zeven dagen na de leesactie, tenzij de wet ons verbiedt dat te zeggen. Wanneer die tools een naam geven of de tekst van een fout uit de account- en gebruiksregistraties die artikel 3 beschrijft, wordt die leesactie uitsluitend aan onze kant geregistreerd. Een persoon in ons team kan ook, in onze operatorconsole en om een geregistreerde reden, openen wat onze misbruikcontroles in een werkruimte hebben beoordeeld. Die leesactie wordt aan onze kant geregistreerd.",
           "De personen die onze infrastructuur beheren, en de tools waarmee zij die beheren, hebben toegang tot de servers en databases waarin Werkruimte-inhoud is opgeslagen. Zij gebruiken die toegang uitsluitend om de Dienst draaiende te houden, zoals het terugzetten van back-ups, of om aan een wettelijke verplichting te voldoen. Geen van deze wegen wordt gebruikt voor het opstellen van profielen, voor advertenties of voor trainingsgegevens.",
         ],
       },
@@ -279,7 +279,7 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
           {
             list: [
               "**Accountgegevens:** gedurende het bestaan van het account. Wanneer u uw account in de app verwijdert, wordt het onmiddellijk overal uitgelogd en 7 dagen later verwijderd, tenzij u het daarvoor herstelt, en verdwijnt het daarna binnen 30 dagen uit onze back-ups, met uitzondering van gegevens die wij wettelijk moeten bewaren. Elke werkruimte waarvan u het enige lid was, wordt tegelijkertijd gesloten, en de inhoud daarvan wordt 7 dagen later verwijderd zoals hierna beschreven. De werkruimten waarvan u lid was, behouden uw naam en e-mailadres in hun auditlogs zolang elk daarvan bestaat.",
-              "**Werkruimte-inhoud:** gedurende het bestaan van de werkruimte, en eerder wanneer de werkruimte specifieke inhoud verwijdert. Wanneer het ZemAgent-abonnement van een werkruimte eindigt, blijft de inhoud ervan 90 dagen beschikbaar en wordt deze daarna verwijderd. Wanneer een eigenaar een werkruimte verwijdert, wordt deze onmiddellijk voor iedereen gesloten en wordt de inhoud 7 dagen later verwijderd, tenzij een eigenaar de werkruimte vóór die tijd herstelt, en verdwijnt deze binnen 30 dagen daarna uit onze back-ups, met uitzondering van inhoud die wij wettelijk of als registratie van misbruik (hieronder) moeten bewaren, en met uitzondering van de fragmenten die wij voor ondersteuning of een onderzoek lezen, waarvoor hun eigen regel hieronder geldt.",
+              "**Werkruimte-inhoud:** gedurende het bestaan van de werkruimte, en eerder wanneer de werkruimte specifieke inhoud verwijdert. Wanneer het AgentesZem-abonnement van een werkruimte eindigt, blijft de inhoud ervan 90 dagen beschikbaar en wordt deze daarna verwijderd. Wanneer een eigenaar een werkruimte verwijdert, wordt deze onmiddellijk voor iedereen gesloten en wordt de inhoud 7 dagen later verwijderd, tenzij een eigenaar de werkruimte vóór die tijd herstelt, en verdwijnt deze binnen 30 dagen daarna uit onze back-ups, met uitzondering van inhoud die wij wettelijk of als registratie van misbruik (hieronder) moeten bewaren, en met uitzondering van de fragmenten die wij voor ondersteuning of een onderzoek lezen, waarvoor hun eigen regel hieronder geldt.",
               "**Logs:** verzoek- en beveiligingslogs gedurende maximaal 90 dagen. Registraties van modelgebruik (tokens en kosten) gedurende het bestaan van de werkruimte, omdat budgetten en gebruiksrapporten daarvan afhankelijk zijn.",
               "**Ondersteuningsverzoeken:** wat u ons hebt gestuurd toen u om hulp vroeg, gedurende 90 dagen. De e-mail waarin het is binnengekomen, blijft 90 dagen in de mailbox van ons team. Afbeeldingen en video gedurende 30 dagen (de kopie in die e-mail niet meegerekend).",
               "**Ondersteuning en onderzoeken:** wat wij lezen om een ondersteuningsverzoek te beantwoorden of om een storing of vermoedelijk misbruik te onderzoeken, en elke kopie daarvan in onze werkthread, gedurende maximaal 90 dagen nadat wij het hebben gelezen, ook als de werkruimte het eerder verwijdert, tenzij het een registratie van misbruik is (hieronder). Onze conclusie over een zaak, die niets van de inhoud bevat, blijft bij de registratie van de zaak. Onze registratie van elke leesactie met de tools die artikel 6 beschrijft (wie, wanneer, welk item en waarom, nooit de inhoud) gedurende één jaar.",
@@ -352,8 +352,8 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "cookies",
         heading: "14. Cookies en lokale opslag",
         blocks: [
-          "De werkruimte gebruikt uitsluitend de cookies en lokale opslag die nodig zijn om u aangemeld te houden, formulieren te beschermen en voorkeuren zoals thema en taal te onthouden. De openbare website ZemAgent onthoudt de taal die u hebt gekozen en gebruikt Himetrica-analyse (artikel 2). Wij gebruiken geen advertentiecookies of cookies voor tracking over websites heen.",
-          "**Verwijzingscookie:** wanneer u een verwijzingslink naar ZemAgent opent, bewaart onze factureringsdienst de verwijzing 60 dagen in één cookie in uw browser, zodat degene die de link stuurde de verwijzing krijgt als u een abonnement neemt. In de Europese Economische Ruimte, het Verenigd Koninkrijk en Zwitserland plaatsen wij die pas nadat u op ZemAgent toestemming hebt gegeven. Om de verwijzing op dit apparaat te vergeten, opent u https://zemagent.invalid/nl/privacy?forget-referral#cookies.",
+          "De werkruimte gebruikt uitsluitend de cookies en lokale opslag die nodig zijn om u aangemeld te houden, formulieren te beschermen en voorkeuren zoals thema en taal te onthouden. De openbare website AgentesZem onthoudt de taal die u hebt gekozen en gebruikt Himetrica-analyse (artikel 2). Wij gebruiken geen advertentiecookies of cookies voor tracking over websites heen.",
+          "**Verwijzingscookie:** wanneer u een verwijzingslink naar AgentesZem opent, bewaart onze factureringsdienst de verwijzing 60 dagen in één cookie in uw browser, zodat degene die de link stuurde de verwijzing krijgt als u een abonnement neemt. In de Europese Economische Ruimte, het Verenigd Koninkrijk en Zwitserland plaatsen wij die pas nadat u op AgentesZem toestemming hebt gegeven. Om de verwijzing op dit apparaat te vergeten, opent u https://zemagent.invalid/nl/privacy?forget-referral#cookies.",
         ],
       },
       {
@@ -374,7 +374,7 @@ export const legalNl: Partial<Record<LegalKind, LegalDocument>> = {
         id: "contact",
         heading: "17. Contact",
         blocks: [
-          "AGENTESCHAT, LLC, handelend onder de naam ZemAgent. Kennisgevingen: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@zemagent.invalid. Vragen over gegevensbescherming uit de EU, het Verenigd Koninkrijk en Brazilië bereiken ons privacyteam via hetzelfde adres. Voor hulp bij de Dienst kunt u schrijven naar support@zemagent.invalid. Voor al het overige kunt u schrijven naar hello@zemagent.invalid.",
+          "AGENTESCHAT, LLC, handelend onder de naam AgentesZem. Kennisgevingen: 2810 North Church Street, Ste 91038, Wilmington, DE 19802, USA · privacy@zemagent.invalid. Vragen over gegevensbescherming uit de EU, het Verenigd Koninkrijk en Brazilië bereiken ons privacyteam via hetzelfde adres. Voor hulp bij de Dienst kunt u schrijven naar support@zemagent.invalid. Voor al het overige kunt u schrijven naar hello@zemagent.invalid.",
         ],
       },
     ],

@@ -9,7 +9,7 @@ afterEach(async () => {
   t = undefined;
 });
 
-/** A receiver that answers like ZemAgent's, and keeps what it got. */
+/** A receiver that answers like AgentesZem's, and keeps what it got. */
 function receiver(answer: (n: number) => Response = () => Response.json({ id: "R-7K3QXM" }, { status: 201 })) {
   const calls: { url: string; body: Record<string, unknown> }[] = [];
   const http = (async (url: string | URL | Request, init?: RequestInit) => {
@@ -134,7 +134,7 @@ describe("problem reports", () => {
     expect(((await res.json()) as { error: { code: string } }).error.code).toBe("off");
   });
 
-  test("on ZemAgent itself it isn't there", async () => {
+  test("on AgentesZem itself it isn't there", async () => {
     const origin = "https://zemagent.invalid";
     t = await createTestServer({ env: { ALLOW_SIGNUP: "true", PUBLIC_URL: origin } });
     const first = browser(t);

@@ -658,7 +658,7 @@ describe("billing hold", () => {
   });
 });
 
-describe("on ZemAgent Cloud: a restriction's kind and how to contest it, never its reason", () => {
+describe("on AgentesZem Cloud: a restriction's kind and how to contest it, never its reason", () => {
   afterEach(() => setRestrictionNotices("http://localhost:3000"));
 
   test("the kinds come from the stored reasons", () => {
@@ -677,7 +677,7 @@ describe("on ZemAgent Cloud: a restriction's kind and how to contest it, never i
     ]);
   });
 
-  test("only on an ZemAgent address", () => {
+  test("only on an AgentesZem address", () => {
     for (const url of ["https://zemagent.invalid", "https://app.zemagent.invalid"]) {
       setRestrictionNotices(url);
       expect(cloudNotice()).toEqual({ cloud: true });

@@ -1,6 +1,6 @@
-//! The servers this app opens and the one open now (`servers.json` in the app's config folder): ZemAgent,
+//! The servers this app opens and the one open now (`servers.json` in the app's config folder): AgentesZem,
 //! a server of the person's own (an https address, or plain http on this computer), or several. The main
-//! window loads the current one. ZemAgent's pages get the capability of `capabilities/main.json`; any
+//! window loads the current one. AgentesZem's pages get the capability of `capabilities/main.json`; any
 //! other server's get the same one, added at runtime for that origin only.
 
 use std::collections::BTreeSet;
@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use tauri::ipc::CapabilityBuilder;
 use tauri::{AppHandle, Manager, Url};
 
-/// ZemAgent Cloud.
+/// AgentesZem Cloud.
 pub const CLOUD: &str = "https://app.zemagent.invalid";
 const FILE: &str = "servers.json";
 /// Servers kept in the list; choosing another past this drops the oldest that isn't open.
@@ -203,7 +203,7 @@ pub fn drop_cookies(app: &AppHandle, origin: &str) {
     crate::cookies::remove(&page, move |c| crate::workspaces::sent_to(c, &url));
 }
 
-/// What the main window's page may ask, on ZemAgent (`capabilities/main.json`) as on any other server (`grant`).
+/// What the main window's page may ask, on AgentesZem (`capabilities/main.json`) as on any other server (`grant`).
 const MAIN_PERMISSIONS: &[&str] = &[
     "core:window:allow-start-dragging",
     "core:window:allow-internal-toggle-maximize",
@@ -213,7 +213,7 @@ const MAIN_PERMISSIONS: &[&str] = &[
     "notification:allow-is-permission-granted",
 ];
 
-/// The main window's capability for a server other than ZemAgent, for its own origin only.
+/// The main window's capability for a server other than AgentesZem, for its own origin only.
 fn grant(app: &AppHandle, origin: &str) {
     if origin == CLOUD {
         return;
@@ -232,7 +232,7 @@ fn grant(app: &AppHandle, origin: &str) {
         |capability, permission| capability.permission(*permission),
     );
     if let Err(err) = app.add_capability(capability) {
-        eprintln!("ZemAgent: no capability for {origin}: {err}");
+        eprintln!("AgentesZem: no capability for {origin}: {err}");
         granted.remove(origin);
     }
 }

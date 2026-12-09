@@ -6,32 +6,32 @@ import type { EmailWords } from "./index";
  * single plural form, so a count's words differ only where one reads differently (`n === 1`).
  */
 export const words: EmailWords = {
-  sentBy: (host) => (host ? atHost("Dikirim oleh server ZemAgent", "di", host) : "Dikirim oleh ZemAgent."),
+  sentBy: (host) => (host ? atHost("Dikirim oleh server AgentesZem", "di", host) : "Dikirim oleh AgentesZem."),
   fallback: "Tombolnya tidak berfungsi? Salin alamat ini ke browser kamu:",
   role: { owner: "pemilik", member: "anggota" },
   anAgent: "Seorang agen",
   someone: "Seseorang",
   verify: {
-    subject: "Konfirmasi email kamu untuk ZemAgent",
+    subject: "Konfirmasi email kamu untuk AgentesZem",
     preheader: "Satu klik untuk mengonfirmasi alamat ini. Tautannya berlaku satu jam.",
     headline: "Konfirmasi email kamu",
     body: "Tinggal satu langkah: konfirmasi bahwa alamat ini milikmu.",
     button: "Konfirmasi email",
     small: "Tautannya berlaku satu jam. Kalau kamu tidak mendaftar, abaikan saja email ini.",
-    why: "Kamu menerima email ini karena alamat ini dipakai untuk mendaftar di ZemAgent.",
+    why: "Kamu menerima email ini karena alamat ini dipakai untuk mendaftar di AgentesZem.",
   },
   reset: {
-    subject: "Atur ulang kata sandi ZemAgent kamu",
+    subject: "Atur ulang kata sandi AgentesZem kamu",
     preheader: "Pilih kata sandi baru. Tautannya berlaku satu jam.",
     headline: "Pilih kata sandi baru",
     body: "Kami menerima permintaan untuk mengatur ulang kata sandi alamat ini.",
     button: "Pilih kata sandi baru",
     note: "Tidak merasa meminta ini? Abaikan email ini. Kata sandimu tetap sama.",
     small: "Tautannya berlaku satu jam.",
-    why: "Kamu menerima email ini karena seseorang meminta pengaturan ulang kata sandi alamat ini di ZemAgent.",
+    why: "Kamu menerima email ini karena seseorang meminta pengaturan ulang kata sandi alamat ini di AgentesZem.",
   },
   invitation: {
-    subject: "Kamu diundang ke ruang kerja di ZemAgent",
+    subject: "Kamu diundang ke ruang kerja di AgentesZem",
     preheader: "Terima dalam 7 hari, dengan alamat email ini.",
     headline: "Kamu diundang ke ruang kerja",
     body: (inviter, email, org, role) =>
@@ -44,7 +44,7 @@ export const words: EmailWords = {
         agents && ["Kamu akan bekerja bersama ", ...agents, "."],
       ),
     more: (n) => `${n} lainnya`,
-    what: "ZemAgent adalah tempat orang dan agen AI bekerja bersama.",
+    what: "AgentesZem adalah tempat orang dan agen AI bekerja bersama.",
     noteFrom: (inviter, note) => [{ b: inviter ? `${inviter}: ` : "Pesannya: " }, `“${note}”`],
     button: "Terima undangan",
     small: "Undangan berlaku 7 hari. Terima dengan alamat email ini.",
@@ -53,8 +53,8 @@ export const words: EmailWords = {
     personal: {
       body: (inviter, email) =>
         inviter
-          ? [{ b: inviter }, `${email ? ` (${email})` : ""} mengundangmu ke ruang kerja pribadinya di ZemAgent.`]
-          : "Kamu diundang ke ruang kerja pribadi di ZemAgent.",
+          ? [{ b: inviter }, `${email ? ` (${email})` : ""} mengundangmu ke ruang kerja pribadinya di AgentesZem.`]
+          : "Kamu diundang ke ruang kerja pribadi di AgentesZem.",
       why: () =>
         "Kamu menerima email ini karena seseorang mengundang alamat ini ke ruang kerja pribadinya. Kalau kamu tidak mengenalnya, abaikan saja. Tidak ada yang terjadi sampai kamu menerimanya.",
     },
@@ -92,41 +92,41 @@ export const words: EmailWords = {
     },
   },
   waitlist: {
-    subject: "Konfirmasi tempatmu di daftar tunggu ZemAgent",
+    subject: "Konfirmasi tempatmu di daftar tunggu AgentesZem",
     preheader: "Satu klik dan tempatmu aman.",
     headline: "Konfirmasi tempatmu di daftar",
     body: (email) =>
       email
-        ? ["Kami menerima permintaan untuk memasukkan ", { b: email }, " ke daftar tunggu ZemAgent."]
-        : "Kami menerima permintaan untuk memasukkan alamat ini ke daftar tunggu ZemAgent.",
+        ? ["Kami menerima permintaan untuk memasukkan ", { b: email }, " ke daftar tunggu AgentesZem."]
+        : "Kami menerima permintaan untuk memasukkan alamat ini ke daftar tunggu AgentesZem.",
     approve: "Di sini, tidak ada hal penting yang terjadi tanpa persetujuan orang. Begitu juga dengan permintaan ini.",
     button: "Konfirmasi emailku",
     small:
       "Tautannya berlaku 48 jam. Bukan kamu? Abaikan email ini. Tanpa klik, alamat ini tidak akan masuk ke daftar.",
-    why: "Kamu menerima email ini karena alamat ini didaftarkan ke daftar tunggu ZemAgent.",
+    why: "Kamu menerima email ini karena alamat ini didaftarkan ke daftar tunggu AgentesZem.",
   },
   earlyAccess: {
-    subject: "Undanganmu ke ZemAgent sudah tiba",
+    subject: "Undanganmu ke AgentesZem sudah tiba",
     preheader: (days) => `Buat akunmu dalam ${days} hari, dengan alamat email ini.`,
     headline: "Aksesmu sudah siap",
-    body: (email) => [{ b: email }, " sekarang bisa membuat akun dan ruang kerja di ZemAgent."],
-    what: "ZemAgent adalah tempat orang dan agen AI bekerja bersama.",
+    body: (email) => [{ b: email }, " sekarang bisa membuat akun dan ruang kerja di AgentesZem."],
+    what: "AgentesZem adalah tempat orang dan agen AI bekerja bersama.",
     button: "Buat akunku",
     small: (days) =>
       `Tautannya berlaku ${days} hari, hanya untuk alamat ini. Daftar dengan kata sandi, atau dengan Google, GitHub, atau Apple di alamat yang sama.`,
-    why: "Kamu menerima email ini karena alamat ini ada di daftar tunggu ZemAgent, atau diundang ke ZemAgent. Tidak ada yang terjadi sampai kamu mendaftar.",
+    why: "Kamu menerima email ini karena alamat ini ada di daftar tunggu AgentesZem, atau diundang ke AgentesZem. Tidak ada yang terjadi sampai kamu mendaftar.",
   },
   earlyAccessAllowed: {
     subject: "Sekarang kamu bisa membuat ruang kerjamu sendiri",
     preheader: "Masuk dengan akun yang sudah kamu punya, lalu siapkan ruang kerjamu.",
     headline: "Buat ruang kerjamu sendiri",
     body: (email) => [
-      "Sekarang kamu bisa membuat ruang kerjamu sendiri di ZemAgent dengan ",
+      "Sekarang kamu bisa membuat ruang kerjamu sendiri di AgentesZem dengan ",
       { b: email },
       ", akun yang sudah kamu punya.",
     ],
     button: "Buat ruang kerjaku",
-    why: "Kamu menerima email ini karena akun ini mendapat akses awal ke ZemAgent.",
+    why: "Kamu menerima email ini karena akun ini mendapat akses awal ke AgentesZem.",
   },
   budget: {
     subject: {
@@ -204,7 +204,7 @@ export const words: EmailWords = {
     },
     button: { ai: "Hubungkan AI kamu", task: "Beri tugas pertama", create: "Buat agen" },
     why: (org) =>
-      `Kamu menerima email ini karena kamu pemilik ${org} di ZemAgent. Ini satu-satunya email tentang komputer ini.`,
+      `Kamu menerima email ini karena kamu pemilik ${org} di AgentesZem. Ini satu-satunya email tentang komputer ini.`,
     personal: {
       body: () =>
         "Terima kasih sudah menunggu. Komputer agen-agenmu sudah menyala dan siap, dengan pengguna tersendiri untuk tiap agen. Komputer ini menyala siang dan malam, jadi agen-agenmu bisa bekerja kapan saja.",
@@ -212,7 +212,7 @@ export const words: EmailWords = {
         task: ["Beri tugas pertama.", "Buka percakapan dengan salah satu agenmu dan sebutkan apa yang kamu butuhkan."],
       },
       why: () =>
-        "Kamu menerima email ini karena ruang kerja ini di ZemAgent adalah milikmu. Ini satu-satunya email tentang komputer ini.",
+        "Kamu menerima email ini karena ruang kerja ini di AgentesZem adalah milikmu. Ini satu-satunya email tentang komputer ini.",
     },
   },
   joinRequest: {
@@ -262,7 +262,7 @@ export const words: EmailWords = {
       reason: (reason) => [{ b: "Pesannya: " }, `“${reason}”`],
       small: "Kalau menurutmu ini keliru, minta seseorang di sana mengundangmu lewat email.",
     },
-    why: (org) => `Kamu menerima email ini karena alamat ini minta bergabung ke ${org} di ZemAgent.`,
+    why: (org) => `Kamu menerima email ini karena alamat ini minta bergabung ke ${org} di AgentesZem.`,
     personal: {
       joined: { body: (who) => `${who} menyetujui permintaanmu. Sekarang kamu sudah ada di ruang kerjanya.` },
       invited: { body: (who) => `${who} menyetujui permintaanmu untuk bergabung ke ruang kerjanya.` },
@@ -271,21 +271,21 @@ export const words: EmailWords = {
         body: () => "Orang yang kamu mintai sudah melihat permintaanmu dan tidak menyetujuinya.",
         small: "Kalau menurutmu ini keliru, minta dia mengundangmu lewat email.",
       },
-      why: () => "Kamu menerima email ini karena alamat ini minta bergabung ke ruang kerja pribadi di ZemAgent.",
+      why: () => "Kamu menerima email ini karena alamat ini minta bergabung ke ruang kerja pribadi di AgentesZem.",
     },
   },
   joinCode: {
-    subject: (code) => `${code} adalah kode ZemAgent kamu`,
+    subject: (code) => `${code} adalah kode AgentesZem kamu`,
     preheader: "Ketik di halaman itu untuk minta bergabung. Kodenya berlaku 10 menit.",
     headline: "Kodemu",
     body: (org) => ["Ketik kode ini di halaman itu untuk minta bergabung ke ", { b: org }, "."],
     small: ["Berlaku 10 menit. Kalau kamu tidak memintanya, ", { nobr: "abaikan email ini." }],
     why: (org) =>
-      `Kamu menerima email ini karena seseorang mengetik alamat ini untuk minta bergabung ke ${org} di ZemAgent.`,
+      `Kamu menerima email ini karena seseorang mengetik alamat ini untuk minta bergabung ke ${org} di AgentesZem.`,
     personal: {
       body: () => "Ketik kode ini di halaman itu untuk minta bergabung ke ruang kerja ini.",
       why: () =>
-        "Kamu menerima email ini karena seseorang mengetik alamat ini untuk minta bergabung ke ruang kerja pribadi di ZemAgent.",
+        "Kamu menerima email ini karena seseorang mengetik alamat ini untuk minta bergabung ke ruang kerja pribadi di AgentesZem.",
     },
   },
   deletionCode: {
@@ -297,8 +297,8 @@ export const words: EmailWords = {
       { b: org },
       ". Agen, percakapan, file, dan memorinya langsung dihapus permanen, dan ruang kerja ini mulai lagi seperti baru.",
     ],
-    whyReset: (org) => `Kamu menerima email ini karena akunmu meminta pengaturan ulang ${org} di ZemAgent.`,
-    preheader: "Ketik di ZemAgent untuk mengonfirmasi. Kodenya berlaku 10 menit.",
+    whyReset: (org) => `Kamu menerima email ini karena akunmu meminta pengaturan ulang ${org} di AgentesZem.`,
+    preheader: "Ketik di AgentesZem untuk mengonfirmasi. Kodenya berlaku 10 menit.",
     headline: "Kodemu",
     workspace: (org) => [
       "Ketik kode ini untuk menghapus ruang kerja ",
@@ -317,8 +317,8 @@ export const words: EmailWords = {
     ],
     noSupport:
       "Berlaku 10 menit, dan tidak ada yang dihapus tanpa kode ini. Kalau ini bukan kamu, jangan bagikan kodenya dan beri tahu pengelola server ini.",
-    whyWorkspace: (org) => `Kamu menerima email ini karena akunmu meminta penghapusan ${org} di ZemAgent.`,
-    whyAccount: "Kamu menerima email ini karena akunmu meminta untuk dihapus dari ZemAgent.",
+    whyWorkspace: (org) => `Kamu menerima email ini karena akunmu meminta penghapusan ${org} di AgentesZem.`,
+    whyAccount: "Kamu menerima email ini karena akunmu meminta untuk dihapus dari AgentesZem.",
     personal: {
       workspace: (org) => [
         "Ketik kode ini untuk menghapus ruang kerjamu ",
@@ -330,7 +330,7 @@ export const words: EmailWords = {
   emailChange: {
     code: {
       subject: (code) => `${code} adalah kodemu untuk mengganti emailmu`,
-      preheader: "Ketik di ZemAgent untuk mengonfirmasi. Kodenya berlaku 10 menit.",
+      preheader: "Ketik di AgentesZem untuk mengonfirmasi. Kodenya berlaku 10 menit.",
       headline: "Kodemu",
       body: (email, newEmail) => [
         "Ketik kode ini untuk mengganti email akun ",
@@ -346,19 +346,19 @@ export const words: EmailWords = {
       ],
       noSupport:
         "Berlaku 10 menit, dan emailmu tidak berubah tanpa kode ini. Kalau ini bukan kamu, jangan bagikan kodenya dan beri tahu pengelola server ini.",
-      why: "Kamu menerima email ini karena akunmu meminta untuk mengganti email di ZemAgent.",
+      why: "Kamu menerima email ini karena akunmu meminta untuk mengganti email di AgentesZem.",
     },
     link: {
-      subject: "Konfirmasi email barumu untuk ZemAgent",
+      subject: "Konfirmasi email barumu untuk AgentesZem",
       preheader: "Sekali klik, mulai sekarang kamu masuk dengan alamat ini. Tautannya berlaku satu jam.",
       headline: "Konfirmasi email barumu",
       body: "Tinggal satu langkah: konfirmasi bahwa alamat ini milikmu. Setelah itu akunmu masuk dengan alamat ini.",
       button: "Konfirmasi email baru",
       small: "Tautannya berlaku satu jam. Kalau kamu tidak memintanya, abaikan saja email ini.",
-      why: "Kamu menerima email ini karena seseorang meminta alamat ini dipakai untuk akun ZemAgent.",
+      why: "Kamu menerima email ini karena seseorang meminta alamat ini dipakai untuk akun AgentesZem.",
     },
     changed: {
-      subject: "Email akun ZemAgent kamu sudah berubah",
+      subject: "Email akun AgentesZem kamu sudah berubah",
       preheader: "Kalau bukan kamu, alamat ini bisa dikembalikan selama 7 hari.",
       headline: "Emailmu sudah berubah",
       body: (email, newEmail) => ["Akun ", { b: email }, " sekarang masuk dengan ", { b: newEmail }, "."],
@@ -366,7 +366,7 @@ export const words: EmailWords = {
         "Bukan kamu? Tekan tombolnya dalam 7 hari. Alamat ini kembali, semua sesi dikeluarkan, aplikasi AI diputuskan, dan cara masuk yang ditambahkan sejak itu tidak berlaku lagi. Kata sandi juga dihapus, dan “Lupa kata sandi” membuat yang berikutnya.",
       button: "Ini bukan saya",
       small: "Kalau ini kamu, tidak perlu melakukan apa-apa.",
-      why: "Kamu menerima email ini karena alamat ini adalah email sebuah akun ZemAgent.",
+      why: "Kamu menerima email ini karena alamat ini adalah email sebuah akun AgentesZem.",
     },
   },
   deleting: {
@@ -382,10 +382,10 @@ export const words: EmailWords = {
     owner: "Berubah pikiran? Pulihkan sebelum waktu itu.",
     button: "Pulihkan ruang kerja",
     member: "Kalau ini keliru, minta pemilik untuk memulihkannya.",
-    why: (org) => `Kamu menerima email ini karena kamu ada di ${org} di ZemAgent.`,
+    why: (org) => `Kamu menerima email ini karena kamu ada di ${org} di AgentesZem.`,
     personal: {
       member: "Kalau ini keliru, minta orang yang menghapusnya untuk memulihkannya.",
-      why: () => "Kamu menerima email ini karena kamu ada di ruang kerja ini di ZemAgent.",
+      why: () => "Kamu menerima email ini karena kamu ada di ruang kerja ini di AgentesZem.",
     },
   },
   restored: {
@@ -394,27 +394,27 @@ export const words: EmailWords = {
     headline: "Ruang kerjanya sudah kembali",
     body: (by, org) => [{ b: by }, " memulihkan ", { b: org }, ". Ruang kerja ini bisa dipakai lagi."],
     button: "Buka ruang kerja",
-    why: (org) => `Kamu menerima email ini karena kamu ada di ${org} di ZemAgent.`,
+    why: (org) => `Kamu menerima email ini karena kamu ada di ${org} di AgentesZem.`,
     personal: {
-      why: () => "Kamu menerima email ini karena kamu ada di ruang kerja ini di ZemAgent.",
+      why: () => "Kamu menerima email ini karena kamu ada di ruang kerja ini di AgentesZem.",
     },
   },
   appConnected: {
-    subject: "Sebuah aplikasi terhubung ke akun ZemAgent kamu",
+    subject: "Sebuah aplikasi terhubung ke akun AgentesZem kamu",
     preheader: "Aplikasi ini bisa membaca dan mengirim tugas ke agen atas namamu di satu ruang kerja.",
     headline: "Sebuah aplikasi terhubung",
     body: (app, org) => [{ b: app }, " sekarang punya akses ke akunmu di ", { b: org }, "."],
     note: "Bukan kamu yang menghubungkannya? Putuskan sekarang dan ganti kata sandimu.",
     button: "Lihat aplikasi yang terhubung",
-    why: (org) => `Kamu menerima email ini karena sebuah aplikasi terhubung ke akunmu di ${org} di ZemAgent.`,
+    why: (org) => `Kamu menerima email ini karena sebuah aplikasi terhubung ke akunmu di ${org} di AgentesZem.`,
     personal: {
       body: (app) => [{ b: app }, " sekarang punya akses ke akunmu di ruang kerja pribadimu."],
       why: () =>
-        "Kamu menerima email ini karena sebuah aplikasi terhubung ke akunmu di ruang kerja pribadimu di ZemAgent.",
+        "Kamu menerima email ini karena sebuah aplikasi terhubung ke akunmu di ruang kerja pribadimu di AgentesZem.",
     },
   },
   accountDeleting: {
-    subject: (day) => `Akun ZemAgent kamu akan dihapus pada ${day}`,
+    subject: (day) => `Akun AgentesZem kamu akan dihapus pada ${day}`,
     preheader: "Kamu punya 7 hari untuk berubah pikiran.",
     headline: "Akunmu sedang dihapus",
     body: (email, day, time) => [
@@ -429,10 +429,10 @@ export const words: EmailWords = {
     ],
     undo: "Berubah pikiran? Masuk sebelum tanggal itu dan tekan Pulihkan.",
     button: "Masuk untuk memulihkan",
-    why: "Kamu menerima email ini karena alamat ini punya akun di ZemAgent.",
+    why: "Kamu menerima email ini karena alamat ini punya akun di AgentesZem.",
   },
   accountDeleted: {
-    subject: "Akun ZemAgent kamu sudah dihapus",
+    subject: "Akun AgentesZem kamu sudah dihapus",
     preheader: "Akun ini sudah keluar di semua perangkat dan tidak bisa masuk lagi.",
     headline: "Akunmu sudah dihapus",
     body: (email) => ["Kami sudah menghapus akun ", { b: email }, "."],
@@ -443,7 +443,7 @@ export const words: EmailWords = {
     ],
     support: (address) => ["Kalau ini bukan kamu, kirim email ke ", { mail: address }, "."],
     noSupport: "Kalau ini bukan kamu, beri tahu pengelola server ini.",
-    why: "Kamu menerima email ini karena alamat ini punya akun di ZemAgent.",
+    why: "Kamu menerima email ini karena alamat ini punya akun di AgentesZem.",
   },
   autonomy: {
     subject: (day, stalls, noise) => `Agen pada ${day}: ${stalls} macet, ${noise} proses sia-sia`,
@@ -553,34 +553,34 @@ export const words: EmailWords = {
   },
   planWaiting: {
     subject: "Timmu sedang menunggu",
-    preheader: "Ruang kerjamu sudah siap. Perlu paket ZemAgent untuk mulai.",
+    preheader: "Ruang kerjamu sudah siap. Perlu paket AgentesZem untuk mulai.",
     headline: "Timmu sedang menunggu",
     body: (agents, channels, routines) => {
       const a = `${agents} agen`;
       const c = `${channels} kanal`;
       const r = `${routines} rutinitas`;
       return routines > 0
-        ? `${a}, ${c}, dan ${r} sudah siap. Perlu paket ZemAgent untuk mulai.`
-        : `${a} dan ${c} sudah siap. Perlu paket ZemAgent untuk mulai.`;
+        ? `${a}, ${c}, dan ${r} sudah siap. Perlu paket AgentesZem untuk mulai.`
+        : `${a} dan ${c} sudah siap. Perlu paket AgentesZem untuk mulai.`;
     },
-    button: "Lihat paket ZemAgent",
+    button: "Lihat paket AgentesZem",
     why: (org) =>
-      `Kamu menerima email ini karena kamu mengelola ${org} di ZemAgent. Kami hanya mengirim dua pemberitahuan seperti ini.`,
+      `Kamu menerima email ini karena kamu mengelola ${org} di AgentesZem. Kami hanya mengirim dua pemberitahuan seperti ini.`,
     personal: {
       subject: "Agen-agenmu sedang menunggu",
       headline: "Agen-agenmu sedang menunggu",
       body: (agents, _channels, routines) => {
         const a = `${agents} agen`;
         const r = `${routines} rutinitas`;
-        return `Siap jalan: ${routines > 0 ? `${a} dan ${r}` : a}. Tinggal perlu paket ZemAgent.`;
+        return `Siap jalan: ${routines > 0 ? `${a} dan ${r}` : a}. Tinggal perlu paket AgentesZem.`;
       },
       why: () =>
-        "Kamu menerima email ini karena ruang kerja ini di ZemAgent adalah milikmu. Kami hanya mengirim dua pemberitahuan seperti ini.",
+        "Kamu menerima email ini karena ruang kerja ini di AgentesZem adalah milikmu. Kami hanya mengirim dua pemberitahuan seperti ini.",
     },
   },
   surface: {
     linked: {
-      subject: (surface) => `${surface} ditautkan ke akun ZemAgent kamu`,
+      subject: (surface) => `${surface} ditautkan ke akun AgentesZem kamu`,
       preheader: "Asistenmu sekarang menjawabmu di sana. Kalau bukan kamu, putuskan tautannya.",
       headline: (surface) => `${surface} ditautkan`,
       body: (surface, display, org) => [
@@ -592,22 +592,22 @@ export const words: EmailWords = {
       notYou: "Bukan kamu? Putuskan tautannya. Pesan dari sana langsung berhenti masuk ke akunmu.",
       button: "Putuskan tautan",
       small: "Kalau itu kamu, tidak perlu melakukan apa-apa. Kamu bisa memutuskannya kapan saja di Pengaturan.",
-      why: (surface) => `Kamu menerima email ini karena ${surface} ditautkan ke akun ZemAgent kamu.`,
+      why: (surface) => `Kamu menerima email ini karena ${surface} ditautkan ke akun AgentesZem kamu.`,
       picture: "Asistenmu, kini juga di ponselmu",
     },
     unlinked: {
-      subject: (surface) => `Tautan ${surface} ke akun ZemAgent kamu diputus`,
+      subject: (surface) => `Tautan ${surface} ke akun AgentesZem kamu diputus`,
       preheader: "Identitasnya berubah. Tautkan lagi di Pengaturan kalau itu kamu.",
       headline: (surface) => `Tautan ${surface} diputus`,
       body: (surface, display) => [{ b: display }, ` di ${surface} diputus tautannya karena identitasnya berubah.`],
       small: "Tautkan lagi di Pengaturan kalau itu kamu.",
-      why: (surface) => `Kamu menerima email ini karena ${surface} pernah ditautkan ke akun ZemAgent kamu.`,
+      why: (surface) => `Kamu menerima email ini karena ${surface} pernah ditautkan ke akun AgentesZem kamu.`,
       picture: "Asistenmu, tidak lagi di ponselmu",
     },
   },
   supportReply: {
     subject: "Jawaban untuk permintaan bantuanmu",
-    preheader: "Tentang bantuan yang kamu minta di ZemAgent.",
+    preheader: "Tentang bantuan yang kamu minta di AgentesZem.",
     headline: "Jawaban untuk permintaan bantuanmu",
     answers: {
       received: "Kami sudah menerima permintaanmu dan sedang memeriksanya.",
@@ -616,9 +616,10 @@ export const words: EmailWords = {
       resolved: "Yang kamu laporkan sudah diperbaiki.",
       handed_over: "Sekarang permintaanmu ditangani seseorang, dan dia akan membalasmu.",
     },
-    from: (host) => (host ? atHost("Dijawab oleh pengelola server ZemAgent", "di", host) : "Dijawab oleh ZemAgent."),
+    from: (host) =>
+      host ? atHost("Dijawab oleh pengelola server AgentesZem", "di", host) : "Dijawab oleh AgentesZem.",
     ai: "Jawaban ini ditulis oleh asisten AI.",
     reply: (address) => ["Untuk membalas, kirim email ke ", { mail: address }, "."],
-    why: "Kamu menerima email ini karena kamu meminta bantuan di ZemAgent.",
+    why: "Kamu menerima email ini karena kamu meminta bantuan di AgentesZem.",
   },
 };

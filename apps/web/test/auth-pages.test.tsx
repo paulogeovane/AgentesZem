@@ -46,7 +46,7 @@ const ACCOUNT: SignInOptions = { account: true, password: true, providers: [], c
 const NEW: SignInOptions = { account: false, password: false, providers: [], canSignUp: true };
 
 describe("the sign-in forms when the server doesn't answer", () => {
-  const UNREACHABLE = "Sem conexão com o ZemAgent agora. Tente de novo em instantes.";
+  const UNREACHABLE = "Sem conexão com o AgentesZem agora. Tente de novo em instantes.";
   const alertText = () => screen().getByRole("alert").textContent;
 
   test("Continuar with no answer: why, under the field, and Continuar works again", async () => {
@@ -263,7 +263,7 @@ describe("Entrar (e-mail primeiro)", () => {
     const fetchSpy = spyOn(globalThis, "fetch").mockImplementation((async (url: string) => {
       asked.push(String(url));
       if (String(url).startsWith("https://agentes.example.com/"))
-        return new Response(JSON.stringify({ name: "ZemAgent", api: 1, minApi: 1 }), { status: 200 });
+        return new Response(JSON.stringify({ name: "AgentesZem", api: 1, minApi: 1 }), { status: 200 });
       throw new TypeError("Failed to fetch");
     }) as unknown as typeof fetch);
     const went: string[] = [];
@@ -274,11 +274,11 @@ describe("Entrar (e-mail primeiro)", () => {
       await renderApp("/login", { api: authApi(ACCOUNT).api, auth: createFakeAuth().auth });
       await settle(4);
       const line = document.querySelector(".auth__place") as HTMLElement;
-      expect(line.textContent).toContain("Entrando no ZemAgent Cloud");
+      expect(line.textContent).toContain("Entrando no AgentesZem Cloud");
       await act(async () => fireEvent.click(within(line).getByRole("button", { name: "Trocar de servidor" })));
       await settle(2);
       const sheet = screen().getByRole("dialog", { name: "Onde fica o seu workspace?" });
-      const cloud = within(sheet).getByRole("radio", { name: /ZemAgent Cloud/ });
+      const cloud = within(sheet).getByRole("radio", { name: /AgentesZem Cloud/ });
       expect(cloud.getAttribute("aria-checked")).toBe("true");
       expect(cloud.textContent).toContain("Recomendado");
       expect(cloud.textContent).toContain("Computador dos agentes sempre ligado");
@@ -306,7 +306,7 @@ describe("Entrar (e-mail primeiro)", () => {
       await settle(2);
       expect(
         within(sheet)
-          .getByRole("radio", { name: /ZemAgent Cloud/ })
+          .getByRole("radio", { name: /AgentesZem Cloud/ })
           .getAttribute("aria-checked"),
       ).toBe("true");
       await act(async () => fireEvent.click(within(sheet).getByRole("radio", { name: /No seu servidor/ })));
@@ -318,7 +318,7 @@ describe("Entrar (e-mail primeiro)", () => {
       await act(async () => fireEvent.change(field, { target: { value: "nowhere.example.org" } }));
       await act(async () => fireEvent.click(within(sheet).getByRole("button", { name: "Conectar" })));
       await settle(4);
-      expect(sheet.textContent).toContain("Não achamos o ZemAgent em nowhere.example.org.");
+      expect(sheet.textContent).toContain("Não achamos o AgentesZem em nowhere.example.org.");
       await act(async () => fireEvent.change(field, { target: { value: "agentes.example.com" } }));
       await act(async () => fireEvent.click(within(sheet).getByRole("button", { name: "Conectar" })));
       await settle(4);
@@ -390,7 +390,7 @@ describe("Entrar (e-mail primeiro)", () => {
     }
   });
 
-  test("on ZemAgent Cloud a blocked account reads why by the block's kind, and how to contest it", async () => {
+  test("on AgentesZem Cloud a blocked account reads why by the block's kind, and how to contest it", async () => {
     const contest = "Para contestar, escreva para legal@zemagent.invalid.";
     for (const [block, says] of [
       [
@@ -468,7 +468,7 @@ describe("Entrar a caminho de algum lugar: a página diz para onde", () => {
 
     // An AI app's sign-in (ADR 0119): back to its consent page.
     await renderApp(at("/autorizar?req=0192"), { api, auth: createFakeAuth().auth });
-    expect(lead()).toBe("Para conectar um app ao ZemAgent.");
+    expect(lead()).toBe("Para conectar um app ao AgentesZem.");
   });
 
   test("a link that no longer works, an unknown one, or anywhere else: the general line", async () => {
@@ -1189,7 +1189,7 @@ describe("Aceitar convite", () => {
   });
 });
 
-describe("A verificação contra robôs (ZemAgent Cloud)", () => {
+describe("A verificação contra robôs (AgentesZem Cloud)", () => {
   const SITE_KEY = "1x00000000000000000000BB";
   afterEach(removeTurnstile);
 
@@ -1527,7 +1527,7 @@ describe("Onboarding: the workspace's name", () => {
     expect(button("Continuar").hasAttribute("disabled")).toBe(true);
   });
 
-  test("a workspace refused: why, with how to contest it on ZemAgent Cloud; elsewhere the plain line", async () => {
+  test("a workspace refused: why, with how to contest it on AgentesZem Cloud; elsewhere the plain line", async () => {
     for (const [cloud, says] of [
       [
         true,
@@ -1602,11 +1602,12 @@ describe("Onboarding: the workspace's name", () => {
     await type("Nome", "Beta");
     await next();
     expect(screen().getByRole("heading", { name: "Como se chama o seu workspace?" })).toBeTruthy();
-    const said = "Você já tem um workspace esperando um plano do ZemAgent. Escolha o plano dele antes de criar outro.";
+    const said =
+      "Você já tem um workspace esperando um plano do AgentesZem. Escolha o plano dele antes de criar outro.";
     expect(screen().getByRole("alert").textContent).toBe(said);
     // Said once, in place: no toast says it again.
     expect(document.body.textContent?.split(said)).toHaveLength(2);
-    await click(button("Ver planos do ZemAgent"), 6);
+    await click(button("Ver planos do AgentesZem"), 6);
     expect(calls(state, "orgs.billingLink")[0]?.args).toEqual(["org-unpaid", "new_workspace"]);
     expect(left).toEqual(["https://billing.example.com/link?t=new_workspace&theme=light"]);
   });

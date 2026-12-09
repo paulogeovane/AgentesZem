@@ -94,7 +94,7 @@ function connectionChecks(s: DoctorSources): Check[] {
         status: "needs",
         title: `This ${word} isn't connected to a workspace`,
         detail: [s.system],
-        fix: "Connect it in ZemAgent, under Settings › Devices.",
+        fix: "Connect it in AgentesZem, under Settings › Devices.",
       },
     ];
   }
@@ -115,7 +115,7 @@ function connectionChecks(s: DoctorSources): Check[] {
       detail: facts,
       waitFor: `${c.name} to start`,
       ...(c.managedBy === "desktop"
-        ? { fix: "Open the ZemAgent app." }
+        ? { fix: "Open the AgentesZem app." }
         : c.managedBy === "host"
           ? { fix: "This server's own computer keeps it: check that its service runs." }
           : { fix: "Run it in the background:", command: "agentes-runner service install" }),

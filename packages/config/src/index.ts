@@ -5,8 +5,8 @@ import { type Config, configSchema, envVars } from "./schema";
 export { composioAuthConfigs, connectorOAuthApps, githubAppConfig, mcpCallerIdentity } from "./connectors";
 export { type Config, type EnvVarDefinition, type EnvVarName, envVars } from "./schema";
 
-/** ZemAgent's own servers: their legal pages are their own, and their mail goes out from ZemAgent. */
-const OFFICIAL_HOSTS = new Set(["app.zemagent.invalid", "ZemAgent", "www.zemagent.invalid"]);
+/** AgentesZem's own servers: their legal pages are their own, and their mail goes out from AgentesZem. */
+const OFFICIAL_HOSTS = new Set(["app.zemagent.invalid", "AgentesZem", "www.zemagent.invalid"]);
 
 /** Whether a VAPID public key (an uncompressed P-256 point) belongs to this private key (`d`), both base64url. */
 function vapidPairMatches(publicKey: string, privateKey: string): boolean {
@@ -147,7 +147,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   if (OFFICIAL_HOSTS.has(site.hostname)) {
     config.TERMS_URL ??= `${site.origin}/terms`;
     config.PRIVACY_URL ??= `${site.origin}/privacy`;
-    config.EMAIL_FROM ??= "ZemAgent <ping@zemagent.invalid>";
+    config.EMAIL_FROM ??= "AgentesZem <ping@zemagent.invalid>";
   }
   return config;
 }

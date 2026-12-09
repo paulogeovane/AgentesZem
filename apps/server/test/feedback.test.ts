@@ -2,7 +2,7 @@ import { afterEach, expect, test } from "bun:test";
 import { browser, createTestServer, seedOrg, signUp, type TestServer } from "./harness";
 
 let t: TestServer;
-/** ZemAgent's side in the relay tests: the server that is the inbox. */
+/** AgentesZem's side in the relay tests: the server that is the inbox. */
 let inbox: TestServer | undefined;
 afterEach(async () => {
   const current = t;
@@ -27,7 +27,7 @@ test("feedback: one email to the server's address, through the outbox, answered 
   t = await createTestServer({ env: { FEEDBACK_EMAIL: "feedback@example.com" } });
   const ana = browser(t);
   expect(await (await ana("/api/app/auth-config")).json()).toMatchObject({ feedback: true, feedbackRelay: false });
-  // Only ZemAgent's own servers take other servers' feedback.
+  // Only AgentesZem's own servers take other servers' feedback.
   expect((await browser(t)("/api/feedback/inbox", { json: {}, origin: null })).status).toBe(404);
   expect((await browser(t)("/api/app/feedback", { json: { id: ID, text: "hi" } })).status).toBe(401);
   await signUp(ana, "ana@example.com");
@@ -201,7 +201,7 @@ async function relaying(down = false) {
   return posted;
 }
 
-test("feedback relay: with no address it goes to the ZemAgent team's inbox, pictures in the email", async () => {
+test("feedback relay: with no address it goes to the AgentesZem team's inbox, pictures in the email", async () => {
   const posted = await relaying();
   const ana = browser(t);
   expect(await (await ana("/api/app/auth-config")).json()).toMatchObject({ feedback: true, feedbackRelay: true });

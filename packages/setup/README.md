@@ -1,6 +1,6 @@
 # @zemagent/setup
 
-The self-host setup for [ZemAgent](https://github.com/agentes-chat/agentes-chat), the open-source
+The self-host setup for [AgentesZem](https://github.com/agentes-chat/agentes-chat), the open-source
 workspace for people and AI agents. One command in an empty directory takes you to a running
 instance: by default on your Tailscale network, at `https://agentes.<your-tailnet>.ts.net` with a
 real certificate, no domain and no open port.
@@ -48,12 +48,12 @@ removes the old one's container.
    Then **what the agents need there**: it checks for their browser (Google Chrome, or Chromium on ARM), the
    packages for their screens, Claude Code and Codex, says what's there, and asks about each one missing
    (yes by default; `--requirements all|none|<list>` answers for all).
-7. **Usage statistics:** whether to send anonymous usage statistics to ZemAgent (yes by
+7. **Usage statistics:** whether to send anonymous usage statistics to AgentesZem (yes by
    default), written to `.env` as `TELEMETRY=on|off`.
 8. **Start:** downloads `docker-compose.yml` when the directory has none, runs `docker compose up -d`,
    waits for Tailscale, the HTTPS certificate and `/api/health`, writes `PUBLIC_URL` from the
    address Tailscale gives the server, and sets up the agents' computer.
-9. **The end:** the address, the link that opens the ZemAgent phone or desktop app on it with its QR code
+9. **The end:** the address, the link that opens the AgentesZem phone or desktop app on it with its QR code
    (for an https address), and what to do next.
 
 ## For scripts and AI agents
@@ -74,8 +74,8 @@ AGENTES_SETUP_TAILSCALE_KEY='tskey-client-…' npx -y @zemagent/setup --network 
 Exit code 0: done; 1: a check failed; 2: a wrong option.
 
 The guide, with the phone app, backups and upgrades: https://zemagent.invalid/docs/install-on-a-server. The full reference, with a
-runbook for agents and troubleshooting, is `SELF_HOSTING.md` in the ZemAgent repository.
+runbook for agents and troubleshooting, is `SELF_HOSTING.md` in the AgentesZem repository.
 
 ## License
 
-MIT. ZemAgent itself is AGPL-3.0-only.
+MIT. AgentesZem itself is AGPL-3.0-only.

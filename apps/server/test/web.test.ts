@@ -21,7 +21,7 @@ beforeAll(() => {
   mkdirSync(join(dir, "runner"));
   writeFileSync(join(dir, "runner", "agentes-runner.mjs"), "#!/usr/bin/env node\nconsole.log('runner')");
   writeFileSync(join(dir, "sw.js"), "self.addEventListener('push', () => {})");
-  writeFileSync(join(dir, "manifest.webmanifest"), '{"name":"ZemAgent"}');
+  writeFileSync(join(dir, "manifest.webmanifest"), '{"name":"AgentesZem"}');
   writeFileSync(join(dir, "favicon.svg"), "<svg xmlns='http://www.w3.org/2000/svg'/>");
   writeFileSync(join(dir, "unavailable.html"), "<!doctype html><p>Unavailable</p>");
   app = createApp({ edition: "cloud", version: "test", modules: [], pingDatabase: async () => {}, webDir: dir });
@@ -104,11 +104,11 @@ describe("web app serving", () => {
   });
 
   test("a well-known file the build does ship is served", async () => {
-    writeFileSync(join(dir, "llms.txt"), "# ZemAgent");
+    writeFileSync(join(dir, "llms.txt"), "# AgentesZem");
     try {
       const res = await app.request("/llms.txt");
       expect(res.status).toBe(200);
-      expect(await res.text()).toBe("# ZemAgent");
+      expect(await res.text()).toBe("# AgentesZem");
       expect(res.headers.get("x-robots-tag")).toBeNull();
     } finally {
       rmSync(join(dir, "llms.txt"));

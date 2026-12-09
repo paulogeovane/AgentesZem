@@ -541,7 +541,7 @@ export function ConnectorsSection({
       disconnect: () => setRemovingDb(db),
     };
   };
-  // This server's GitHub app (its owner's, never on ZemAgent Cloud): to create while missing, then its own page.
+  // This server's GitHub app (its owner's, never on AgentesZem Cloud): to create while missing, then its own page.
   const fromServerApp = (setup: NonNullable<typeof serverApp>): Linked => {
     const name = t("githubApp.server.title");
     const events = missingEventsText(t, setup);
@@ -975,7 +975,7 @@ function DisconnectDialog({
   const { disconnect: customDisconnect } = useCustomServerAction(org.id);
   const pending = catalogDisconnect.isPending || customDisconnect.isPending;
   const name = item ? itemName(t, item) : "";
-  // GitHub and the ZemAgent app: the app alone is uninstalled with it, an account goes and the app stays.
+  // GitHub and the AgentesZem app: the app alone is uninstalled with it, an account goes and the app stays.
   const installations = useGitHubApp(org.id, item?.def?.id === "github").data?.installations ?? [];
   const githubNote = item ? githubDisconnectNote(t, item, installations) : null;
   return (

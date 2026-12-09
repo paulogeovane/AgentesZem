@@ -442,7 +442,7 @@ describe("HTTP client: drive, storage, issues, routines, calendar, custom MCP, i
     ]);
   });
 
-  test("the desktop app's newest build: only the server's own, never ZemAgent's", async () => {
+  test("the desktop app's newest build: only the server's own, never AgentesZem's", async () => {
     const { fetch, calls } = fakeFetch({});
     const api = createHttpApi({ fetch });
     expect(await api.machines.desktopLatest("windows", "x64")).toBeNull();
